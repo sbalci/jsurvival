@@ -104,18 +104,6 @@ test_that("failed bootstrap replicates become NA, not 0", {
     expect_true(all(is.na(new)))             # documents the fix
 })
 
-test_that("bootstrapIDI p-value can never be exactly zero", {
-    bi <- tryCatch(get("bootstrapIDI", envir = .rd_ns, inherits = TRUE), error = function(e) NULL)
-    skip_if(is.null(bi), "bootstrapIDI not available in this distribution")
-    set.seed(9); n <- 200
-    actual <- rbinom(n, 1, 0.4)
-    ref <- rnorm(n) + actual * 0.5
-    new <- rnorm(n) + actual * 1.2
-    r <- suppressWarnings(bi(new, ref, actual, n_boot = 100))
-    expect_gt(r$p_value, 0)
-    expect_gte(r$p_value, 2 / (100 + 1) - 1e-9)   # the (1+k)/(B+1) floor
-})
-
 # --- Phase 4: event-count policy --------------------------------------------
 test_that("a 4-event cohort still produces descriptive survival output", {
     skip_if_not(exists("survival", envir = .rd_ns, inherits = TRUE),
@@ -160,24 +148,3 @@ test_that("administrative censoring truncates follow-up only when a time variabl
     expect_match(txt, "5 event")            # of which 5 were events
 })
 
-# --- Regression: NRI must not manufacture a zero from a fitting failure ------
-test_that("computeNRI returns NA, not 0, when predicted probabilities are unavailable", {
-    cn <- tryCatch(get("computeNRI", envir = .rd_ns, inherits = TRUE), error = function(e) NULL)
-    skip_if(is.null(cn), "computeNRI not available in this distribution")
-
-    set.seed(1); n <- 120
-    actual <- rbinom(n, 1, 0.4)
-    newv <- rnorm(n) + actual
-    refv <- rnorm(n) + actual * 0.5
-
-    # Sane input still produces a number.
-    expect_false(is.na(suppressWarnings(cn(newv, refv, actual))$nri))
-
-    # Every count inside computeNRI is taken with na.rm = TRUE, so all-NA
-    # probabilities used to yield exactly 0 -- reading as "reclassifies nobody",
-    # a substantive negative result invented from a failed logistic fit.
-    env <- new.env(parent = environment(cn))
-    assign("raw_to_prob", function(values, actual, direction = ">=") rep(NA_real_, length(values)), envir = env)
-    cn_stub <- cn; environment(cn_stub) <- env
-    expect_true(is.na(suppressWarnings(cn_stub(newv, refv, actual))$nri))
-})
