@@ -1,3 +1,31 @@
+# jsurvival 1.1.5
+
+- **Outcome recode and model checks as tables:** The event/censored/competing summary
+  in Survival, Single Arm Survival, Continuous Survival, Multivariable Survival and
+  Outcome Organizer is now a results table with a note naming the estimand. The
+  proportional-hazards test, the adjusted-model test and the nomogram points are
+  tables as well, so they copy and export like every other table. For R users:
+  `survival()` no longer returns the printed `cox_ph` text; read `cox_phTable`.
+
+- **Turkish translation complete:** Explanation panels, glossaries, outcome-recode
+  caveats, summaries, warnings and welcome texts of all nine analyses are now
+  translated, including Odds Ratio, which had no Turkish before (about 1,300 new
+  strings). Sentences that contain computed values are translated as whole
+  sentences. Titles of the output columns added to the data sheet remain in English.
+
+- **Smaller saved files and faster redraws:** Survival-curve plots keep only the three
+  columns they draw, and only for plots that are switched on. The Survival curves no
+  longer re-read the dataset on resize or export to recover a legend title. A file
+  saved with an earlier version shows the column name in that legend until the
+  analysis is run again.
+
+- **Single Arm competing risks:** With a competing-risk outcome only the cumulative
+  incidence plot stores plot data; previously the hidden Kaplan-Meier plot stored a
+  second copy.
+
+- **Developer note:** `.buildSurvivalFormula()` now names an unknown survival type in
+  its error message.
+
 # jsurvival 1.1.4
 
 - **Guided jamovi workbooks (2026-11-18):** Ten synthetic workbooks now contain
