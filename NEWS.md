@@ -1,3 +1,7 @@
+# jsurvival 1.1.6
+
+- **Multivariable Survival (`multisurvival`):** Changing an option while the proportional-hazards check, the performance metrics or the nomogram is being computed now restarts the analysis with the new settings. Before, that section could instead show "diagnostics unavailable" or a calculation error. Risk-group fallback (four groups to three to two when the score has too few distinct values) works as before, without borrowing the analysis error mechanism internally.
+
 # jsurvival 1.1.5
 
 - **Outcome recode and model checks as tables:** The event/censored/competing summary
