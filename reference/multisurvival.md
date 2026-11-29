@@ -228,12 +228,16 @@ multisurvival(
 - endplot:
 
   The maximum follow-up time (in units defined by `timetypeoutput`) to
-  display on survival plots.
+  display on survival plots. The factory value 60 means five years in
+  the selected time unit (1825 days, 260 weeks, 60 months, 5 years); any
+  other value is used as entered.
 
 - byplot:
 
   The interval (in units defined by `timetypeoutput`) at which time
-  points or labels are shown on plots.
+  points or labels are shown on plots. The factory value 12 means one
+  year in the selected time unit (365 days, 52 weeks, 12 months, 1
+  year); any other value is used as entered.
 
 - ci95:
 
@@ -409,6 +413,7 @@ A results object containing:
 
 |                                         |     |     |     |     |                |
 |-----------------------------------------|-----|-----|-----|-----|----------------|
+| `results$eventRecodeTable`              |     |     |     |     | a table        |
 | `results$eventRecodeInfo`               |     |     |     |     | a html         |
 | `results$todo`                          |     |     |     |     | a html         |
 | `results$errors`                        |     |     |     |     | a html         |
@@ -450,6 +455,8 @@ A results object containing:
 | `results$plot_adj`                      |     |     |     |     | an image       |
 | `results$plot_nomogram`                 |     |     |     |     | an image       |
 | `results$nomogram_display`              |     |     |     |     | a html         |
+| `results$nomogramPoints`                |     |     |     |     | a table        |
+| `results$nomogramRisk`                  |     |     |     |     | a table        |
 | `results$nomogramSummary`               |     |     |     |     | a html         |
 | `results$adjustedSurvTable`             |     |     |     |     | a table        |
 | `results$adjustedSurvTableSummary`      |     |     |     |     | a html         |
@@ -458,6 +465,7 @@ A results object containing:
 | `results$adjustedCoxTable`              |     |     |     |     | a table        |
 | `results$adjustedCoxText`               |     |     |     |     | a html         |
 | `results$adjustedCoxSummary`            |     |     |     |     | a html         |
+| `results$adjustedCoxPHTable`            |     |     |     |     | a table        |
 | `results$adjustedCoxPH`                 |     |     |     |     | a preformatted |
 | `results$modelContributionTable`        |     |     |     |     | a table        |
 | `results$modelContributionSummary`      |     |     |     |     | a html         |
@@ -473,6 +481,6 @@ Tables can be converted to data frames with `asDF` or
 [`as.data.frame`](https://rdrr.io/r/base/as.data.frame.html). For
 example:
 
-`results$fittedTable$asDF`
+`results$eventRecodeTable$asDF`
 
-`as.data.frame(results$fittedTable)`
+`as.data.frame(results$eventRecodeTable)`

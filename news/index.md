@@ -1,5 +1,242 @@
 # Changelog
 
+## jsurvival 1.1.6
+
+- **Multivariable Survival (`multisurvival`):** Changing an option while
+  the proportional-hazards check, the performance metrics or the
+  nomogram is being computed now restarts the analysis with the new
+  settings. Before, that section could instead show “diagnostics
+  unavailable” or a calculation error. Risk-group fallback (four groups
+  to three to two when the score has too few distinct values) works as
+  before, without borrowing the analysis error mechanism internally.
+
+## jsurvival 1.1.5
+
+- **Outcome recode and model checks as tables:** The
+  event/censored/competing summary in Survival, Single Arm Survival,
+  Continuous Survival, Multivariable Survival and Outcome Organizer is
+  now a results table with a note naming the estimand. The
+  proportional-hazards test, the adjusted-model test and the nomogram
+  points are tables as well, so they copy and export like every other
+  table. For R users:
+  [`survival()`](https://www.serdarbalci.com/jsurvival/reference/survival.md)
+  no longer returns the printed `cox_ph` text; read `cox_phTable`.
+
+- **Turkish translation complete:** Explanation panels, glossaries,
+  outcome-recode caveats, summaries, warnings and welcome texts of all
+  nine analyses are now translated, including Odds Ratio, which had no
+  Turkish before (about 1,300 new strings). Sentences that contain
+  computed values are translated as whole sentences. Titles of the
+  output columns added to the data sheet remain in English.
+
+- **Smaller saved files and faster redraws:** Survival-curve plots keep
+  only the three columns they draw, and only for plots that are switched
+  on. The Survival curves no longer re-read the dataset on resize or
+  export to recover a legend title. A file saved with an earlier version
+  shows the column name in that legend until the analysis is run again.
+
+- **Single Arm competing risks:** With a competing-risk outcome only the
+  cumulative incidence plot stores plot data; previously the hidden
+  Kaplan-Meier plot stored a second copy.
+
+- **Clearer message for missing data:** When no complete record is left
+  (for example an entirely missing time column), Survival, Multivariable
+  Survival and LASSO Cox now say so. They used to show a library error
+  or blame the explanatory variable or the predictors.
+
+- **RMST horizon shown exactly:** The Survival analysis now reports the
+  restricted-mean time horizon it actually used. It was rounded to one
+  decimal before, so the table could not be reproduced from the value on
+  screen. The estimates are unchanged.
+
+- **Dates typed as text are no longer misread:** When follow-up time is
+  calculated from two date columns, Survival, Continuous Survival,
+  Single Arm Survival and Multivariable Survival now refuse text that
+  cannot have the selected date type. Before, such text could be read as
+  a different date without any message: `15/01/2020 14:30` under the
+  date-time type became 20 January 2015. Those values are now reported
+  as unreadable, with a pointer to DateTime Converter. Dates written
+  with a two-digit year raise a warning that quotes one value and how it
+  was read. **This changes results for affected files:** a patient whose
+  date was misread before is now excluded with a warning.
+
+- **Outcome Organizer, multi-state counts:** The recode panel showed n =
+  0 for all four states. It now shows the real counts. For time to
+  progression, the summary text names the recurrence variable the coding
+  came from.
+
+- **Survival, spline curve with stratification:** When a stratification
+  variable had missing values, the plotted hazard-ratio curve was built
+  on different spline knots than the fitted model. The curve now uses
+  the rows the model used. The spline results also refresh when
+  stratification is switched on or off.
+
+- **Survival, other corrections:** The restricted-mean columns of the
+  median table are titled and carry a note naming their horizon. The
+  parametric model follows the same rule as the other models and is not
+  fitted below 10 events. The calibration note lists the variables in
+  the model it assessed. The weighted log-rank p-value now matches
+  [`survdiff()`](https://rdrr.io/pkg/survival/man/survdiff.html) when a
+  group has no expected events.
+
+- **Continuous Survival:** The cut-off explanation no longer says that
+  no adjusted p-value is reported (the table reports one). The
+  restricted-mean horizon and the multi-cut-off medians are no longer
+  rounded to one decimal, which matters when time is in years.
+
+- **Multivariable Survival:** Kaplan-Meier curves have a legend. The
+  “Analysis complete” notice no longer shows raw HTML when explanations
+  are on. A competing-risk model fitted from a landmark states the
+  landmark. The “strongest predictor” sentence was removed, because it
+  ranked a per-year hazard ratio against a categorical one. When an
+  optional step fails, the reason is shown on its table even with
+  summaries off.
+
+- **DateTime Converter:** A numeric column that only partly lies in the
+  serial-date range is questioned. A text format that does not fit a
+  numeric column is reported as replaced by the serial reading. A few
+  too-large values in a serial column get their own message. The
+  copy-ready sentence carries a caveat whenever a notice questions the
+  dates.
+
+- **Time Interval:** Values that are present but could not be read are
+  counted separately from missing dates.
+
+- **Odds Ratio:** A factor level that contains a colon (for example a
+  titre `1:40`) now gives advice that works in jamovi. **LASSO Cox:**
+  warnings that explain a refusal (such as removed constant variables)
+  are shown with it.
+
+- **Plot time axis in days, weeks or years:** In Survival, Single Arm
+  Survival and Multivariable Survival the default plot window (60, ticks
+  every 12) now means five years and one year in the selected time unit,
+  as it already did in Continuous Survival. With days, curves are no
+  longer cut at day 60. A value you enter yourself is used as entered;
+  if you shorten the window and leave the tick spacing alone, the axis
+  gets five intervals.
+
+- **Labels starting with `<`:** A level or variable name such as `<LOD`
+  is kept readable in result tables. The description of Outcome
+  Organizer’s interval option now says what it does: it checks the two
+  interval columns and exports nothing.
+
+- **Smaller corrections from the same review:**
+
+  - *Survival:* median sentences name the variable (“Grade is High”) and
+    no longer rewrite level labels; restricted-mean values are not
+    rounded to two decimals; an option switched on without its variable
+    says what it is waiting for; the hazard-ratio column is titled “HR
+    (stratified)” under stratification, and rows without a stratum are
+    counted as missing.
+  - *Continuous Survival:* a proportional-hazards violation is reported
+    once; a failed step keeps its reason; the cut-off note says which
+    side is “low” and “high”; the default person-time intervals follow
+    the time unit.
+  - *Multivariable Survival:* the proportional-hazards,
+    covariate-contribution and interaction tables show variable names as
+    typed; a Fine-Gray fit is titled as one.
+  - *Single Arm Survival:* notice cards read “Warning” and “Strong
+    warning”, not internal codes; “Analysis completed” appears only when
+    nothing failed.
+  - *Odds Ratio:* the Firth advice is not repeated when Firth is already
+    on; a failed nomogram or univariable Firth fit is named; the
+    nomogram checkbox now sits beside the boxes it enables.
+  - *LASSO Cox:* plots label factor columns as the tables do; the
+    risk-group split is stated on the plot; result tables stay hidden
+    until the variables are selected.
+  - *Time Interval:* the timezone is stated for date-times; “Time basis”
+    is shown only for months and years; the day/month note no longer
+    claims rows that prove nothing.
+  - *Outcome Organizer:* a hierarchy switched on without a Patient ID,
+    and a recurrence variable that the chosen analysis type does not
+    use, are both reported.
+  - *DateTime Converter:* several messages reworded; the optional
+    summary panel is titled “Quality Summary”.
+  - *Labels:* option names read “Alive with Disease”, “Alive without
+    Disease” and “Dead of Other Causes” in full; the note beside the
+    recode table is titled “Outcome Recode Notes”.
+
+- **Translation:** plot axis titles, table row labels and short headings
+  that were still English are now translated (about 140 strings). Group
+  labels that are also written to the data sheet (“Low marker”, “Low
+  Risk”) stay in English on purpose.
+
+- **Developer note:**
+  [`.buildSurvivalFormula()`](https://www.serdarbalci.com/jsurvival/reference/dot-buildSurvivalFormula.md)
+  now names an unknown survival type in its error message.
+
+- **Third pass (remaining low-severity items):**
+
+  - *Survival Analysis:* the spline hazard-ratio curve is drawn on the
+    knots the fitted model recorded; the age-adjusted and parametric
+    tables name the reference level; a competing-risk run no longer
+    shows the Cox explanation as if a Cox model had been fitted; a
+    calibration plot with fewer than three risk groups says why it is
+    empty.
+  - *Multivariable Survival:* “significant” is judged at the three
+    decimals the table prints; a nomogram that cannot be built says why.
+  - *Continuous Survival:* the residual plot states which model it
+    shows; a per-unit hazard ratio too small for the table’s precision
+    is explained in a note.
+  - *Single Arm Survival:* the probability explanation says so when no
+    requested time point lies inside follow-up; the restricted-mean
+    standard error is left blank, with a note, when there is no event; a
+    hazard plot that fails shows its error.
+  - *Odds Ratio:* two columns whose names differ only by case (`Age`,
+    `age`) keep their own labels. Before, the second row could be
+    printed without a name.
+  - *LASSO Cox:* the cross-validated fit is reused while the data,
+    variables, seed, folds and standardisation stay the same, so ticking
+    a plot or table no longer repeats the cross-validation.
+  - *DateTime Converter:* an “Add to data” box is no longer greyed out
+    while still ticked; each one adds its column on its own.
+  - *Labels:* the analysis type reads “Competing Risks” in every
+    analysis.
+
+- **Found by a second, independent read of the module, and fixed:**
+
+  - *Outcome Organizer:* with Disease-Free survival, Multiple Event
+    Levels and a recurrence variable, the “Outcome Recode Notes” said
+    “Alive with Disease” is counted as an event while the table beside
+    it coded it 0. The notes now describe the coding used. The exported
+    outcome was already correct.
+  - *Outcome Organizer:* the interval check read a day-first text date
+    such as `25/03/2020` as the year 25 and could call a correct
+    interval backwards. Text dates are now read only when written year
+    first; other text is reported as unreadable.
+  - *DateTime Converter:* a text column of packed six-digit dates
+    (`010315`) that also held one stray value such as `N/A` was read as
+    Excel serial numbers, giving 1928 for
+    2001. **Redo conversions of such columns.**
+  - *Time Interval:* a month-first column with a time of day
+    (`01/05/2020 00:00:00`) could not be read correctly: automatic
+    detection cannot tell the order when every day is 12 or less, and no
+    manual format accepted a time. A day-first, month-first or
+    year-first choice now also reads the time.
+  - *Odds Ratio:* with Firth regression the per-SD note called the
+    interval “Wald”; it is the profile penalized-likelihood interval.
+  - *Single Arm Survival, Survival Analysis:* a cumulative incidence of
+    exactly 0% or 100% showed “NaN” in its interval cells; the cells are
+    now blank with a footnote.
+  - *Single Arm Survival:* with a Censored/Event/Competing outcome,
+    ticking the cumulative events, cumulative hazard or KMunicate plot
+    showed nothing; a notice now says why.
+  - *Multivariable Survival:* with time taken from dates, a negative
+    value in a column left in “Time Elapsed” stopped the analysis. An
+    adjusted time-point table whose time points lie beyond follow-up now
+    says so instead of being empty. The clinical summary counts
+    significance at the three decimals the table prints.
+  - *Continuous Survival:* a multiple-event mapping with only the two
+    “alive” categories (a recurrence outcome under Disease-Free) never
+    ran and gave no message. A bracket in the marker or stratum name
+    (`Ki67 [%]`) no longer cuts table notes short.
+  - *Survival Analysis:* “change after age adjustment” is now the change
+    in the hazard ratio. It was the relative change of its logarithm,
+    which is unbounded near a hazard ratio of 1 (1.03 to 1.00 read
+    “changed by 100%”).
+  - *LASSO Cox:* the suitability legend describes the status words shown
+    in the table.
+
 ## jsurvival 1.1.4
 
 - **Guided jamovi workbooks (2026-11-18):** Ten synthetic workbooks now
@@ -207,8 +444,10 @@ version, read the first section.**
   3-level competing-risks outcome from Outcome Organizer is used
   directly, and adds an explanatory footnote when cumulative incidence
   does not reach 50%.
-- Known limit: adjusted curves under a stratified Cox model are not
-  stratified, and the output says so.
+- Adjusted curves previously omitted Cox model stratification. This is
+  repaired in this version; see **Adjusted survival curves with
+  stratification** above for details and guidance on recreating earlier
+  figures.
 
 ### Survival Analysis (continuous)
 

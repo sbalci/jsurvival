@@ -91,7 +91,8 @@ outcomeorganizer(
 
   If true, allows for multiple event types (e.g., death from disease vs
   death from other causes). For RFS, PFS and DFS every death category
-  then counts as an event; DFS also counts Alive with Disease.
+  then counts as an event; DFS also counts Alive with Disease when no
+  recurrence variable is selected.
 
 - dod:
 
@@ -126,8 +127,10 @@ outcomeorganizer(
 
 - intervalCensoring:
 
-  If true, prepares data for interval-censored analysis where exact
-  event times are unknown.
+  If true, checks the two interval columns (start not later than end,
+  both on one scale) and reports the result. The recoded outcome and the
+  exported columns do not change: this analysis does not export
+  interval-censored data.
 
 - intervalStart:
 
@@ -176,6 +179,7 @@ A results object containing:
 
 |                            |     |     |     |     |           |
 |----------------------------|-----|-----|-----|-----|-----------|
+| `results$eventRecodeTable` |     |     |     |     | a table   |
 | `results$eventRecodeInfo`  |     |     |     |     | a html    |
 | `results$todo`             |     |     |     |     | a html    |
 | `results$errors`           |     |     |     |     | a html    |
@@ -195,6 +199,6 @@ Tables can be converted to data frames with `asDF` or
 [`as.data.frame`](https://rdrr.io/r/base/as.data.frame.html). For
 example:
 
-`results$outputTable$asDF`
+`results$eventRecodeTable$asDF`
 
-`as.data.frame(results$outputTable)`
+`as.data.frame(results$eventRecodeTable)`

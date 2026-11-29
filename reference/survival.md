@@ -241,7 +241,9 @@ survival(
 
 - endplot:
 
-  Upper limit of the time axis for survival plots.
+  Upper limit of the time axis for survival plots. The factory value 60
+  means five years in the selected time unit (1825 days, 260 weeks, 60
+  months, 5 years); any other value is used as entered.
 
 - ybegin_plot:
 
@@ -253,7 +255,9 @@ survival(
 
 - byplot:
 
-  Spacing between labeled time-axis ticks.
+  Spacing between labeled time-axis ticks. The factory value 12 means
+  one year in the selected time unit (365 days, 52 weeks, 12 months, 1
+  year); any other value is used as entered.
 
 - multievent:
 
@@ -521,6 +525,7 @@ A results object containing:
 |                                             |     |     |     |     |                |
 |---------------------------------------------|-----|-----|-----|-----|----------------|
 | `results$cifTable`                          |     |     |     |     | a table        |
+| `results$eventRecodeTable`                  |     |     |     |     | a table        |
 | `results$eventRecodeInfo`                   |     |     |     |     | a html         |
 | `results$subtitle`                          |     |     |     |     | a preformatted |
 | `results$todo`                              |     |     |     |     | a html         |
@@ -547,7 +552,7 @@ A results object containing:
 | `results$adjustedCurvesPlot`                |     |     |     |     | an image       |
 | `results$remarkItems`                       |     |     |     |     | a table        |
 | `results$remarkChecklist`                   |     |     |     |     | a html         |
-| `results$cox_ph`                            |     |     |     |     | a preformatted |
+| `results$cox_phTable`                       |     |     |     |     | a table        |
 | `results$phInterpretation`                  |     |     |     |     | a html         |
 | `results$plot8`                             |     |     |     |     | an image       |
 | `results$survTableSummary`                  |     |     |     |     | a preformatted |

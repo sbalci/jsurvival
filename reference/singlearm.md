@@ -147,7 +147,7 @@ singlearm(
   real-world absolute risk when other-cause death competes. Disease-Free
   counts death and Alive with Disease as events; the supplied time for
   Alive with Disease must be time to recurrence/progression, not last
-  follow-up. Competing Risk estimates cumulative incidence of Dead of
+  follow-up. Competing Risks estimates cumulative incidence of Dead of
   Disease while retaining Dead of Other Causes as a competing terminal
   event.
 
@@ -231,7 +231,9 @@ singlearm(
   The maximum time point to include in the survival plots. This is the
   end time for the survival curves and cumulative event/hazard plots, in
   the selected Time Unit. Must be greater than zero; zero or a negative
-  value is rejected rather than drawn.
+  value is rejected rather than drawn. The factory value 60 means five
+  years in the selected time unit (1825 days, 260 weeks, 60 months, 5
+  years); any other value is used as entered.
 
 - ybegin_plot:
 
@@ -250,7 +252,9 @@ singlearm(
 - byplot:
 
   The spacing between tick marks on the time axis. Must be greater than
-  zero; zero or a negative value is rejected rather than drawn.
+  zero; zero or a negative value is rejected rather than drawn. The
+  factory value 12 means one year in the selected time unit (365 days,
+  52 weeks, 12 months, 1 year); any other value is used as entered.
 
 - multievent:
 
@@ -368,6 +372,7 @@ A results object containing:
 |                                          |     |     |     |     |                |
 |------------------------------------------|-----|-----|-----|-----|----------------|
 | `results$cifTable`                       |     |     |     |     | a table        |
+| `results$eventRecodeTable`               |     |     |     |     | a table        |
 | `results$eventRecodeInfo`                |     |     |     |     | a html         |
 | `results$todo`                           |     |     |     |     | a html         |
 | `results$errors`                         |     |     |     |     | a html         |

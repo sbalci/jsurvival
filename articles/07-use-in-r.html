@@ -19,7 +19,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">jsurvival</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.5</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.6</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -133,42 +133,43 @@ survival time is calculated from the two date columns.</p>
 <p>The result is a list of the items you see in jamovi.</p>
 <div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">overall_survival</span><span class="op">$</span><span class="va">itemNames</span></span>
-<span><span class="co">#&gt;  [1] "cifTable"                          "eventRecodeInfo"                  </span></span>
-<span><span class="co">#&gt;  [3] "subtitle"                          "todo"                             </span></span>
-<span><span class="co">#&gt;  [5] "strongWarnings"                    "warnings"                         </span></span>
-<span><span class="co">#&gt;  [7] "infoMessages"                      "medianSummary"                    </span></span>
-<span><span class="co">#&gt;  [9] "medianTable"                       "medianSurvivalExplanation"        </span></span>
-<span><span class="co">#&gt; [11] "coxSummary"                        "coxTable"                         </span></span>
-<span><span class="co">#&gt; [13] "tCoxtext2"                         "coxRegressionExplanation"         </span></span>
-<span><span class="co">#&gt; [15] "ageAdjustedCoxHeading"             "ageAdjustedCoxTable"              </span></span>
-<span><span class="co">#&gt; [17] "ageInteractionTable"               "ageAdjustedInterpretation"        </span></span>
-<span><span class="co">#&gt; [19] "ageAdjustedExplanation"            "ageTimeScaleTable"                </span></span>
-<span><span class="co">#&gt; [21] "ageTimeScaleInterpretation"        "ageStandardizationTable"          </span></span>
-<span><span class="co">#&gt; [23] "ageStandardizationInterpretation"  "ageStratifiedKMPlot"              </span></span>
-<span><span class="co">#&gt; [25] "adjustedCurvesPlot"                "remarkItems"                      </span></span>
-<span><span class="co">#&gt; [27] "remarkChecklist"                   "cox_ph"                           </span></span>
-<span><span class="co">#&gt; [29] "phInterpretation"                  "plot8"                            </span></span>
-<span><span class="co">#&gt; [31] "survTableSummary"                  "survTable"                        </span></span>
-<span><span class="co">#&gt; [33] "survivalTablesExplanation"         "personTimeTable"                  </span></span>
-<span><span class="co">#&gt; [35] "personTimeSummary"                 "personTimeExplanation"            </span></span>
-<span><span class="co">#&gt; [37] "rmstTable"                         "rmstSummary"                      </span></span>
-<span><span class="co">#&gt; [39] "rmstExplanation"                   "residualDiagnosticsExplanation"   </span></span>
-<span><span class="co">#&gt; [41] "residualsTable"                    "export_survival_data"             </span></span>
-<span><span class="co">#&gt; [43] "survivalExportSummary"             "pairwiseTable"                    </span></span>
-<span><span class="co">#&gt; [45] "pairwiseSummary"                   "weightedLogRankTable"             </span></span>
-<span><span class="co">#&gt; [47] "weightedLogRankExplanation"        "plot"                             </span></span>
-<span><span class="co">#&gt; [49] "plot2"                             "plot3"                            </span></span>
-<span><span class="co">#&gt; [51] "plot6"                             "survivalPlotsExplanation"         </span></span>
-<span><span class="co">#&gt; [53] "plot7"                             "residualsPlot"                    </span></span>
-<span><span class="co">#&gt; [55] "calculatedtime"                    "outcomeredefined"                 </span></span>
-<span><span class="co">#&gt; [57] "calibrationTable"                  "calibrationGroupTable"            </span></span>
-<span><span class="co">#&gt; [59] "calibrationPlot"                   "calibrationInterpretation"        </span></span>
-<span><span class="co">#&gt; [61] "rcsTestTable"                      "rcsPlot"                          </span></span>
-<span><span class="co">#&gt; [63] "rcsInterpretation"                 "bootstrapValidationTable"         </span></span>
-<span><span class="co">#&gt; [65] "bootstrapValidationExplanation"    "parametricModelComparison"        </span></span>
-<span><span class="co">#&gt; [67] "parametricModelSummary"            "parametricSurvivalPlot"           </span></span>
-<span><span class="co">#&gt; [69] "parametricModelsExplanation"       "clinicalGlossaryExplanation"      </span></span>
-<span><span class="co">#&gt; [71] "clinicalInterpretationExplanation" "copyReadySentencesExplanation"</span></span></code></pre></div>
+<span><span class="co">#&gt;  [1] "cifTable"                          "eventRecodeTable"                 </span></span>
+<span><span class="co">#&gt;  [3] "eventRecodeInfo"                   "subtitle"                         </span></span>
+<span><span class="co">#&gt;  [5] "todo"                              "strongWarnings"                   </span></span>
+<span><span class="co">#&gt;  [7] "warnings"                          "infoMessages"                     </span></span>
+<span><span class="co">#&gt;  [9] "medianSummary"                     "medianTable"                      </span></span>
+<span><span class="co">#&gt; [11] "medianSurvivalExplanation"         "coxSummary"                       </span></span>
+<span><span class="co">#&gt; [13] "coxTable"                          "tCoxtext2"                        </span></span>
+<span><span class="co">#&gt; [15] "coxRegressionExplanation"          "ageAdjustedCoxHeading"            </span></span>
+<span><span class="co">#&gt; [17] "ageAdjustedCoxTable"               "ageInteractionTable"              </span></span>
+<span><span class="co">#&gt; [19] "ageAdjustedInterpretation"         "ageAdjustedExplanation"           </span></span>
+<span><span class="co">#&gt; [21] "ageTimeScaleTable"                 "ageTimeScaleInterpretation"       </span></span>
+<span><span class="co">#&gt; [23] "ageStandardizationTable"           "ageStandardizationInterpretation" </span></span>
+<span><span class="co">#&gt; [25] "ageStratifiedKMPlot"               "adjustedCurvesPlot"               </span></span>
+<span><span class="co">#&gt; [27] "remarkItems"                       "remarkChecklist"                  </span></span>
+<span><span class="co">#&gt; [29] "cox_phTable"                       "phInterpretation"                 </span></span>
+<span><span class="co">#&gt; [31] "plot8"                             "survTableSummary"                 </span></span>
+<span><span class="co">#&gt; [33] "survTable"                         "survivalTablesExplanation"        </span></span>
+<span><span class="co">#&gt; [35] "personTimeTable"                   "personTimeSummary"                </span></span>
+<span><span class="co">#&gt; [37] "personTimeExplanation"             "rmstTable"                        </span></span>
+<span><span class="co">#&gt; [39] "rmstSummary"                       "rmstExplanation"                  </span></span>
+<span><span class="co">#&gt; [41] "residualDiagnosticsExplanation"    "residualsTable"                   </span></span>
+<span><span class="co">#&gt; [43] "export_survival_data"              "survivalExportSummary"            </span></span>
+<span><span class="co">#&gt; [45] "pairwiseTable"                     "pairwiseSummary"                  </span></span>
+<span><span class="co">#&gt; [47] "weightedLogRankTable"              "weightedLogRankExplanation"       </span></span>
+<span><span class="co">#&gt; [49] "plot"                              "plot2"                            </span></span>
+<span><span class="co">#&gt; [51] "plot3"                             "plot6"                            </span></span>
+<span><span class="co">#&gt; [53] "survivalPlotsExplanation"          "plot7"                            </span></span>
+<span><span class="co">#&gt; [55] "residualsPlot"                     "calculatedtime"                   </span></span>
+<span><span class="co">#&gt; [57] "outcomeredefined"                  "calibrationTable"                 </span></span>
+<span><span class="co">#&gt; [59] "calibrationGroupTable"             "calibrationPlot"                  </span></span>
+<span><span class="co">#&gt; [61] "calibrationInterpretation"         "rcsTestTable"                     </span></span>
+<span><span class="co">#&gt; [63] "rcsPlot"                           "rcsInterpretation"                </span></span>
+<span><span class="co">#&gt; [65] "bootstrapValidationTable"          "bootstrapValidationExplanation"   </span></span>
+<span><span class="co">#&gt; [67] "parametricModelComparison"         "parametricModelSummary"           </span></span>
+<span><span class="co">#&gt; [69] "parametricSurvivalPlot"            "parametricModelsExplanation"      </span></span>
+<span><span class="co">#&gt; [71] "clinicalGlossaryExplanation"       "clinicalInterpretationExplanation"</span></span>
+<span><span class="co">#&gt; [73] "copyReadySentencesExplanation"</span></span></code></pre></div>
 <div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">overall_survival</span><span class="op">$</span><span class="va">subtitle</span></span></code></pre></div>
 <div class="jmv-results">
@@ -233,8 +234,8 @@ survival time is calculated from the two date columns.</p>
 <th style="padding: 4px 8px 4px 8px; position: relative; text-align: center; vertical-align: bottom; border-bottom: 1px solid #333333;">Levels</th>
 <th style="padding: 4px 8px 4px 8px; position: relative; text-align: center; vertical-align: bottom; border-bottom: 1px solid #333333;">Records</th>
 <th style="padding: 4px 8px 4px 8px; position: relative; text-align: center; vertical-align: bottom; border-bottom: 1px solid #333333;">Events</th>
-<th style="padding: 4px 8px 4px 8px; position: relative; text-align: center; vertical-align: bottom; border-bottom: 1px solid #333333;">rmean</th>
-<th style="padding: 4px 8px 4px 8px; position: relative; text-align: center; vertical-align: bottom; border-bottom: 1px solid #333333;">se_rmean</th>
+<th style="padding: 4px 8px 4px 8px; position: relative; text-align: center; vertical-align: bottom; border-bottom: 1px solid #333333;">Restricted mean</th>
+<th style="padding: 4px 8px 4px 8px; position: relative; text-align: center; vertical-align: bottom; border-bottom: 1px solid #333333;">SE (restricted mean)</th>
 <th style="padding: 4px 8px 4px 8px; position: relative; text-align: center; vertical-align: bottom; border-bottom: 1px solid #333333;">Median</th>
 <th style="padding: 4px 8px 4px 8px; position: relative; text-align: center; vertical-align: bottom; border-bottom: 1px solid #333333;">Lower</th>
 <th style="padding: 4px 8px 4px 8px; position: relative; text-align: center; vertical-align: bottom; border-bottom: 1px solid #333333;">Upper</th>
@@ -261,6 +262,8 @@ survival time is calculated from the two date columns.</p>
 <td style="padding: 4px 20px 4px 8px; position: relative; text-align: right; border-bottom: 2px solid #333333;">8.633</td>
 <td style="padding: 4px 20px 4px 8px; position: relative; text-align: right; border-bottom: 2px solid #333333;">10.14</td>
 </tr>
+<tr><td colspan="8" style="padding: 2px 8px 2px 8px; position: relative; text-align: left; font-size: smaller;">
+<em>Note.</em> Restricted mean: mean survival time up to 58.2258, the longest follow-up in any group. A group followed for a shorter time is carried forward at its last estimate; the RMST table uses a horizon every group reaches.</td></tr>
 <tr><td colspan="8" style="padding: 2px 8px 2px 8px; position: relative; text-align: left; font-size: smaller;">
 <em>Note.</em> Confidence intervals use the complementary log-log transformation with Greenwood's variance, as in Single Arm Survival.</td></tr>
 </tbody>

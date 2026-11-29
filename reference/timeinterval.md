@@ -60,9 +60,11 @@ timeinterval(
   a time of day, and year-month dates, which have no day and are set to
   the 1st of the month with a warning. Manual selection ensures accurate
   parsing for specific date formats; a value that cannot have the
-  selected format is left empty. Two-digit years are read as 2000-2068
-  for 00-68 and as 1969-1999 for 69-99; a message reports how many
-  values were parsed that way.
+  selected format is left empty. A year-first, day-first or month-first
+  choice also reads a time of day after the date, which settles a column
+  whose day and month order cannot be detected. Two-digit years are read
+  as 2000-2068 for 00-68 and as 1969-1999 for 69-99; a message reports
+  how many values were parsed that way.
 
 - output_unit:
 
@@ -73,11 +75,12 @@ timeinterval(
 - time_basis:
 
   Controls how months/years are computed. Calendar-aware (the default)
-  respects actual month lengths (28 - 31 days), as the survival analyses
-  in this module do when they compute time from dates, so the same dates
-  give the same months. Standardized uses fixed lengths (30.4375 days
-  per month, 365.25 days per year), a constant unit for person-time
-  denominators.
+  respects actual month lengths (28 - 31 days), like the survival
+  analyses in this module when they compute time from dates; row-level
+  values can still differ slightly for start days 29 - 31, where the two
+  use different month-end conventions. Standardized uses fixed lengths
+  (30.4375 days per month, 365.25 days per year), a constant unit for
+  person-time denominators.
 
 - use_landmark:
 

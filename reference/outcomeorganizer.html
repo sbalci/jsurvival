@@ -11,7 +11,7 @@ progression-free survival, and multistate models."></head><body>
 
     <a class="navbar-brand me-2" href="../index.html">jsurvival</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.5</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.6</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -152,7 +152,8 @@ for.</p></dd>
 <dt id="arg-multievent">multievent<a class="anchor" aria-label="anchor" href="#arg-multievent"></a></dt>
 <dd><p>If true, allows for multiple event types (e.g., death
 from disease vs death from other causes). For RFS, PFS and DFS every death
-category then counts as an event; DFS also counts Alive with Disease.</p></dd>
+category then counts as an event; DFS also counts Alive with Disease when
+no recurrence variable is selected.</p></dd>
 
 
 <dt id="arg-dod">dod<a class="anchor" aria-label="anchor" href="#arg-dod"></a></dt>
@@ -188,8 +189,10 @@ than reporting that it was applied.</p></dd>
 
 
 <dt id="arg-intervalcensoring">intervalCensoring<a class="anchor" aria-label="anchor" href="#arg-intervalcensoring"></a></dt>
-<dd><p>If true, prepares data for interval-censored
-analysis where exact event times are unknown.</p></dd>
+<dd><p>If true, checks the two interval columns (start
+not later than end, both on one scale) and reports the result. The recoded
+outcome and the exported columns do not change: this analysis does not
+export interval-censored data.</p></dd>
 
 
 <dt id="arg-intervalstart">intervalStart<a class="anchor" aria-label="anchor" href="#arg-intervalstart"></a></dt>
@@ -237,9 +240,9 @@ suitable for copying to reports.</p></dd>
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
-    <p>A results object containing:</p><table class="table table"><tr><td><code>results$eventRecodeInfo</code></td><td></td><td></td><td></td><td></td><td>a html</td></tr><tr><td><code>results$todo</code></td><td></td><td></td><td></td><td></td><td>a html</td></tr><tr><td><code>results$errors</code></td><td></td><td></td><td></td><td></td><td>a html</td></tr><tr><td><code>results$strongWarnings</code></td><td></td><td></td><td></td><td></td><td>a html</td></tr><tr><td><code>results$warnings</code></td><td></td><td></td><td></td><td></td><td>a html</td></tr><tr><td><code>results$infoMessages</code></td><td></td><td></td><td></td><td></td><td>a html</td></tr><tr><td><code>results$summary</code></td><td></td><td></td><td></td><td></td><td>a html</td></tr><tr><td><code>results$outputTable</code></td><td></td><td></td><td></td><td></td><td>a table</td></tr><tr><td><code>results$diagnosticsTable</code></td><td></td><td></td><td></td><td></td><td>a table</td></tr><tr><td><code>results$outcomeViz</code></td><td></td><td></td><td></td><td></td><td>an image</td></tr><tr><td><code>results$naturalSummary</code></td><td></td><td></td><td></td><td></td><td>a html</td></tr><tr><td><code>results$glossary</code></td><td></td><td></td><td></td><td></td><td>a html</td></tr><tr><td><code>results$addOutcome</code></td><td></td><td></td><td></td><td></td><td>an output</td></tr><tr><td><code>results$addAdminTime</code></td><td></td><td></td><td></td><td></td><td>an output</td></tr></table><p>Tables can be converted to data frames with <code>asDF</code> or <code><a href="https://rdrr.io/r/base/as.data.frame.html" class="external-link">as.data.frame</a></code>. For example:</p>
-<p><code>results$outputTable$asDF</code></p>
-<p><code>as.data.frame(results$outputTable)</code></p>
+    <p>A results object containing:</p><table class="table table"><tr><td><code>results$eventRecodeTable</code></td><td></td><td></td><td></td><td></td><td>a table</td></tr><tr><td><code>results$eventRecodeInfo</code></td><td></td><td></td><td></td><td></td><td>a html</td></tr><tr><td><code>results$todo</code></td><td></td><td></td><td></td><td></td><td>a html</td></tr><tr><td><code>results$errors</code></td><td></td><td></td><td></td><td></td><td>a html</td></tr><tr><td><code>results$strongWarnings</code></td><td></td><td></td><td></td><td></td><td>a html</td></tr><tr><td><code>results$warnings</code></td><td></td><td></td><td></td><td></td><td>a html</td></tr><tr><td><code>results$infoMessages</code></td><td></td><td></td><td></td><td></td><td>a html</td></tr><tr><td><code>results$summary</code></td><td></td><td></td><td></td><td></td><td>a html</td></tr><tr><td><code>results$outputTable</code></td><td></td><td></td><td></td><td></td><td>a table</td></tr><tr><td><code>results$diagnosticsTable</code></td><td></td><td></td><td></td><td></td><td>a table</td></tr><tr><td><code>results$outcomeViz</code></td><td></td><td></td><td></td><td></td><td>an image</td></tr><tr><td><code>results$naturalSummary</code></td><td></td><td></td><td></td><td></td><td>a html</td></tr><tr><td><code>results$glossary</code></td><td></td><td></td><td></td><td></td><td>a html</td></tr><tr><td><code>results$addOutcome</code></td><td></td><td></td><td></td><td></td><td>an output</td></tr><tr><td><code>results$addAdminTime</code></td><td></td><td></td><td></td><td></td><td>an output</td></tr></table><p>Tables can be converted to data frames with <code>asDF</code> or <code><a href="https://rdrr.io/r/base/as.data.frame.html" class="external-link">as.data.frame</a></code>. For example:</p>
+<p><code>results$eventRecodeTable$asDF</code></p>
+<p><code>as.data.frame(results$eventRecodeTable)</code></p>
     </div>
 
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

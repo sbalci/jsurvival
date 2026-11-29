@@ -367,6 +367,7 @@ A results object containing:
 
 |                                          |     |     |     |     |                |
 |------------------------------------------|-----|-----|-----|-----|----------------|
+| `results$eventRecodeTable`               |     |     |     |     | a table        |
 | `results$eventRecodeInfo`                |     |     |     |     | a html         |
 | `results$todo`                           |     |     |     |     | a html         |
 | `results$clinicalWarnings`               |     |     |     |     | a html         |
@@ -418,6 +419,6 @@ Tables can be converted to data frames with `asDF` or
 [`as.data.frame`](https://rdrr.io/r/base/as.data.frame.html). For
 example:
 
-`results$coxTable$asDF`
+`results$eventRecodeTable$asDF`
 
-`as.data.frame(results$coxTable)`
+`as.data.frame(results$eventRecodeTable)`

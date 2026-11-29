@@ -62,42 +62,43 @@ The result is a list of the items you see in jamovi.
 ``` r
 
 overall_survival$itemNames
-#>  [1] "cifTable"                          "eventRecodeInfo"                  
-#>  [3] "subtitle"                          "todo"                             
-#>  [5] "strongWarnings"                    "warnings"                         
-#>  [7] "infoMessages"                      "medianSummary"                    
-#>  [9] "medianTable"                       "medianSurvivalExplanation"        
-#> [11] "coxSummary"                        "coxTable"                         
-#> [13] "tCoxtext2"                         "coxRegressionExplanation"         
-#> [15] "ageAdjustedCoxHeading"             "ageAdjustedCoxTable"              
-#> [17] "ageInteractionTable"               "ageAdjustedInterpretation"        
-#> [19] "ageAdjustedExplanation"            "ageTimeScaleTable"                
-#> [21] "ageTimeScaleInterpretation"        "ageStandardizationTable"          
-#> [23] "ageStandardizationInterpretation"  "ageStratifiedKMPlot"              
-#> [25] "adjustedCurvesPlot"                "remarkItems"                      
-#> [27] "remarkChecklist"                   "cox_ph"                           
-#> [29] "phInterpretation"                  "plot8"                            
-#> [31] "survTableSummary"                  "survTable"                        
-#> [33] "survivalTablesExplanation"         "personTimeTable"                  
-#> [35] "personTimeSummary"                 "personTimeExplanation"            
-#> [37] "rmstTable"                         "rmstSummary"                      
-#> [39] "rmstExplanation"                   "residualDiagnosticsExplanation"   
-#> [41] "residualsTable"                    "export_survival_data"             
-#> [43] "survivalExportSummary"             "pairwiseTable"                    
-#> [45] "pairwiseSummary"                   "weightedLogRankTable"             
-#> [47] "weightedLogRankExplanation"        "plot"                             
-#> [49] "plot2"                             "plot3"                            
-#> [51] "plot6"                             "survivalPlotsExplanation"         
-#> [53] "plot7"                             "residualsPlot"                    
-#> [55] "calculatedtime"                    "outcomeredefined"                 
-#> [57] "calibrationTable"                  "calibrationGroupTable"            
-#> [59] "calibrationPlot"                   "calibrationInterpretation"        
-#> [61] "rcsTestTable"                      "rcsPlot"                          
-#> [63] "rcsInterpretation"                 "bootstrapValidationTable"         
-#> [65] "bootstrapValidationExplanation"    "parametricModelComparison"        
-#> [67] "parametricModelSummary"            "parametricSurvivalPlot"           
-#> [69] "parametricModelsExplanation"       "clinicalGlossaryExplanation"      
-#> [71] "clinicalInterpretationExplanation" "copyReadySentencesExplanation"
+#>  [1] "cifTable"                          "eventRecodeTable"                 
+#>  [3] "eventRecodeInfo"                   "subtitle"                         
+#>  [5] "todo"                              "strongWarnings"                   
+#>  [7] "warnings"                          "infoMessages"                     
+#>  [9] "medianSummary"                     "medianTable"                      
+#> [11] "medianSurvivalExplanation"         "coxSummary"                       
+#> [13] "coxTable"                          "tCoxtext2"                        
+#> [15] "coxRegressionExplanation"          "ageAdjustedCoxHeading"            
+#> [17] "ageAdjustedCoxTable"               "ageInteractionTable"              
+#> [19] "ageAdjustedInterpretation"         "ageAdjustedExplanation"           
+#> [21] "ageTimeScaleTable"                 "ageTimeScaleInterpretation"       
+#> [23] "ageStandardizationTable"           "ageStandardizationInterpretation" 
+#> [25] "ageStratifiedKMPlot"               "adjustedCurvesPlot"               
+#> [27] "remarkItems"                       "remarkChecklist"                  
+#> [29] "cox_phTable"                       "phInterpretation"                 
+#> [31] "plot8"                             "survTableSummary"                 
+#> [33] "survTable"                         "survivalTablesExplanation"        
+#> [35] "personTimeTable"                   "personTimeSummary"                
+#> [37] "personTimeExplanation"             "rmstTable"                        
+#> [39] "rmstSummary"                       "rmstExplanation"                  
+#> [41] "residualDiagnosticsExplanation"    "residualsTable"                   
+#> [43] "export_survival_data"              "survivalExportSummary"            
+#> [45] "pairwiseTable"                     "pairwiseSummary"                  
+#> [47] "weightedLogRankTable"              "weightedLogRankExplanation"       
+#> [49] "plot"                              "plot2"                            
+#> [51] "plot3"                             "plot6"                            
+#> [53] "survivalPlotsExplanation"          "plot7"                            
+#> [55] "residualsPlot"                     "calculatedtime"                   
+#> [57] "outcomeredefined"                  "calibrationTable"                 
+#> [59] "calibrationGroupTable"             "calibrationPlot"                  
+#> [61] "calibrationInterpretation"         "rcsTestTable"                     
+#> [63] "rcsPlot"                           "rcsInterpretation"                
+#> [65] "bootstrapValidationTable"          "bootstrapValidationExplanation"   
+#> [67] "parametricModelComparison"         "parametricModelSummary"           
+#> [69] "parametricSurvivalPlot"            "parametricModelsExplanation"      
+#> [71] "clinicalGlossaryExplanation"       "clinicalInterpretationExplanation"
+#> [73] "copyReadySentencesExplanation"
 ```
 
 ``` r
@@ -121,9 +122,10 @@ overall_survival$medianTable
 | Median Survival Table: Levels for LVI |  |  |  |  |  |  |  |
 |:---|---:|---:|---:|---:|---:|---:|---:|
 |  |  |  |  |  |  | 95% Confidence Interval |  |
-| Levels | Records | Events | rmean | se_rmean | Median | Lower | Upper |
+| Levels | Records | Events | Restricted mean | SE (restricted mean) | Median | Lower | Upper |
 | Absent | 141 | 89 | 27.24 | 1.670 | 26.000 | 18.933 | 31.19 |
 | Present | 105 | 77 | 14.30 | 1.459 | 9.290 | 8.633 | 10.14 |
+| *Note.* Restricted mean: mean survival time up to 58.2258, the longest follow-up in any group. A group followed for a shorter time is carried forward at its last estimate; the RMST table uses a horizon every group reaches. |  |  |  |  |  |  |  |
 | *Note.* Confidence intervals use the complementary log-log transformation with Greenwood's variance, as in Single Arm Survival. |  |  |  |  |  |  |  |
 
 ``` r
