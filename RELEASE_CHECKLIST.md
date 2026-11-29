@@ -51,6 +51,23 @@ not close the full desktop acceptance matrix below.
    Update website sources and confirm a normal online site build on the release checkout.
    Do not describe numerical agreement as external clinical validation.
 
+## Evidence after 2026-11-29 pre-release audit & repairs
+
+- **Full shipped suite (`testthat::test_local` under `Rscript --vanilla`, `ClinicoPath` refused):**
+  `327` tests, `1,742` passing assertions, `0` failures, `0` skips, `0` errors (`ClinicoPath loaded: FALSE`), including `53` new regression assertions in `tests/testthat/test-jsurvival-audit-fixes-20261129.R` covering all 9 analyses and shared helpers.
+- **`R CMD build` + `R CMD check --no-manual --no-vignettes`:** **`Status: OK`** (0 errors, 0 warnings, 0 notes; installed size 5.2 MB).
+- **Submodule smoke (`tools/submodule_smoke.R`):** **`PASS`** (`0` findings across `1,280` functions/methods).
+- **Static release gate (`tools/release_gate.py`):** **`0 blocking, 0 advisory`** (`4,339` i18n msgids, `0` unused, `0` mismatched format specifiers; 100% Turkish `tr.po` coverage with `msgfmt -c` clean).
+- **Test namespace audit (`tools/check_test_namespaces.R`):** `31` R test files, `0` foreign umbrella resolutions.
+- **Saved GUI examples (`data-raw/validate-gui-examples.R`):** **`PASS: 252 saved-example checks`** across 10 `.omv` workbooks (13 analyses).
+- **UI harness & compiled UI JS:** All 8 non-events panels passed `render_ui.sh` (`placeholder present = false; errors = undefined`); compiled `.jmo` UI JS verified `persistentItems: true` in both `multisurvival.js` and `survival.js` and `enable: "(!tint)"` in `survival.js`.
+- **Documentation & vignettes:** Re-knitted `README.Rmd` -> `README.md`, rendered all 14 vignettes cleanly via `rmarkdown::render()`, and executed all README/vignette R code examples cleanly against live `jsurvival`.
+- **Standalone `.jmo` candidate (`jsurvival_1.1.6_20261129.jmo`, macOS arm64, jamovi 28.17.0, R 4.6.0):**
+  - Size: `51 MB`; ZIP CRC: **OK** (`No errors detected in compressed data`).
+  - SHA-256: `f76e221a514a9dbc351aac5845212057cb3117e97d8a2ace82a482dd2aacc04c`.
+  - Bundled R engine loaded directly from the extracted `.jmo` passed KM, multi-contrast Schoenfeld (`plot8`), spaced-name calibration, stratified risk-score refusal, and integer DateTime component preview checks with verified PNG outputs.
+- **Note on git tag & website:** Commit `01dd6ca` was already tagged `v1.1.6`; before submitting to the jamovi library, either re-tag `v1.1.6` or bump to `1.1.7`, and run `Rscript _build_site.R` to refresh the committed `docs/` site.
+
 ## Evidence after follow-up repairs (2026-11-08)
 
 - Forest regression before repair: **6 PASS / 10 FAIL**. Repaired regression: **34 PASS**;

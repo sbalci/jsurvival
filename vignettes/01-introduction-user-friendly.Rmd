@@ -95,7 +95,7 @@ The Kaplan-Meier plot is a graph that shows the probability of survival over tim
 
 These numbers come from the `histopathology` example data, with OverallTime as Time Elapsed, Outcome as Outcome, Event Level 1, and lymphovascular invasion (LVI) as the Explanatory Variable:
 
-- Median survival was 26.0 months (95% CI 20.1 to 32.3) without LVI and 9.3 months (95% CI 8.8 to 10.6) with LVI.
+- Median survival was 26.0 months (95% CI 18.9 to 31.2) without LVI and 9.3 months (95% CI 8.6 to 10.1) with LVI.
 - The log-rank p-value was below 0.001, providing evidence against equal survival under the test's assumptions.
 - This is an association in observational data. It does not show that LVI causes the shorter survival. Consider whether the difference is clinically meaningful in this disease.
 

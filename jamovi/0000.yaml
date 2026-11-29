@@ -6,7 +6,7 @@ jms: '1.0'
 authors:
   - Serdar Balci
 maintainer: Serdar Balci <serdarbalci@serdarbalci.com>
-date: '2026-11-23'
+date: '2026-11-29'
 type: R
 description: >-
   Time-to-event analysis for clinicopathological research in 'jamovi':
@@ -134,10 +134,10 @@ analyses:
     menuSubtitle: Advanced time interval analysis with quality assessment
     description: >-
       Advanced time interval calculator designed for survival analysis,
-      epidemiological studies,  and person-time analysis. Features intelligent
-      date parsing, comprehensive data quality  assessment, landmark analysis,
-      and robust statistical summaries. Time intervals form the  foundation of
-      person-time follow-up calculations, capturing both participant counts and 
+      epidemiological studies, and person-time analysis. Features intelligent
+      date parsing, comprehensive data quality assessment, landmark analysis,
+      and robust statistical summaries. Time intervals form the foundation of
+      person-time follow-up calculations, capturing both participant counts and
       observation duration for accurate incidence rate calculations.
   - title: Odds Ratio Table and Plot
     name: oddsratio

@@ -19,12 +19,15 @@ What you’ll learn
 - Competing risks: when and how to use CIF plots
 - Cox models: hazard ratios, assumptions, and simple checks
 
-Pick the right analysis
------------------------
-- Single-arm KM: Describe overall survival over time
-- Comparing survival: Compare groups (e.g., treatment, biomarker)
-- Competing risks: Multiple causes/events can preclude each other
-- Cox regression: Adjust for multiple factors (age, grade, stage)
+Pick the right analysis (all 9 tools in jsurvival)
+--------------------------------------------------
+- Single-arm KM (`singlearm`): Describe overall survival or competing-risk CIF for one cohort
+- Comparing survival (`survival`): Compare groups (KM, log-rank, Cox, RMST, person-time, age adjustment, RCS, calibration, parametric)
+- Continuous biomarker (`survivalcont`): Model a continuous predictor on its own scale and explore cut-offs
+- Multivariable Cox / Fine-Gray (`multisurvival`): Adjust for multiple factors, interactions, strata, and adjusted survival curves
+- Penalized Cox (`lassocox`): High-dimensional variable selection via L1-penalized Cox regression
+- Binary outcomes (`oddsratio`): Odds ratios, forest plot, Firth logistic regression, and Fagan nomogram
+- Data preparation (`datetimeconverter`, `timeinterval`, `outcomeorganizer`): Clean dates, calculate follow-up intervals, and recode survival or competing-risk outcomes
 
 Key terms (plain language)
 --------------------------
@@ -59,7 +62,8 @@ Release interpretation
 ----------------------
 - Survival Analysis adjusted curves use the table's fitted model, preserving baseline
   and age-group strata and stopping at the shortest observed stratum follow-up.
-  Recalculate saved adjusted curves from earlier candidates.
+- Multivariable Survival withholds pooled cross-stratum risk scores when stratification
+  is enabled because baseline hazards differ across strata.
 - Retain the interaction forest caption and conditioning labels with exported figures;
   interaction coefficients are ratios of hazard ratios, not subgroup HRs.
 - C-index values have no universal clinical-use grades. Assess calibration, uncertainty,

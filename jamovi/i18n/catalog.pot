@@ -159,7 +159,10 @@ msgid "\"In this cohort, about 8 out of 10 patients were event-free at 3 years\"
 msgstr ""
 
 #: R/survival.b.R
-msgid "\"Not Reached\" is often a positive finding indicating good survival"
+msgid ""
+"\"Not Reached\" means fewer than half had the event during observed "
+"follow-up; check the follow-up duration and censoring before treating it as "
+"favorable survival"
 msgstr ""
 
 #: R/singlearm.b.R
@@ -184,9 +187,9 @@ msgstr ""
 
 #: R/multisurvival.b.R
 msgid ""
-"(Harrell's C = {cindex}): the probability that, for a random pair of "
-"subjects, the one predicted higher-risk experiences the event first. 0.5 is "
-"chance."
+"(Harrell's C = {cindex}): the probability that, for a random comparable pair "
+"of subjects, the one predicted higher-risk experiences the event first. 0.5 "
+"is chance."
 msgstr ""
 
 #: R/multisurvival.b.R
@@ -214,6 +217,10 @@ msgstr ""
 
 #: R/outcomeorganizer.b.R
 msgid "{analysis} Analysis"
+msgstr ""
+
+#: R/survivalcont.b.R
+msgid "{axis} (log scale)"
 msgstr ""
 
 #: R/singlearm.b.R
@@ -561,8 +568,9 @@ msgstr ""
 
 #: R/outcomeorganizer.b.R
 msgid ""
-"{n} row(s) with a missing status and follow-up past the cut-off were coded "
-"0, as event-free at the cut-off."
+"{n} row(s) with a missing status and follow-up past the cut-off were kept as "
+"missing rather than coded censored, because missing status does not "
+"establish being event-free at the cut-off."
 msgstr ""
 
 #: R/lassocox.b.R
@@ -1661,7 +1669,7 @@ msgid ""
 "{units}</b></p>\n"
 "                    <p>Number of events: <b>{events}</b></p>\n"
 "                    <p>Overall incidence rate: <b>{rate}</b> per "
-"{multiplier} {units} {ci_str}</p>\n"
+"{multiplier} person-{units} {ci_str}</p>\n"
 "                    <p>{scope}</p>\n"
 "                    <p>This represents the rate at which events occurred in "
 "your study population. The incidence rate is calculated as the number of "
@@ -1787,12 +1795,6 @@ msgid ""
 "(Garwood) Poisson method"
 msgstr ""
 
-#: R/survival.b.R
-msgid ""
-"<strong>95% CI:</strong> Confidence intervals for each group's median "
-"survival"
-msgstr ""
-
 #: R/singlearm.b.R
 msgid ""
 "<strong>95% CI:</strong> Garwood Poisson interval conditional on the "
@@ -1803,12 +1805,6 @@ msgstr ""
 msgid ""
 "<strong>95% CI:</strong> Garwood Poisson interval, conditional on the count "
 "model and observed person-time"
-msgstr ""
-
-#: R/survival.b.R
-msgid ""
-"<strong>95% CI:</strong> The range of hazard ratios compatible with these "
-"data; over repeated studies 95% of such intervals would contain the true HR"
 msgstr ""
 
 #: R/survival.b.R
@@ -1847,12 +1843,6 @@ msgid ""
 "<strong>Calibration slope</strong>: Values near 1.0 indicate well-calibrated "
 "predictions. Slope < 1 suggests overfitting (predictions too extreme); slope "
 "> 1 suggests underfitting."
-msgstr ""
-
-#: R/survival.b.R
-msgid ""
-"<strong>Calibration-in-the-large</strong>: Intercept near 0 means no "
-"systematic over/under-prediction."
 msgstr ""
 
 #: R/oddsratio.b.R
@@ -2186,12 +2176,6 @@ msgstr ""
 msgid "<strong>Gamma:</strong> Flexible hazard shape with gamma distribution"
 msgstr ""
 
-#: R/survival.b.R
-msgid ""
-"<strong>Group Comparison:</strong> Allows identification of prognostic "
-"factors"
-msgstr ""
-
 #: R/survivalcont.b.R
 msgid "<strong>Group Comparison:</strong> Difference in RMST between risk groups"
 msgstr ""
@@ -2214,24 +2198,6 @@ msgid ""
 "between two groups (HR=2 means the event rate is twice as high at any given "
 "moment). It is a relative rate, not a cumulative risk ratio - the absolute "
 "difference depends on baseline risk and follow-up length."
-msgstr ""
-
-#: R/survival.b.R
-msgid ""
-"<strong>Hazard Ratio (HR):</strong> Ratio of instantaneous event rates "
-"versus the reference group (a relative rate, not a cumulative risk)"
-msgstr ""
-
-#: R/survival.b.R
-msgid ""
-"<strong>HR < 1:</strong> The event occurs at a slower rate than in the "
-"reference group"
-msgstr ""
-
-#: R/survival.b.R
-msgid ""
-"<strong>HR > 1:</strong> The event occurs at a faster rate than in the "
-"reference group"
 msgstr ""
 
 #: R/oddsratio.b.R
@@ -2358,12 +2324,6 @@ msgstr ""
 msgid "<strong>Log-Normal:</strong> Hazard increases then decreases"
 msgstr ""
 
-#: R/survival.b.R
-msgid ""
-"<strong>Log-rank Test:</strong> Statistical test comparing survival curves "
-"between groups"
-msgstr ""
-
 #: R/oddsratio.b.R
 msgid ""
 "<strong>Magnitude:</strong> Distance from 1.0 indicates strength of "
@@ -2391,13 +2351,13 @@ msgstr ""
 
 #: R/survival.b.R
 msgid ""
-"<strong>Median Survival:</strong> Time point when 50% of patients have "
-"experienced the event"
+"<strong>Mean calibration</strong>: Observed minus predicted survival near 0 "
+"means no systematic over- or under-prediction at the chosen time point."
 msgstr ""
 
 #: R/survival.b.R
 msgid ""
-"<strong>Median Survival:</strong> Time when 50% of patients in each group "
+"<strong>Median Survival:</strong> Time point when 50% of patients have "
 "experienced the event"
 msgstr ""
 
@@ -2547,12 +2507,6 @@ msgid ""
 "the probability of a result at least this extreme if there were truly no "
 "difference. It is not the probability that the finding occurred by chance, "
 "nor that the null hypothesis is true."
-msgstr ""
-
-#: R/survival.b.R
-msgid ""
-"<strong>P-value:</strong> How compatible these data are with a hazard ratio "
-"of exactly 1; it is not the probability that the two groups are the same"
 msgstr ""
 
 #: R/survivalcont.b.R
@@ -2972,7 +2926,7 @@ msgstr ""
 #: R/survivalcont.b.R
 msgid ""
 "<strong>Two curves:</strong> Higher marker values (above cut-off) vs lower "
-"marker values (below cut-off)"
+"marker values (at or below cut-off)"
 msgstr ""
 
 #: R/timeinterval.b.R
@@ -2985,10 +2939,10 @@ msgstr ""
 #: R/datetimeconverter.b.R
 msgid ""
 "<strong>Two-digit years:</strong> a year written as two digits is read with "
-"the standard 1969-2068 pivot, so 55 becomes 1955 but 37 becomes 2037. For "
-"dates of birth, diagnosis or specimen collection - which cannot be in the "
-"future - set <em>Two-digit years</em> to <em>Always in the past</em>. "
-"Four-digit years are never affected."
+"the standard 1969-2068 pivot, so 75 becomes 1975 whereas 55 becomes 2055 and "
+"37 becomes 2037. For dates of birth, diagnosis or specimen collection - "
+"which cannot be in the future - set <em>Two-digit years</em> to <em>Always "
+"in the past</em>. Four-digit years are never affected."
 msgstr ""
 
 #: R/oddsratio.b.R
@@ -3160,6 +3114,10 @@ msgid "6 events in this interval"
 msgstr ""
 
 #: R/survival.b.R
+msgid "78-92% compatible with the data"
+msgstr ""
+
+#: R/survival.b.R
 msgid "85 of 100 still in study"
 msgstr ""
 
@@ -3250,14 +3208,14 @@ msgstr ""
 
 #: R/survival.b.R
 msgid ""
-"A change of more than 10% in the log hazard ratio (the model coefficient, "
-"which is the quantity reported above as the change) after age adjustment is "
-"the conventional change-in-estimate signal for confounding by age. It does "
-"not establish confounding: the Cox model is non-collapsible, so adjusted and "
-"unadjusted hazard ratios differ in magnitude even when the added covariate "
-"is unrelated to the exposure, and a small change does not rule confounding "
-"out either. If the interaction test is significant, age-stratified results "
-"may be more informative than a single adjusted HR."
+"A change of more than 10% in the hazard ratio (the symmetric percentage "
+"change between adjusted and unadjusted HRs, reported above) after age "
+"adjustment is the conventional change-in-estimate signal for confounding by "
+"age. It does not establish confounding: the Cox model is non-collapsible, so "
+"adjusted and unadjusted hazard ratios differ in magnitude even when the "
+"added covariate is unrelated to the exposure, and a small change does not "
+"rule confounding out either. If the interaction test is significant, "
+"age-stratified results may be more informative than a single adjusted HR."
 msgstr ""
 
 #: R/timeinterval.b.R
@@ -3397,7 +3355,7 @@ msgstr ""
 #: R/survivalcont.b.R
 msgid ""
 "A recursive optimal split could not be estimated. Quantile-based cut-points "
-"were used for the remaining groups."
+"were used instead."
 msgstr ""
 
 #: R/multisurvival.b.R
@@ -3741,6 +3699,13 @@ msgid "Adjusted survival curves"
 msgstr ""
 
 #: R/multisurvival.b.R
+msgid ""
+"Adjusted survival curves cannot be evaluated by survfit() when a "
+"stratification variable also enters an interaction term (the lower-order "
+"main effect is absorbed into strata)."
+msgstr ""
+
+#: R/multisurvival.b.R
 msgid "Adjusted Survival Curves for {variable}"
 msgstr ""
 
@@ -3915,10 +3880,10 @@ msgstr ""
 #: timeinterval/options.description.main
 msgid ""
 "Advanced time interval calculator designed for survival analysis, "
-"epidemiological studies,  and person-time analysis. Features intelligent "
-"date parsing, comprehensive data quality  assessment, landmark analysis, and "
-"robust statistical summaries. Time intervals form the  foundation of "
-"person-time follow-up calculations, capturing both participant counts and  "
+"epidemiological studies, and person-time analysis. Features intelligent date "
+"parsing, comprehensive data quality assessment, landmark analysis, and "
+"robust statistical summaries. Time intervals form the foundation of "
+"person-time follow-up calculations, capturing both participant counts and "
 "observation duration for accurate incidence rate calculations."
 msgstr ""
 
@@ -4077,6 +4042,12 @@ msgid "Age-adjusted Cox regression failed: {message}"
 msgstr ""
 
 #: R/survival.b.R
+msgid ""
+"Age-adjusted Cox regression requires at least two observed groups after "
+"exclusions."
+msgstr ""
+
+#: R/survival.b.R
 msgid "Age-adjusted Cox regression suppressed: fewer than 10 events."
 msgstr ""
 
@@ -4094,6 +4065,12 @@ msgstr ""
 
 #: R/survival.b.R
 msgid "Age-as-time-scale analysis unavailable"
+msgstr ""
+
+#: R/survival.b.R
+msgid ""
+"Age-as-time-scale Cox regression requires at least two observed groups after "
+"exclusions."
 msgstr ""
 
 #: R/survival.b.R
@@ -4734,6 +4711,16 @@ msgstr ""
 msgid "Best Practices:"
 msgstr ""
 
+#: R/survival.b.R
+msgid "Beta(t) (Scaled Schoenfeld Residuals)"
+msgstr ""
+
+#: R/survival.b.R
+msgid ""
+"Between-group differences are tested with Gray's test (shown in the table "
+"note) rather than the standard log-rank test."
+msgstr ""
+
 #: R/survivalcont.b.R
 msgid "Beyond the observed follow-up of this group."
 msgstr ""
@@ -4818,6 +4805,10 @@ msgstr ""
 
 #: R/survival.b.R
 msgid "Bootstrap validation requires an explanatory variable in the Cox model."
+msgstr ""
+
+#: R/survival.b.R
+msgid "Bootstrap validation requires at least two observed groups."
 msgstr ""
 
 #: R/survival.b.R
@@ -4953,6 +4944,7 @@ msgid "Calculated cut-off marker group"
 msgstr ""
 
 #: R/singlearm.b.R
+#: R/survival.b.R
 msgid ""
 "Calculated follow-up from \"%s\" and \"%s\" is implausible: %d "
 "observation(s) exceed 150 years (longest %.0f years; median %.0f years). "
@@ -5075,6 +5067,10 @@ msgid "Calibration Plot (t = {time})"
 msgstr ""
 
 #: R/survival.b.R
+msgid "Calibration requires at least two observed groups or a continuous covariate."
+msgstr ""
+
+#: R/survival.b.R
 msgid "Calibration slope"
 msgstr ""
 
@@ -5082,6 +5078,10 @@ msgstr ""
 msgid ""
 "Calibration slope < 0.8 suggests the model predictions are too extreme "
 "(overfitting)."
+msgstr ""
+
+#: R/survival.b.R
+msgid "Calibration slope could not be estimated across bootstrap resamples."
 msgstr ""
 
 #: R/survival.b.R
@@ -5781,6 +5781,10 @@ msgstr ""
 msgid "Competing risks:"
 msgstr ""
 
+#: R/survival.b.R
+msgid "Competing-risk median reached only at final observation"
+msgstr ""
+
 #: R/multisurvival.b.R
 msgid ""
 "Competing-risk mode fits a Fine-Gray subdistribution model; HRs reflect "
@@ -6003,6 +6007,7 @@ msgid "Confidence level must be between 90 and 99."
 msgstr ""
 
 #: R/singlearm.b.R
+#: R/survival.b.R
 msgid ""
 "Confidence limits are left blank where the Kaplan-Meier event-free estimate "
 "is exactly 0% or 100%. The Greenwood-based complementary log-log interval "
@@ -6502,13 +6507,6 @@ msgstr ""
 
 #: R/survival.b.R
 msgid ""
-"Cox regression models the relationship between explanatory variables and the "
-"hazard: the rate at which the event occurs among the patients still "
-"event-free at each moment."
-msgstr ""
-
-#: R/survival.b.R
-msgid ""
 "Cox regression requires at least two observed groups. Descriptive survival "
 "results remain available."
 msgstr ""
@@ -6662,6 +6660,7 @@ msgid "Cumulative events"
 msgstr ""
 
 #: R/survival.b.R
+#: R/survivalcont.b.R
 msgid "Cumulative Events"
 msgstr ""
 
@@ -7656,6 +7655,10 @@ msgstr ""
 msgid "Disease-Free Survival (DFS)"
 msgstr ""
 
+#: R/outcomeorganizer.b.R
+msgid "Disease-Free Survival (DFS) Analysis"
+msgstr ""
+
 #: R/singlearm.b.R
 msgid ""
 "Disease-free survival counts Alive with Disease as an event at the recorded "
@@ -7759,14 +7762,6 @@ msgstr ""
 
 #: R/survivalcont.b.R
 msgid "Do not infer treatment benefit or causality from prognostic separation"
-msgstr ""
-
-#: R/survival.b.R
-msgid ""
-"Do not judge significance by eye from the two confidence intervals: "
-"non-overlapping intervals are conservative evidence of a difference, but "
-"overlapping intervals do <strong>not</strong> mean the groups are similar. "
-"Use the log-rank test."
 msgstr ""
 
 #: R/singlearm.b.R
@@ -8609,6 +8604,13 @@ msgid ""
 msgstr ""
 
 #: R/multisurvival.b.R
+msgid ""
+"Every selected predictor is also used as a stratification variable, leaving "
+"no covariate in the model to estimate hazard ratios. Remove a variable from "
+"Stratification Variables or add another explanatory variable."
+msgstr ""
+
+#: R/multisurvival.b.R
 #: R/survival.b.R
 #: R/survivalcont.b.R
 msgid ""
@@ -8958,6 +8960,13 @@ msgstr ""
 msgid "Extrapolating beyond observed follow-up times"
 msgstr ""
 
+#: R/lassocox.b.R
+msgid ""
+"Extreme linear predictor values (eta > 30) occurred at the start of the "
+"lambda path; cross-validation could not be truncated further. Check "
+"predictor scaling or separation."
+msgstr ""
+
 #: R/multisurvival.b.R
 msgid ""
 "Extreme observations can distort estimates. Check deviance residuals and "
@@ -9031,7 +9040,7 @@ msgid "Fair"
 msgstr ""
 
 #: R/datetimeconverter.b.R
-msgid "Fair (50-79% success)"
+msgid "Fair (70 to <85% success)"
 msgstr ""
 
 #: R/oddsratio.b.R
@@ -9070,6 +9079,12 @@ msgid ""
 "Fewer than half the patients had the event during the observed follow-up. "
 "This may mean long survival, but short follow-up or heavy censoring gives "
 "the same result."
+msgstr ""
+
+#: R/survival.b.R
+msgid ""
+"Fewer than two groups had positive expected events, so the weighted log-rank "
+"test is not estimable."
 msgstr ""
 
 #: R/timeinterval.b.R
@@ -9143,6 +9158,12 @@ msgid ""
 msgstr ""
 
 #: R/oddsratio.b.R
+msgid ""
+"Firth penalized likelihood; profile-likelihood CIs. Extreme/non-plottable "
+"terms omitted: {vars}."
+msgstr ""
+
+#: R/oddsratio.b.R
 msgid "Firth penalized likelihood; profile-likelihood confidence intervals."
 msgstr ""
 
@@ -9153,6 +9174,14 @@ msgstr ""
 #: oddsratio/options/usePenalized.title
 #: oddsratio/ui[1]/usePenalized.label
 msgid "Firth penalized logistic regression"
+msgstr ""
+
+#: R/oddsratio.b.R
+msgid ""
+"Firth penalized logistic regression did not fully converge within the "
+"iteration limit. Reported odds ratios and p-values may be inaccurate; check "
+"predictor scaling (for example, rescale very small or very large continuous "
+"predictors) or extreme collinearity."
 msgstr ""
 
 #: R/oddsratio.b.R
@@ -9264,6 +9293,12 @@ msgstr ""
 msgid ""
 "Follow-up time was measured from the {lmAdj} landmark rather than from the "
 "start date."
+msgstr ""
+
+#: R/survivalcont.b.R
+msgid ""
+"Follow-up Time, Outcome, and Continuous Explanatory Variable must be "
+"distinct columns."
 msgstr ""
 
 #: R/outcomeorganizer.b.R
@@ -9594,6 +9629,10 @@ msgstr ""
 msgid "glmnet version"
 msgstr ""
 
+#: R/survival.b.R
+msgid "Global test p-value is not available for this model."
+msgstr ""
+
 #: R/datetimeconverter.b.R
 msgid ""
 "Global time standard with no daylight saving adjustments. Recommended for "
@@ -9616,7 +9655,7 @@ msgid "Good"
 msgstr ""
 
 #: R/datetimeconverter.b.R
-msgid "Good (80-94% success)"
+msgid "Good (85 to <95% success)"
 msgstr ""
 
 #: R/survival.b.R
@@ -9631,6 +9670,12 @@ msgstr ""
 #: survival/results/rmstTable.columns.title
 #: survivalcont/results/rmstTable.columns.title
 msgid "Group"
+msgstr ""
+
+#: R/multisurvival.b.R
+msgid ""
+"Group curves end at each stratum's own observed follow-up; shorter follow-up "
+"ended earlier for: {groups}."
 msgstr ""
 
 #: survival/ui[10][0][0]/parametric_covariates.label
@@ -9661,10 +9706,6 @@ msgid ""
 "Groups defined by empirical quantiles of the Cox relative-risk score; the "
 "p-value compares groups formed from these same outcomes and is not an "
 "independent test"
-msgstr ""
-
-#: R/survival.b.R
-msgid "Groups with longer median survival have better prognosis in this sample"
 msgstr ""
 
 #: R/timeinterval.b.R
@@ -10024,10 +10065,6 @@ msgstr ""
 msgid "HR = 0.5"
 msgstr ""
 
-#: R/survival.b.R
-msgid "HR = 0.5 means half the hazard of the reference group at any given moment"
-msgstr ""
-
 #: R/survivalcont.b.R
 msgid "HR = 0.95: 5% lower hazard per unit"
 msgstr ""
@@ -10055,12 +10092,6 @@ msgstr ""
 msgid ""
 "HR = 2.0 means the hazard is doubled; HR = 0.5 means the hazard is halved "
 "compared to the reference group."
-msgstr ""
-
-#: R/survival.b.R
-msgid ""
-"HR = 2.0 means twice the hazard of the reference group at any given moment, "
-"not twice as many events by the end of follow-up"
 msgstr ""
 
 #: R/survival.b.R
@@ -10288,7 +10319,31 @@ msgstr ""
 #: R/survival.b.R
 msgid ""
 "In competing-risks mode, the median time is the earliest time at which the "
+"cause-specific Aalen-Johansen cumulative incidence of the event of interest "
+"reaches 50%. Competing events prevent the event of interest from occurring, "
+"so cumulative incidence frequently remains below 50% even with complete "
+"follow-up."
+msgstr ""
+
+#: R/survival.b.R
+msgid ""
+"In competing-risks mode, the median time is the earliest time at which the "
 "cause-specific Aalen-Johansen cumulative incidence reaches 50%."
+msgstr ""
+
+#: R/survival.b.R
+msgid ""
+"In group {group}, the cumulative incidence of the event of interest reaches "
+"50% only at the very last observed time ({time} {unit}), stepping from "
+"{before}% to {after}% with {atrisk} subject(s) still at risk. That step is "
+"driven by the final observation rather than by the cohort, so no median is "
+"reported."
+msgstr ""
+
+#: R/survival.b.R
+msgid ""
+"In groups with zero events, the restricted mean equals the longest follow-up "
+"and has no standard error."
 msgstr ""
 
 #: R/survival.b.R
@@ -10765,6 +10820,13 @@ msgstr ""
 
 #: R/survival.b.R
 msgid ""
+"Invalid data: {count} observation(s) have infinite (Inf) survival times. "
+"Follow-up time must be a finite number; replace infinite values or leave "
+"them empty to exclude as missing."
+msgstr ""
+
+#: R/survival.b.R
+msgid ""
 "Invalid data: {count} observation(s) have negative survival times because "
 "follow-up precedes diagnosis. Check the date variables."
 msgstr ""
@@ -11229,6 +11291,10 @@ msgstr ""
 
 #: R/multisurvival.b.R
 msgid "Likelihood ratio test = {stat}, df = {df}, p = {p}"
+msgstr ""
+
+#: R/survival.b.R
+msgid "Likelihood ratio test not estimable (collinear spline basis)."
 msgstr ""
 
 #: R/oddsratio.b.R
@@ -12667,6 +12733,13 @@ msgid ""
 msgstr ""
 
 #: R/multisurvival.b.R
+msgid ""
+"No adjusted curve or table is shown. Remove the stratification variable from "
+"the interaction term, or enter it as an ordinary covariate instead of "
+"stratifying on it."
+msgstr ""
+
+#: R/multisurvival.b.R
 msgid "no better than ignoring covariates"
 msgstr ""
 
@@ -12858,12 +12931,16 @@ msgid ""
 msgstr ""
 
 #: R/survival.b.R
+msgid "No events were observed, so weighted log-rank tests cannot be computed."
+msgstr ""
+
+#: R/survival.b.R
 msgid "No Evidence Against the Proportional Hazards Assumption"
 msgstr ""
 
 #: R/survival.b.R
 msgid ""
-"No evidence of non-linearity (p = {lrP}); this does not prove the effect is "
+"No evidence of non-linearity ({lrP}); this does not prove the effect is "
 "linear."
 msgstr ""
 
@@ -13309,10 +13386,6 @@ msgstr ""
 msgid "Not computed for the cumulative-incidence median; see the table note."
 msgstr ""
 
-#: R/survival.b.R
-msgid "Not defined: the survival estimate has reached 0%."
-msgstr ""
-
 #: R/lassocox.b.R
 msgid "Not determined"
 msgstr ""
@@ -13336,7 +13409,12 @@ msgstr ""
 msgid "Not estimable (term is aliased)"
 msgstr ""
 
+#: R/survival.b.R
+msgid "Not estimable (zero variance or no events before horizon)."
+msgstr ""
+
 #: R/singlearm.b.R
+#: R/survival.b.R
 msgid "Not estimable at this time point; see the table note."
 msgstr ""
 
@@ -13354,8 +13432,20 @@ msgid ""
 "aliased)."
 msgstr ""
 
+#: R/survivalcont.b.R
+msgid ""
+"Not estimable: predictor has no within-stratum variation or is collinear "
+"with the stratification variable."
+msgstr ""
+
 #: R/oddsratio.b.R
 msgid "Not estimable: the data separate the outcome, so no finite odds ratio exists."
+msgstr ""
+
+#: R/multisurvival.b.R
+msgid ""
+"Not estimable: this coefficient is aliased (redundant or an empty "
+"combination of levels)."
 msgstr ""
 
 #: R/multisurvival.b.R
@@ -13877,10 +13967,11 @@ msgid ""
 "does <b>not</b> compare its levels."
 msgstr ""
 
-#: R/survival.b.R
+#: R/oddsratio.b.R
 msgid ""
-"One HR summarizes the whole follow-up, so it assumes the ratio stays "
-"constant over time; the Proportional Hazards Assumption option tests that"
+"One or more Firth profile penalized-likelihood confidence limits did not "
+"converge within the iteration limit. Rescale predictors with very small or "
+"very large numerical ranges before interpreting those intervals."
 msgstr ""
 
 #: R/datetimeconverter.b.R
@@ -14862,7 +14953,7 @@ msgid ""
 msgstr ""
 
 #: R/survival.b.R
-msgid "per unit (p=%s)"
+msgid "per unit (%s)"
 msgstr ""
 
 #: multisurvival/results/riskScoreTable.columns.title
@@ -15331,13 +15422,22 @@ msgstr ""
 msgid "Pooled event rate: <b>{pooledRate}</b> events per person-{unitEsc}"
 msgstr ""
 
+#: R/multisurvival.b.R
+msgid ""
+"Pooled risk scores and risk groups are not produced for a model stratified "
+"by {strata}. Each stratum has its own baseline hazard that is not included "
+"in the linear predictor, so pooling scores across strata can invert risk "
+"ordering. Remove stratification, or enter these variables as ordinary "
+"covariates, to construct a single cross-cohort risk score."
+msgstr ""
+
 #: R/survival.b.R
 #: R/timeinterval.b.R
 msgid "Poor"
 msgstr ""
 
 #: R/datetimeconverter.b.R
-msgid "Poor (<50% success)"
+msgid "Poor (<70% success)"
 msgstr ""
 
 #: R/oddsratio.b.R
@@ -15680,7 +15780,7 @@ msgid "Proportional hazards assumption"
 msgstr ""
 
 #: R/survival.b.R
-msgid "Proportional hazards assumption may be violated (smallest cox.zph p = {p})"
+msgid "Proportional hazards assumption may be violated (smallest cox.zph {p})"
 msgstr ""
 
 #: R/survivalcont.b.R
@@ -15711,6 +15811,10 @@ msgstr ""
 msgid "Proportional hazards diagnostics unavailable"
 msgstr ""
 
+#: R/survival.b.R
+msgid "Proportional Hazards Global Test Not Estimable"
+msgstr ""
+
 #: survival/ui[4][0][0]/ph_cox.label
 msgid "Proportional hazards test"
 msgstr ""
@@ -15722,6 +15826,10 @@ msgstr ""
 #: multisurvival/results/adjustedCoxPHTable.title
 #: multisurvival/results/adjustedCoxPH.title
 msgid "Proportional Hazards Test (Adjusted Cox)"
+msgstr ""
+
+#: R/survival.b.R
+msgid "Proportional hazards test could not be computed for this model: {message}"
 msgstr ""
 
 #: R/multisurvival.b.R
@@ -15953,10 +16061,6 @@ msgstr ""
 msgid "Read it with its confidence interval and the number at risk"
 msgstr ""
 
-#: R/survival.b.R
-msgid "Reading the numbers:"
-msgstr ""
-
 #: R/multisurvival.b.R
 msgid "Reading the Plot:"
 msgstr ""
@@ -16110,7 +16214,7 @@ msgid ""
 msgstr ""
 
 #: R/survival.b.R
-msgid "Reference: median = {median} | Non-linearity p = {p}"
+msgid "Reference: median = {median} | Non-linearity {p}"
 msgstr ""
 
 #: R/survival.b.R
@@ -16573,6 +16677,10 @@ msgstr ""
 msgid "Risk Score Model Performance:"
 msgstr ""
 
+#: R/multisurvival.b.R
+msgid "Risk score not available for a stratified model"
+msgstr ""
+
 #: multisurvival/ui[5][0][0][3].label
 msgid "Risk Score Output"
 msgstr ""
@@ -16841,10 +16949,6 @@ msgid ""
 "Scale-adjusted magnitude is |coefficient| multiplied by the encoded-column "
 "standard deviation. Path inclusion is not bootstrap selection frequency or "
 "evidence of stability."
-msgstr ""
-
-#: R/survival.b.R
-msgid "Scaled Schoenfeld Residuals"
 msgstr ""
 
 #: survivalcont/results/schoenfeldResidualsTable.columns.title
@@ -17319,7 +17423,7 @@ msgid "Significant contribution to fit"
 msgstr ""
 
 #: R/survival.b.R
-msgid "Significant non-linearity (p = {lrP}). Use spline model."
+msgid "Significant non-linearity ({lrP}). Use spline model."
 msgstr ""
 
 #: package/datasets/histopathologyincludinganalysis.description
@@ -17443,10 +17547,6 @@ msgstr ""
 
 #: R/survival.b.R
 msgid "Some clinical summary data were unavailable."
-msgstr ""
-
-#: R/multisurvival.b.R
-msgid "Some groups have zero observations"
 msgstr ""
 
 #: R/survival.b.R
@@ -17664,6 +17764,12 @@ msgstr ""
 
 #: survival/ui[10][0][0]/spline_scale.label
 msgid "Spline scale"
+msgstr ""
+
+#: R/lassocox.b.R
+msgid ""
+"Split at the development-sample median of the risk score (ties to High "
+"Risk); not validated in new patients"
 msgstr ""
 
 #: R/lassocox.b.R
@@ -17931,6 +18037,10 @@ msgstr ""
 
 #: R/survival.b.R
 msgid "Stratified by {var}"
+msgstr ""
+
+#: R/survivalcont.b.R
+msgid "Stratified Cox convergence warning"
 msgstr ""
 
 #: survival/ui[4][0][0]/stratified_cox.label
@@ -18940,6 +19050,14 @@ msgid ""
 "neither on its own reaches 100%."
 msgstr ""
 
+#: R/survival.b.R
+msgid ""
+"The cumulative incidence of the event of interest reaches 50% only at the "
+"very last observed time ({time} {unit}), stepping from {before}% to {after}% "
+"with {atrisk} subject(s) still at risk. That step is driven by the final "
+"observation rather than by the cohort, so no median is reported."
+msgstr ""
+
 #: R/singlearm.b.R
 msgid ""
 "The cumulative incidence of the event of interest reaches 50% only at the "
@@ -19083,6 +19201,13 @@ msgstr ""
 
 #: R/oddsratio.b.R
 msgid ""
+"The diagnostic predictor '{variable}' is the same as the outcome variable, "
+"so sensitivity and specificity trivially equal 100%. Select an independent "
+"diagnostic test variable."
+msgstr ""
+
+#: R/oddsratio.b.R
+msgid ""
 "The diagnostic predictor is the single binary variable you want to evaluate "
 "as a diagnostic test."
 msgstr ""
@@ -19114,9 +19239,11 @@ msgstr ""
 #: R/multisurvival.b.R
 msgid ""
 "The displayed score is the Fine-Gray relative subdistribution-hazard score, "
-"exp(centered linear predictor), calculated from all model coefficients. It "
-"is a ranking score, not an absolute event probability; a higher score "
-"indicates a higher fitted subdistribution hazard for the event of interest."
+"exp(centered linear predictor), calculated from all model coefficients "
+"(centered at factor reference levels and Fine-Gray risk-set covariate means; "
+"rank order and fold ratios are unaffected by centering). It is a ranking "
+"score, not an absolute event probability; a higher score indicates a higher "
+"fitted subdistribution hazard for the event of interest."
 msgstr ""
 
 #: R/lassocox.b.R
@@ -19413,12 +19540,6 @@ msgid ""
 "right-skewed follow-up distribution"
 msgstr ""
 
-#: R/survival.b.R
-msgid ""
-"The median is undefined whenever the curve does not fall to 50% during "
-"follow-up"
-msgstr ""
-
 #: R/survivalcont.b.R
 msgid "The median survival time for patients with {group} was {median} {time_unit}."
 msgstr ""
@@ -19657,6 +19778,12 @@ msgstr ""
 
 #: R/singlearm.b.R
 msgid "the outcome variable"
+msgstr ""
+
+#: R/oddsratio.b.R
+msgid ""
+"The outcome variable '{variable}' cannot also be selected as an explanatory "
+"variable."
 msgstr ""
 
 #: R/outcomeorganizer.b.R
@@ -19957,6 +20084,12 @@ msgstr ""
 #: R/survival.b.R
 msgid ""
 "The selected stratification variable has fewer than two observed levels. The "
+"age-adjusted Cox model was not fitted."
+msgstr ""
+
+#: R/survival.b.R
+msgid ""
+"The selected stratification variable has fewer than two observed levels. The "
 "Cox model was not fitted."
 msgstr ""
 
@@ -20032,8 +20165,35 @@ msgstr ""
 
 #: R/survival.b.R
 msgid ""
+"The stratification variable is the explanatory variable itself, so bootstrap "
+"validation cannot be fitted for this model. Select another stratification "
+"variable."
+msgstr ""
+
+#: R/survival.b.R
+msgid ""
+"The stratification variable is the explanatory variable itself, so "
+"calibration cannot be assessed for this model. Select another stratification "
+"variable."
+msgstr ""
+
+#: R/survival.b.R
+msgid ""
 "The stratification variable is the explanatory variable itself, so no hazard "
 "ratio can be estimated for it. Select another stratification variable."
+msgstr ""
+
+#: R/survival.b.R
+msgid ""
+"The stratification variable is the explanatory variable itself, so "
+"restricted cubic spline analysis cannot be fitted for this model. Select "
+"another stratification variable."
+msgstr ""
+
+#: R/survivalcont.b.R
+msgid ""
+"The stratified Cox hazard ratio could not be estimated because the predictor "
+"is collinear with or constant within the stratification variable."
 msgstr ""
 
 #: R/survival.b.R
@@ -20202,12 +20362,6 @@ msgid ""
 "independently justified clinical decision rule."
 msgstr ""
 
-#: R/survival.b.R
-msgid ""
-"These are associations measured in observational data, not causal effects, "
-"and a small p-value can sit next to an HR too close to 1 to matter"
-msgstr ""
-
 #: R/singlearm.b.R
 msgid ""
 "These are descriptive estimates for one cohort with no comparison group; "
@@ -20232,13 +20386,6 @@ msgid ""
 "These are model-based predictions. They rely on the Cox model being "
 "correctly specified and on proportional hazards holding, and they adjust "
 "only for variables in the model - not for anything unmeasured."
-msgstr ""
-
-#: R/survival.b.R
-msgid ""
-"These are observational comparisons; consider clinical significance "
-"alongside statistical significance, and confounding before attributing the "
-"difference to the grouping variable"
 msgstr ""
 
 #: R/timeinterval.b.R
@@ -20338,12 +20485,6 @@ msgid ""
 "This analysis adjusts for multiple variables simultaneously, providing "
 "<b>conditional associations</b> for each term given the others in the fitted "
 "model."
-msgstr ""
-
-#: R/survival.b.R
-msgid ""
-"This analysis compares median survival times between different groups in "
-"your data:"
 msgstr ""
 
 #: R/lassocox.b.R
@@ -21457,10 +21598,6 @@ msgstr ""
 msgid "True Positive"
 msgstr ""
 
-#: R/survival.b.R
-msgid "True rate likely 78-92%"
-msgstr ""
-
 #: R/oddsratio.b.R
 msgid "Try combining categories or removing problematic variables"
 msgstr ""
@@ -21629,6 +21766,10 @@ msgid "Understanding coefficients and paths"
 msgstr ""
 
 #: R/survival.b.R
+msgid "Understanding Competing-Risk Cumulative Incidence Medians"
+msgstr ""
+
+#: R/survival.b.R
 #: R/survivalcont.b.R
 #: survival/results/residualDiagnosticsExplanation.title
 msgid "Understanding Cox Model Residual Diagnostics"
@@ -21636,10 +21777,6 @@ msgstr ""
 
 #: survivalcont/results/residualDiagnosticsExplanation.title
 msgid "Understanding Cox Model Residuals"
-msgstr ""
-
-#: R/survival.b.R
-msgid "Understanding Cox Proportional Hazards Regression"
 msgstr ""
 
 #: survival/results/coxRegressionExplanation.title
@@ -21695,10 +21832,6 @@ msgstr ""
 
 #: survival/results/medianSurvivalExplanation.title
 msgid "Understanding Median Survival Analysis"
-msgstr ""
-
-#: R/survival.b.R
-msgid "Understanding Median Survival by Groups"
 msgstr ""
 
 #: R/survivalcont.b.R

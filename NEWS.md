@@ -1,6 +1,34 @@
 # jsurvival 1.1.6
 
-- **Multivariable Survival (`multisurvival`):** Changing an option while the proportional-hazards check, the performance metrics or the nomogram is being computed now restarts the analysis with the new settings. Before, that section could instead show "diagnostics unavailable" or a calculation error. Risk-group fallback (four groups to three to two when the score has too few distinct values) works as before, without borrowing the analysis error mechanism internally.
+- **Survival Analysis (`survival`):**
+  - *Plot/table CI consistency:* Kaplan-Meier, cumulative-events, cumulative-hazard, age-stratified KM, and calibration plots now compute 95% confidence bands on the complementary log-log scale (`conf.type = "log-log"`), matching the median and time-point survival tables instead of diverging on small cohorts or near probability boundaries.
+  - *Boundary and zero-event safeguards:* Time-point survival tables leave degenerate confidence limits blank (with an explanatory note) when the Kaplan-Meier estimate is exactly 0% or 100%; zero-event groups leave the restricted-mean SE blank instead of displaying `0.000`; weighted log-rank tests report blank statistics with a note instead of `df = -1` and `NaN` when zero events occur; competing-risk medians crossed only at the final observation are suppressed with a warning (matching Single Arm Survival).
+  - *Model robustness & calibration:* Calibration with spaced or punctuated age/spline variable names no longer crashes from double backtick quoting; age-adjusted, parametric, and age-as-time-scale Cox models drop empty factor levels after missing-value filtering and disclose reference-level changes; proportional-hazards tests (`cox.zph`) are guarded against all-tied event times; Schoenfeld plots show one panel per factor contrast centered on the fitted Cox coefficient on the transformed time scale; infinite (`Inf`) survival times are rejected cleanly; `strata_variable == explanatory` is refused consistently across all sub-models; and native `Date`/`POSIXt` inputs work directly in date-interval mode.
+  - *Precision, display & UI:* Direct age-standardized rates, person-time CIs, and parametric model estimates preserve small rate-scale values instead of rounding to `0.000`; the age-adjusted explanation correctly refers to the symmetric percentage change in the hazard ratio; variable selector items remain persistent so a variable such as Age can be assigned to both Age Adjustment and Restricted Cubic Splines; and dynamic tables/notes reset cleanly across skipped runs.
+
+- **Multivariable Survival (`multisurvival`):**
+  - *Stratified risk-score safeguard:* Pooled cross-stratum risk scores and risk groups are now withheld when stratification is active (with an explanatory notice), because strata have distinct baseline hazards excluded from the linear predictor.
+  - *UI slot reuse:* Variable selector items are now persistent (`persistentItems: true`), unblocking assignment of a model variable into **Variable for adjusted curves** in the jamovi GUI.
+  - *Reliability & restarts:* Changing an option while proportional-hazards checks, performance metrics, or nomograms are computing restarts cleanly without stale error messages. Stratified models with zero remaining covariates are refused cleanly; aliased adjusted-Cox rows are blanked and footnoted; and non-integer R row names no longer corrupt exported Output row numbers.
+
+- **Continuous Survival (`survivalcont`):**
+  - *Multi-cutpoint & search-p accuracy:* Recursive multi-cutoff search now performs genuine recursive binary subgroup partitioning; tree, minimum-p, and multi-cutoff methods respect the requested number of cutoffs and preserve `0.0%` post-exhaustion survival; and Lausen-Schumacher discrete `maxstat` p-value adjustment no longer clamps valid small-`b` statistics.
+  - *Plot/table consistency & guards:* Grouped KM, cumulative-events, and cumulative-hazard plots now use `conf.type = "log-log"`; duplicate column assignments across time, outcome, and predictor are rejected cleanly; stratified Cox captures convergence/collinearity warnings and footnotes missing cells; and Preformatted summaries no longer double-escape `<` characters.
+
+- **LASSO-Cox (`lassocox`):**
+  - Deduplicates repeated explanatory variables, encodes logical outcomes cleanly (including in exported R code), guards early `glmnet` lambda truncation, prevents duplicate truncated labels from collapsing coefficient plots, reports dynamic tie-assignment subtitles on risk-group curves, and zeros `df == 0` columns in variable importance.
+
+- **Odds Ratio (`oddsratio`):**
+  - Rejects selecting the outcome variable as an explanatory variable, warns if the diagnostic predictor equals the outcome, handles R reserved-word column names safely, monitors Firth penalized logistic and profile-likelihood CI convergence with warnings, filters extreme non-plottable terms out of Firth forest plots with an explicit caption, and refreshes nomogram/diagnostic outputs when `showNomogram` toggles.
+
+- **Data Preparation & Single Arm (`datetimeconverter`, `timeinterval`, `outcomeorganizer`, `singlearm`):**
+  - *DateTime Converter:* Extracted whole calendar components (year, month, day, etc.) are typed as integers and render cleanly without `2024.000` decimals or `NaN` on missing rows; `componentRows` hides until component extraction/output is enabled; month and weekday output factors keep calendar order; pre-1970 Unix epochs no longer trigger spurious warnings; and quality grade thresholds align with warning messages.
+  - *Time Interval & shared date parser:* Native `Date` and midnight `POSIXct` (`00:00:00`) values are preserved without dropping midnight rows under `ymdhms` or manual formats; non-integer R row names no longer break Output columns.
+  - *Outcome Organizer:* Administrative censoring preserves missing (`NA`) outcome status rather than converting it to Censored; undated duplicate priority rows under timed hierarchy retain the first row and censor duplicates; date-vs-numeric scale detection is robust to single stray numbers; and DFS summaries display the Disease-Free Survival heading.
+  - *Single Arm & shared tables:* Fixed literal `$` output column descriptions (`jmvcore::format()` second-placeholder quirk), emptied tables no longer crash `$asDF`, and table cells/notes consistently sanitize `<` and `[...]` labels via `.rocLabel()`.
+
+- **Documentation & Translations:**
+  - Updated all 14 vignettes, `README`, `GUI_EXAMPLES.md`, `RELEASE_CHECKLIST.md`, `CITATION.cff`, and `_pkgdown.yml`; refreshed `catalog.pot`, `en.po`, and `tr.po` with 100% Turkish translation coverage (0 unused msgids, 0 empty translations).
 
 # jsurvival 1.1.5
 

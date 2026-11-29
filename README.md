@@ -120,39 +120,47 @@ lasso_fit <- jsurvival::lassocox(
   risk groups do not establish validated predictive performance.
 
 The [methods and reporting
-guide](vignettes/19-methods-and-reporting.Rmd) includes executable
-arithmetic checks and a reporting checklist. Read the [1.1.3
-corrections](NEWS.md) before reusing results from earlier versions.
-Known limits include exploratory cutoff selection and apparent model
-performance. Multivariable Survival interaction forests show every
-fitted coefficient, conditioning values and a caption; interaction rows
-are ratios of hazard ratios, not subgroup HRs. Both forest styles use
-this coefficient display for interaction models. Survival Analysis
-adjusted curves use the age-adjusted table’s fitted model, retaining
-requested baseline and age-group strata. Stratified standardized curves
-end at the shortest observed stratum follow-up; confidence bands for
-these averages are not provided.
+guide](https://www.serdarbalci.com/jsurvival/articles/19-methods-and-reporting.html)
+includes executable arithmetic checks and a reporting checklist. Read
+the [release notes
+(1.1.3–1.1.6)](https://www.serdarbalci.com/jsurvival/news/index.html)
+before reusing results from earlier versions. Known limits include
+exploratory cutoff selection and apparent model performance.
+Multivariable Survival interaction forests show every fitted
+coefficient, conditioning values and a caption; interaction rows are
+ratios of hazard ratios, not subgroup HRs. Both forest styles use this
+coefficient display for interaction models. When stratification is
+enabled in Multivariable Survival, pooled cross-stratum risk scores are
+withheld because baseline hazards differ across strata. Survival
+Analysis adjusted curves use the age-adjusted table’s fitted model,
+retaining requested baseline and age-group strata. Stratified
+standardized curves end at the shortest observed stratum follow-up;
+confidence bands for these averages are not provided.
 
 ## Example data
 
 In jamovi, open ☰ → Open → Data Library → jsurvival → *histopathology
 including analysis*. It holds a simulated cohort, with invented patient
 names, and a saved analysis: Time Elapsed = OverallTime (months),
-Outcome = Outcome, Event Level = 1. From R, `histopathology`, `melanoma`
-and six `lassocox_*` datasets are available.
+Outcome = Outcome, Event Level = 1. From R, nine datasets are bundled:
+`histopathology`, `melanoma`, `data_longitudinal`, and six `lassocox_*`
+cohorts (`lassocox_breast_cancer`, `lassocox_cardiovascular`,
+`lassocox_genomic`, `lassocox_lung_cancer`, `lassocox_multicollinear`,
+and `lassocox_small_cohort`).
 
-Ten teaching `.omv` workbooks in [`data/`](data) contain thirteen
-GUI-configured analyses covering every function. Each opens with
-instructions explaining its synthetic study, variables, coding, selected
-settings and results. Paired examples compare LASSO penalty rules,
-overall-survival versus competing-risk coding, and standardized versus
-calendar-aware months. A separate pathology cohort demonstrates ordinary
-logistic regression, a prediction nomogram and explicit diagnostic-test
-coding; the original odds-ratio file retains the Firth nomogram
-safeguard. See the [example guide](GUI_EXAMPLES.md) for direct file
-links and verified features. Open the files directly, or use Open → Data
-Library → jsurvival after installing a module bundle built from this
-source.
+Ten teaching `.omv` workbooks in
+[`data/`](https://github.com/sbalci/jsurvival/tree/master/data) contain
+thirteen GUI-configured analyses covering every function. Each opens
+with instructions explaining its synthetic study, variables, coding,
+selected settings and results. Paired examples compare LASSO penalty
+rules, overall-survival versus competing-risk coding, and standardized
+versus calendar-aware months. A separate pathology cohort demonstrates
+ordinary logistic regression, a prediction nomogram and explicit
+diagnostic-test coding; the original odds-ratio file retains the Firth
+nomogram safeguard. See the [example
+guide](https://www.serdarbalci.com/jsurvival/GUI_EXAMPLES.html) for
+direct file links and verified features. Open the files directly, or use
+Open → Data Library → jsurvival directly in jamovi.
 
 ------------------------------------------------------------------------
 

@@ -20,7 +20,7 @@
 # to preview the site locally.
 
 # pkgdown renders every root .md into a site page; these are developer notes.
-DEV_NOTES <- c("AGENTS.md", "CLAUDE.md", "GEMINI.md", "TODO.md", "sonograph_log.md")
+DEV_NOTES <- c("AGENTS.md", "CLAUDE.md", "GEMINI.md", "TODO.md", "RELEASE_CHECKLIST.md", "sonograph_log.md")
 
 read_version <- function(path, pattern) {
   if (!file.exists(path)) return(NA_character_)

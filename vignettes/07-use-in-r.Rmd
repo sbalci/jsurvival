@@ -32,12 +32,11 @@ dplyr::glimpse(histopathology[, c("SurgeryDate", "LastFollowUpDate", "OverallTim
 
 # Run the analysis
 
-The options `dod`, `dooc`, `awd` and `awod` are required arguments. Pass `NULL` for them unless you use multiple event levels. `outcomeLevel` is the value of the outcome column that means the event happened. Here survival time is calculated from the two date columns.
+The options `dod`, `dooc`, `awd` and `awod` are required arguments. Pass `NULL` for them unless you use multiple event levels. `outcomeLevel` is the value of the outcome column that means the event happened. Here survival time is calculated directly from the two date columns (`tint = TRUE`, so `elapsedtime` is not needed), and `showSummaries = TRUE` enables the plain-language summaries alongside the tables.
 
 ```{r survival-analysis}
 overall_survival <- jsurvival::survival(
     data = histopathology,
-    elapsedtime = "OverallTime",
     tint = TRUE,
     dxdate = "SurgeryDate",
     fudate = "LastFollowUpDate",
@@ -49,6 +48,7 @@ overall_survival <- jsurvival::survival(
     awd = NULL,
     awod = NULL,
     timetypedata = "ymdhms",
+    showSummaries = TRUE,
     sc = TRUE,
     ce = TRUE,
     ch = TRUE

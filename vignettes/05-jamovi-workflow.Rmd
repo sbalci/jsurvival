@@ -148,9 +148,28 @@ A cut-off chosen from the same data overstates the difference between the groups
 - Model fit statistics, which are apparent and therefore optimistic
 - Adjusted survival curves, if **Adjusted probability curve** is ticked
 
-## 5. Odds Ratio Analysis
+## 5. LASSO Cox Regression
 
-**Use case**: Binary outcome analysis (case-control studies)
+**Use case**: Variable selection and penalized hazard modeling when there are many candidate predictors relative to events
+
+**Steps**:
+1. Navigate to **Survival** → **ClinicoPath Survival** → **LASSO-Cox Regression**
+2. Assign variables:
+   - **Time Elapsed**: Your strictly positive time variable
+   - **Outcome**: Your event indicator, plus **Event Level** and **Censored Level**
+   - **Explanatory Variables**: Candidate clinical or biomarker predictors
+3. Configure penalty options:
+   - **Lambda selection rule**: **1-SE rule** (more parsimonious) or **Minimum CV error**
+   - **CV folds** and **Random seed** for reproducible tuning
+
+**Output includes**:
+- Model summary and selected penalized coefficients / hazard ratios (without post-selection CIs)
+- Cross-validation error plot, coefficient path plot, and coefficient plot
+- Apparent development-sample performance (requires independent external validation)
+
+## 6. Odds Ratio Analysis
+
+**Use case**: Binary outcome analysis (cohort, cross-sectional, or case-control studies with a defined outcome window)
 
 **Steps**:
 1. Navigate to **Survival** → **General Statistics** → **Odds Ratio Table and Plot**
@@ -158,40 +177,34 @@ A cut-off chosen from the same data overstates the difference between the groups
    - **Explanatory Variables**: risk factors
    - **Outcome Variable**: the binary outcome
    - **Positive Level** and **Negative Level**: name both outcome levels. Any other outcome levels are excluded, not pooled.
-3. Optional: **Firth penalized logistic regression**; **Diagnostic Predictor (binary)** with **Predictor Positive Level** and **Predictor Negative Level** for likelihood ratios.
+3. Optional: **Firth penalized logistic regression** (recommended under sparse events or separation); **Diagnostic Predictor (binary)** with **Predictor Positive Level** and **Predictor Negative Level** for likelihood ratios and nomogram.
 
 **Output includes**:
-- Odds ratio table
+- Univariable and multivariable odds ratio table
 - Forest plot
-- Optional prediction nomogram and diagnostic metrics
+- Optional Fagan nomogram and diagnostic metrics
 
-## 6. Time Interval Calculator
+## 7. Data Preparation Tools
 
-**Use case**: Calculate time differences from dates
-
-**Steps**:
-1. Navigate to **Survival** → **Data Preparation** → **Comprehensive Time Interval Calculator**
-2. Assign variables:
-   - **Start Date Variable**: Beginning date
-   - **End Date Variable**: End date or follow-up date
-3. Options:
-   - **Time unit for results**: Days, weeks, months, or years
+1. **DateTime Converter** (**Survival** → **Data Preparation** → **DateTime Converter**): Parses mixed or non-standard text/numeric date strings, inspects parse quality, and outputs standardized dates or extracted calendar components (year, month, day, etc.).
+2. **Comprehensive Time Interval Calculator** (**Survival** → **Data Preparation** → **Comprehensive Time Interval Calculator**): Computes follow-up durations from **Start Date Variable** and **End Date Variable** in days, weeks, months, or years, with selectable **Time basis** (calendar intervals vs. standardized fixed durations).
+3. **Outcome Organizer** (**Survival** → **Data Preparation** → **Outcome Organizer**): Recodes vital status and recurrence/progression columns into OS, CSS, Competing Risks (`Censored`/`Event`/`Competing` hand-off), RFS, PFS, DFS, TTP, or multi-state outcomes, with optional administrative censoring and patient-level event hierarchy.
 
 # Interpretation Guidelines
 
 ## Kaplan-Meier Curves
 
 - **Steep drops**: High event rate at specific times
-- **Flat portions**: Low event rate (good prognosis periods)
-- **Wide confidence intervals**: High uncertainty due to small sample size
+- **Flat portions**: Low event rate (check numbers at risk before interpreting a flat tail as long-term cure)
+- **Wide confidence intervals**: High uncertainty due to small sample size or few events
 - **Crossing curves**: Proportional hazards assumption may be violated
 
 ## Statistical Tests
 
 - **Log-rank test**: Compares overall survival distributions
-- **p < 0.05**: Statistically significant difference between groups
-- **Hazard Ratio > 1**: Higher hazard of the event
-- **Hazard Ratio < 1**: Lower hazard of the event
+- **Small p-value (e.g., p < 0.05)**: Evidence against equal survival under the test's assumptions (not the probability that chance caused the result, and not a measure of clinical importance; always report the effect size and 95% CI)
+- **Hazard Ratio > 1**: Higher instantaneous event rate than the reference group
+- **Hazard Ratio < 1**: Lower instantaneous event rate than the reference group
 - A hazard ratio is an association; it does not show that the variable causes the difference
 
 ## Clinical Interpretation
@@ -241,6 +254,6 @@ A cut-off chosen from the same data overstates the difference between the groups
 
 # Further Reading
 
-- [Survival Analysis in R Tutorial](https://www.emilyzabor.com/tutorials/survival_analysis_in_r_tutorial.html)
-- [ClinicoPath Documentation](https://sbalci.github.io/ClinicoPathJamoviModule/)
+- [Survival Analysis in R Tutorial](https://www.emilyzabor.com/survival-data-analysis-in-r/)
+- [ClinicoPath Documentation](https://www.serdarbalci.com/ClinicoPathJamoviModule/)
 - [jamovi User Guide](https://www.jamovi.org/user-manual.html)

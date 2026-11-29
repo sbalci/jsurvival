@@ -2,6 +2,36 @@ url: https://www.serdarbalci.com/jsurvival/
 template:
   bootstrap: 5
 
+reference:
+  - title: Survival Analyses
+    desc: Core time-to-event, competing-risk, continuous-marker, multivariable, and LASSO Cox analyses.
+    contents:
+      - singlearm
+      - survival
+      - survivalcont
+      - multisurvival
+      - lassocox
+  - title: Binary Outcome Analysis
+    desc: Logistic regression odds ratios, Firth estimation, forest plots, and diagnostic nomograms.
+    contents:
+      - oddsratio
+  - title: Data Preparation
+    desc: Date parsing, time-interval calculation, and clinical outcome recoding.
+    contents:
+      - datetimeconverter
+      - timeinterval
+      - outcomeorganizer
+  - title: Example Datasets
+    desc: Bundled clinical and simulated cohorts for survival and LASSO-Cox workflows.
+    contents:
+      - histopathology
+      - melanoma
+      - data_longitudinal
+      - starts_with("lassocox_")
+  - title: Package Overview
+    contents:
+      - jsurvival-package
+
 articles:
   - title: For clinicians
     navbar: For clinicians

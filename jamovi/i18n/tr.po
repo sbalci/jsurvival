@@ -184,8 +184,14 @@ msgid "\"In this cohort, about 8 out of 10 patients were event-free at 3 years\"
 msgstr "\"Bu kohortta, 3. yılda yaklaşık her 10 hastadan 8'i olaysızdı\""
 
 #: R/survival.b.R
-msgid "\"Not Reached\" is often a positive finding indicating good survival"
-msgstr "\"Ulaşılmadı\" çoğu zaman iyi sağkalıma işaret eden olumlu bir bulgudur"
+msgid ""
+"\"Not Reached\" means fewer than half had the event during observed "
+"follow-up; check the follow-up duration and censoring before treating it as "
+"favorable survival"
+msgstr ""
+"\"Ulaşılmadı\", gözlenen takip süresinde yarıdan az hastada olay "
+"gerçekleştiği anlamına gelir; bunu olumlu sağkalım olarak yorumlamadan önce "
+"takip süresini ve sansürlemeyi kontrol edin"
 
 #: R/singlearm.b.R
 msgid "\"The median time-to-event is 36 months (95% CI: 28-45 months)\""
@@ -211,13 +217,13 @@ msgstr "(%%95 GA: %s-%s %s)"
 
 #: R/multisurvival.b.R
 msgid ""
-"(Harrell's C = {cindex}): the probability that, for a random pair of "
-"subjects, the one predicted higher-risk experiences the event first. 0.5 is "
-"chance."
+"(Harrell's C = {cindex}): the probability that, for a random comparable pair "
+"of subjects, the one predicted higher-risk experiences the event first. 0.5 "
+"is chance."
 msgstr ""
-"(Harrell C = {cindex}): rastgele bir hasta çiftinde, daha yüksek riskli "
-"olduğu öngörülen hastanın olayı daha önce yaşama olasılığıdır. 0.5 şansa "
-"karşılık gelir."
+"(Harrell C = {cindex}): rastgele seçilen karşılaştırılabilir bir hasta "
+"çiftinde yüksek riskli öngörülen hastanın olayı daha önce yaşama "
+"olasılığıdır. 0.5 şans düzeyidir."
 
 #: R/multisurvival.b.R
 msgid "(none specified)"
@@ -248,6 +254,10 @@ msgstr ""
 #: R/outcomeorganizer.b.R
 msgid "{analysis} Analysis"
 msgstr "{analysis} Analizi"
+
+#: R/survivalcont.b.R
+msgid "{axis} (log scale)"
+msgstr "{axis} (log ölçeği)"
 
 #: R/singlearm.b.R
 msgid "{censored} censored"
@@ -709,11 +719,13 @@ msgstr ""
 
 #: R/outcomeorganizer.b.R
 msgid ""
-"{n} row(s) with a missing status and follow-up past the cut-off were coded "
-"0, as event-free at the cut-off."
+"{n} row(s) with a missing status and follow-up past the cut-off were kept as "
+"missing rather than coded censored, because missing status does not "
+"establish being event-free at the cut-off."
 msgstr ""
-"Durumu eksik olan ve takibi kesme noktasını aşan {n} satır, kesme noktasında "
-"olaysız olarak 0 kodlandı."
+"Durumu eksik ve takip süresi kesim noktasının ötesinde olan {n} satır, eksik "
+"durum kesim noktasında olaysız kalındığını göstermediği için sansürlü olarak "
+"kodlanmayıp eksik bırakıldı."
 
 #: R/lassocox.b.R
 msgid "{n} rows excluded; {constants} constant predictors or columns removed"
@@ -2172,23 +2184,23 @@ msgid ""
 "{units}</b></p>\n"
 "                    <p>Number of events: <b>{events}</b></p>\n"
 "                    <p>Overall incidence rate: <b>{rate}</b> per "
-"{multiplier} {units} {ci_str}</p>\n"
+"{multiplier} person-{units} {ci_str}</p>\n"
 "                    <p>{scope}</p>\n"
 "                    <p>This represents the rate at which events occurred in "
 "your study population. The incidence rate is calculated as the number of "
 "events divided by the total person-time at risk, accounting for varying "
 "follow-up durations across patients.</p>"
 msgstr ""
-"<h4>Kişi-zaman analizi özeti</h4>\n"
-"                    <p>Toplam izlem süresi: <b>{total_time_val} "
+"<h4>Kişi-Zaman Analizi Özeti</h4>\n"
+"                    <p>Toplam takip süresi: <b>{total_time_val} "
 "{units}</b></p>\n"
 "                    <p>Olay sayısı: <b>{events}</b></p>\n"
-"                    <p>Genel insidans hızı: <b>{rate}</b> / {multiplier} "
-"{units} {ci_str}</p>\n"
+"                    <p>Genel insidans hızı: {multiplier} kişi-{units} başına "
+"<b>{rate}</b> {ci_str}</p>\n"
 "                    <p>{scope}</p>\n"
 "                    <p>Bu değer, çalışma popülasyonunuzda olayların "
-"gerçekleşme hızını gösterir. İnsidans hızı, hastalar arasındaki farklı izlem "
-"süreleri dikkate alınarak olay sayısının risk altındaki toplam kişi-zamana "
+"gerçekleşme hızını gösterir. İnsidans hızı, hastalar arasındaki farklı takip "
+"sürelerini dikkate alarak olay sayısının risk altındaki toplam kişi-zamana "
 "bölünmesiyle hesaplanır.</p>"
 
 #: R/singlearm.b.R
@@ -2354,12 +2366,6 @@ msgstr ""
 "<strong>%95 GA:</strong> Kesin (Garwood) Poisson yöntemiyle hesaplanan güven "
 "aralığı"
 
-#: R/survival.b.R
-msgid ""
-"<strong>95% CI:</strong> Confidence intervals for each group's median "
-"survival"
-msgstr "<strong>%95 GA:</strong> Her grubun medyan sağkalımı için güven aralıkları"
-
 #: R/singlearm.b.R
 msgid ""
 "<strong>95% CI:</strong> Garwood Poisson interval conditional on the "
@@ -2373,14 +2379,6 @@ msgid ""
 msgstr ""
 "<strong>%95 GA:</strong> Sayım modeline ve gözlenen kişi-zamana koşullu "
 "Garwood Poisson aralığı"
-
-#: R/survival.b.R
-msgid ""
-"<strong>95% CI:</strong> The range of hazard ratios compatible with these "
-"data; over repeated studies 95% of such intervals would contain the true HR"
-msgstr ""
-"<strong>%95 GA:</strong> Bu verilerle uyumlu tehlike oranlarının aralığı; "
-"tekrarlanan çalışmalarda bu tür aralıkların %95'i gerçek HR'yi içerir"
 
 #: R/survival.b.R
 msgid ""
@@ -2433,14 +2431,6 @@ msgstr ""
 "<strong>Kalibrasyon eğimi</strong>: 1.0'a yakın değerler iyi kalibre edilmiş "
 "tahminlere işaret eder. Eğim < 1 aşırı uyumu (tahminler fazla uçta), eğim > "
 "1 ise yetersiz uyumu düşündürür."
-
-#: R/survival.b.R
-msgid ""
-"<strong>Calibration-in-the-large</strong>: Intercept near 0 means no "
-"systematic over/under-prediction."
-msgstr ""
-"<strong>Genel kalibrasyon (calibration-in-the-large)</strong>: Kesişimin 0'a "
-"yakın olması, sistematik bir fazla/eksik tahmin olmadığı anlamına gelir."
 
 #: R/oddsratio.b.R
 msgid ""
@@ -2894,14 +2884,6 @@ msgstr ""
 msgid "<strong>Gamma:</strong> Flexible hazard shape with gamma distribution"
 msgstr "<strong>Gamma:</strong> Gamma dağılımıyla esnek tehlike biçimi"
 
-#: R/survival.b.R
-msgid ""
-"<strong>Group Comparison:</strong> Allows identification of prognostic "
-"factors"
-msgstr ""
-"<strong>Grup Karşılaştırması:</strong> Prognostik etkenlerin belirlenmesine "
-"olanak tanır"
-
 #: R/survivalcont.b.R
 msgid "<strong>Group Comparison:</strong> Difference in RMST between risk groups"
 msgstr "<strong>Grup Karşılaştırması:</strong> Risk grupları arasındaki RMST farkı"
@@ -2933,30 +2915,6 @@ msgstr ""
 "hızlarının oranı (HR=2, olay hızının herhangi bir anda iki kat yüksek olduğu "
 "anlamına gelir). Göreli bir hızdır, kümülatif bir risk oranı değildir - "
 "mutlak fark başlangıç riskine ve izlem süresine bağlıdır."
-
-#: R/survival.b.R
-msgid ""
-"<strong>Hazard Ratio (HR):</strong> Ratio of instantaneous event rates "
-"versus the reference group (a relative rate, not a cumulative risk)"
-msgstr ""
-"<strong>Tehlike Oranı (HR):</strong> Referans gruba göre anlık olay "
-"hızlarının oranı (göreli bir hızdır, kümülatif bir risk değildir)"
-
-#: R/survival.b.R
-msgid ""
-"<strong>HR < 1:</strong> The event occurs at a slower rate than in the "
-"reference group"
-msgstr ""
-"<strong>HR < 1:</strong> Olay, referans gruba göre daha yavaş bir hızda "
-"gerçekleşir"
-
-#: R/survival.b.R
-msgid ""
-"<strong>HR > 1:</strong> The event occurs at a faster rate than in the "
-"reference group"
-msgstr ""
-"<strong>HR > 1:</strong> Olay, referans gruba göre daha yüksek bir hızda "
-"gerçekleşir"
 
 #: R/oddsratio.b.R
 msgid ""
@@ -3127,14 +3085,6 @@ msgstr ""
 msgid "<strong>Log-Normal:</strong> Hazard increases then decreases"
 msgstr "<strong>Log-Normal:</strong> Tehlike önce artar, sonra azalır"
 
-#: R/survival.b.R
-msgid ""
-"<strong>Log-rank Test:</strong> Statistical test comparing survival curves "
-"between groups"
-msgstr ""
-"<strong>Log-rank Testi:</strong> Gruplar arasında sağkalım eğrilerini "
-"karşılaştıran istatistiksel test"
-
 #: R/oddsratio.b.R
 msgid ""
 "<strong>Magnitude:</strong> Distance from 1.0 indicates strength of "
@@ -3169,19 +3119,20 @@ msgstr ""
 
 #: R/survival.b.R
 msgid ""
+"<strong>Mean calibration</strong>: Observed minus predicted survival near 0 "
+"means no systematic over- or under-prediction at the chosen time point."
+msgstr ""
+"<strong>Ortalama kalibrasyon</strong>: Gözlenen eksi öngörülen sağkalımın "
+"0'a yakın olması, seçilen zaman noktasında sistematik aşırı veya eksik "
+"öngörü olmadığını gösterir."
+
+#: R/survival.b.R
+msgid ""
 "<strong>Median Survival:</strong> Time point when 50% of patients have "
 "experienced the event"
 msgstr ""
 "<strong>Medyan Sağkalım:</strong> Hastaların %50'sinin olayı yaşamış olduğu "
 "zaman noktası"
-
-#: R/survival.b.R
-msgid ""
-"<strong>Median Survival:</strong> Time when 50% of patients in each group "
-"experienced the event"
-msgstr ""
-"<strong>Medyan Sağkalım:</strong> Her gruptaki hastaların %50'sinin olayı "
-"yaşadığı zaman"
 
 #: R/survival.b.R
 msgid "<strong>Median survival:</strong> Where curve crosses 50% line"
@@ -3387,14 +3338,6 @@ msgstr ""
 "- gerçekte hiç fark olmasaydı en az bu kadar uç bir sonucun elde edilme "
 "olasılığı. Bulgunun şans eseri ortaya çıkma olasılığı ya da sıfır "
 "hipotezinin doğru olma olasılığı değildir."
-
-#: R/survival.b.R
-msgid ""
-"<strong>P-value:</strong> How compatible these data are with a hazard ratio "
-"of exactly 1; it is not the probability that the two groups are the same"
-msgstr ""
-"<strong>P-değeri:</strong> Bu verilerin tam 1'e eşit bir tehlike oranıyla ne "
-"kadar uyumlu olduğu; iki grubun aynı olma olasılığı değildir"
 
 #: R/survivalcont.b.R
 msgid ""
@@ -3942,10 +3885,10 @@ msgstr "<strong>Toplam Puan:</strong> Öngördürücü katkılarının toplamı"
 #: R/survivalcont.b.R
 msgid ""
 "<strong>Two curves:</strong> Higher marker values (above cut-off) vs lower "
-"marker values (below cut-off)"
+"marker values (at or below cut-off)"
 msgstr ""
-"<strong>İki eğri:</strong> Yüksek belirteç değerleri (kesim noktasının üstü) "
-"ile düşük belirteç değerleri (kesim noktasının altı)"
+"<strong>İki eğri:</strong> Yüksek belirteç değerleri (kesim değerinin üzeri) "
+"ile düşük belirteç değerleri (kesim değerinde veya altında)"
 
 #: R/timeinterval.b.R
 msgid ""
@@ -3960,16 +3903,16 @@ msgstr ""
 #: R/datetimeconverter.b.R
 msgid ""
 "<strong>Two-digit years:</strong> a year written as two digits is read with "
-"the standard 1969-2068 pivot, so 55 becomes 1955 but 37 becomes 2037. For "
-"dates of birth, diagnosis or specimen collection - which cannot be in the "
-"future - set <em>Two-digit years</em> to <em>Always in the past</em>. "
-"Four-digit years are never affected."
+"the standard 1969-2068 pivot, so 75 becomes 1975 whereas 55 becomes 2055 and "
+"37 becomes 2037. For dates of birth, diagnosis or specimen collection - "
+"which cannot be in the future - set <em>Two-digit years</em> to <em>Always "
+"in the past</em>. Four-digit years are never affected."
 msgstr ""
-"<strong>İki basamaklı yıllar:</strong> iki basamakla yazılmış bir yıl, "
-"standart 1969-2068 eşiğiyle okunur; dolayısıyla 55, 1955 olurken 37, 2037 "
-"olur. Gelecekte olamayacak doğum, tanı veya örnek alma tarihleri için "
+"<strong>İki basamaklı yıllar:</strong> iki basamaklı yazılan bir yıl "
+"standart 1969-2068 eşiğiyle okunur; böylece 75, 1975 olurken 55, 2055 ve 37, "
+"2037 olur. Gelecekte olamayacak doğum, tanı veya örnek alma tarihleri için "
 "<em>İki basamaklı yıllar</em> seçeneğini <em>Her zaman geçmişte</em> olarak "
-"ayarlayın. Dört basamaklı yıllar hiçbir zaman etkilenmez."
+"ayarlayın. Dört basamaklı yıllar bundan etkilenmez."
 
 #: R/oddsratio.b.R
 msgid ""
@@ -4168,6 +4111,10 @@ msgid "6 events in this interval"
 msgstr "Bu aralıkta 6 olay"
 
 #: R/survival.b.R
+msgid "78-92% compatible with the data"
+msgstr "Verilerle uyumlu %78-92 aralığı"
+
+#: R/survival.b.R
 msgid "85 of 100 still in study"
 msgstr "100 hastadan 85'i hâlâ çalışmada"
 
@@ -4264,24 +4211,24 @@ msgstr ""
 
 #: R/survival.b.R
 msgid ""
-"A change of more than 10% in the log hazard ratio (the model coefficient, "
-"which is the quantity reported above as the change) after age adjustment is "
-"the conventional change-in-estimate signal for confounding by age. It does "
-"not establish confounding: the Cox model is non-collapsible, so adjusted and "
-"unadjusted hazard ratios differ in magnitude even when the added covariate "
-"is unrelated to the exposure, and a small change does not rule confounding "
-"out either. If the interaction test is significant, age-stratified results "
-"may be more informative than a single adjusted HR."
+"A change of more than 10% in the hazard ratio (the symmetric percentage "
+"change between adjusted and unadjusted HRs, reported above) after age "
+"adjustment is the conventional change-in-estimate signal for confounding by "
+"age. It does not establish confounding: the Cox model is non-collapsible, so "
+"adjusted and unadjusted hazard ratios differ in magnitude even when the "
+"added covariate is unrelated to the exposure, and a small change does not "
+"rule confounding out either. If the interaction test is significant, "
+"age-stratified results may be more informative than a single adjusted HR."
 msgstr ""
-"Yaşa göre düzeltmeden sonra log tehlike oranında (model katsayısı; yukarıda "
-"değişim olarak bildirilen büyüklük) %10'dan fazla değişim, yaşa bağlı "
-"karıştırıcı etki için geleneksel tahmin değişimi sinyalidir. Karıştırıcı "
-"etkiyi kanıtlamaz: Cox modeli daraltılamaz (non-collapsible) olduğundan, "
-"eklenen ortak değişken maruziyetle ilişkisiz olsa bile düzeltilmiş ve "
-"düzeltilmemiş tehlike oranları büyüklük olarak farklılaşır; küçük bir "
-"değişim de karıştırıcı etkiyi dışlamaz. Etkileşim testi anlamlıysa, yaşa "
-"göre tabakalı sonuçlar tek bir düzeltilmiş HR'den daha bilgilendirici "
-"olabilir."
+"Yaş düzeltmesi sonrasında tehlike oranında %10'dan fazla değişiklik "
+"(yukarıda bildirilen düzeltilmiş ve düzeltilmemiş HR değerleri arasındaki "
+"simetrik yüzde değişimi), yaşa bağlı karıştırıcılık için geleneksel "
+"tahmin-değişimi işaretidir. Ancak karıştırıcılığı kanıtlamaz: Cox modeli "
+"katlanabilir (collapsible) değildir; eklenen ortak değişken maruziyetle "
+"ilişkisiz olsa bile düzeltilmiş ve düzeltilmemiş tehlike oranları büyüklükçe "
+"farklılaşabilir ve küçük bir değişiklik de karıştırıcılığı dışlamaz. "
+"Etkileşim testi anlamlıysa, yaşa göre tabakalandırılmış sonuçlar tek bir "
+"düzeltilmiş HR'den daha bilgilendirici olabilir."
 
 #: R/timeinterval.b.R
 msgid ""
@@ -4473,10 +4420,10 @@ msgstr ""
 #: R/survivalcont.b.R
 msgid ""
 "A recursive optimal split could not be estimated. Quantile-based cut-points "
-"were used for the remaining groups."
+"were used instead."
 msgstr ""
-"Özyinelemeli en uygun bölme tahmin edilemedi. Kalan gruplar için kantil "
-"tabanlı kesim noktaları kullanıldı."
+"Özyinelemeli en uygun bölünme tahmin edilemedi. Bunun yerine kantil tabanlı "
+"kesim noktaları kullanıldı."
 
 #: R/multisurvival.b.R
 msgid "A small p-value indicates the covariate significantly improves fit."
@@ -4875,6 +4822,16 @@ msgid "Adjusted survival curves"
 msgstr "Düzeltilmiş sağkalım eğrileri"
 
 #: R/multisurvival.b.R
+msgid ""
+"Adjusted survival curves cannot be evaluated by survfit() when a "
+"stratification variable also enters an interaction term (the lower-order "
+"main effect is absorbed into strata)."
+msgstr ""
+"Bir tabakalandırma değişkeni aynı zamanda bir etkileşim terimine girdiğinde "
+"düzeltilmiş sağkalım eğrileri survfit() ile değerlendirilemez (alt dereceli "
+"ana etki tabakalarda soğurulur)."
+
+#: R/multisurvival.b.R
 msgid "Adjusted Survival Curves for {variable}"
 msgstr "{variable} için Düzeltilmiş Sağkalım Eğrileri"
 
@@ -5090,18 +5047,18 @@ msgstr "Kalite değerlendirmeli gelişmiş zaman aralığı analizi"
 #: timeinterval/options.description.main
 msgid ""
 "Advanced time interval calculator designed for survival analysis, "
-"epidemiological studies,  and person-time analysis. Features intelligent "
-"date parsing, comprehensive data quality  assessment, landmark analysis, and "
-"robust statistical summaries. Time intervals form the  foundation of "
-"person-time follow-up calculations, capturing both participant counts and  "
+"epidemiological studies, and person-time analysis. Features intelligent date "
+"parsing, comprehensive data quality assessment, landmark analysis, and "
+"robust statistical summaries. Time intervals form the foundation of "
+"person-time follow-up calculations, capturing both participant counts and "
 "observation duration for accurate incidence rate calculations."
 msgstr ""
 "Sağkalım analizi, epidemiyolojik çalışmalar ve kişi-zaman analizi için "
 "tasarlanmış gelişmiş zaman aralığı hesaplayıcısı. Akıllı tarih ayrıştırma, "
-"kapsamlı veri kalitesi değerlendirmesi, landmark analizi ve sağlam "
-"istatistiksel özetler sunar. Zaman aralıkları, hem katılımcı sayılarını hem "
-"de gözlem süresini yakalayarak doğru insidans hızı hesaplamaları için "
-"kişi-zaman takip hesaplamalarının temelini oluşturur."
+"kapsamlı veri kalitesi değerlendirmesi, işaret noktası (landmark) analizi ve "
+"dayanıklı istatistiksel özetler sunar. Zaman aralıkları, doğru insidans hızı "
+"hesaplamaları için hem katılımcı sayılarını hem de gözlem süresini "
+"yakalayarak kişi-zaman takip hesaplamalarının temelini oluşturur."
 
 #: package/analyses/outcomeorganizer.description
 #: outcomeorganizer/options.description.main
@@ -5269,6 +5226,14 @@ msgid "Age-adjusted Cox regression failed: {message}"
 msgstr "Yaşa göre düzeltilmiş Cox regresyonu başarısız oldu: {message}"
 
 #: R/survival.b.R
+msgid ""
+"Age-adjusted Cox regression requires at least two observed groups after "
+"exclusions."
+msgstr ""
+"Yaşa göre düzeltilmiş Cox regresyonu, dışlamalardan sonra en az iki gözlenen "
+"grup gerektirir."
+
+#: R/survival.b.R
 msgid "Age-adjusted Cox regression suppressed: fewer than 10 events."
 msgstr "Yaşa göre düzeltilmiş Cox regresyonu baskılandı: 10'dan az olay."
 
@@ -5287,6 +5252,14 @@ msgstr "Zaman ölçeği olarak yaş analizi başarısız oldu: {message}"
 #: R/survival.b.R
 msgid "Age-as-time-scale analysis unavailable"
 msgstr "Zaman ölçeği olarak yaş analizi kullanılamıyor"
+
+#: R/survival.b.R
+msgid ""
+"Age-as-time-scale Cox regression requires at least two observed groups after "
+"exclusions."
+msgstr ""
+"Zaman ölçeği olarak yaş kullanan Cox regresyonu, dışlamalardan sonra en az "
+"iki gözlenen grup gerektirir."
 
 #: R/survival.b.R
 msgid "Age-as-time-scale Cox regression suppressed: fewer than 10 events."
@@ -6066,6 +6039,18 @@ msgstr "En Uygun Olduğu Durum"
 msgid "Best Practices:"
 msgstr "En İyi Uygulamalar:"
 
+#: R/survival.b.R
+msgid "Beta(t) (Scaled Schoenfeld Residuals)"
+msgstr "Beta(t) (Ölçeklenmiş Schoenfeld Artıkları)"
+
+#: R/survival.b.R
+msgid ""
+"Between-group differences are tested with Gray's test (shown in the table "
+"note) rather than the standard log-rank test."
+msgstr ""
+"Gruplar arası farklar standart log-rank testi yerine Gray testi ile (tablo "
+"notunda gösterilir) test edilir."
+
 #: R/survivalcont.b.R
 msgid "Beyond the observed follow-up of this group."
 msgstr "Bu grubun gözlemlenen takip süresinin ötesinde."
@@ -6151,6 +6136,10 @@ msgstr "Önyükleme Doğrulaması Yorumu"
 #: R/survival.b.R
 msgid "Bootstrap validation requires an explanatory variable in the Cox model."
 msgstr "Bootstrap doğrulaması, Cox modelinde bir açıklayıcı değişken gerektirir."
+
+#: R/survival.b.R
+msgid "Bootstrap validation requires at least two observed groups."
+msgstr "Bootstrap doğrulaması en az iki gözlenen grup gerektirir."
 
 #: R/survival.b.R
 msgid "Bootstrap validation suppressed: fewer than 10 events."
@@ -6308,6 +6297,7 @@ msgid "Calculated cut-off marker group"
 msgstr "Hesaplanan kesim noktası belirteç grubu"
 
 #: R/singlearm.b.R
+#: R/survival.b.R
 msgid ""
 "Calculated follow-up from \"%s\" and \"%s\" is implausible: %d "
 "observation(s) exceed 150 years (longest %.0f years; median %.0f years). "
@@ -6447,6 +6437,12 @@ msgid "Calibration Plot (t = {time})"
 msgstr "Kalibrasyon Grafiği (t = {time})"
 
 #: R/survival.b.R
+msgid "Calibration requires at least two observed groups or a continuous covariate."
+msgstr ""
+"Kalibrasyon en az iki gözlenen grup veya sürekli bir ortak değişken "
+"gerektirir."
+
+#: R/survival.b.R
 msgid "Calibration slope"
 msgstr "Kalibrasyon eğimi"
 
@@ -6457,6 +6453,10 @@ msgid ""
 msgstr ""
 "Kalibrasyon eğiminin < 0.8 olması, model tahminlerinin çok uç olduğunu "
 "(aşırı uyum / overfitting) gösterir."
+
+#: R/survival.b.R
+msgid "Calibration slope could not be estimated across bootstrap resamples."
+msgstr "Bootstrap yeniden örneklemleri boyunca kalibrasyon eğimi tahmin edilemedi."
 
 #: R/survival.b.R
 msgid "Calibration slope near 1 indicates good calibration."
@@ -7260,6 +7260,10 @@ msgstr "Yarışan Riskler Sağkalım Analizi"
 msgid "Competing risks:"
 msgstr "Yarışan riskler:"
 
+#: R/survival.b.R
+msgid "Competing-risk median reached only at final observation"
+msgstr "Yarışan risk ortancasına yalnızca son gözlemde ulaşıldı"
+
 #: R/multisurvival.b.R
 msgid ""
 "Competing-risk mode fits a Fine-Gray subdistribution model; HRs reflect "
@@ -7530,6 +7534,7 @@ msgid "Confidence level must be between 90 and 99."
 msgstr "Güven düzeyi 90 ile 99 arasında olmalıdır."
 
 #: R/singlearm.b.R
+#: R/survival.b.R
 msgid ""
 "Confidence limits are left blank where the Kaplan-Meier event-free estimate "
 "is exactly 0% or 100%. The Greenwood-based complementary log-log interval "
@@ -8124,16 +8129,6 @@ msgstr ""
 
 #: R/survival.b.R
 msgid ""
-"Cox regression models the relationship between explanatory variables and the "
-"hazard: the rate at which the event occurs among the patients still "
-"event-free at each moment."
-msgstr ""
-"Cox regresyonu, açıklayıcı değişkenler ile tehlike arasındaki ilişkiyi "
-"modeller: tehlike, her an hâlâ olaysız olan hastalar arasında olayın "
-"gerçekleşme hızıdır."
-
-#: R/survival.b.R
-msgid ""
 "Cox regression requires at least two observed groups. Descriptive survival "
 "results remain available."
 msgstr ""
@@ -8316,6 +8311,7 @@ msgid "Cumulative events"
 msgstr "Kümülatif olaylar"
 
 #: R/survival.b.R
+#: R/survivalcont.b.R
 msgid "Cumulative Events"
 msgstr "Kümülatif olaylar"
 
@@ -9448,6 +9444,10 @@ msgstr "Hastalıksız sağkalım"
 msgid "Disease-Free Survival (DFS)"
 msgstr "Hastalıksız Sağkalım (DFS)"
 
+#: R/outcomeorganizer.b.R
+msgid "Disease-Free Survival (DFS) Analysis"
+msgstr "Hastalıksız Sağkalım (DFS) Analizi"
+
 #: R/singlearm.b.R
 msgid ""
 "Disease-free survival counts Alive with Disease as an event at the recorded "
@@ -9580,17 +9580,6 @@ msgstr "gaa"
 #: R/survivalcont.b.R
 msgid "Do not infer treatment benefit or causality from prognostic separation"
 msgstr "Prognostik ayrışmadan tedavi yararı veya nedensellik çıkarmayın"
-
-#: R/survival.b.R
-msgid ""
-"Do not judge significance by eye from the two confidence intervals: "
-"non-overlapping intervals are conservative evidence of a difference, but "
-"overlapping intervals do <strong>not</strong> mean the groups are similar. "
-"Use the log-rank test."
-msgstr ""
-"Anlamlılığı iki güven aralığına bakarak gözle değerlendirmeyin: örtüşmeyen "
-"aralıklar bir farkın tutucu kanıtıdır, ancak örtüşen aralıklar grupların "
-"benzer olduğu anlamına <strong>gelmez</strong>. Log-rank testini kullanın."
 
 #: R/singlearm.b.R
 msgid "Do not use a visual peak alone to choose follow-up or treatment timing"
@@ -10635,6 +10624,17 @@ msgstr ""
 "kovaryat ekleyin."
 
 #: R/multisurvival.b.R
+msgid ""
+"Every selected predictor is also used as a stratification variable, leaving "
+"no covariate in the model to estimate hazard ratios. Remove a variable from "
+"Stratification Variables or add another explanatory variable."
+msgstr ""
+"Seçilen tüm öngörücüler aynı zamanda tabakalandırma değişkeni olarak "
+"kullanıldığından modelde tehlike oranı tahmin edilecek ortak değişken "
+"kalmadı. Tabakalandırma Değişkenlerinden bir değişken çıkarın veya başka bir "
+"açıklayıcı değişken ekleyin."
+
+#: R/multisurvival.b.R
 #: R/survival.b.R
 #: R/survivalcont.b.R
 msgid ""
@@ -11029,6 +11029,16 @@ msgstr "{datetimeVar} değişkeninden ayıklanan yıl bileşeni"
 msgid "Extrapolating beyond observed follow-up times"
 msgstr "Gözlenen izlem sürelerinin ötesine ekstrapolasyon yapmak"
 
+#: R/lassocox.b.R
+msgid ""
+"Extreme linear predictor values (eta > 30) occurred at the start of the "
+"lambda path; cross-validation could not be truncated further. Check "
+"predictor scaling or separation."
+msgstr ""
+"Lambda yolunun başlangıcında aşırı doğrusal öngörücü değerleri (eta > 30) "
+"oluştu; çapraz doğrulama daha fazla kısaltılamadı. Öngörücü ölçeklemesini "
+"veya tam ayrışmayı kontrol edin."
+
 #: R/multisurvival.b.R
 msgid ""
 "Extreme observations can distort estimates. Check deviance residuals and "
@@ -11122,8 +11132,8 @@ msgid "Fair"
 msgstr "Orta"
 
 #: R/datetimeconverter.b.R
-msgid "Fair (50-79% success)"
-msgstr "Orta (%50-79 başarı)"
+msgid "Fair (70 to <85% success)"
+msgstr "Orta (%70 ile <%85 başarı)"
 
 #: R/oddsratio.b.R
 msgid "False Negative"
@@ -11168,6 +11178,14 @@ msgstr ""
 "Gözlenen izlem süresince hastaların yarısından azında olay gerçekleşti. Bu "
 "uzun sağkalım anlamına gelebilir, ancak kısa izlem veya yoğun sansürleme de "
 "aynı sonucu verir."
+
+#: R/survival.b.R
+msgid ""
+"Fewer than two groups had positive expected events, so the weighted log-rank "
+"test is not estimable."
+msgstr ""
+"İkiden az grupta pozitif beklenen olay olduğundan ağırlıklı log-rank testi "
+"tahmin edilemiyor."
 
 #: R/timeinterval.b.R
 msgid "Filters applied:"
@@ -11244,6 +11262,14 @@ msgstr ""
 "olabilirlik lojistik regresyonu kullanıldı."
 
 #: R/oddsratio.b.R
+msgid ""
+"Firth penalized likelihood; profile-likelihood CIs. Extreme/non-plottable "
+"terms omitted: {vars}."
+msgstr ""
+"Firth cezalı olabilirlik; profil-olabilirlik güven aralıkları. "
+"Aşırı/çizilemeyen terimler çıkarıldı: {vars}."
+
+#: R/oddsratio.b.R
 msgid "Firth penalized likelihood; profile-likelihood confidence intervals."
 msgstr "Firth cezalı olabilirlik; profil olabilirlik güven aralıkları."
 
@@ -11255,6 +11281,18 @@ msgstr "Firth cezalı log-olabilirlik: {val}"
 #: oddsratio/ui[1]/usePenalized.label
 msgid "Firth penalized logistic regression"
 msgstr "Firth cezalı lojistik regresyon"
+
+#: R/oddsratio.b.R
+msgid ""
+"Firth penalized logistic regression did not fully converge within the "
+"iteration limit. Reported odds ratios and p-values may be inaccurate; check "
+"predictor scaling (for example, rescale very small or very large continuous "
+"predictors) or extreme collinearity."
+msgstr ""
+"Firth cezalı lojistik regresyon yineleme sınırı içinde tam yakınsamadı. "
+"Bildirilen olasılık oranları ve p-değerleri hatalı olabilir; öngörücü "
+"ölçeklemesini (örneğin çok küçük veya çok büyük sürekli öngörücüleri yeniden "
+"ölçeklendirin) veya aşırı eşdoğrusallığı kontrol edin."
 
 #: R/oddsratio.b.R
 msgid "Fisher's exact test / Firth regression"
@@ -11380,6 +11418,12 @@ msgid ""
 msgstr ""
 "İzlem süresi, başlangıç tarihinden değil, {lmAdj} landmark noktasından "
 "itibaren ölçüldü."
+
+#: R/survivalcont.b.R
+msgid ""
+"Follow-up Time, Outcome, and Continuous Explanatory Variable must be "
+"distinct columns."
+msgstr "Takip Süresi, Sonuç ve Sürekli Açıklayıcı Değişken farklı sütunlar olmalıdır."
 
 #: R/outcomeorganizer.b.R
 msgid "Follow-up times are not all positive"
@@ -11800,6 +11844,10 @@ msgstr ""
 msgid "glmnet version"
 msgstr "glmnet sürümü"
 
+#: R/survival.b.R
+msgid "Global test p-value is not available for this model."
+msgstr "Bu model için genel test p-değeri mevcut değildir."
+
 #: R/datetimeconverter.b.R
 msgid ""
 "Global time standard with no daylight saving adjustments. Recommended for "
@@ -11825,8 +11873,8 @@ msgid "Good"
 msgstr "İyi"
 
 #: R/datetimeconverter.b.R
-msgid "Good (80-94% success)"
-msgstr "İyi (%80-94 başarı)"
+msgid "Good (85 to <95% success)"
+msgstr "İyi (%85 ile <%95 başarı)"
 
 #: R/survival.b.R
 msgid ""
@@ -11843,6 +11891,14 @@ msgstr ""
 #: survivalcont/results/rmstTable.columns.title
 msgid "Group"
 msgstr "Grup"
+
+#: R/multisurvival.b.R
+msgid ""
+"Group curves end at each stratum's own observed follow-up; shorter follow-up "
+"ended earlier for: {groups}."
+msgstr ""
+"Grup eğrileri her tabakanın kendi gözlenen takip süresinde sona erer; daha "
+"kısa takip şu gruplarda daha erken bitti: {groups}."
 
 #: survival/ui[10][0][0]/parametric_covariates.label
 msgid "Group variable as covariate"
@@ -11879,10 +11935,6 @@ msgstr ""
 "Gruplar Cox göreli risk skorunun ampirik çeyrekliklerine göre tanımlandı; p "
 "değeri aynı sonlanımlardan oluşturulan grupları karşılaştırır ve bağımsız "
 "bir test değildir"
-
-#: R/survival.b.R
-msgid "Groups with longer median survival have better prognosis in this sample"
-msgstr "Bu örneklemde medyan sağkalımı daha uzun olan grupların prognozu daha iyidir"
 
 #: R/timeinterval.b.R
 msgid ""
@@ -12285,12 +12337,6 @@ msgstr "HR = 0.25"
 msgid "HR = 0.5"
 msgstr "HR = 0.5"
 
-#: R/survival.b.R
-msgid "HR = 0.5 means half the hazard of the reference group at any given moment"
-msgstr ""
-"HR = 0.5, herhangi bir anda referans grubun tehlikesinin yarısı anlamına "
-"gelir"
-
 #: R/survivalcont.b.R
 msgid "HR = 0.95: 5% lower hazard per unit"
 msgstr "HR = 0.95: birim başına %5 daha düşük tehlike"
@@ -12323,14 +12369,6 @@ msgid ""
 msgstr ""
 "TO = 2.0 tehlikenin iki katına çıktığı, TO = 0.5 ise referans gruba göre "
 "yarıya indiği anlamına gelir."
-
-#: R/survival.b.R
-msgid ""
-"HR = 2.0 means twice the hazard of the reference group at any given moment, "
-"not twice as many events by the end of follow-up"
-msgstr ""
-"HR = 2.0, herhangi bir anda referans grubun tehlikesinin iki katı anlamına "
-"gelir; izlem sonunda iki kat olay anlamına gelmez"
 
 #: R/survival.b.R
 msgid "HR = 3.0"
@@ -12622,10 +12660,45 @@ msgstr "Önemli: Lütfen Bu Yorumları Doğrulayın"
 #: R/survival.b.R
 msgid ""
 "In competing-risks mode, the median time is the earliest time at which the "
+"cause-specific Aalen-Johansen cumulative incidence of the event of interest "
+"reaches 50%. Competing events prevent the event of interest from occurring, "
+"so cumulative incidence frequently remains below 50% even with complete "
+"follow-up."
+msgstr ""
+"Yarışan riskler kipinde ortanca süre, ilgilenilen olayın nedene özgü "
+"Aalen-Johansen kümülatif insidansının %50'ye ulaştığı en erken zamandır. "
+"Yarışan olaylar ilgilenilen olayın gerçekleşmesini engellediğinden, tam "
+"takipte bile kümülatif insidans sıklıkla %50'nin altında kalır."
+
+#: R/survival.b.R
+msgid ""
+"In competing-risks mode, the median time is the earliest time at which the "
 "cause-specific Aalen-Johansen cumulative incidence reaches 50%."
 msgstr ""
 "Yarışan riskler modunda medyan süre, nedene özgü Aalen-Johansen kümülatif "
 "insidansının %50'ye ulaştığı en erken zamandır."
+
+#: R/survival.b.R
+msgid ""
+"In group {group}, the cumulative incidence of the event of interest reaches "
+"50% only at the very last observed time ({time} {unit}), stepping from "
+"{before}% to {after}% with {atrisk} subject(s) still at risk. That step is "
+"driven by the final observation rather than by the cohort, so no median is "
+"reported."
+msgstr ""
+"{group} grubunda ilgilenilen olayın kümülatif insidansı %50'ye yalnızca en "
+"son gözlenen zamanda ({time} {unit}) ulaşmakta, risk altında hâlâ {atrisk} "
+"hasta varken %{before} düzeyinden %{after} düzeyine sıçramaktadır. Bu "
+"sıçrama kohorttan ziyade son gözlemden kaynaklandığı için ortanca "
+"bildirilmemiştir."
+
+#: R/survival.b.R
+msgid ""
+"In groups with zero events, the restricted mean equals the longest follow-up "
+"and has no standard error."
+msgstr ""
+"Sıfır olay içeren gruplarda kısıtlanmış ortalama en uzun takip süresine "
+"eşittir ve standart hatası yoktur."
 
 #: R/survival.b.R
 msgid ""
@@ -13185,6 +13258,16 @@ msgstr "Geçersiz yarışan risk kodlaması"
 
 #: R/survival.b.R
 msgid ""
+"Invalid data: {count} observation(s) have infinite (Inf) survival times. "
+"Follow-up time must be a finite number; replace infinite values or leave "
+"them empty to exclude as missing."
+msgstr ""
+"Geçersiz veri: {count} gözlemde sonsuz (Inf) sağkalım süresi var. Takip "
+"süresi sonlu bir sayı olmalıdır; sonsuz değerleri değiştirin veya eksik "
+"olarak dışlamak için boş bırakın."
+
+#: R/survival.b.R
+msgid ""
 "Invalid data: {count} observation(s) have negative survival times because "
 "follow-up precedes diagnosis. Check the date variables."
 msgstr ""
@@ -13723,6 +13806,10 @@ msgstr "Olabilirlik Oranı Testi"
 #: R/multisurvival.b.R
 msgid "Likelihood ratio test = {stat}, df = {df}, p = {p}"
 msgstr "Olabilirlik oranı testi = {stat}, sd = {df}, p = {p}"
+
+#: R/survival.b.R
+msgid "Likelihood ratio test not estimable (collinear spline basis)."
+msgstr "Olabilirlik oranı testi tahmin edilemiyor (eşdoğrusal spline tabanı)."
 
 #: R/oddsratio.b.R
 msgid "Likelihood ratios"
@@ -15337,6 +15424,16 @@ msgstr ""
 "kovaryat profilinde' seçeneğini seçin."
 
 #: R/multisurvival.b.R
+msgid ""
+"No adjusted curve or table is shown. Remove the stratification variable from "
+"the interaction term, or enter it as an ordinary covariate instead of "
+"stratifying on it."
+msgstr ""
+"Düzeltilmiş eğri veya tablo gösterilmiyor. Tabakalandırma değişkenini "
+"etkileşim teriminden çıkarın veya tabakalandırmak yerine sıradan bir ortak "
+"değişken olarak girin."
+
+#: R/multisurvival.b.R
 msgid "no better than ignoring covariates"
 msgstr "kovaryatları yok saymaktan daha iyi değil"
 
@@ -15579,15 +15676,19 @@ msgstr ""
 "amaçlanan düzey olduğunu kontrol edin."
 
 #: R/survival.b.R
+msgid "No events were observed, so weighted log-rank tests cannot be computed."
+msgstr "Hiç olay gözlenmediği için ağırlıklı log-rank testleri hesaplanamıyor."
+
+#: R/survival.b.R
 msgid "No Evidence Against the Proportional Hazards Assumption"
 msgstr "Orantılı Tehlikeler Varsayımına Aykırı Kanıt Yok"
 
 #: R/survival.b.R
 msgid ""
-"No evidence of non-linearity (p = {lrP}); this does not prove the effect is "
+"No evidence of non-linearity ({lrP}); this does not prove the effect is "
 "linear."
 msgstr ""
-"Doğrusal olmama için kanıt yok (p = {lrP}); bu, etkinin doğrusal olduğunu "
+"Doğrusal olmama yönünde kanıt yok ({lrP}); bu, etkinin doğrusal olduğunu "
 "kanıtlamaz."
 
 #: R/lassocox.b.R
@@ -16110,10 +16211,6 @@ msgstr "Hesaplanmadı"
 msgid "Not computed for the cumulative-incidence median; see the table note."
 msgstr "Kümülatif insidans medyanı için hesaplanmadı; tablo notuna bakın."
 
-#: R/survival.b.R
-msgid "Not defined: the survival estimate has reached 0%."
-msgstr "Tanımlı değil: sağkalım tahmini %0'a ulaştı."
-
 #: R/lassocox.b.R
 msgid "Not determined"
 msgstr "Belirlenmedi"
@@ -16137,7 +16234,12 @@ msgstr "tahmin edilemez"
 msgid "Not estimable (term is aliased)"
 msgstr "Tahmin edilemez (terim eşdoğrusal)"
 
+#: R/survival.b.R
+msgid "Not estimable (zero variance or no events before horizon)."
+msgstr "Tahmin edilemiyor (sıfır varyans veya zaman ufkundan önce olay yok)."
+
 #: R/singlearm.b.R
+#: R/survival.b.R
 msgid "Not estimable at this time point; see the table note."
 msgstr "Bu zaman noktasında tahmin edilemez; tablo notuna bakın."
 
@@ -16157,11 +16259,27 @@ msgstr ""
 "Tahmin edilemez: bu terimin çıkarılması tahmin edilebilir hiçbir katsayıyı "
 "kaldırmıyor (terim eşdoğrusal)."
 
+#: R/survivalcont.b.R
+msgid ""
+"Not estimable: predictor has no within-stratum variation or is collinear "
+"with the stratification variable."
+msgstr ""
+"Tahmin edilemiyor: öngörücünün tabaka içi değişkenliği yok veya "
+"tabakalandırma değişkeniyle eşdoğrusal."
+
 #: R/oddsratio.b.R
 msgid "Not estimable: the data separate the outcome, so no finite odds ratio exists."
 msgstr ""
 "Tahmin edilemez: veriler sonlanımı ayırıyor, bu nedenle sonlu bir odds oranı "
 "yok."
+
+#: R/multisurvival.b.R
+msgid ""
+"Not estimable: this coefficient is aliased (redundant or an empty "
+"combination of levels)."
+msgstr ""
+"Tahmin edilemiyor: bu katsayı bağımlı/örtüşük (gereksiz veya boş düzey "
+"birleşimi)."
 
 #: R/multisurvival.b.R
 msgid ""
@@ -16781,13 +16899,15 @@ msgstr ""
 "için tek bir eğri üretilir. <i>%s</i> <b>değiştirilmez</b>; dolayısıyla bu "
 "çıktı düzeylerini karşılaştır<b>maz</b>."
 
-#: R/survival.b.R
+#: R/oddsratio.b.R
 msgid ""
-"One HR summarizes the whole follow-up, so it assumes the ratio stays "
-"constant over time; the Proportional Hazards Assumption option tests that"
+"One or more Firth profile penalized-likelihood confidence limits did not "
+"converge within the iteration limit. Rescale predictors with very small or "
+"very large numerical ranges before interpreting those intervals."
 msgstr ""
-"Tek bir HR tüm izlemi özetler, dolayısıyla oranın zaman içinde sabit "
-"kaldığını varsayar; Orantılı Tehlikeler Varsayımı seçeneği bunu sınar"
+"Bir veya daha fazla Firth profil cezalı olabilirlik güven sınırı yineleme "
+"sınırı içinde yakınsamadı. Bu aralıkları yorumlamadan önce çok küçük veya "
+"çok büyük sayısal aralıklı öngörücüleri yeniden ölçeklendirin."
 
 #: R/datetimeconverter.b.R
 msgid ""
@@ -17944,8 +18064,8 @@ msgstr ""
 "değişkeni yeniden ölçeklendirin."
 
 #: R/survival.b.R
-msgid "per unit (p=%s)"
-msgstr "birim başına (p=%s)"
+msgid "per unit (%s)"
+msgstr "birim başına (%s)"
 
 #: multisurvival/results/riskScoreTable.columns.title
 msgid "Percent"
@@ -18512,14 +18632,29 @@ msgstr "Doğrusal öngörücü birimi başına puan: {value}"
 msgid "Pooled event rate: <b>{pooledRate}</b> events per person-{unitEsc}"
 msgstr "Havuzlanmış olay hızı: kişi-{unitEsc} başına <b>{pooledRate}</b> olay"
 
+#: R/multisurvival.b.R
+msgid ""
+"Pooled risk scores and risk groups are not produced for a model stratified "
+"by {strata}. Each stratum has its own baseline hazard that is not included "
+"in the linear predictor, so pooling scores across strata can invert risk "
+"ordering. Remove stratification, or enter these variables as ordinary "
+"covariates, to construct a single cross-cohort risk score."
+msgstr ""
+"{strata} ile tabakalandırılmış bir model için havuzlanmış risk skorları ve "
+"risk grupları üretilmez. Her tabakanın doğrusal öngörücüye dahil edilmeyen "
+"kendi temel tehlikesi vardır; bu nedenle skorları tabakalar arasında "
+"havuzlamak risk sıralamasını tersine çevirebilir. Tek bir kohort geneli risk "
+"skoru oluşturmak için tabakalandırmayı kaldırın veya bu değişkenleri sıradan "
+"ortak değişken olarak girin."
+
 #: R/survival.b.R
 #: R/timeinterval.b.R
 msgid "Poor"
 msgstr "Zayıf"
 
 #: R/datetimeconverter.b.R
-msgid "Poor (<50% success)"
-msgstr "Zayıf (<%50 başarı)"
+msgid "Poor (<70% success)"
+msgstr "Zayıf (<%70 başarı)"
 
 #: R/oddsratio.b.R
 msgid "Positive and Negative Outcome Levels Required"
@@ -18910,10 +19045,8 @@ msgid "Proportional hazards assumption"
 msgstr "Orantılı tehlikeler varsayımı"
 
 #: R/survival.b.R
-msgid "Proportional hazards assumption may be violated (smallest cox.zph p = {p})"
-msgstr ""
-"Orantılı hazardlar varsayımı ihlal edilmiş olabilir (en küçük cox.zph p = "
-"{p})"
+msgid "Proportional hazards assumption may be violated (smallest cox.zph {p})"
+msgstr "Orantılı tehlikeler varsayımı ihlal edilmiş olabilir (en küçük cox.zph {p})"
 
 #: R/survivalcont.b.R
 msgid "Proportional Hazards Assumption Violated"
@@ -18952,6 +19085,10 @@ msgstr "Orantılı Tehlikeler Tanı Testleri"
 msgid "Proportional hazards diagnostics unavailable"
 msgstr "Orantılı tehlikeler tanı testleri hesaplanamadı"
 
+#: R/survival.b.R
+msgid "Proportional Hazards Global Test Not Estimable"
+msgstr "Orantılı Tehlikeler Genel Testi Tahmin Edilemiyor"
+
 #: survival/ui[4][0][0]/ph_cox.label
 msgid "Proportional hazards test"
 msgstr "Orantılı hazardlar testi"
@@ -18964,6 +19101,10 @@ msgstr "orantılı tehlikeler testi"
 #: multisurvival/results/adjustedCoxPH.title
 msgid "Proportional Hazards Test (Adjusted Cox)"
 msgstr "Orantılı Tehlikeler Testi (Düzeltilmiş Cox)"
+
+#: R/survival.b.R
+msgid "Proportional hazards test could not be computed for this model: {message}"
+msgstr "Bu model için orantılı tehlikeler testi hesaplanamadı: {message}"
 
 #: R/multisurvival.b.R
 msgid "Proportional hazards test could not be computed: {msg}"
@@ -19216,10 +19357,6 @@ msgstr "O değişkenin puanını belirlemek için Puan ölçeğine doğru okuyun
 msgid "Read it with its confidence interval and the number at risk"
 msgstr "Güven aralığı ve risk altındaki sayıyla birlikte okuyun"
 
-#: R/survival.b.R
-msgid "Reading the numbers:"
-msgstr "Sayıları okuma:"
-
 #: R/multisurvival.b.R
 msgid "Reading the Plot:"
 msgstr "Grafiği Okuma:"
@@ -19391,8 +19528,8 @@ msgstr ""
 "for censored survival data. Biometrika, 69(3), 553-566."
 
 #: R/survival.b.R
-msgid "Reference: median = {median} | Non-linearity p = {p}"
-msgstr "Referans: medyan = {median} | Doğrusal olmama p = {p}"
+msgid "Reference: median = {median} | Non-linearity {p}"
+msgstr "Referans: ortanca = {median} | Doğrusal olmama {p}"
 
 #: R/survival.b.R
 #: R/survivalcont.b.R
@@ -19947,6 +20084,10 @@ msgstr "Risk Skoru Model Ölçütleri"
 msgid "Risk Score Model Performance:"
 msgstr "Risk Skoru Model Performansı:"
 
+#: R/multisurvival.b.R
+msgid "Risk score not available for a stratified model"
+msgstr "Tabakalandırılmış model için risk skoru kullanılamaz"
+
 #: multisurvival/ui[5][0][0][3].label
 msgid "Risk Score Output"
 msgstr "Risk Skoru Çıktısı"
@@ -20266,10 +20407,6 @@ msgstr ""
 "Ölçeğe göre düzeltilmiş büyüklük, |katsayı| ile kodlanmış sütunun standart "
 "sapımının çarpımıdır. Yolda yer alma, bootstrap seçim sıklığı veya "
 "kararlılık kanıtı değildir."
-
-#: R/survival.b.R
-msgid "Scaled Schoenfeld Residuals"
-msgstr "Ölçeklenmiş Schoenfeld Artıkları"
 
 #: survivalcont/results/schoenfeldResidualsTable.columns.title
 msgid "Schoenfeld Residual"
@@ -20857,8 +20994,8 @@ msgid "Significant contribution to fit"
 msgstr "Uyuma anlamlı katkı"
 
 #: R/survival.b.R
-msgid "Significant non-linearity (p = {lrP}). Use spline model."
-msgstr "Anlamlı doğrusal olmama (p = {lrP}). Spline modelini kullanın."
+msgid "Significant non-linearity ({lrP}). Use spline model."
+msgstr "Anlamlı doğrusal olmama ({lrP}). Spline modelini kullanın."
 
 #: package/datasets/histopathologyincludinganalysis.description
 msgid ""
@@ -21009,10 +21146,6 @@ msgstr ""
 #: R/survival.b.R
 msgid "Some clinical summary data were unavailable."
 msgstr "Bazı klinik özet verileri mevcut değildi."
-
-#: R/multisurvival.b.R
-msgid "Some groups have zero observations"
-msgstr "Bazı grupların gözlemi yok"
 
 #: R/survival.b.R
 msgid ""
@@ -21315,6 +21448,14 @@ msgstr "Spline ölçeği"
 
 #: R/lassocox.b.R
 msgid ""
+"Split at the development-sample median of the risk score (ties to High "
+"Risk); not validated in new patients"
+msgstr ""
+"Risk skorunun geliştirme örneklemi ortancasından bölünmüştür (eşitlikler "
+"Yüksek Risk grubuna); yeni hastalarda doğrulanmamıştır"
+
+#: R/lassocox.b.R
+msgid ""
 "Split at the development-sample median of the risk score (ties to Low Risk); "
 "not validated in new patients"
 msgstr ""
@@ -21612,6 +21753,10 @@ msgstr ""
 #: R/survival.b.R
 msgid "Stratified by {var}"
 msgstr "{var} değişkenine göre tabakalandırılmış"
+
+#: R/survivalcont.b.R
+msgid "Stratified Cox convergence warning"
+msgstr "Tabakalandırılmış Cox yakınsama uyarısı"
 
 #: survival/ui[4][0][0]/stratified_cox.label
 msgid "Stratified Cox model"
@@ -22852,6 +22997,18 @@ msgstr ""
 "insidansı toplanarak olaysız durumdan ayrılmanın toplam olasılığını verir; "
 "hiçbiri tek başına %100'e ulaşmaz."
 
+#: R/survival.b.R
+msgid ""
+"The cumulative incidence of the event of interest reaches 50% only at the "
+"very last observed time ({time} {unit}), stepping from {before}% to {after}% "
+"with {atrisk} subject(s) still at risk. That step is driven by the final "
+"observation rather than by the cohort, so no median is reported."
+msgstr ""
+"İlgilenilen olayın kümülatif insidansı %50'ye yalnızca en son gözlenen "
+"zamanda ({time} {unit}) ulaşmakta, risk altında hâlâ {atrisk} hasta varken "
+"%{before} düzeyinden %{after} düzeyine sıçramaktadır. Bu sıçrama kohorttan "
+"ziyade son gözlemden kaynaklandığı için ortanca bildirilmemiştir."
+
 #: R/singlearm.b.R
 msgid ""
 "The cumulative incidence of the event of interest reaches 50% only at the "
@@ -23055,6 +23212,16 @@ msgstr ""
 
 #: R/oddsratio.b.R
 msgid ""
+"The diagnostic predictor '{variable}' is the same as the outcome variable, "
+"so sensitivity and specificity trivially equal 100%. Select an independent "
+"diagnostic test variable."
+msgstr ""
+"Tanısal öngörücü '{variable}' sonuç değişkeniyle aynıdır; bu nedenle "
+"duyarlılık ve özgüllük zorunlu olarak %100 çıkar. Bağımsız bir tanısal test "
+"değişkeni seçin."
+
+#: R/oddsratio.b.R
+msgid ""
 "The diagnostic predictor is the single binary variable you want to evaluate "
 "as a diagnostic test."
 msgstr ""
@@ -23096,14 +23263,19 @@ msgstr ""
 #: R/multisurvival.b.R
 msgid ""
 "The displayed score is the Fine-Gray relative subdistribution-hazard score, "
-"exp(centered linear predictor), calculated from all model coefficients. It "
-"is a ranking score, not an absolute event probability; a higher score "
-"indicates a higher fitted subdistribution hazard for the event of interest."
+"exp(centered linear predictor), calculated from all model coefficients "
+"(centered at factor reference levels and Fine-Gray risk-set covariate means; "
+"rank order and fold ratios are unaffected by centering). It is a ranking "
+"score, not an absolute event probability; a higher score indicates a higher "
+"fitted subdistribution hazard for the event of interest."
 msgstr ""
-"Gösterilen skor, tüm model katsayılarından hesaplanan Fine-Gray göreceli alt "
-"dağılım tehlike skoru exp(merkezlenmiş doğrusal öngördürücü)'dür. Bir "
-"sıralama skorudur, mutlak olay olasılığı değildir; daha yüksek skor "
-"ilgilenilen olay için daha yüksek bir model alt dağılım tehlikesini gösterir."
+"Gösterilen skor, tüm model katsayılarından hesaplanan Fine-Gray göreli alt "
+"dağılım tehlike skoru olan exp(merkezlenmiş doğrusal öngörücü) değeridir "
+"(faktör referans düzeylerinde ve Fine-Gray risk kümesi ortak değişken "
+"ortalamalarında merkezlenmiştir; sıralama düzeni ve kat oranları "
+"merkezlemeden etkilenmez). Bu mutlak bir olay olasılığı değil bir sıralama "
+"skorudur; daha yüksek skor ilgilenilen olay için daha yüksek modellenmiş alt "
+"dağılım tehlikesini gösterir."
 
 #: R/lassocox.b.R
 msgid ""
@@ -23514,12 +23686,6 @@ msgstr ""
 "ortalama medyana eşit veya altındadır; bu, sağa çarpık bir izlem dağılımına "
 "işaret etmez"
 
-#: R/survival.b.R
-msgid ""
-"The median is undefined whenever the curve does not fall to 50% during "
-"follow-up"
-msgstr "Eğri izlem süresince %50'ye düşmediği sürece medyan tanımsızdır"
-
 #: R/survivalcont.b.R
 msgid "The median survival time for patients with {group} was {median} {time_unit}."
 msgstr ""
@@ -23855,6 +24021,14 @@ msgstr ""
 #: R/singlearm.b.R
 msgid "the outcome variable"
 msgstr "sonuç değişkeni"
+
+#: R/oddsratio.b.R
+msgid ""
+"The outcome variable '{variable}' cannot also be selected as an explanatory "
+"variable."
+msgstr ""
+"Sonuç değişkeni '{variable}' aynı zamanda açıklayıcı değişken olarak "
+"seçilemez."
 
 #: R/outcomeorganizer.b.R
 msgid ""
@@ -24245,6 +24419,14 @@ msgstr ""
 #: R/survival.b.R
 msgid ""
 "The selected stratification variable has fewer than two observed levels. The "
+"age-adjusted Cox model was not fitted."
+msgstr ""
+"Seçilen tabakalandırma değişkeninde ikiden az gözlenen düzey var. Yaşa göre "
+"düzeltilmiş Cox modeli kurulmadı."
+
+#: R/survival.b.R
+msgid ""
+"The selected stratification variable has fewer than two observed levels. The "
 "Cox model was not fitted."
 msgstr ""
 "Seçilen tabakalama değişkeni ikiden az gözlemlenen düzeye sahiptir. Cox "
@@ -24352,11 +24534,49 @@ msgstr "Tabakalama değişkeni analiz edilen satırlarda ikiden az düzeye sahip
 
 #: R/survival.b.R
 msgid ""
+"The stratification variable is the explanatory variable itself, so bootstrap "
+"validation cannot be fitted for this model. Select another stratification "
+"variable."
+msgstr ""
+"Tabakalandırma değişkeni açıklayıcı değişkenin kendisidir; bu nedenle bu "
+"model için bootstrap doğrulaması uygulanamaz. Başka bir tabakalandırma "
+"değişkeni seçin."
+
+#: R/survival.b.R
+msgid ""
+"The stratification variable is the explanatory variable itself, so "
+"calibration cannot be assessed for this model. Select another stratification "
+"variable."
+msgstr ""
+"Tabakalandırma değişkeni açıklayıcı değişkenin kendisidir; bu nedenle bu "
+"model için kalibrasyon değerlendirilemez. Başka bir tabakalandırma değişkeni "
+"seçin."
+
+#: R/survival.b.R
+msgid ""
 "The stratification variable is the explanatory variable itself, so no hazard "
 "ratio can be estimated for it. Select another stratification variable."
 msgstr ""
 "Tabakalama değişkeni açıklayıcı değişkenin kendisidir; bu nedenle onun için "
 "hazard oranı tahmin edilemez. Başka bir tabakalama değişkeni seçin."
+
+#: R/survival.b.R
+msgid ""
+"The stratification variable is the explanatory variable itself, so "
+"restricted cubic spline analysis cannot be fitted for this model. Select "
+"another stratification variable."
+msgstr ""
+"Tabakalandırma değişkeni açıklayıcı değişkenin kendisidir; bu nedenle bu "
+"model için kısıtlanmış kübik spline analizi uygulanamaz. Başka bir "
+"tabakalandırma değişkeni seçin."
+
+#: R/survivalcont.b.R
+msgid ""
+"The stratified Cox hazard ratio could not be estimated because the predictor "
+"is collinear with or constant within the stratification variable."
+msgstr ""
+"Öngörücü tabakalandırma değişkeniyle eşdoğrusal veya tabaka içinde sabit "
+"olduğundan tabakalandırılmış Cox tehlike oranı tahmin edilemedi."
 
 #: R/survival.b.R
 msgid ""
@@ -24586,15 +24806,6 @@ msgstr ""
 "bağımsız olarak gerekçelendirilmiş bir klinik karar kuralı olmadan tedavi "
 "veya kaynak tahsisi için kullanmayın."
 
-#: R/survival.b.R
-msgid ""
-"These are associations measured in observational data, not causal effects, "
-"and a small p-value can sit next to an HR too close to 1 to matter"
-msgstr ""
-"Bunlar gözlemsel verilerde ölçülen ilişkilerdir, nedensel etkiler değildir; "
-"küçük bir p-değeri, önem taşımayacak kadar 1'e yakın bir HR ile birlikte "
-"görülebilir"
-
 #: R/singlearm.b.R
 msgid ""
 "These are descriptive estimates for one cohort with no comparison group; "
@@ -24630,16 +24841,6 @@ msgstr ""
 "Bunlar modele dayalı öngörülerdir. Cox modelinin doğru belirlenmiş olmasına "
 "ve orantılı tehlikelerin sağlanmasına dayanırlar; yalnızca modeldeki "
 "değişkenlere göre düzeltme yaparlar, ölçülmemiş hiçbir şeye göre değil."
-
-#: R/survival.b.R
-msgid ""
-"These are observational comparisons; consider clinical significance "
-"alongside statistical significance, and confounding before attributing the "
-"difference to the grouping variable"
-msgstr ""
-"Bunlar gözlemsel karşılaştırmalardır; istatistiksel anlamlılığın yanında "
-"klinik önemi, farkı gruplama değişkenine atfetmeden önce de karıştırıcı "
-"etkiyi değerlendirin"
 
 #: R/timeinterval.b.R
 msgid ""
@@ -24767,14 +24968,6 @@ msgid ""
 msgstr ""
 "Bu analiz birden fazla değişkene aynı anda düzeltme yapar ve her terim için "
 "uydurulan modeldeki diğerleri verildiğinde <b>koşullu ilişkiler</b> sağlar."
-
-#: R/survival.b.R
-msgid ""
-"This analysis compares median survival times between different groups in "
-"your data:"
-msgstr ""
-"Bu analiz, verilerinizdeki farklı gruplar arasında medyan sağkalım "
-"sürelerini karşılaştırır:"
 
 #: R/lassocox.b.R
 msgid ""
@@ -26200,10 +26393,6 @@ msgstr "Gerçek Negatif"
 msgid "True Positive"
 msgstr "Gerçek Pozitif"
 
-#: R/survival.b.R
-msgid "True rate likely 78-92%"
-msgstr "Gerçek oran büyük olasılıkla %78-92"
-
 #: R/oddsratio.b.R
 msgid "Try combining categories or removing problematic variables"
 msgstr "Kategorileri birleştirmeyi veya sorunlu değişkenleri çıkarmayı deneyin"
@@ -26399,6 +26588,10 @@ msgid "Understanding coefficients and paths"
 msgstr "Katsayıları ve yolları anlama"
 
 #: R/survival.b.R
+msgid "Understanding Competing-Risk Cumulative Incidence Medians"
+msgstr "Yarışan Risk Kümülatif İnsidans Ortancalarını Anlama"
+
+#: R/survival.b.R
 #: R/survivalcont.b.R
 #: survival/results/residualDiagnosticsExplanation.title
 msgid "Understanding Cox Model Residual Diagnostics"
@@ -26407,10 +26600,6 @@ msgstr "Cox Modeli Artık Tanılamalarını Anlama"
 #: survivalcont/results/residualDiagnosticsExplanation.title
 msgid "Understanding Cox Model Residuals"
 msgstr "Cox Modeli Kalıntılarını Anlama"
-
-#: R/survival.b.R
-msgid "Understanding Cox Proportional Hazards Regression"
-msgstr "Cox Orantılı Tehlikeler Regresyonunu Anlama"
 
 #: survival/results/coxRegressionExplanation.title
 msgid "Understanding Cox Regression Analysis"
@@ -26466,10 +26655,6 @@ msgstr "Orantılı Tehlikeler Varsayımı için Log-Log Grafiklerini Anlama"
 #: survival/results/medianSurvivalExplanation.title
 msgid "Understanding Median Survival Analysis"
 msgstr "Medyan Sağkalım Analizini Anlama"
-
-#: R/survival.b.R
-msgid "Understanding Median Survival by Groups"
-msgstr "Gruplara Göre Medyan Sağkalımı Anlama"
 
 #: R/survivalcont.b.R
 #: survivalcont/results/multipleCutoffsExplanation.title

@@ -205,7 +205,7 @@ The counts in these examples are made up to show the arithmetic. The module repo
 **Analysis Setup**:
 - Module: Survival Analysis
 - Variables: treatment_group, survival_months, death_status
-- Enable: Person-time metrics
+- Enable: Person-time rates
 
 **Expected Results**:
 - Person-time by treatment group
@@ -226,7 +226,7 @@ Rate Ratio, by hand: 0.78 (22% lower death rate)
 **Analysis Setup**:
 - Module: Survival Analysis  
 - Variables: exposure_status, followup_years, disease_onset
-- Enable: Person-time metrics
+- Enable: Person-time rates
 
 **Expected Results**:
 - Exposure-specific person-time
