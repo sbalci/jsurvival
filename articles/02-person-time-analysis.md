@@ -190,7 +190,7 @@ rate ratios or differences, so compute those by hand.
 
 **Analysis Setup**: - Module: Survival Analysis - Variables:
 treatment_group, survival_months, death_status - Enable: Person-time
-metrics
+rates
 
 **Expected Results**: - Person-time by treatment group - Group-specific
 incidence rates - Time-stratified analysis
@@ -207,7 +207,7 @@ incidence rates - Time-stratified analysis
 
 **Analysis Setup**: - Module: Survival Analysis  
 - Variables: exposure_status, followup_years, disease_onset - Enable:
-Person-time metrics
+Person-time rates
 
 **Expected Results**: - Exposure-specific person-time - Incidence rates
 by exposure - Time trends in incidence

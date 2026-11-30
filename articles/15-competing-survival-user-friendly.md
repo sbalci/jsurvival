@@ -63,9 +63,9 @@ To see the whole cohort, with the cumulative incidence plot:
 2.  Assign **Time Elapsed** and **Outcome**.
 3.  Open **Analysis with Multiple Outcomes** and tick **Multiple event
     levels**.
-4.  Assign each outcome value to **Dead of Disease**, **Dead of Other**,
-    **Alive w Disease** or **Alive w/o Disease**.
-5.  Set **Survival Type** to **Competing Risk**.
+4.  Assign each outcome value to **Dead of Disease**, **Dead of Other
+    Causes**, **Alive with Disease**, or **Alive without Disease**.
+5.  Set **Survival Type** to **Competing Risks**.
 6.  Open **Plots** and tick **Survival / cumulative-incidence plot**. A
     table of event-free, event-of-interest and competing-event estimates
     at your **Cutpoints** appears at the top of the results.
@@ -78,17 +78,22 @@ To compare groups:
 3.  Open **Analysis with Multiple Outcomes** and tick **Multiple event
     analysis**.
 4.  Assign each outcome value to **Dead of Disease**, **Dead of Other
-    Causes**, **Alive with Disease** or **Alive without Disease**.
-5.  Set **Analysis type** to **Competing Risk**.
+    Causes**, **Alive with Disease**, or **Alive without Disease**.
+5.  Set **Analysis type** to **Competing Risks**.
+6.  Open **Observed-Time Competing Risks** and tick **All event types at
+    selected times** to display the group-specific cumulative incidence
+    table across your **Cutpoints**.
 
-Survival Analysis gives the cumulative incidence table by group, with
-Gray’s test as a note under the median table, and draws group-specific
-cumulative incidence curves when **Survival curves** is ticked (tick
-**Overlay competing event CIF** to display the competing cause alongside
-the event of interest). It fits no cause-specific Cox model in
-competing-risks mode; for regression on cumulative incidence,
-Multivariable Survival Analysis fits a Fine-Gray subdistribution hazard
-model.
+Survival Analysis gives the median time to event of interest (with
+Gray’s test as a note under the median table) and, when **All event
+types at selected times** is enabled, the group-specific Aalen-Johansen
+cumulative incidence table for both the event of interest and the
+competing event. Standard Kaplan-Meier curve plots and Cox models are
+deliberately skipped in competing-risks mode because they treat
+competing events as censored; for a cumulative incidence plot of the
+whole cohort use **Single Arm Survival**, and for multivariable
+regression on cumulative incidence use **Multivariable Survival
+Analysis** (which fits a Fine-Gray subdistribution hazard model).
 
 ## Step 3: Interpret the Results
 

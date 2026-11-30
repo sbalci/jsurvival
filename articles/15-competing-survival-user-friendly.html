@@ -19,7 +19,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">jsurvival</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.6</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.7</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -147,10 +147,10 @@ Survival</strong>.</li>
 <li>Open <strong>Analysis with Multiple Outcomes</strong> and tick
 <strong>Multiple event levels</strong>.</li>
 <li>Assign each outcome value to <strong>Dead of Disease</strong>,
-<strong>Dead of Other</strong>, <strong>Alive w Disease</strong> or
-<strong>Alive w/o Disease</strong>.</li>
+<strong>Dead of Other Causes</strong>, <strong>Alive with
+Disease</strong>, or <strong>Alive without Disease</strong>.</li>
 <li>Set <strong>Survival Type</strong> to <strong>Competing
-Risk</strong>.</li>
+Risks</strong>.</li>
 <li>Open <strong>Plots</strong> and tick <strong>Survival /
 cumulative-incidence plot</strong>. A table of event-free,
 event-of-interest and competing-event estimates at your
@@ -167,18 +167,25 @@ requires.</li>
 <strong>Multiple event analysis</strong>.</li>
 <li>Assign each outcome value to <strong>Dead of Disease</strong>,
 <strong>Dead of Other Causes</strong>, <strong>Alive with
-Disease</strong> or <strong>Alive without Disease</strong>.</li>
+Disease</strong>, or <strong>Alive without Disease</strong>.</li>
 <li>Set <strong>Analysis type</strong> to <strong>Competing
-Risk</strong>.</li>
+Risks</strong>.</li>
+<li>Open <strong>Observed-Time Competing Risks</strong> and tick
+<strong>All event types at selected times</strong> to display the
+group-specific cumulative incidence table across your
+<strong>Cutpoints</strong>.</li>
 </ol>
-<p>Survival Analysis gives the cumulative incidence table by group, with
-Gray’s test as a note under the median table, and draws group-specific
-cumulative incidence curves when <strong>Survival curves</strong> is
-ticked (tick <strong>Overlay competing event CIF</strong> to display the
-competing cause alongside the event of interest). It fits no
-cause-specific Cox model in competing-risks mode; for regression on
-cumulative incidence, Multivariable Survival Analysis fits a Fine-Gray
-subdistribution hazard model.</p>
+<p>Survival Analysis gives the median time to event of interest (with
+Gray’s test as a note under the median table) and, when <strong>All
+event types at selected times</strong> is enabled, the group-specific
+Aalen-Johansen cumulative incidence table for both the event of interest
+and the competing event. Standard Kaplan-Meier curve plots and Cox
+models are deliberately skipped in competing-risks mode because they
+treat competing events as censored; for a cumulative incidence plot of
+the whole cohort use <strong>Single Arm Survival</strong>, and for
+multivariable regression on cumulative incidence use
+<strong>Multivariable Survival Analysis</strong> (which fits a Fine-Gray
+subdistribution hazard model).</p>
 </div>
 <div class="section level2">
 <h2 id="step-3-interpret-the-results">Step 3: Interpret the Results<a class="anchor" aria-label="anchor" href="#step-3-interpret-the-results"></a>

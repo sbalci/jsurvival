@@ -19,7 +19,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">jsurvival</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.6</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.7</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -247,10 +247,33 @@ are apparent and therefore optimistic - Adjusted survival curves, if
 <strong>Adjusted probability curve</strong> is ticked</p>
 </div>
 <div class="section level3">
-<h3 id="odds-ratio-analysis">5. Odds Ratio Analysis<a class="anchor" aria-label="anchor" href="#odds-ratio-analysis"></a>
+<h3 id="lasso-cox-regression">5. LASSO Cox Regression<a class="anchor" aria-label="anchor" href="#lasso-cox-regression"></a>
 </h3>
-<p><strong>Use case</strong>: Binary outcome analysis (case-control
-studies)</p>
+<p><strong>Use case</strong>: Variable selection and penalized hazard
+modeling when there are many candidate predictors relative to events</p>
+<p><strong>Steps</strong>: 1. Navigate to <strong>Survival</strong> →
+<strong>ClinicoPath Survival</strong> → <strong>LASSO-Cox
+Regression</strong> 2. Assign variables: - <strong>Time
+Elapsed</strong>: Your strictly positive time variable -
+<strong>Outcome</strong>: Your event indicator, plus <strong>Event
+Level</strong> and <strong>Censored Level</strong> - <strong>Explanatory
+Variables</strong>: Candidate clinical or biomarker predictors 3.
+Configure penalty options: - <strong>Lambda selection rule</strong>:
+<strong>1-SE rule</strong> (more parsimonious) or <strong>Minimum CV
+error</strong> - <strong>CV folds</strong> and <strong>Random
+seed</strong> for reproducible tuning</p>
+<p><strong>Output includes</strong>: - Model summary and selected
+penalized coefficients / hazard ratios (without post-selection CIs) -
+Cross-validation error plot, coefficient path plot, and coefficient plot
+- Apparent development-sample performance (requires independent external
+validation)</p>
+</div>
+<div class="section level3">
+<h3 id="odds-ratio-analysis">6. Odds Ratio Analysis<a class="anchor" aria-label="anchor" href="#odds-ratio-analysis"></a>
+</h3>
+<p><strong>Use case</strong>: Binary outcome analysis (cohort,
+cross-sectional, or case-control studies with a defined outcome
+window)</p>
 <p><strong>Steps</strong>: 1. Navigate to <strong>Survival</strong> →
 <strong>General Statistics</strong> → <strong>Odds Ratio Table and
 Plot</strong> 2. Assign variables: - <strong>Explanatory
@@ -258,22 +281,41 @@ Variables</strong>: risk factors - <strong>Outcome Variable</strong>:
 the binary outcome - <strong>Positive Level</strong> and
 <strong>Negative Level</strong>: name both outcome levels. Any other
 outcome levels are excluded, not pooled. 3. Optional: <strong>Firth
-penalized logistic regression</strong>; <strong>Diagnostic Predictor
-(binary)</strong> with <strong>Predictor Positive Level</strong> and
-<strong>Predictor Negative Level</strong> for likelihood ratios.</p>
-<p><strong>Output includes</strong>: - Odds ratio table - Forest plot -
-Optional prediction nomogram and diagnostic metrics</p>
+penalized logistic regression</strong> (recommended under sparse events
+or separation); <strong>Diagnostic Predictor (binary)</strong> with
+<strong>Predictor Positive Level</strong> and <strong>Predictor Negative
+Level</strong> for likelihood ratios and nomogram.</p>
+<p><strong>Output includes</strong>: - Univariable and multivariable
+odds ratio table - Forest plot - Optional Fagan nomogram and diagnostic
+metrics</p>
 </div>
 <div class="section level3">
-<h3 id="time-interval-calculator">6. Time Interval Calculator<a class="anchor" aria-label="anchor" href="#time-interval-calculator"></a>
+<h3 id="data-preparation-tools">7. Data Preparation Tools<a class="anchor" aria-label="anchor" href="#data-preparation-tools"></a>
 </h3>
-<p><strong>Use case</strong>: Calculate time differences from dates</p>
-<p><strong>Steps</strong>: 1. Navigate to <strong>Survival</strong> →
-<strong>Data Preparation</strong> → <strong>Comprehensive Time Interval
-Calculator</strong> 2. Assign variables: - <strong>Start Date
-Variable</strong>: Beginning date - <strong>End Date Variable</strong>:
-End date or follow-up date 3. Options: - <strong>Time unit for
-results</strong>: Days, weeks, months, or years</p>
+<ol style="list-style-type: decimal">
+<li>
+<strong>DateTime Converter</strong> (<strong>Survival</strong> →
+<strong>Data Preparation</strong> → <strong>DateTime
+Converter</strong>): Parses mixed or non-standard text/numeric date
+strings, inspects parse quality, and outputs standardized dates or
+extracted calendar components (year, month, day, etc.).</li>
+<li>
+<strong>Comprehensive Time Interval Calculator</strong>
+(<strong>Survival</strong> → <strong>Data Preparation</strong> →
+<strong>Comprehensive Time Interval Calculator</strong>): Computes
+follow-up durations from <strong>Start Date Variable</strong> and
+<strong>End Date Variable</strong> in days, weeks, months, or years,
+with selectable <strong>Time basis</strong> (calendar intervals
+vs. standardized fixed durations).</li>
+<li>
+<strong>Outcome Organizer</strong> (<strong>Survival</strong> →
+<strong>Data Preparation</strong> → <strong>Outcome Organizer</strong>):
+Recodes vital status and recurrence/progression columns into OS, CSS,
+Competing Risks
+(<code>Censored</code>/<code>Event</code>/<code>Competing</code>
+hand-off), RFS, PFS, DFS, TTP, or multi-state outcomes, with optional
+administrative censoring and patient-level event hierarchy.</li>
+</ol>
 </div>
 </div>
 <div class="section level2">
@@ -286,11 +328,11 @@ results</strong>: Days, weeks, months, or years</p>
 <li>
 <strong>Steep drops</strong>: High event rate at specific times</li>
 <li>
-<strong>Flat portions</strong>: Low event rate (good prognosis
-periods)</li>
+<strong>Flat portions</strong>: Low event rate (check numbers at
+risk before interpreting a flat tail as long-term cure)</li>
 <li>
 <strong>Wide confidence intervals</strong>: High uncertainty due to
-small sample size</li>
+small sample size or few events</li>
 <li>
 <strong>Crossing curves</strong>: Proportional hazards assumption
 may be violated</li>
@@ -304,13 +346,16 @@ may be violated</li>
 <strong>Log-rank test</strong>: Compares overall survival
 distributions</li>
 <li>
-<strong>p &lt; 0.05</strong>: Statistically significant difference
-between groups</li>
+<strong>Small p-value (e.g., p &lt; 0.05)</strong>: Evidence against
+equal survival under the test’s assumptions (not the probability that
+chance caused the result, and not a measure of clinical importance;
+always report the effect size and 95% CI)</li>
 <li>
-<strong>Hazard Ratio &gt; 1</strong>: Higher hazard of the
-event</li>
+<strong>Hazard Ratio &gt; 1</strong>: Higher instantaneous event
+rate than the reference group</li>
 <li>
-<strong>Hazard Ratio &lt; 1</strong>: Lower hazard of the event</li>
+<strong>Hazard Ratio &lt; 1</strong>: Lower instantaneous event rate
+than the reference group</li>
 <li>A hazard ratio is an association; it does not show that the variable
 causes the difference</li>
 </ul>
@@ -435,9 +480,9 @@ Issues</a>
 <h2 id="further-reading">Further Reading<a class="anchor" aria-label="anchor" href="#further-reading"></a>
 </h2>
 <ul>
-<li><a href="https://www.emilyzabor.com/tutorials/survival_analysis_in_r_tutorial.html" class="external-link">Survival
+<li><a href="https://www.emilyzabor.com/survival-data-analysis-in-r/" class="external-link">Survival
 Analysis in R Tutorial</a></li>
-<li><a href="https://sbalci.github.io/ClinicoPathJamoviModule/" class="external-link">ClinicoPath
+<li><a href="https://www.serdarbalci.com/ClinicoPathJamoviModule/" class="external-link">ClinicoPath
 Documentation</a></li>
 <li><a href="https://www.jamovi.org/user-manual.html" class="external-link">jamovi User
 Guide</a></li>

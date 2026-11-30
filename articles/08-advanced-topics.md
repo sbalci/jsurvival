@@ -341,7 +341,7 @@ other_death <- survival(
 
 The Fine-Gray model keeps patients who had a competing event in the risk
 set, with decreasing weights. In Multivariable Survival, use **Multiple
-event levels** with **Survival Type** set to **Competing Risk**. Its
+event levels** with **Survival Type** set to **Competing Risks**. Its
 subdistribution hazard ratios describe cumulative incidence, not the
 cause-specific rate.
 
@@ -561,9 +561,9 @@ res_age <- survival(
   age_variable   = "Age"
 )
 res_age$ageAdjustedCoxTable$asDF
-#>   variable            levels   n  hr_unadjusted hr_age_adjusted
-#> 1    group         Treatment 245 0.94 (0.69-1.27) 0.94 (0.69-1.28)
-#> 2      Age per unit (p=0.11) <NA>                - 0.99 (0.98-1.00)
+#>   variable               levels    n    hr_unadjusted  hr_age_adjusted
+#> 1    Group            Treatment  245 0.94 (0.69-1.27) 0.94 (0.69-1.28)
+#> 2      Age per unit (p = 0.110) <NA>                - 0.99 (0.98-1.00)
 ```
 
 The table puts the unadjusted and age-adjusted hazard ratios side by
@@ -679,7 +679,9 @@ res_report <- survival(
   elapsedtime = "OverallTime", outcome = "Outcome", outcomeLevel = "1",
   explanatory = "Group",
   dod = NULL, dooc = NULL, awd = NULL, awod = NULL,
-  adjusted_curves  = TRUE,   # covariate-adjusted survival curves
+  age_adjustment   = TRUE,   # required for adjusted_curves
+  age_variable     = "Age",
+  adjusted_curves  = TRUE,   # age-adjusted survival curves
   remark_checklist = TRUE,   # REMARK reporting checklist for prognostic marker studies
   showSummaries    = TRUE    # natural-language summaries alongside the tables
 )
@@ -694,8 +696,8 @@ consider: - Specialized R packages (survival, survminer, rms, cmprsk) -
 Statistical software with advanced survival capabilities - Consultation
 with biostatisticians
 
-Additional resources: - [Survival Analysis
-Handbook](https://www.emilyzabor.com/tutorials/survival_analysis_in_r_tutorial.html) -
+Additional resources: - [Survival Analysis in R
+Tutorial](https://www.emilyzabor.com/survival-data-analysis-in-r/) -
 [Clinical Prediction
 Models](https://www.clinicalpredictionmodels.org/) - [STROBE
 Guidelines](https://www.strobe-statement.org/) for observational studies

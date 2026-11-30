@@ -19,7 +19,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">jsurvival</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.6</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.7</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -435,7 +435,7 @@ options that pair with it.</p>
 <p>The Fine-Gray model keeps patients who had a competing event in the
 risk set, with decreasing weights. In Multivariable Survival, use
 <strong>Multiple event levels</strong> with <strong>Survival
-Type</strong> set to <strong>Competing Risk</strong>. Its
+Type</strong> set to <strong>Competing Risks</strong>. Its
 subdistribution hazard ratios describe cumulative incidence, not the
 cause-specific rate.</p>
 </div>
@@ -670,9 +670,9 @@ options include the following:</p>
 <span>  age_variable   <span class="op">=</span> <span class="st">"Age"</span></span>
 <span><span class="op">)</span></span>
 <span><span class="va">res_age</span><span class="op">$</span><span class="va">ageAdjustedCoxTable</span><span class="op">$</span><span class="va">asDF</span></span>
-<span><span class="co">#&gt;   variable            levels   n  hr_unadjusted hr_age_adjusted</span></span>
-<span><span class="co">#&gt; 1    group         Treatment 245 0.94 (0.69-1.27) 0.94 (0.69-1.28)</span></span>
-<span><span class="co">#&gt; 2      Age per unit (p=0.11) &lt;NA&gt;                - 0.99 (0.98-1.00)</span></span></code></pre></div>
+<span><span class="co">#&gt;   variable               levels    n    hr_unadjusted  hr_age_adjusted</span></span>
+<span><span class="co">#&gt; 1    Group            Treatment  245 0.94 (0.69-1.27) 0.94 (0.69-1.28)</span></span>
+<span><span class="co">#&gt; 2      Age per unit (p = 0.110) &lt;NA&gt;                - 0.99 (0.98-1.00)</span></span></code></pre></div>
 <p>The table puts the unadjusted and age-adjusted hazard ratios side by
 side, which is the comparison that actually answers “is this confounded
 by age?”. The remaining options address different questions and can be
@@ -840,7 +840,9 @@ you how the model behaves in another hospital’s cohort.</p>
 <span>  elapsedtime <span class="op">=</span> <span class="st">"OverallTime"</span>, outcome <span class="op">=</span> <span class="st">"Outcome"</span>, outcomeLevel <span class="op">=</span> <span class="st">"1"</span>,</span>
 <span>  explanatory <span class="op">=</span> <span class="st">"Group"</span>,</span>
 <span>  dod <span class="op">=</span> <span class="cn">NULL</span>, dooc <span class="op">=</span> <span class="cn">NULL</span>, awd <span class="op">=</span> <span class="cn">NULL</span>, awod <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>  adjusted_curves  <span class="op">=</span> <span class="cn">TRUE</span>,   <span class="co"># covariate-adjusted survival curves</span></span>
+<span>  age_adjustment   <span class="op">=</span> <span class="cn">TRUE</span>,   <span class="co"># required for adjusted_curves</span></span>
+<span>  age_variable     <span class="op">=</span> <span class="st">"Age"</span>,</span>
+<span>  adjusted_curves  <span class="op">=</span> <span class="cn">TRUE</span>,   <span class="co"># age-adjusted survival curves</span></span>
 <span>  remark_checklist <span class="op">=</span> <span class="cn">TRUE</span>,   <span class="co"># REMARK reporting checklist for prognostic marker studies</span></span>
 <span>  showSummaries    <span class="op">=</span> <span class="cn">TRUE</span>    <span class="co"># natural-language summaries alongside the tables</span></span>
 <span><span class="op">)</span></span></code></pre></div>
@@ -852,8 +854,8 @@ afterwards.</p>
 consider: - Specialized R packages (survival, survminer, rms, cmprsk) -
 Statistical software with advanced survival capabilities - Consultation
 with biostatisticians</p>
-<p>Additional resources: - <a href="https://www.emilyzabor.com/tutorials/survival_analysis_in_r_tutorial.html" class="external-link">Survival
-Analysis Handbook</a> - <a href="https://www.clinicalpredictionmodels.org/" class="external-link">Clinical Prediction
+<p>Additional resources: - <a href="https://www.emilyzabor.com/survival-data-analysis-in-r/" class="external-link">Survival
+Analysis in R Tutorial</a> - <a href="https://www.clinicalpredictionmodels.org/" class="external-link">Clinical Prediction
 Models</a> - <a href="https://www.strobe-statement.org/" class="external-link">STROBE
 Guidelines</a> for observational studies</p>
 </div>

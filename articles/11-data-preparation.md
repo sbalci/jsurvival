@@ -114,17 +114,29 @@ R, read the values off the results object instead.
 
 #### Using the Comprehensive Time Interval Calculator
 
-The jSurvival module includes a time interval calculator:
+The jSurvival module includes a time interval calculator that works
+directly from jamovi or R:
 
 ``` r
 
-# In jamovi: Survival → Data Preparation → Comprehensive Time Interval Calculator
+# In jamovi: Survival > Data Preparation > Comprehensive Time Interval Calculator
 # Assign:
-# - Start Date Variable: Study entry date (e.g., diagnosis_date)
-# - End Date Variable: Event/censoring date (e.g., death_date or last_followup_date)
+# - Start Date Variable: Study entry date (e.g., SurgeryDate)
+# - End Date Variable: Event/censoring date (e.g., LastFollowUpDate)
 # - Time unit for results: months or years
 
-# This creates a new variable with calculated time intervals
+library(jsurvival)
+data("histopathology", package = "jsurvival")
+
+ti_res <- timeinterval(
+  data = histopathology,
+  dx_date = "SurgeryDate",
+  fu_date = "LastFollowUpDate",
+  time_format = "auto",
+  output_unit = "months",
+  time_basis = "calendar"
+)
+ti_res$summary
 ```
 
 #### Manual Calculation in R
@@ -265,11 +277,32 @@ clinical_data$recurrence <- ifelse(!is.na(clinical_data$recurrence_date), 1, 0)
 
 A composite needs the time of the FIRST event as well as the indicator.
 **Outcome Organizer** (Survival \> Data Preparation) recodes the status
-for RFS, PFS, DFS and TTP. These need a **Recurrence/Progression
+for OS, CSS, Competing Risks, RFS, PFS, DFS, TTP, and multi-state
+outcomes. Composite endpoints need a **Recurrence/Progression
 Variable**; DFS from vital status alone is available only under
 **Multiple event levels**, with a warning. Outcome Organizer does not
 compute the time, so derive that from the earliest of the event dates
 with the Comprehensive Time Interval Calculator.
+
+``` r
+
+data("histopathology", package = "jsurvival")
+
+oo_res <- outcomeorganizer(
+  data = histopathology,
+  outcome = "Outcome2",
+  outcomeLevel = NULL,
+  recurrenceLevel = NULL,
+  multievent = TRUE,
+  dod = "DOD",
+  dooc = "DOOC",
+  awd = "AWD",
+  awod = "AWOD",
+  analysistype = "compete",
+  outputTable = TRUE
+)
+oo_res$outputTable$asDF
+```
 
 ### Multiple Event Types
 
@@ -371,13 +404,13 @@ if (sum(outliers, na.rm = TRUE) > 0) {
 clinical_data$time_missing <- is.na(clinical_data$time_months)
 clinical_data$event_missing <- is.na(clinical_data$death_binary)
 
-# Missing data summary
+# Missing data summary (avoid shadowing column names inside summarize())
 missing_summary <- clinical_data %>%
   summarize(
     n_total = n(),
-    time_missing = sum(time_missing),
-    event_missing = sum(event_missing),
-    both_missing = sum(time_missing & event_missing),
+    n_time_missing = sum(time_missing),
+    n_event_missing = sum(event_missing),
+    n_both_missing = sum(time_missing & event_missing),
     complete_cases = sum(!time_missing & !event_missing)
   )
 

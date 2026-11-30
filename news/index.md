@@ -1,14 +1,211 @@
 # Changelog
 
+## jsurvival 1.1.7
+
+Pre-library-submission statistical review (2026-11-30). Every main table
+of the nine analyses was re-checked against an independent oracle
+(`survival`, `cmprsk`, `survRM2`, `maxstat`, `rms`, `glmnet`,
+`riskRegression`, `logistf`, `glm`); the numbers matched. The changes
+below correct what was written about them.
+
+- **Survival Analysis (`survival`):**
+
+  - *Zero-event groups:* a group with no events gave a divergent Cox
+    hazard ratio, printed as `0.00 (0.00-Inf, p=0.997)` and written up
+    as “compatible with no difference” even when the log-rank test was
+    significant. That cell is now blank with a footnote pointing to the
+    log-rank and pairwise tests, and the group is left out of the Cox
+    summary, clinical interpretation and copy-ready sentences. When the
+    reference level has no events, every contrast is withheld.
+  - *Time points and units:* the time-unit note no longer claims that
+    typed time points are rescaled; they are read in the selected unit
+    as typed. With days, weeks or years selected and the months-based
+    default `12, 36, 60` left in place, a table note now says so and
+    gives the values for 1, 3 and 5 years. “1-year survival” in the
+    explanation is no longer described as “the curve at 12 months”.
+  - *Median summary:* a median with an estimated lower limit and no
+    upper limit reads “\[49.6 - not reached, 95% CI\]” instead of “95%
+    CI not estimable”. The definition “the median is when 50% of
+    subjects have experienced the event”, printed even when no median
+    existed, is replaced by the Kaplan-Meier definition used in Single
+    Arm Survival, and shown only when a median exists.
+  - *Excluded rows:* rows dropped for a missing time or explanatory
+    value are now counted in a warning (only missing outcomes were
+    reported before).
+  - *Wording:* a bootstrap calibration slope above 1.1 is described as
+    under-fitting rather than good calibration; the spline HR text now
+    matches the plot’s log-scale axis.
+
+- **Continuous Survival (`survivalcont`):**
+
+  - The median summary no longer prints the incorrect “50% of subjects
+    have experienced the event” definition, or a median sentence for a
+    group without a median.
+  - Landmark exclusions are reported as “Excluded by landmark” in the
+    Cox model metrics, not as missing data (`Missing = 72` became
+    `Missing = 0, Excluded by landmark = 72`).
+  - When every group’s curve has reached 0, survival at later time
+    points is reported as 0% instead of being omitted as beyond the
+    data.
+  - Quantile cut-offs lost to tied marker values are reported as
+    coincident cut-offs, not as groups below the minimum size.
+  - The proportional-hazards warning prints `p < 0.001` instead of
+    `p=0.000`.
+
+- **Multivariable Survival (`multisurvival`):**
+
+  - In interaction models the Clinical Summary and the Natural Language
+    Summary gave different counts (“3 out of 4” and “3 out of 7”
+    factors) and both counted interaction terms and conditional main
+    effects as significant risk factors. Both now count only variables
+    outside interactions and say that interaction variables are not
+    counted.
+  - The nomogram summary calls Harrell’s C-index apparent (in-sample),
+    and no longer says the nomogram “applies within a stratum” next to
+    the notice that none is drawn for a stratified model.
+  - When more than 10% of bootstrap resamples are excluded from the
+    optimism-corrected C-index (typically a sparse factor level), the
+    table note says the remaining resamples are not a random sample and
+    the corrected value may be biased.
+
+- **Single Arm Survival (`singlearm`):** the person-time summary calls
+  the mean of observed times “mean observed time (to event or
+  censoring)”, not “average follow-up duration”, which reverse
+  Kaplan-Meier median follow-up measures.
+
+- **Odds Ratio (`oddsratio`):** an odds ratio whose confidence limit is
+  infinite (complete separation) is now recognised and shown as “too
+  extreme to print” with a footnote.
+
+- **Outcome Organizer (`outcomeorganizer`):** for a composite
+  RFS/PFS/DFS status the censored row and the censoring note now read
+  `"Alive" (only without recurrence/progression)`; an alive patient with
+  progression was correctly coded as an event but was listed as
+  censored.
+
+- **Time Interval (`timeinterval`):** the calendar-basis caveat no
+  longer says it matches the survival analyses exactly; for start dates
+  on the 29th-31st a row can differ by one day.
+
+- **Shared follow-up helper:** reverse Kaplan-Meier median follow-up
+  excludes rows whose censoring indicator is missing or invalid, instead
+  of counting them as events.
+
+- **Documentation and translations:** methods and reporting guide
+  (zero-event HRs, median definition, typed time points, interaction
+  summaries, bootstrap exclusions), README, release checklist; 20 new
+  Turkish strings (100% coverage). Regression tests:
+  `tests/testthat/test-jsurvival-audit-fixes-20261130.R` (13 blocks, 33
+  expectations; 12 of the 13 blocks fail on 1.1.6).
+
 ## jsurvival 1.1.6
 
-- **Multivariable Survival (`multisurvival`):** Changing an option while
-  the proportional-hazards check, the performance metrics or the
-  nomogram is being computed now restarts the analysis with the new
-  settings. Before, that section could instead show “diagnostics
-  unavailable” or a calculation error. Risk-group fallback (four groups
-  to three to two when the score has too few distinct values) works as
-  before, without borrowing the analysis error mechanism internally.
+- **Survival Analysis (`survival`):**
+  - *Plot/table CI consistency:* Kaplan-Meier, cumulative-events,
+    cumulative-hazard, age-stratified KM, and calibration plots now
+    compute 95% confidence bands on the complementary log-log scale
+    (`conf.type = "log-log"`), matching the median and time-point
+    survival tables instead of diverging on small cohorts or near
+    probability boundaries.
+  - *Boundary and zero-event safeguards:* Time-point survival tables
+    leave degenerate confidence limits blank (with an explanatory note)
+    when the Kaplan-Meier estimate is exactly 0% or 100%; zero-event
+    groups leave the restricted-mean SE blank instead of displaying
+    `0.000`; weighted log-rank tests report blank statistics with a note
+    instead of `df = -1` and `NaN` when zero events occur;
+    competing-risk medians crossed only at the final observation are
+    suppressed with a warning (matching Single Arm Survival).
+  - *Model robustness & calibration:* Calibration with spaced or
+    punctuated age/spline variable names no longer crashes from double
+    backtick quoting; age-adjusted, parametric, and age-as-time-scale
+    Cox models drop empty factor levels after missing-value filtering
+    and disclose reference-level changes; proportional-hazards tests
+    (`cox.zph`) are guarded against all-tied event times; Schoenfeld
+    plots show one panel per factor contrast centered on the fitted Cox
+    coefficient on the transformed time scale; infinite (`Inf`) survival
+    times are rejected cleanly; `strata_variable == explanatory` is
+    refused consistently across all sub-models; and native
+    `Date`/`POSIXt` inputs work directly in date-interval mode.
+  - *Precision, display & UI:* Direct age-standardized rates,
+    person-time CIs, and parametric model estimates preserve small
+    rate-scale values instead of rounding to `0.000`; the age-adjusted
+    explanation correctly refers to the symmetric percentage change in
+    the hazard ratio; variable selector items remain persistent so a
+    variable such as Age can be assigned to both Age Adjustment and
+    Restricted Cubic Splines; and dynamic tables/notes reset cleanly
+    across skipped runs.
+- **Multivariable Survival (`multisurvival`):**
+  - *Stratified risk-score safeguard:* Pooled cross-stratum risk scores
+    and risk groups are now withheld when stratification is active (with
+    an explanatory notice), because strata have distinct baseline
+    hazards excluded from the linear predictor.
+  - *UI slot reuse:* Variable selector items are now persistent
+    (`persistentItems: true`), unblocking assignment of a model variable
+    into **Variable for adjusted curves** in the jamovi GUI.
+  - *Reliability & restarts:* Changing an option while
+    proportional-hazards checks, performance metrics, or nomograms are
+    computing restarts cleanly without stale error messages. Stratified
+    models with zero remaining covariates are refused cleanly; aliased
+    adjusted-Cox rows are blanked and footnoted; and non-integer R row
+    names no longer corrupt exported Output row numbers.
+- **Continuous Survival (`survivalcont`):**
+  - *Multi-cutpoint & search-p accuracy:* Recursive multi-cutoff search
+    now performs genuine recursive binary subgroup partitioning; tree,
+    minimum-p, and multi-cutoff methods respect the requested number of
+    cutoffs and preserve `0.0%` post-exhaustion survival; and
+    Lausen-Schumacher discrete `maxstat` p-value adjustment no longer
+    clamps valid small-`b` statistics.
+  - *Plot/table consistency & guards:* Grouped KM, cumulative-events,
+    and cumulative-hazard plots now use `conf.type = "log-log"`;
+    duplicate column assignments across time, outcome, and predictor are
+    rejected cleanly; stratified Cox captures convergence/collinearity
+    warnings and footnotes missing cells; and Preformatted summaries no
+    longer double-escape `<` characters.
+- **LASSO-Cox (`lassocox`):**
+  - Deduplicates repeated explanatory variables, encodes logical
+    outcomes cleanly (including in exported R code), guards early
+    `glmnet` lambda truncation, prevents duplicate truncated labels from
+    collapsing coefficient plots, reports dynamic tie-assignment
+    subtitles on risk-group curves, and zeros `df == 0` columns in
+    variable importance.
+- **Odds Ratio (`oddsratio`):**
+  - Rejects selecting the outcome variable as an explanatory variable,
+    warns if the diagnostic predictor equals the outcome, handles R
+    reserved-word column names safely, monitors Firth penalized logistic
+    and profile-likelihood CI convergence with warnings, filters extreme
+    non-plottable terms out of Firth forest plots with an explicit
+    caption, and refreshes nomogram/diagnostic outputs when
+    `showNomogram` toggles.
+- **Data Preparation & Single Arm (`datetimeconverter`, `timeinterval`,
+  `outcomeorganizer`, `singlearm`):**
+  - *DateTime Converter:* Extracted whole calendar components (year,
+    month, day, etc.) are typed as integers and render cleanly without
+    `2024.000` decimals or `NaN` on missing rows; `componentRows` hides
+    until component extraction/output is enabled; month and weekday
+    output factors keep calendar order; pre-1970 Unix epochs no longer
+    trigger spurious warnings; and quality grade thresholds align with
+    warning messages.
+  - *Time Interval & shared date parser:* Native `Date` and midnight
+    `POSIXct` (`00:00:00`) values are preserved without dropping
+    midnight rows under `ymdhms` or manual formats; non-integer R row
+    names no longer break Output columns.
+  - *Outcome Organizer:* Administrative censoring preserves missing
+    (`NA`) outcome status rather than converting it to Censored; undated
+    duplicate priority rows under timed hierarchy retain the first row
+    and censor duplicates; date-vs-numeric scale detection is robust to
+    single stray numbers; and DFS summaries display the Disease-Free
+    Survival heading.
+  - *Single Arm & shared tables:* Fixed literal `$` output column
+    descriptions
+    ([`jmvcore::format()`](https://rdrr.io/pkg/jmvcore/man/format.html)
+    second-placeholder quirk), emptied tables no longer crash `$asDF`,
+    and table cells/notes consistently sanitize `<` and `[...]` labels
+    via `.rocLabel()`.
+- **Documentation & Translations:**
+  - Updated all 14 vignettes, `README`, `GUI_EXAMPLES.md`,
+    `RELEASE_CHECKLIST.md`, `CITATION.cff`, and `_pkgdown.yml`;
+    refreshed `catalog.pot`, `en.po`, and `tr.po` with 100% Turkish
+    translation coverage (0 unused msgids, 0 empty translations).
 
 ## jsurvival 1.1.5
 

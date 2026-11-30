@@ -19,7 +19,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">jsurvival</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.6</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.7</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -81,7 +81,7 @@
 
     
     
-<p>This guide describes the research methods in jsurvival 1.1.3. The
+<p>This guide describes the research methods in jsurvival 1.1.7. The
 small numerical examples execute when this article is rendered. They
 check specific arithmetic and output contracts; they do not validate
 every option or a clinical application.</p>
@@ -194,6 +194,11 @@ confidence limit.</p>
 <span><span class="va">rate</span></span>
 <span><span class="co">#&gt;          interval events person_time     rate rate_ci_lower rate_ci_upper</span></span>
 <span><span class="co">#&gt; 1 Overall (0-max)      3          17 17.64706      3.639248      51.57219</span></span></code></pre></div>
+<p>The Kaplan-Meier median is the first time at which estimated survival
+is 50% or lower. Under censoring this is not the time by which half of
+the patients had the event, and a group whose curve stays above 50% has
+no median (“not reached”). The mean observed time (to event or
+censoring) is not follow-up either: it is shortened by early events.</p>
 <p>Report the multiplier and time unit, the eligible cohort and
 censoring rules. Different follow-up patterns and case mixes can change
 crude rate comparisons even when the rate denominators are
@@ -216,7 +221,11 @@ timezone, last verified event-free assessment and follow-up end. The
 interval calculator defaults to calendar months/years and also offers
 standardized durations. Fixed divisions of days by 365.25 or 30.4375 use
 the latter convention. Precalculated times are never converted just by
-changing the output-unit selector.</p>
+changing the output-unit selector, and time points you type are read in
+the selected unit as typed. The built-in default <code>12, 36, 60</code>
+is written in months; with days selected it means 12, 36 and 60 days,
+and Survival Analysis says so in a table note (enter
+<code>365, 1095, 1825</code> for 1, 3 and 5 years).</p>
 <p>Landmark analyses condition on observation beyond the landmark,
 exclude exact ties, and subtract the landmark from retained times. They
 answer a conditional question and do not implement delayed entry.
@@ -250,11 +259,37 @@ selection.</p>
 <div class="section level2">
 <h2 id="separate-model-fitting-tuning-and-validation">Separate model fitting, tuning and validation<a class="anchor" aria-label="anchor" href="#separate-model-fitting-tuning-and-validation"></a>
 </h2>
-<p>A Cox HR is a relative instantaneous hazard. An interaction main
-effect applies at the reference/zero value of the other term; it is not
-an overall average effect. Assess PH and the functional form of
-continuous predictors. Sparse events, missingness, collinearity and
-overfitting can undermine a numerically successful fit.</p>
+<p>A Cox HR is a relative instantaneous hazard. A group with no events
+has no estimable HR: the partial likelihood is monotone, the coefficient
+diverges, and the Wald interval (0 to infinity) and p-value (near 1)
+carry no information even when the log-rank test is clearly significant.
+Survival Analysis leaves those cells blank with a footnote and keeps the
+group out of the written summaries; compare such groups with the
+log-rank or pairwise tests.</p>
+<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed</a></span><span class="op">(</span><span class="fl">1</span><span class="op">)</span></span>
+<span><span class="va">zero</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span></span>
+<span>  time <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/Exponential.html" class="external-link">rexp</a></span><span class="op">(</span><span class="fl">20</span>, <span class="fl">0.1</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/stats/Exponential.html" class="external-link">rexp</a></span><span class="op">(</span><span class="fl">15</span>, <span class="fl">0.1</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/stats/Uniform.html" class="external-link">runif</a></span><span class="op">(</span><span class="fl">8</span>, <span class="fl">1</span>, <span class="fl">30</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>  status <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/Binomial.html" class="external-link">rbinom</a></span><span class="op">(</span><span class="fl">20</span>, <span class="fl">1</span>, <span class="fl">0.8</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/stats/Binomial.html" class="external-link">rbinom</a></span><span class="op">(</span><span class="fl">15</span>, <span class="fl">1</span>, <span class="fl">0.8</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/rep.html" class="external-link">rep</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">8</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>  group <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html" class="external-link">factor</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/rep.html" class="external-link">rep</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"A"</span>, <span class="st">"B"</span>, <span class="st">"C"</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">20</span>, <span class="fl">15</span>, <span class="fl">8</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="op">)</span></span>
+<span><span class="va">fit</span> <span class="op">&lt;-</span> <span class="fu">jsurvival</span><span class="fu">::</span><span class="fu"><a href="../reference/survival.html">survival</a></span><span class="op">(</span></span>
+<span>  data <span class="op">=</span> <span class="va">zero</span>, elapsedtime <span class="op">=</span> <span class="st">"time"</span>, outcome <span class="op">=</span> <span class="st">"status"</span>, outcomeLevel <span class="op">=</span> <span class="st">"1"</span>,</span>
+<span>  dod <span class="op">=</span> <span class="cn">NULL</span>, dooc <span class="op">=</span> <span class="cn">NULL</span>, awd <span class="op">=</span> <span class="cn">NULL</span>, awod <span class="op">=</span> <span class="cn">NULL</span>, explanatory <span class="op">=</span> <span class="st">"group"</span>, cutp <span class="op">=</span> <span class="st">"5, 10"</span></span>
+<span><span class="op">)</span></span>
+<span><span class="va">cox</span> <span class="op">&lt;-</span> <span class="va">fit</span><span class="op">$</span><span class="va">coxTable</span><span class="op">$</span><span class="va">asDF</span></span>
+<span><span class="va">hr_c</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/character.html" class="external-link">as.character</a></span><span class="op">(</span><span class="va">cox</span><span class="op">$</span><span class="va">HR_univariable</span><span class="op">[</span><span class="va">cox</span><span class="op">$</span><span class="va">Levels</span> <span class="op">==</span> <span class="st">"C"</span><span class="op">]</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/stopifnot.html" class="external-link">stopifnot</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html" class="external-link">is.na</a></span><span class="op">(</span><span class="va">hr_c</span><span class="op">)</span> <span class="op">||</span> <span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/nchar.html" class="external-link">nzchar</a></span><span class="op">(</span><span class="va">hr_c</span><span class="op">)</span><span class="op">)</span>   <span class="co"># group C had no events: no HR is shown</span></span>
+<span><span class="va">cox</span></span>
+<span><span class="co">#&gt;   Explanatory Levels       all            HR_univariable</span></span>
+<span><span class="co">#&gt; 1       group      A 20 (46.5)                         -</span></span>
+<span><span class="co">#&gt; 2        &lt;NA&gt;      B 15 (34.9) 1.21 (0.57-2.60, p=0.617)</span></span>
+<span><span class="co">#&gt; 3        &lt;NA&gt;      C  8 (18.6)                      &lt;NA&gt;</span></span></code></pre></div>
+<p>An interaction main effect applies at the reference/zero value of the
+other term; it is not an overall average effect. Assess PH and the
+functional form of continuous predictors. Sparse events, missingness,
+collinearity and overfitting can undermine a numerically successful
+fit.</p>
 <p>LASSO cross-validation selects lambda. The displayed C-index and risk
 groups use the development patients and are apparent performance. The
 C-index ranges from 0 to 1 when comparable pairs exist, with chance
@@ -271,8 +306,9 @@ age-group strata are retained under every group assignment. Patient
 predictions are aligned on a common time grid before averaging; curves
 end at the shortest observed stratum follow-up, so an unsupported late
 plateau does not enter the average. Confidence bands for these
-standardized averages are not provided. Recalculate saved adjusted
-curves from earlier candidates.</p>
+standardized averages are not provided. In Multivariable Survival,
+pooled cross-stratum risk scores are withheld when stratification is
+enabled because each stratum has its own baseline hazard.</p>
 <p>Multivariable Survival interaction forest plots show all fitted
 coefficients with their 95% confidence intervals, conditioning values
 and a caption. Both styles use this coefficient display when
@@ -280,7 +316,15 @@ interactions are present. A main effect applies at the stated
 reference/zero values; an interaction row is a ratio of hazard ratios.
 Retain the caption with the figure, including any warning that a
 conditioning value is outside the data. Non-estimable coefficients are
-labelled without an estimate or interval.</p>
+labelled without an estimate or interval. The written summaries count
+significant “factors” only among variables outside interactions, and say
+so; a conditional main effect or a ratio of hazard ratios is not a risk
+factor on its own.</p>
+<p>The optimism-corrected C-index refits the model in bootstrap
+resamples. A resample in which a sparse factor level is absent cannot be
+refitted and is excluded; when more than 10% are excluded, the remaining
+resamples are no longer a random sample and the table says so. Collapse
+sparse levels before relying on the corrected value.</p>
 </div>
 <div class="section level2">
 <h2 id="reporting-checklist">Reporting checklist<a class="anchor" aria-label="anchor" href="#reporting-checklist"></a>

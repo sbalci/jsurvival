@@ -31,13 +31,15 @@ dplyr::glimpse(histopathology[, c("SurgeryDate", "LastFollowUpDate", "OverallTim
 The options `dod`, `dooc`, `awd` and `awod` are required arguments. Pass
 `NULL` for them unless you use multiple event levels. `outcomeLevel` is
 the value of the outcome column that means the event happened. Here
-survival time is calculated from the two date columns.
+survival time is calculated directly from the two date columns
+(`tint = TRUE`, so `elapsedtime` is not needed), and
+`showSummaries = TRUE` enables the plain-language summaries alongside
+the tables.
 
 ``` r
 
 overall_survival <- jsurvival::survival(
     data = histopathology,
-    elapsedtime = "OverallTime",
     tint = TRUE,
     dxdate = "SurgeryDate",
     fudate = "LastFollowUpDate",
@@ -49,6 +51,7 @@ overall_survival <- jsurvival::survival(
     awd = NULL,
     awod = NULL,
     timetypedata = "ymdhms",
+    showSummaries = TRUE,
     sc = TRUE,
     ce = TRUE,
     ch = TRUE
@@ -133,6 +136,16 @@ overall_survival$medianTable
 overall_survival$medianSummary
 ```
 
+## Median Survival Summary and Table - LVI
+
+```
+When LVI is Absent, median survival is 26.0 [18.9 - 31.2, 95% CI] months.
+When LVI is Present, median survival is 9.3 [8.6 - 10.1, 95% CI] months.
+The Kaplan-Meier median is the first time at which estimated event-free probability is 50% or lower; if the curve is exactly 50% over an interval, the midpoint of that interval is reported.
+Because the curve changes in steps, it need not equal exactly 50%; this is a cohort-level estimate, not a prediction that exactly half of individual patients survive beyond that time.
+Note: Confidence intervals are calculated on the complementary log-log scale (conf.type = 'log-log') using Greenwood's variance estimate, which keeps them inside 0 to 1.
+```
+
 ### Cox regression
 
 ``` r
@@ -161,6 +174,13 @@ overall_survival$coxTable$asDF
 overall_survival$coxSummary
 ```
 
+## Cox Regression Summary and Table - LVI
+
+```
+For LVI, the Present group had an estimated hazard ratio of 2.55 (1.85-3.52, p<0.001) relative to the reference group (Absent). A hazard ratio is a ratio of instantaneous event rates among those still at risk, not a ratio of cumulative risks, and it assumes the ratio stays constant over follow-up. If the confidence interval includes 1, the data are compatible with no difference in hazard.
+A hazard ratio greater than 1 indicates a higher event rate than the reference group, and less than 1 a lower event rate. These are unadjusted, univariable associations estimated from observational data: they are not adjusted for confounding, they are not causal effects, and they assume proportional hazards over the follow-up period.
+```
+
 ### Survival at selected times
 
 ``` r
@@ -178,12 +198,24 @@ overall_survival$survTable
 | Present | 36 | 4 | 10 | 9.80 % | 3.77 % | 19.30 % |
 | Present | 60 | 0 | 3 | 0.00 % |  |  |
 | *Note.* Cutpoint(s) 60 exceed the observed follow-up in at least one group (longest follow-up per group: Absent = 58.2; Present = 53.5 months) and were omitted. Kaplan-Meier estimates beyond the last observation are extrapolation, not estimates, and would be shown with no patients still at risk. |  |  |  |  |  |  |
+| *Note.* Confidence limits are left blank where the Kaplan-Meier event-free estimate is exactly 0% or 100%. The Greenwood-based complementary log-log interval degenerates at a probability boundary; the absence of observed events does not establish zero population risk. |  |  |  |  |  |  |
 | *Note.* Confidence intervals use the complementary log-log transformation with Greenwood's variance, as in Single Arm Survival. |  |  |  |  |  |  |
-| ^(a) Not defined: the survival estimate has reached 0%. |  |  |  |  |  |  |
+| ^(a) Not estimable at this time point; see the table note. |  |  |  |  |  |  |
 
 ``` r
 
 overall_survival$survTableSummary
+```
+
+## Survival at Selected Time Points, Summary - LVI
+
+```
+When LVI is Absent, 12 month survival is 70.86% [62.06%-78.0%, 95% CI]. For the LVI is Absent group, the estimated probability of surviving beyond 12 months was 70.86% [62.06%-78.0%, 95% CI]. At this time point, 82 subjects were still at risk; 37 events occurred since the previous time point, 37 in total by this time.
+When LVI is Absent, 36 month survival is 27.36% [18.68%-36.7%, 95% CI]. For the LVI is Absent group, the estimated probability of surviving beyond 36 months was 27.36% [18.68%-36.7%, 95% CI]. At this time point, 21 subjects were still at risk; 41 events occurred since the previous time point, 78 in total by this time.
+When LVI is Present, 12 month survival is 28.21% [18.79%-38.4%, 95% CI]. For the LVI is Present group, the estimated probability of surviving beyond 12 months was 28.21% [18.79%-38.4%, 95% CI]. At this time point, 17 subjects were still at risk; 64 events occurred since the previous time point, 64 in total by this time.
+When LVI is Present, 36 month survival is 9.80% [3.77%-19.3%, 95% CI]. For the LVI is Present group, the estimated probability of surviving beyond 36 months was 9.80% [3.77%-19.3%, 95% CI]. At this time point, 4 subjects were still at risk; 10 events occurred since the previous time point, 74 in total by this time.
+When LVI is Present, 60 month survival is 0.00% [95% CI not estimable]. For the LVI is Present group, the estimated probability of surviving beyond 60 months was 0.00% [95% CI not estimable]. At this time point, 0 subjects were still at risk; 3 events occurred since the previous time point, 77 in total by this time.
+Note: Confidence intervals for survival probabilities are calculated on the complementary log-log scale (conf.type = 'log-log') using Greenwood's variance estimate, for better performance with censored survival data.
 ```
 
 ## Plots

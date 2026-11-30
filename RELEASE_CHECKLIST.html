@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="index.html">jsurvival</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.6</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.7</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -68,6 +68,57 @@
 <li>Recalculate older saved adjusted curves, interaction forests and DateTime parsing tables; cached output can still contain the former labels/percentages.</li>
 <li>Check metadata, NEWS, citations, dataset descriptions and bundled licenses again. Update website sources and confirm a normal online site build on the release checkout. Do not describe numerical agreement as external clinical validation.</li>
 </ol></div>
+<div class="section level2">
+<h2 id="evidence-for-117-2026-11-30-statistical-review--repairs">Evidence for 1.1.7 (2026-11-30 statistical review &amp; repairs)<a class="anchor" aria-label="anchor" href="#evidence-for-117-2026-11-30-statistical-review--repairs"></a></h2>
+<p>Four independent reviewers ran every analysis against external oracles (<code>survival</code>, <code>cmprsk</code>, <code>survRM2</code>, <code>maxstat</code>, <code>rms</code>, <code>glmnet</code>, <code>riskRegression</code>, <code>logistf</code>, <code>glm</code>, hand 2x2 and date fixtures). No displayed number was wrong; 1 HIGH, 3 MEDIUM and about 14 LOW defects in the text, labels and edge-case handling around the numbers were fixed (see <code>NEWS.md</code> 1.1.7).</p>
+<ul><li>
+<strong>Regression file</strong> <code>tests/testthat/test-jsurvival-audit-fixes-20261130.R</code>: 13 blocks, 33 expectations; on 1.1.6 12 of 13 blocks fail (the 13th is the no-regression guard), on 1.1.7 all pass.</li>
+<li>
+<strong>Full shipped suite</strong> (<code><a href="https://testthat.r-lib.org/reference/test_package.html" class="external-link">testthat::test_local</a></code>, <code>Rscript --vanilla</code>, ClinicoPath not loaded): <code>340</code> tests, <code>1,775</code> expectations, <code>0</code> failures, <code>0</code> skips, <code>0</code> errors.</li>
+<li>
+<strong><code>R CMD build</code> + <code>R CMD check --no-manual --no-vignettes</code>:</strong> <code>Status: OK</code> (tests and examples run).</li>
+<li>
+<strong>Release gate:</strong> <code>0 blocking, 0 advisory</code>. <strong>Submodule smoke:</strong> <code>PASS</code> (0 findings, 1,280 functions). <strong>Test namespaces:</strong> 32 files, 0 foreign resolutions. <strong>Saved GUI examples:</strong> <code>PASS: 252</code> checks.</li>
+<li>
+<strong>Translations:</strong> 20 new Turkish strings in the sibling and umbrella <code>tr.po</code>; <code>msgfmt -c</code> clean; 0 untranslated; <code>inst/i18n/*.json</code> rebuilt (4,349 entries).</li>
+<li>
+<strong>Methods vignette</strong> (<code>19-methods-and-reporting.Rmd</code>) re-rendered with its executable checks, including the new zero-event Cox example.</li>
+<li>
+<strong>Candidate</strong> <code>jsurvival_1.1.7.jmo</code> (macOS arm64, jamovi 28.17, R 4.6.0): 53,127,597 bytes, ZIP test OK, SHA-256 <code>0aeb6a687cb9ae91d58e17ec0cc720cd0fa0efb33f56e8c065fcdae4f2016115</code> (rebuilt after the <code>@keywords internal</code> documentation change; earlier build <code>f3ee34fa...44dc</code> is superseded). Installed into jamovi 28.17; the installed namespace reports 1.1.7 and carries the zero-event fix.</li>
+<li>
+<strong>GUI check (jamovi 28.17 web client driven by Playwright):</strong> Survival Analysis on a three-group cohort with a zero-event group: the Cox row for that group is blank with the “Hazard ratio not estimable” footnote, the other HR is unchanged (1.21, 0.57-2.60), and the zero-event warning shows. Not repeated in this round: dark theme, <code>.omv</code> save/reopen, plot resize and exports (engine-level checks above cover serialization, not desktop acceptance).</li>
+<li>
+<strong>Website:</strong> <code>Rscript _build_site.R</code> built <code>docs/</code> cleanly for 1.1.7 after the eight backend <code>*Class</code> help topics were marked <code>@keywords internal</code> (current pkgdown refused unindexed topics). Umbrella <code>jmvtools::prepare()</code> run; its <code>R/*.h.R</code> now carry 1.1.7.</li>
+<li>
+<strong>Before submitting:</strong> commit both repositories and tag <code>v1.1.7</code> on the jsurvival release commit (<code>v1.1.6</code> stays on <code>01dd6ca</code>).</li>
+</ul></div>
+<div class="section level2">
+<h2 id="evidence-after-2026-11-29-pre-release-audit--repairs">Evidence after 2026-11-29 pre-release audit &amp; repairs<a class="anchor" aria-label="anchor" href="#evidence-after-2026-11-29-pre-release-audit--repairs"></a></h2>
+<ul><li>
+<strong>Full shipped suite (<code><a href="https://testthat.r-lib.org/reference/test_package.html" class="external-link">testthat::test_local</a></code> under <code>Rscript --vanilla</code>, <code>ClinicoPath</code> refused):</strong> <code>327</code> tests, <code>1,742</code> passing assertions, <code>0</code> failures, <code>0</code> skips, <code>0</code> errors (<code>ClinicoPath loaded: FALSE</code>), including <code>53</code> new regression assertions in <code>tests/testthat/test-jsurvival-audit-fixes-20261129.R</code> covering all 9 analyses and shared helpers.</li>
+<li>
+<strong><code>R CMD build</code> + <code>R CMD check --no-manual --no-vignettes</code>:</strong> <strong><code>Status: OK</code></strong> (0 errors, 0 warnings, 0 notes; installed size 5.2 MB).</li>
+<li>
+<strong>Submodule smoke (<code>tools/submodule_smoke.R</code>):</strong> <strong><code>PASS</code></strong> (<code>0</code> findings across <code>1,280</code> functions/methods).</li>
+<li>
+<strong>Static release gate (<code>tools/release_gate.py</code>):</strong> <strong><code>0 blocking, 0 advisory</code></strong> (<code>4,339</code> i18n msgids, <code>0</code> unused, <code>0</code> mismatched format specifiers; 100% Turkish <code>tr.po</code> coverage with <code>msgfmt -c</code> clean).</li>
+<li>
+<strong>Test namespace audit (<code>tools/check_test_namespaces.R</code>):</strong> <code>31</code> R test files, <code>0</code> foreign umbrella resolutions.</li>
+<li>
+<strong>Saved GUI examples (<code>data-raw/validate-gui-examples.R</code>):</strong> <strong><code>PASS: 252 saved-example checks</code></strong> across 10 <code>.omv</code> workbooks (13 analyses).</li>
+<li>
+<strong>UI harness &amp; compiled UI JS:</strong> All 8 non-events panels passed <code>render_ui.sh</code> (<code>placeholder present = false; errors = undefined</code>); compiled <code>.jmo</code> UI JS verified <code>persistentItems: true</code> in both <code>multisurvival.js</code> and <code>survival.js</code> and <code>enable: "(!tint)"</code> in <code>survival.js</code>.</li>
+<li>
+<strong>Documentation &amp; vignettes:</strong> Re-knitted <code>README.Rmd</code> -&gt; <code>README.md</code>, rendered all 14 vignettes cleanly via <code><a href="https://pkgs.rstudio.com/rmarkdown/reference/render.html" class="external-link">rmarkdown::render()</a></code>, and executed all README/vignette R code examples cleanly against live <code>jsurvival</code>.</li>
+<li>
+<strong>Standalone <code>.jmo</code> candidate (<code>jsurvival_1.1.6_20261129.jmo</code>, macOS arm64, jamovi 28.17.0, R 4.6.0):</strong>
+<ul><li>Size: <code>51 MB</code>; ZIP CRC: <strong>OK</strong> (<code>No errors detected in compressed data</code>).</li>
+<li>SHA-256: <code>f76e221a514a9dbc351aac5845212057cb3117e97d8a2ace82a482dd2aacc04c</code>.</li>
+<li>Bundled R engine loaded directly from the extracted <code>.jmo</code> passed KM, multi-contrast Schoenfeld (<code>plot8</code>), spaced-name calibration, stratified risk-score refusal, and integer DateTime component preview checks with verified PNG outputs.</li>
+</ul></li>
+<li>
+<strong>Note on git tag &amp; website:</strong> Commit <code>01dd6ca</code> was already tagged <code>v1.1.6</code>; before submitting to the jamovi library, either re-tag <code>v1.1.6</code> or bump to <code>1.1.7</code>, and run <code>Rscript _build_site.R</code> to refresh the committed <code>docs/</code> site.</li>
+</ul></div>
 <div class="section level2">
 <h2 id="evidence-after-follow-up-repairs-2026-11-08">Evidence after follow-up repairs (2026-11-08)<a class="anchor" aria-label="anchor" href="#evidence-after-follow-up-repairs-2026-11-08"></a></h2>
 <ul><li>Forest regression before repair: <strong>6 PASS / 10 FAIL</strong>. Repaired regression: <strong>34 PASS</strong>; a further <strong>12 PASS</strong> cover caption-layout restoration. No errors, warnings or skips.</li>

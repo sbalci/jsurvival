@@ -1,6 +1,6 @@
 # Methods, estimands and reporting
 
-This guide describes the research methods in jsurvival 1.1.3. The small
+This guide describes the research methods in jsurvival 1.1.7. The small
 numerical examples execute when this article is rendered. They check
 specific arithmetic and output contracts; they do not validate every
 option or a clinical application.
@@ -78,6 +78,12 @@ rate
 #> 1 Overall (0-max)      3          17 17.64706      3.639248      51.57219
 ```
 
+The Kaplan-Meier median is the first time at which estimated survival is
+50% or lower. Under censoring this is not the time by which half of the
+patients had the event, and a group whose curve stays above 50% has no
+median (“not reached”). The mean observed time (to event or censoring)
+is not follow-up either: it is shortened by early events.
+
 Report the multiplier and time unit, the eligible cohort and censoring
 rules. Different follow-up patterns and case mixes can change crude rate
 comparisons even when the rate denominators are arithmetically correct.
@@ -100,7 +106,11 @@ timezone, last verified event-free assessment and follow-up end. The
 interval calculator defaults to calendar months/years and also offers
 standardized durations. Fixed divisions of days by 365.25 or 30.4375 use
 the latter convention. Precalculated times are never converted just by
-changing the output-unit selector.
+changing the output-unit selector, and time points you type are read in
+the selected unit as typed. The built-in default `12, 36, 60` is written
+in months; with days selected it means 12, 36 and 60 days, and Survival
+Analysis says so in a table note (enter `365, 1095, 1825` for 1, 3 and 5
+years).
 
 Landmark analyses condition on observation beyond the landmark, exclude
 exact ties, and subtract the landmark from retained times. They answer a
@@ -136,11 +146,40 @@ selection.
 
 ## Separate model fitting, tuning and validation
 
-A Cox HR is a relative instantaneous hazard. An interaction main effect
-applies at the reference/zero value of the other term; it is not an
-overall average effect. Assess PH and the functional form of continuous
-predictors. Sparse events, missingness, collinearity and overfitting can
-undermine a numerically successful fit.
+A Cox HR is a relative instantaneous hazard. A group with no events has
+no estimable HR: the partial likelihood is monotone, the coefficient
+diverges, and the Wald interval (0 to infinity) and p-value (near 1)
+carry no information even when the log-rank test is clearly significant.
+Survival Analysis leaves those cells blank with a footnote and keeps the
+group out of the written summaries; compare such groups with the
+log-rank or pairwise tests.
+
+``` r
+
+set.seed(1)
+zero <- data.frame(
+  time = c(rexp(20, 0.1), rexp(15, 0.1), runif(8, 1, 30)),
+  status = c(rbinom(20, 1, 0.8), rbinom(15, 1, 0.8), rep(0, 8)),
+  group = factor(rep(c("A", "B", "C"), c(20, 15, 8)))
+)
+fit <- jsurvival::survival(
+  data = zero, elapsedtime = "time", outcome = "status", outcomeLevel = "1",
+  dod = NULL, dooc = NULL, awd = NULL, awod = NULL, explanatory = "group", cutp = "5, 10"
+)
+cox <- fit$coxTable$asDF
+hr_c <- as.character(cox$HR_univariable[cox$Levels == "C"])
+stopifnot(is.na(hr_c) || !nzchar(hr_c))   # group C had no events: no HR is shown
+cox
+#>   Explanatory Levels       all            HR_univariable
+#> 1       group      A 20 (46.5)                         -
+#> 2        <NA>      B 15 (34.9) 1.21 (0.57-2.60, p=0.617)
+#> 3        <NA>      C  8 (18.6)                      <NA>
+```
+
+An interaction main effect applies at the reference/zero value of the
+other term; it is not an overall average effect. Assess PH and the
+functional form of continuous predictors. Sparse events, missingness,
+collinearity and overfitting can undermine a numerically successful fit.
 
 LASSO cross-validation selects lambda. The displayed C-index and risk
 groups use the development patients and are apparent performance. The
@@ -159,8 +198,9 @@ age-group strata are retained under every group assignment. Patient
 predictions are aligned on a common time grid before averaging; curves
 end at the shortest observed stratum follow-up, so an unsupported late
 plateau does not enter the average. Confidence bands for these
-standardized averages are not provided. Recalculate saved adjusted
-curves from earlier candidates.
+standardized averages are not provided. In Multivariable Survival,
+pooled cross-stratum risk scores are withheld when stratification is
+enabled because each stratum has its own baseline hazard.
 
 Multivariable Survival interaction forest plots show all fitted
 coefficients with their 95% confidence intervals, conditioning values
@@ -169,7 +209,16 @@ interactions are present. A main effect applies at the stated
 reference/zero values; an interaction row is a ratio of hazard ratios.
 Retain the caption with the figure, including any warning that a
 conditioning value is outside the data. Non-estimable coefficients are
-labelled without an estimate or interval.
+labelled without an estimate or interval. The written summaries count
+significant “factors” only among variables outside interactions, and say
+so; a conditional main effect or a ratio of hazard ratios is not a risk
+factor on its own.
+
+The optimism-corrected C-index refits the model in bootstrap resamples.
+A resample in which a sparse factor level is absent cannot be refitted
+and is excluded; when more than 10% are excluded, the remaining
+resamples are no longer a random sample and the table says so. Collapse
+sparse levels before relying on the corrected value.
 
 ## Reporting checklist
 

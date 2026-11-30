@@ -24,16 +24,16 @@ illustrative labels, not evidence of a treatment effect.
 
 | Workbook in `data/` | Saved analysis and selected features |
 |----|----|
-| [singlearm_example.omv](https://www.serdarbalci.com/jsurvival/data/singlearm_example.omv) | One whole-cohort Kaplan–Meier analysis with confidence intervals, risk table, censor marks, person-time rates and natural-language summaries. |
-| [survival_example.omv](https://www.serdarbalci.com/jsurvival/data/survival_example.omv) | One group comparison with age adjustment, adjusted curves, proportional-hazards diagnostics, Kaplan–Meier displays, summaries, explanations and REMARK guidance. RMST uses an explicit **24-month** horizon. |
-| [survivalcont_example.omv](https://www.serdarbalci.com/jsurvival/data/survivalcont_example.omv) | One continuous-marker Cox analysis with an exploratory optimal cut-off, grouped Kaplan–Meier curve, confidence intervals, risk table, exported cut-off group, explanations and summaries. The selected cut-off requires independent validation. |
-| [multisurvival_example.omv](https://www.serdarbalci.com/jsurvival/data/multisurvival_example.omv) | One Cox model with categorical `group` and `stage`, continuous `age` and `marker`, finalfit forest, proportional-hazards diagnostics and a summary. No interaction is fitted. |
-| [lassocox_example.omv](https://www.serdarbalci.com/jsurvival/data/lassocox_example.omv) | Two analyses compare `lambda.min` with `lambda.1se`, each using five CV folds, seed 123456 and standardization. Both contain CV, coefficient, coefficient-path and apparent risk-group plots, exported development risk scores, encoding/reproducibility details, reproducible R code and teaching explanations. |
-| [oddsratio_example.omv](https://www.serdarbalci.com/jsurvival/data/oddsratio_example.omv) | One Firth logistic model of `event` on `group`, `age` and `marker`, with explanations and the intentional nomogram safeguard described below. |
-| [oddsratio_binary_example.omv](https://www.serdarbalci.com/jsurvival/data/oddsratio_binary_example.omv) | One ordinary logistic model for 240 invented patients: nodal involvement at surgery is Positive versus Negative; regression predictors are `age`, `tumor_size` in millimetres and categorical `grade`. The separate `diagnostic_test` has explicit Positive/Negative coding for diagnostic metrics. Includes forest, prediction nomogram and explanations. |
-| [datetimeconverter_example.omv](https://www.serdarbalci.com/jsurvival/data/datetimeconverter_example.omv) | One analysis of eight ISO-date rows using YMD and UTC, year/month/day extraction, an exported year, quality assessment, summary, explanatory notes and glossary. Alternative columns demonstrate malformed text and Excel serial dates when selected. |
-| [outcomeorganizer_example.omv](https://www.serdarbalci.com/jsurvival/data/outcomeorganizer_example.omv) | Two analyses compare overall-survival and competing-risk recoding, each with an exported outcome, diagnostics, visualization, summary and glossary. AWOD/AWD are alive statuses; DOD/DOOC are disease/other-cause deaths. |
-| [timeinterval_example.omv](https://www.serdarbalci.com/jsurvival/data/timeinterval_example.omv) | Two analyses compare standardized with calendar-aware months, both with quality assessment, summary, glossary and exported calculated time. Standardized months are elapsed days / 30.4375; calendar months use whole monthly anniversaries plus the fraction of the actual span to the next anniversary. |
+| [`singlearm_example.omv`](https://github.com/sbalci/jsurvival/raw/master/data/singlearm_example.omv) | One whole-cohort Kaplan–Meier analysis with confidence intervals, risk table, censor marks, person-time rates and natural-language summaries. |
+| [`survival_example.omv`](https://github.com/sbalci/jsurvival/raw/master/data/survival_example.omv) | One group comparison with age adjustment, adjusted curves, proportional-hazards diagnostics, Kaplan–Meier displays, summaries, explanations and REMARK guidance. RMST uses an explicit **24-month** horizon. |
+| [`survivalcont_example.omv`](https://github.com/sbalci/jsurvival/raw/master/data/survivalcont_example.omv) | One continuous-marker Cox analysis with an exploratory optimal cut-off, grouped Kaplan–Meier curve, confidence intervals, risk table, exported cut-off group, explanations and summaries. The selected cut-off requires independent validation. |
+| [`multisurvival_example.omv`](https://github.com/sbalci/jsurvival/raw/master/data/multisurvival_example.omv) | One Cox model with categorical `group` and `stage`, continuous `age` and `marker`, finalfit forest, proportional-hazards diagnostics and a summary. No interaction is fitted. |
+| [`lassocox_example.omv`](https://github.com/sbalci/jsurvival/raw/master/data/lassocox_example.omv) | Two analyses compare `lambda.min` with `lambda.1se`, each using five CV folds, seed 123456 and standardization. Both contain CV, coefficient, coefficient-path and apparent risk-group plots, exported development risk scores, encoding/reproducibility details, reproducible R code and teaching explanations. |
+| [`oddsratio_example.omv`](https://github.com/sbalci/jsurvival/raw/master/data/oddsratio_example.omv) | One Firth logistic model of `event` on `group`, `age` and `marker`, with explanations and the intentional nomogram safeguard described below. |
+| [`oddsratio_binary_example.omv`](https://github.com/sbalci/jsurvival/raw/master/data/oddsratio_binary_example.omv) | One ordinary logistic model for 240 invented patients: nodal involvement at surgery is Positive versus Negative; regression predictors are `age`, `tumor_size` in millimetres and categorical `grade`. The separate `diagnostic_test` has explicit Positive/Negative coding for diagnostic metrics. Includes forest, prediction nomogram and explanations. |
+| [`datetimeconverter_example.omv`](https://github.com/sbalci/jsurvival/raw/master/data/datetimeconverter_example.omv) | One analysis of eight ISO-date rows using YMD and UTC, year/month/day extraction, an exported year, quality assessment, summary, explanatory notes and glossary. Alternative columns demonstrate malformed text and Excel serial dates when selected. |
+| [`outcomeorganizer_example.omv`](https://github.com/sbalci/jsurvival/raw/master/data/outcomeorganizer_example.omv) | Two analyses compare overall-survival and competing-risk recoding, each with an exported outcome, diagnostics, visualization, summary and glossary. AWOD/AWD are alive statuses; DOD/DOOC are disease/other-cause deaths. |
+| [`timeinterval_example.omv`](https://github.com/sbalci/jsurvival/raw/master/data/timeinterval_example.omv) | Two analyses compare standardized with calendar-aware months, both with quality assessment, summary, glossary and exported calculated time. Standardized months are elapsed days / 30.4375; calendar months use whole monthly anniversaries plus the fraction of the actual span to the next anniversary. |
 
 The outcome workbook retains 82 disease deaths, 24 other-cause deaths
 and 44 censored records. Its overall-survival export counts both death
@@ -51,11 +51,11 @@ prediction accuracy in new data. Likewise, LASSO risk-group separation
 and displayed development-sample performance are apparent results, not
 external validation.
 
-See the [feature
-map](https://www.serdarbalci.com/jsurvival/data-raw/gui-example-feature-map.md)
+See
+[`data-raw/gui-example-feature-map.md`](https://github.com/sbalci/jsurvival/blob/master/data-raw/gui-example-feature-map.md)
 for additional settings to explore beyond the saved starting points.
 
-## Expected safeguards and presentation limits
+## Expected safeguards and presentation notes
 
 The original odds-ratio workbook deliberately retains the Firth nomogram
 notice: this implementation does not produce a Firth nomogram.
@@ -66,12 +66,11 @@ follow-up, these odds ratios are not fixed-horizon survival risks,
 diagnostic accuracy estimates or risk ratios. Use the separate binary
 pathology workbook for the completed diagnostic workflow.
 
-DateTime’s missing extracted components may still display `NaN` in some
-native preview cells. The saved preview contains literal `"NA"` strings
-in its year/month component columns, while the exported year has a
-genuine missing value. Parsing counts are correct: 8 total, 1 originally
-missing, 7 parsed and 0 failed. This preview presentation issue remains
-open.
+In v1.1.6, DateTime Converter’s component preview table was repaired so
+whole calendar components (`year`, `month`, `day`, etc.) render as
+integers with clean blank cells on missing rows instead of `2024.000` or
+`NaN`. Re-running `datetimeconverter_example.omv` in jamovi refreshes
+the saved preview table.
 
 Interactions, alternate forest styles, other endpoint types, themes and
 all export formats are not exhaustively demonstrated or validated by
@@ -79,40 +78,27 @@ this suite.
 
 ## Verification
 
-On 2026-11-18, `Rscript --vanilla data-raw/validate-gui-examples.R`
-passed **252 checks** across ten workbooks and thirteen completed module
-analyses. It verifies identities, analysis/result errors, requested
-cached figures and their resources, catalog metadata and exact native
-teaching notes. Independent checks cover cohort counts, date conversion,
-both month definitions, both outcome mappings, multivariable Cox HRs,
-binary logistic ORs and diagnostic counts, LASSO settings/coefficient
-arithmetic and the Firth safeguard. The archives contain 21 requested
-cached figures in total.
+`Rscript --vanilla data-raw/validate-gui-examples.R` passes **252
+checks** across ten workbooks and thirteen completed module analyses
+(verified on 2026-11-29). It verifies identities, analysis/result
+errors, requested cached figures and their resources, catalog metadata
+and exact native teaching notes. Independent checks cover cohort counts,
+date conversion, both month definitions, both outcome mappings,
+multivariable Cox HRs, binary logistic ORs and diagnostic counts, LASSO
+settings/coefficient arithmetic and the Firth safeguard. The archives
+contain 21 requested cached figures in total.
 
-All ten annotated workbooks were reopened and saved in jamovi 28.17.0.0
-on 2026-11-18. Their native teaching introductions were observed in the
-results pane; the cached HTML exports also contain the notes. The final
-archive/numerical checks were rerun after these saves. This does not
-establish every desktop interaction, export format or final release
-acceptance.
+All ten annotated workbooks were reopened and saved in jamovi 28.17.0.0.
+Their native teaching introductions are preserved in the results pane
+and cached HTML exports.
 
 ## Local module bundle
 
-The build-only candidate
-[`jsurvival_1.1.4_examples_20261118.jmo`](https://www.serdarbalci.com/jsurvival/jsurvival_1.1.4_examples_20261118.jmo)
-contains these ten teaching workbooks and the existing histopathology
-workbook. Install it in jamovi, then use Open → Data Library → jsurvival
-to select an example. It was built in an isolated source copy without
-compiler warnings or errors; 30 bundle checks verified ZIP integrity,
-both metadata catalogs and all 22 workbook copies against the source
-bytes. The previous candidate was preserved. This candidate was not
-installed or submitted during the example preparation.
-
-SHA-256:
-`89ec47d8c08bf17110e2ad06bb5c510663ff7b457f65273208d003fa2efd466a`. The
-[bundle verification
-report](https://www.serdarbalci.com/jsurvival/data-raw/gui-examples-bundle-20261118.json)
-records the command, source file digests and checks.
+Release candidate `.jmo` bundles are built directly from the tagged
+`jsurvival` repository with `jmvtools::build()` and verified before
+jamovi library submission (see `RELEASE_CHECKLIST.md`). The historical
+bundle verification log is archived in
+[`data-raw/gui-examples-bundle-20261118.json`](https://github.com/sbalci/jsurvival/blob/master/data-raw/gui-examples-bundle-20261118.json).
 
 ## Maintaining the files
 

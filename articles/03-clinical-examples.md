@@ -250,7 +250,7 @@ other_cause <- survival(
 **Interpretation**: - Separate hazard ratios for cancer-specific and
 other-cause mortality - Treatment effects may differ between competing
 outcomes - For cumulative incidence use the competing-risk mode of
-Survival Analysis (Analysis type: Competing Risk); for regression,
+Survival Analysis (Analysis type: Competing Risks); for regression,
 Multivariable Survival fits a Fine-Gray model.
 
 ## Example 4: Landmark Analysis
@@ -455,6 +455,36 @@ models, or time-dependent effects (outside jSurvival)
 **Problem**: High censoring rates affect reliability **Solution**:
 Report median follow-up and censoring patterns
 
+## Example 7: Binary Outcome Odds Ratio Analysis
+
+### Background
+
+When a clinical endpoint is evaluated at a fixed horizon (such as 30-day
+mortality or complete pathological response) without censoring, logistic
+regression estimates odds ratios.
+
+``` r
+
+data("histopathology", package = "jsurvival")
+
+or_result <- oddsratio(
+  data = histopathology,
+  explanatory = c("LVI", "PNI", "Age"),
+  outcome = "Outcome",
+  outcomeLevel = "1",
+  outcomeNegativeLevel = "0",
+  predictorLevel = NULL,
+  predictorNegativeLevel = NULL
+)
+or_result$fittedTable$asDF
+```
+
+**Key Points**: - Always specify both `outcomeLevel` (positive event)
+and `outcomeNegativeLevel` (reference); any additional outcome
+categories are excluded rather than silently pooled. - Enable **Firth
+penalized logistic regression** (`useFirth = TRUE`) when sparse cells or
+separation occur.
+
 ## Conclusion
 
 These examples show how jSurvival applies to common clinical research
@@ -469,4 +499,4 @@ questions. The key to successful survival analysis is:
 
 For additional support and examples, visit the [jSurvival
 website](https://www.serdarbalci.com/jsurvival/) and [ClinicoPath
-documentation](https://sbalci.github.io/ClinicoPathJamoviModule/).
+documentation](https://www.serdarbalci.com/ClinicoPathJamoviModule/).

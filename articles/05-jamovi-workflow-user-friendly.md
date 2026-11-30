@@ -2,13 +2,12 @@
 
 ## Introduction
 
-For a ready-to-run starting point, open `data/survival_example.omv` from
-the source repository, or choose **Survival Analysis: groups and age
-adjustment** in the updated module’s Data Library. It contains 150
-simulated patients and a saved analysis with age adjustment, plots and
-RMST. Every analysis has a separate `*_example.omv` file in `data/`;
-`GUI_EXAMPLES.md` describes their saved settings and tested options.
-Install a rebuilt module to see the new library entries.
+For a ready-to-run starting point, open **Survival Analysis: groups and
+age adjustment** in jamovi’s Data Library (under `jsurvival`), or open
+`data/survival_example.omv` from the source repository. It contains 150
+simulated patients and a saved analysis with age adjustment, plots, and
+RMST. Every analysis has a separate `*_example.omv` file in `data/`
+documented in `GUI_EXAMPLES.md`.
 
 This guide will walk you through a complete survival analysis workflow
 using the jSurvival module in jamovi. We will start with a simple
@@ -125,7 +124,7 @@ The main output of the Cox regression is the **Hazard Ratio (HR)**.
   \[upper\], p = \[p\]), adjusted for age and grade. An HR of 1.25, for
   example, means a 25% higher hazard of death at any given time.
 - Confirm proportional hazards; if violated, consider stratification or
-  time-varying effects.
+  RMST (or time-varying effects outside jSurvival).
 
 ## Step 5: Checking the Proportional Hazards Assumption
 
@@ -171,6 +170,6 @@ questions.
   stage, or other factors. Adjust with Cox regression; adjustment covers
   only the factors you measured.
 - Proportional hazards: Check assumptions; if violated, consider
-  stratification, time‑varying effects, or RMST.
+  stratification or RMST (or time-varying effects outside jSurvival).
 - Data preparation: Validate event coding and time derivations when
   using dates.

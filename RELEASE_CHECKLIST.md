@@ -63,6 +63,101 @@ pass does not close the full desktop acceptance matrix below.
     site build on the release checkout. Do not describe numerical
     agreement as external clinical validation.
 
+## Evidence for 1.1.7 (2026-11-30 statistical review & repairs)
+
+Four independent reviewers ran every analysis against external oracles
+(`survival`, `cmprsk`, `survRM2`, `maxstat`, `rms`, `glmnet`,
+`riskRegression`, `logistf`, `glm`, hand 2x2 and date fixtures). No
+displayed number was wrong; 1 HIGH, 3 MEDIUM and about 14 LOW defects in
+the text, labels and edge-case handling around the numbers were fixed
+(see `NEWS.md` 1.1.7).
+
+- **Regression file**
+  `tests/testthat/test-jsurvival-audit-fixes-20261130.R`: 13 blocks, 33
+  expectations; on 1.1.6 12 of 13 blocks fail (the 13th is the
+  no-regression guard), on 1.1.7 all pass.
+- **Full shipped suite**
+  ([`testthat::test_local`](https://testthat.r-lib.org/reference/test_package.html),
+  `Rscript --vanilla`, ClinicoPath not loaded): `340` tests, `1,775`
+  expectations, `0` failures, `0` skips, `0` errors.
+- **`R CMD build` + `R CMD check --no-manual --no-vignettes`:**
+  `Status: OK` (tests and examples run).
+- **Release gate:** `0 blocking, 0 advisory`. **Submodule smoke:**
+  `PASS` (0 findings, 1,280 functions). **Test namespaces:** 32 files, 0
+  foreign resolutions. **Saved GUI examples:** `PASS: 252` checks.
+- **Translations:** 20 new Turkish strings in the sibling and umbrella
+  `tr.po`; `msgfmt -c` clean; 0 untranslated; `inst/i18n/*.json` rebuilt
+  (4,349 entries).
+- **Methods vignette** (`19-methods-and-reporting.Rmd`) re-rendered with
+  its executable checks, including the new zero-event Cox example.
+- **Candidate** `jsurvival_1.1.7.jmo` (macOS arm64, jamovi 28.17, R
+  4.6.0): 53,127,597 bytes, ZIP test OK, SHA-256
+  `0aeb6a687cb9ae91d58e17ec0cc720cd0fa0efb33f56e8c065fcdae4f2016115`
+  (rebuilt after the `@keywords internal` documentation change; earlier
+  build `f3ee34fa...44dc` is superseded). Installed into jamovi 28.17;
+  the installed namespace reports 1.1.7 and carries the zero-event fix.
+- **GUI check (jamovi 28.17 web client driven by Playwright):** Survival
+  Analysis on a three-group cohort with a zero-event group: the Cox row
+  for that group is blank with the “Hazard ratio not estimable”
+  footnote, the other HR is unchanged (1.21, 0.57-2.60), and the
+  zero-event warning shows. Not repeated in this round: dark theme,
+  `.omv` save/reopen, plot resize and exports (engine-level checks above
+  cover serialization, not desktop acceptance).
+- **Website:** `Rscript _build_site.R` built `docs/` cleanly for 1.1.7
+  after the eight backend `*Class` help topics were marked
+  `@keywords internal` (current pkgdown refused unindexed topics).
+  Umbrella `jmvtools::prepare()` run; its `R/*.h.R` now carry 1.1.7.
+- **Before submitting:** commit both repositories and tag `v1.1.7` on
+  the jsurvival release commit (`v1.1.6` stays on `01dd6ca`).
+
+## Evidence after 2026-11-29 pre-release audit & repairs
+
+- **Full shipped suite
+  ([`testthat::test_local`](https://testthat.r-lib.org/reference/test_package.html)
+  under `Rscript --vanilla`, `ClinicoPath` refused):** `327` tests,
+  `1,742` passing assertions, `0` failures, `0` skips, `0` errors
+  (`ClinicoPath loaded: FALSE`), including `53` new regression
+  assertions in `tests/testthat/test-jsurvival-audit-fixes-20261129.R`
+  covering all 9 analyses and shared helpers.
+- **`R CMD build` + `R CMD check --no-manual --no-vignettes`:**
+  **`Status: OK`** (0 errors, 0 warnings, 0 notes; installed size 5.2
+  MB).
+- **Submodule smoke (`tools/submodule_smoke.R`):** **`PASS`** (`0`
+  findings across `1,280` functions/methods).
+- **Static release gate (`tools/release_gate.py`):**
+  **`0 blocking, 0 advisory`** (`4,339` i18n msgids, `0` unused, `0`
+  mismatched format specifiers; 100% Turkish `tr.po` coverage with
+  `msgfmt -c` clean).
+- **Test namespace audit (`tools/check_test_namespaces.R`):** `31` R
+  test files, `0` foreign umbrella resolutions.
+- **Saved GUI examples (`data-raw/validate-gui-examples.R`):**
+  **`PASS: 252 saved-example checks`** across 10 `.omv` workbooks (13
+  analyses).
+- **UI harness & compiled UI JS:** All 8 non-events panels passed
+  `render_ui.sh` (`placeholder present = false; errors = undefined`);
+  compiled `.jmo` UI JS verified `persistentItems: true` in both
+  `multisurvival.js` and `survival.js` and `enable: "(!tint)"` in
+  `survival.js`.
+- **Documentation & vignettes:** Re-knitted `README.Rmd` -\>
+  `README.md`, rendered all 14 vignettes cleanly via
+  [`rmarkdown::render()`](https://pkgs.rstudio.com/rmarkdown/reference/render.html),
+  and executed all README/vignette R code examples cleanly against live
+  `jsurvival`.
+- **Standalone `.jmo` candidate (`jsurvival_1.1.6_20261129.jmo`, macOS
+  arm64, jamovi 28.17.0, R 4.6.0):**
+  - Size: `51 MB`; ZIP CRC: **OK**
+    (`No errors detected in compressed data`).
+  - SHA-256:
+    `f76e221a514a9dbc351aac5845212057cb3117e97d8a2ace82a482dd2aacc04c`.
+  - Bundled R engine loaded directly from the extracted `.jmo` passed
+    KM, multi-contrast Schoenfeld (`plot8`), spaced-name calibration,
+    stratified risk-score refusal, and integer DateTime component
+    preview checks with verified PNG outputs.
+- **Note on git tag & website:** Commit `01dd6ca` was already tagged
+  `v1.1.6`; before submitting to the jamovi library, either re-tag
+  `v1.1.6` or bump to `1.1.7`, and run `Rscript _build_site.R` to
+  refresh the committed `docs/` site.
+
 ## Evidence after follow-up repairs (2026-11-08)
 
 - Forest regression before repair: **6 PASS / 10 FAIL**. Repaired

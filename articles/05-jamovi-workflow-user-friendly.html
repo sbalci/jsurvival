@@ -19,7 +19,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">jsurvival</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.6</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.7</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -86,14 +86,13 @@ Development Team</h4>
 <div class="section level2">
 <h2 id="introduction">Introduction<a class="anchor" aria-label="anchor" href="#introduction"></a>
 </h2>
-<p>For a ready-to-run starting point, open
-<code>data/survival_example.omv</code> from the source repository, or
-choose <strong>Survival Analysis: groups and age adjustment</strong> in
-the updated module’s Data Library. It contains 150 simulated patients
-and a saved analysis with age adjustment, plots and RMST. Every analysis
-has a separate <code>*_example.omv</code> file in <code>data/</code>;
-<code>GUI_EXAMPLES.md</code> describes their saved settings and tested
-options. Install a rebuilt module to see the new library entries.</p>
+<p>For a ready-to-run starting point, open <strong>Survival Analysis:
+groups and age adjustment</strong> in jamovi’s Data Library (under
+<code>jsurvival</code>), or open <code>data/survival_example.omv</code>
+from the source repository. It contains 150 simulated patients and a
+saved analysis with age adjustment, plots, and RMST. Every analysis has
+a separate <code>*_example.omv</code> file in <code>data/</code>
+documented in <code>GUI_EXAMPLES.md</code>.</p>
 <p>This guide will walk you through a complete survival analysis
 workflow using the jSurvival module in jamovi. We will start with a
 simple research question and go through all the steps, from preparing
@@ -240,7 +239,7 @@ are also significantly associated with survival.</li>
 [upper], p = [p]), adjusted for age and grade. An HR of 1.25, for
 example, means a 25% higher hazard of death at any given time.</li>
 <li>Confirm proportional hazards; if violated, consider stratification
-or time-varying effects.</li>
+or RMST (or time-varying effects outside jSurvival).</li>
 </ul>
 </div>
 </div>
@@ -290,7 +289,7 @@ just the statistical significance.</li>
 stage, or other factors. Adjust with Cox regression; adjustment covers
 only the factors you measured.</li>
 <li>Proportional hazards: Check assumptions; if violated, consider
-stratification, time‑varying effects, or RMST.</li>
+stratification or RMST (or time-varying effects outside jSurvival).</li>
 <li>Data preparation: Validate event coding and time derivations when
 using dates.</li>
 </ul>

@@ -19,7 +19,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">jsurvival</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.6</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.7</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -228,15 +228,27 @@ read the values off the results object instead.</p>
 <div class="section level4">
 <h4 id="using-the-comprehensive-time-interval-calculator">Using the Comprehensive Time Interval Calculator<a class="anchor" aria-label="anchor" href="#using-the-comprehensive-time-interval-calculator"></a>
 </h4>
-<p>The jSurvival module includes a time interval calculator:</p>
+<p>The jSurvival module includes a time interval calculator that works
+directly from jamovi or R:</p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co"># In jamovi: Survival → Data Preparation → Comprehensive Time Interval Calculator</span></span>
+<code class="sourceCode R"><span><span class="co"># In jamovi: Survival &gt; Data Preparation &gt; Comprehensive Time Interval Calculator</span></span>
 <span><span class="co"># Assign:</span></span>
-<span><span class="co"># - Start Date Variable: Study entry date (e.g., diagnosis_date)</span></span>
-<span><span class="co"># - End Date Variable: Event/censoring date (e.g., death_date or last_followup_date)</span></span>
+<span><span class="co"># - Start Date Variable: Study entry date (e.g., SurgeryDate)</span></span>
+<span><span class="co"># - End Date Variable: Event/censoring date (e.g., LastFollowUpDate)</span></span>
 <span><span class="co"># - Time unit for results: months or years</span></span>
 <span></span>
-<span><span class="co"># This creates a new variable with calculated time intervals</span></span></code></pre></div>
+<span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/sbalci/ClinicoPathJamoviModule/" class="external-link">jsurvival</a></span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/utils/data.html" class="external-link">data</a></span><span class="op">(</span><span class="st">"histopathology"</span>, package <span class="op">=</span> <span class="st">"jsurvival"</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">ti_res</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/timeinterval.html">timeinterval</a></span><span class="op">(</span></span>
+<span>  data <span class="op">=</span> <span class="va">histopathology</span>,</span>
+<span>  dx_date <span class="op">=</span> <span class="st">"SurgeryDate"</span>,</span>
+<span>  fu_date <span class="op">=</span> <span class="st">"LastFollowUpDate"</span>,</span>
+<span>  time_format <span class="op">=</span> <span class="st">"auto"</span>,</span>
+<span>  output_unit <span class="op">=</span> <span class="st">"months"</span>,</span>
+<span>  time_basis <span class="op">=</span> <span class="st">"calendar"</span></span>
+<span><span class="op">)</span></span>
+<span><span class="va">ti_res</span><span class="op">$</span><span class="va">summary</span></span></code></pre></div>
 </div>
 <div class="section level4">
 <h4 id="manual-calculation-in-r">Manual Calculation in R<a class="anchor" aria-label="anchor" href="#manual-calculation-in-r"></a>
@@ -369,12 +381,30 @@ This code adds the columns they use:</p>
 <span><span class="va">clinical_data</span><span class="op">$</span><span class="va">recurrence</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/ifelse.html" class="external-link">ifelse</a></span><span class="op">(</span><span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html" class="external-link">is.na</a></span><span class="op">(</span><span class="va">clinical_data</span><span class="op">$</span><span class="va">recurrence_date</span><span class="op">)</span>, <span class="fl">1</span>, <span class="fl">0</span><span class="op">)</span></span></code></pre></div>
 <p>A composite needs the time of the FIRST event as well as the
 indicator. <strong>Outcome Organizer</strong> (Survival &gt; Data
-Preparation) recodes the status for RFS, PFS, DFS and TTP. These need a
+Preparation) recodes the status for OS, CSS, Competing Risks, RFS, PFS,
+DFS, TTP, and multi-state outcomes. Composite endpoints need a
 <strong>Recurrence/Progression Variable</strong>; DFS from vital status
 alone is available only under <strong>Multiple event levels</strong>,
 with a warning. Outcome Organizer does not compute the time, so derive
 that from the earliest of the event dates with the Comprehensive Time
 Interval Calculator.</p>
+<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/data.html" class="external-link">data</a></span><span class="op">(</span><span class="st">"histopathology"</span>, package <span class="op">=</span> <span class="st">"jsurvival"</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">oo_res</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/outcomeorganizer.html">outcomeorganizer</a></span><span class="op">(</span></span>
+<span>  data <span class="op">=</span> <span class="va">histopathology</span>,</span>
+<span>  outcome <span class="op">=</span> <span class="st">"Outcome2"</span>,</span>
+<span>  outcomeLevel <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  recurrenceLevel <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  multievent <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  dod <span class="op">=</span> <span class="st">"DOD"</span>,</span>
+<span>  dooc <span class="op">=</span> <span class="st">"DOOC"</span>,</span>
+<span>  awd <span class="op">=</span> <span class="st">"AWD"</span>,</span>
+<span>  awod <span class="op">=</span> <span class="st">"AWOD"</span>,</span>
+<span>  analysistype <span class="op">=</span> <span class="st">"compete"</span>,</span>
+<span>  outputTable <span class="op">=</span> <span class="cn">TRUE</span></span>
+<span><span class="op">)</span></span>
+<span><span class="va">oo_res</span><span class="op">$</span><span class="va">outputTable</span><span class="op">$</span><span class="va">asDF</span></span></code></pre></div>
 </div>
 </div>
 <div class="section level3">
@@ -383,7 +413,7 @@ Interval Calculator.</p>
 <div class="section level4">
 <h4 id="competing-risks-setup">Competing Risks Setup<a class="anchor" aria-label="anchor" href="#competing-risks-setup"></a>
 </h4>
-<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Create separate indicators for different event types</span></span>
 <span><span class="va">clinical_data</span><span class="op">$</span><span class="va">death_cancer</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/ifelse.html" class="external-link">ifelse</a></span><span class="op">(</span><span class="va">clinical_data</span><span class="op">$</span><span class="va">death_cause</span> <span class="op">==</span> <span class="st">"Cancer"</span>, <span class="fl">1</span>, <span class="fl">0</span><span class="op">)</span></span>
 <span><span class="va">clinical_data</span><span class="op">$</span><span class="va">death_other</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/ifelse.html" class="external-link">ifelse</a></span><span class="op">(</span><span class="va">clinical_data</span><span class="op">$</span><span class="va">death_cause</span> <span class="op">==</span> <span class="st">"Other"</span> <span class="op">|</span></span>
@@ -408,7 +438,7 @@ Interval Calculator.</p>
 <div class="section level3">
 <h3 id="consistency-checks">Consistency Checks<a class="anchor" aria-label="anchor" href="#consistency-checks"></a>
 </h3>
-<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Function to perform data quality checks</span></span>
 <span><span class="va">check_survival_data</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">data</span>, <span class="va">time_var</span>, <span class="va">event_var</span><span class="op">)</span> <span class="op">{</span></span>
 <span>  <span class="va">checks</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="op">)</span></span>
@@ -445,7 +475,7 @@ Interval Calculator.</p>
 <div class="section level3">
 <h3 id="outlier-detection">Outlier Detection<a class="anchor" aria-label="anchor" href="#outlier-detection"></a>
 </h3>
-<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Identify potential outliers in survival times</span></span>
 <span><span class="va">Q1</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/quantile.html" class="external-link">quantile</a></span><span class="op">(</span><span class="va">clinical_data</span><span class="op">$</span><span class="va">time_months</span>, <span class="fl">0.25</span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
 <span><span class="va">Q3</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/quantile.html" class="external-link">quantile</a></span><span class="op">(</span><span class="va">clinical_data</span><span class="op">$</span><span class="va">time_months</span>, <span class="fl">0.75</span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
@@ -474,19 +504,19 @@ Interval Calculator.</p>
 <div class="section level3">
 <h3 id="missing-data-patterns">Missing Data Patterns<a class="anchor" aria-label="anchor" href="#missing-data-patterns"></a>
 </h3>
-<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Assess missing data patterns</span></span>
 <span><span class="co"># Create missingness indicator</span></span>
 <span><span class="va">clinical_data</span><span class="op">$</span><span class="va">time_missing</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/NA.html" class="external-link">is.na</a></span><span class="op">(</span><span class="va">clinical_data</span><span class="op">$</span><span class="va">time_months</span><span class="op">)</span></span>
 <span><span class="va">clinical_data</span><span class="op">$</span><span class="va">event_missing</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/NA.html" class="external-link">is.na</a></span><span class="op">(</span><span class="va">clinical_data</span><span class="op">$</span><span class="va">death_binary</span><span class="op">)</span></span>
 <span></span>
-<span><span class="co"># Missing data summary</span></span>
+<span><span class="co"># Missing data summary (avoid shadowing column names inside summarize())</span></span>
 <span><span class="va">missing_summary</span> <span class="op">&lt;-</span> <span class="va">clinical_data</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/summarise.html" class="external-link">summarize</a></span><span class="op">(</span></span>
 <span>    n_total <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/context.html" class="external-link">n</a></span><span class="op">(</span><span class="op">)</span>,</span>
-<span>    time_missing <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html" class="external-link">sum</a></span><span class="op">(</span><span class="va">time_missing</span><span class="op">)</span>,</span>
-<span>    event_missing <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html" class="external-link">sum</a></span><span class="op">(</span><span class="va">event_missing</span><span class="op">)</span>,</span>
-<span>    both_missing <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html" class="external-link">sum</a></span><span class="op">(</span><span class="va">time_missing</span> <span class="op">&amp;</span> <span class="va">event_missing</span><span class="op">)</span>,</span>
+<span>    n_time_missing <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html" class="external-link">sum</a></span><span class="op">(</span><span class="va">time_missing</span><span class="op">)</span>,</span>
+<span>    n_event_missing <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html" class="external-link">sum</a></span><span class="op">(</span><span class="va">event_missing</span><span class="op">)</span>,</span>
+<span>    n_both_missing <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html" class="external-link">sum</a></span><span class="op">(</span><span class="va">time_missing</span> <span class="op">&amp;</span> <span class="va">event_missing</span><span class="op">)</span>,</span>
 <span>    complete_cases <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html" class="external-link">sum</a></span><span class="op">(</span><span class="op">!</span><span class="va">time_missing</span> <span class="op">&amp;</span> <span class="op">!</span><span class="va">event_missing</span><span class="op">)</span></span>
 <span>  <span class="op">)</span></span>
 <span></span>
@@ -498,7 +528,7 @@ Interval Calculator.</p>
 <div class="section level4">
 <h4 id="complete-case-analysis">Complete Case Analysis<a class="anchor" aria-label="anchor" href="#complete-case-analysis"></a>
 </h4>
-<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Use only patients with complete survival data</span></span>
 <span><span class="va">complete_data</span> <span class="op">&lt;-</span> <span class="va">clinical_data</span><span class="op">[</span><span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html" class="external-link">is.na</a></span><span class="op">(</span><span class="va">clinical_data</span><span class="op">$</span><span class="va">time_months</span><span class="op">)</span> <span class="op">&amp;</span></span>
 <span>  <span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html" class="external-link">is.na</a></span><span class="op">(</span><span class="va">clinical_data</span><span class="op">$</span><span class="va">death_binary</span><span class="op">)</span>, <span class="op">]</span></span>
@@ -517,7 +547,7 @@ where applicable. Review loss to follow-up and perform appropriate
 sensitivity analyses. Administrative censoring applies a fixed study-end
 date and retains earlier observed events; it does not mean that everyone
 is assigned a censored outcome.</p>
-<div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Flag unknown status for review; do not impute an event-free outcome.</span></span>
 <span><span class="va">unknown_status</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/NA.html" class="external-link">is.na</a></span><span class="op">(</span><span class="va">clinical_data</span><span class="op">$</span><span class="va">death_binary</span><span class="op">)</span></span>
 <span><span class="va">records_needing_status_review</span> <span class="op">&lt;-</span> <span class="va">clinical_data</span><span class="op">[</span><span class="va">unknown_status</span>, <span class="op">]</span></span>
@@ -534,7 +564,7 @@ is assigned a censored outcome.</p>
 <div class="section level4">
 <h4 id="factor-ordering">Factor Ordering<a class="anchor" aria-label="anchor" href="#factor-ordering"></a>
 </h4>
-<div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Ensure proper ordering for categorical variables</span></span>
 <span><span class="va">clinical_data</span><span class="op">$</span><span class="va">tumor_grade</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html" class="external-link">factor</a></span><span class="op">(</span><span class="va">clinical_data</span><span class="op">$</span><span class="va">tumor_grade</span>,</span>
 <span>  levels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Grade 1"</span>, <span class="st">"Grade 2"</span>, <span class="st">"Grade 3"</span>, <span class="st">"Grade 4"</span><span class="op">)</span>,</span>
@@ -553,7 +583,7 @@ is assigned a censored outcome.</p>
 <div class="section level4">
 <h4 id="handling-rare-categories">Handling Rare Categories<a class="anchor" aria-label="anchor" href="#handling-rare-categories"></a>
 </h4>
-<div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb17"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Inspect sparse categories before specifying a clinically justified grouping.</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/table.html" class="external-link">table</a></span><span class="op">(</span><span class="va">clinical_data</span><span class="op">$</span><span class="va">histology</span><span class="op">)</span></span>
 <span></span>
@@ -572,7 +602,7 @@ is assigned a censored outcome.</p>
 <div class="section level4">
 <h4 id="age-preparation">Age Preparation<a class="anchor" aria-label="anchor" href="#age-preparation"></a>
 </h4>
-<div class="sourceCode" id="cb17"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb18"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Check age distribution</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary</a></span><span class="op">(</span><span class="va">clinical_data</span><span class="op">$</span><span class="va">age_at_diagnosis</span><span class="op">)</span></span>
 <span></span>
@@ -589,7 +619,7 @@ is assigned a censored outcome.</p>
 <div class="section level4">
 <h4 id="biomarker-preparation">Biomarker Preparation<a class="anchor" aria-label="anchor" href="#biomarker-preparation"></a>
 </h4>
-<div class="sourceCode" id="cb18"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb19"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Log transformation for skewed biomarkers</span></span>
 <span><span class="va">clinical_data</span><span class="op">$</span><span class="va">log_biomarker</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/Log.html" class="external-link">log10</a></span><span class="op">(</span><span class="va">clinical_data</span><span class="op">$</span><span class="va">biomarker_value</span> <span class="op">+</span> <span class="fl">1</span><span class="op">)</span></span>
 <span></span>
@@ -608,7 +638,7 @@ is assigned a censored outcome.</p>
 <div class="section level3">
 <h3 id="cross-validation-with-source-data">Cross-Validation with Source Data<a class="anchor" aria-label="anchor" href="#cross-validation-with-source-data"></a>
 </h3>
-<div class="sourceCode" id="cb19"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb20"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Compare calculated times with expected ranges</span></span>
 <span><span class="va">validation_checks</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">data</span><span class="op">)</span> <span class="op">{</span></span>
 <span>  <span class="va">issues</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="op">)</span></span>
@@ -635,7 +665,7 @@ is assigned a censored outcome.</p>
 <div class="section level3">
 <h3 id="final-dataset-preparation">Final Dataset Preparation<a class="anchor" aria-label="anchor" href="#final-dataset-preparation"></a>
 </h3>
-<div class="sourceCode" id="cb20"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb21"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Create final analysis dataset</span></span>
 <span><span class="va">analysis_data</span> <span class="op">&lt;-</span> <span class="va">clinical_data</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span></span>
 <span>  <span class="co"># Include only complete cases for primary analysis</span></span>
@@ -676,7 +706,7 @@ is assigned a censored outcome.</p>
 <div class="section level3">
 <h3 id="csv-export">CSV Export<a class="anchor" aria-label="anchor" href="#csv-export"></a>
 </h3>
-<div class="sourceCode" id="cb21"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb22"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Export cleaned data for use in jamovi</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/write.table.html" class="external-link">write.csv</a></span><span class="op">(</span><span class="va">analysis_data</span>, <span class="st">"survival_analysis_data.csv"</span>, row.names <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
 <span></span>

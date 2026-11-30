@@ -29,7 +29,8 @@
 - Meaning: The HR between groups is roughly constant over time.
 - Check: Schoenfeld residual plots/tests in jSurvival (Proportional
   hazards assumption option).
-- If violated: Consider stratification, time‑varying effects, or RMST.
+- If violated: Consider stratification or RMST (or time-varying effects
+  in R outside jSurvival).
 
 ## Practical Tips
 

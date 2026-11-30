@@ -19,7 +19,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">jsurvival</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.6</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.7</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -342,7 +342,7 @@ mortality as a competing risk?</p>
 cancer-specific and other-cause mortality - Treatment effects may differ
 between competing outcomes - For cumulative incidence use the
 competing-risk mode of Survival Analysis (Analysis type: Competing
-Risk); for regression, Multivariable Survival fits a Fine-Gray
+Risks); for regression, Multivariable Survival fits a Fine-Gray
 model.</p>
 </div>
 </div>
@@ -586,6 +586,37 @@ patterns</p>
 </div>
 </div>
 <div class="section level2">
+<h2 id="example-7-binary-outcome-odds-ratio-analysis">Example 7: Binary Outcome Odds Ratio Analysis<a class="anchor" aria-label="anchor" href="#example-7-binary-outcome-odds-ratio-analysis"></a>
+</h2>
+<div class="section level3">
+<h3 id="background-6">Background<a class="anchor" aria-label="anchor" href="#background-6"></a>
+</h3>
+<p>When a clinical endpoint is evaluated at a fixed horizon (such as
+30-day mortality or complete pathological response) without censoring,
+logistic regression estimates odds ratios.</p>
+<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/data.html" class="external-link">data</a></span><span class="op">(</span><span class="st">"histopathology"</span>, package <span class="op">=</span> <span class="st">"jsurvival"</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">or_result</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/oddsratio.html">oddsratio</a></span><span class="op">(</span></span>
+<span>  data <span class="op">=</span> <span class="va">histopathology</span>,</span>
+<span>  explanatory <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"LVI"</span>, <span class="st">"PNI"</span>, <span class="st">"Age"</span><span class="op">)</span>,</span>
+<span>  outcome <span class="op">=</span> <span class="st">"Outcome"</span>,</span>
+<span>  outcomeLevel <span class="op">=</span> <span class="st">"1"</span>,</span>
+<span>  outcomeNegativeLevel <span class="op">=</span> <span class="st">"0"</span>,</span>
+<span>  predictorLevel <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  predictorNegativeLevel <span class="op">=</span> <span class="cn">NULL</span></span>
+<span><span class="op">)</span></span>
+<span><span class="va">or_result</span><span class="op">$</span><span class="va">fittedTable</span><span class="op">$</span><span class="va">asDF</span></span></code></pre></div>
+<p><strong>Key Points</strong>: - Always specify both
+<code>outcomeLevel</code> (positive event) and
+<code>outcomeNegativeLevel</code> (reference); any additional outcome
+categories are excluded rather than silently pooled. - Enable
+<strong>Firth penalized logistic regression</strong>
+(<code>useFirth = TRUE</code>) when sparse cells or separation
+occur.</p>
+</div>
+</div>
+<div class="section level2">
 <h2 id="conclusion">Conclusion<a class="anchor" aria-label="anchor" href="#conclusion"></a>
 </h2>
 <p>These examples show how jSurvival applies to common clinical research
@@ -607,7 +638,7 @@ guidelines</li>
 statistical and practical significance</li>
 </ol>
 <p>For additional support and examples, visit the <a href="https://www.serdarbalci.com/jsurvival/">jSurvival website</a> and
-<a href="https://sbalci.github.io/ClinicoPathJamoviModule/" class="external-link">ClinicoPath
+<a href="https://www.serdarbalci.com/ClinicoPathJamoviModule/" class="external-link">ClinicoPath
 documentation</a>.</p>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

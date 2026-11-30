@@ -298,7 +298,7 @@ cvd_result <- lassocox(
   factors are expanded
 - **Selected Predictor Columns**: Columns with non-zero coefficients
 - **Column Selection Proportion**: Percentage of columns retained
-- **Optimal Lambda** and **Penalty Selected By**: The selected penalty
+- **Selected lambda** and **Penalty Selected By**: The selected penalty
   and the rule used
 - **Sample Size**, **Number of Events** and **Censoring Rate**: Data
   characteristics
@@ -355,14 +355,20 @@ reference](https://stat.ethz.ch/R-manual/R-devel/library/survival/html/concordan
   - Blue (lambda.min): Minimum CV error
   - Green (lambda.1se): 1-SE rule (more parsimonious)
 
-#### 2. Coefficient Plot
+#### 2. Coefficient Path Plot (`path_plot = TRUE`)
+
+- Shows how each standardized predictor’s coefficient shrinks toward
+  zero as log(λ) increases, with vertical markers at `lambda.min` and
+  `lambda.1se`.
+
+#### 3. Coefficient Plot
 
 - **Red bars**: Higher hazard (positive coefficients)
 - **Blue bars**: Lower hazard (negative coefficients)
 - **Bar length**: Penalized coefficient on its original predictor scale;
   lengths cannot rank clinical importance across different units.
 
-#### 3. Survival Curves
+#### 4. Survival Curves
 
 - **Separation**: Describes the development patients after fitting and
   grouping on those same patients; separation is optimistic and does not
@@ -523,8 +529,8 @@ Avoid binning a continuous predictor, because it discards information.
 With few events per column, the penalty search can stop early. The
 analysis then warns that it stopped after some of the lambda values,
 because smaller penalties gave a patient a linear predictor above 30,
-where glmnet 5.0 cannot compute the cross-validation curve correctly.
-The **Lambda values used / searched** row in **Reproducibility details**
+where `glmnet` cannot compute the cross-validation curve reliably. The
+**Lambda values used / searched** row in **Reproducibility details**
 shows how many were kept.
 
 ## Best Practices

@@ -19,7 +19,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">jsurvival</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.6</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.7</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -444,7 +444,7 @@ coefficients</li>
 <strong>Column Selection Proportion</strong>: Percentage of columns
 retained</li>
 <li>
-<strong>Optimal Lambda</strong> and <strong>Penalty Selected
+<strong>Selected lambda</strong> and <strong>Penalty Selected
 By</strong>: The selected penalty and the rule used</li>
 <li>
 <strong>Sample Size</strong>, <strong>Number of Events</strong> and
@@ -530,7 +530,16 @@ concordance reference</a>.</p>
 </ul>
 </div>
 <div class="section level4">
-<h4 id="coefficient-plot">2. Coefficient Plot<a class="anchor" aria-label="anchor" href="#coefficient-plot"></a>
+<h4 id="coefficient-path-plot-path_plot-true">2. Coefficient Path Plot (<code>path_plot = TRUE</code>)<a class="anchor" aria-label="anchor" href="#coefficient-path-plot-path_plot-true"></a>
+</h4>
+<ul>
+<li>Shows how each standardized predictor’s coefficient shrinks toward
+zero as log(λ) increases, with vertical markers at
+<code>lambda.min</code> and <code>lambda.1se</code>.</li>
+</ul>
+</div>
+<div class="section level4">
+<h4 id="coefficient-plot">3. Coefficient Plot<a class="anchor" aria-label="anchor" href="#coefficient-plot"></a>
 </h4>
 <ul>
 <li>
@@ -546,7 +555,7 @@ different units.</li>
 </ul>
 </div>
 <div class="section level4">
-<h4 id="survival-curves">3. Survival Curves<a class="anchor" aria-label="anchor" href="#survival-curves"></a>
+<h4 id="survival-curves">4. Survival Curves<a class="anchor" aria-label="anchor" href="#survival-curves"></a>
 </h4>
 <ul>
 <li>
@@ -760,8 +769,8 @@ non-events.</li>
 <p>With few events per column, the penalty search can stop early. The
 analysis then warns that it stopped after some of the lambda values,
 because smaller penalties gave a patient a linear predictor above 30,
-where glmnet 5.0 cannot compute the cross-validation curve correctly.
-The <strong>Lambda values used / searched</strong> row in
+where <code>glmnet</code> cannot compute the cross-validation curve
+reliably. The <strong>Lambda values used / searched</strong> row in
 <strong>Reproducibility details</strong> shows how many were kept.</p>
 </div>
 </div>
