@@ -1,17 +1,25 @@
-# Survival Analysis
+# Survival Analysis backend
 
-Survival Analysis
+Backend R6 class for the jamovi `survival` analysis: Kaplan-Meier
+estimates, median survival, Cox regression, restricted mean survival
+time, person-time incidence rates, age adjustment and parametric
+survival models.
 
-Survival Analysis
+## Value
+
+An `R6` class generator object for the `survivalClass` backend; used
+internally by the jamovi analysis wrapper and not called directly.
 
 ## Super classes
 
 [`jmvcore::Analysis`](https://rdrr.io/pkg/jmvcore/man/Analysis.html) -\>
-`jsurvival::survivalBase` -\> `survivalClass`
+`survivalBase` -\> `survivalClass`
 
 ## Methods
 
 ### Public methods
+
+- [`survivalClass$init()`](#method-survivalClass-init)
 
 - [`survivalClass$clone()`](#method-survivalClass-clone)
 
@@ -20,6 +28,7 @@ Inherited methods
 - [`jmvcore::Analysis$.createImage()`](https://rdrr.io/pkg/jmvcore/man/Analysis.html#method-.createImage)
 - [`jmvcore::Analysis$.createImages()`](https://rdrr.io/pkg/jmvcore/man/Analysis.html#method-.createImages)
 - [`jmvcore::Analysis$.createPlotObject()`](https://rdrr.io/pkg/jmvcore/man/Analysis.html#method-.createPlotObject)
+- [`jmvcore::Analysis$.getSessionTemp()`](https://rdrr.io/pkg/jmvcore/man/Analysis.html#method-.getSessionTemp)
 - [`jmvcore::Analysis$.load()`](https://rdrr.io/pkg/jmvcore/man/Analysis.html#method-.load)
 - [`jmvcore::Analysis$.render()`](https://rdrr.io/pkg/jmvcore/man/Analysis.html#method-.render)
 - [`jmvcore::Analysis$.save()`](https://rdrr.io/pkg/jmvcore/man/Analysis.html#method-.save)
@@ -34,7 +43,6 @@ Inherited methods
 - [`jmvcore::Analysis$asProtoBuf()`](https://rdrr.io/pkg/jmvcore/man/Analysis.html#method-asProtoBuf)
 - [`jmvcore::Analysis$asSource()`](https://rdrr.io/pkg/jmvcore/man/Analysis.html#method-asSource)
 - [`jmvcore::Analysis$check()`](https://rdrr.io/pkg/jmvcore/man/Analysis.html#method-check)
-- [`jmvcore::Analysis$init()`](https://rdrr.io/pkg/jmvcore/man/Analysis.html#method-init)
 - [`jmvcore::Analysis$optionsChangedHandler()`](https://rdrr.io/pkg/jmvcore/man/Analysis.html#method-optionsChangedHandler)
 - [`jmvcore::Analysis$postInit()`](https://rdrr.io/pkg/jmvcore/man/Analysis.html#method-postInit)
 - [`jmvcore::Analysis$print()`](https://rdrr.io/pkg/jmvcore/man/Analysis.html#method-print)
@@ -44,11 +52,27 @@ Inherited methods
 - [`jmvcore::Analysis$setError()`](https://rdrr.io/pkg/jmvcore/man/Analysis.html#method-setError)
 - [`jmvcore::Analysis$setStatus()`](https://rdrr.io/pkg/jmvcore/man/Analysis.html#method-setStatus)
 - [`jmvcore::Analysis$translate()`](https://rdrr.io/pkg/jmvcore/man/Analysis.html#method-translate)
-- [`jsurvival::survivalBase$initialize()`](https://www.serdarbalci.com/jsurvival/reference/survivalBase.html#method-initialize)
+- `survivalBase$initialize()`
 
 ------------------------------------------------------------------------
 
-### Method `clone()`
+### `survivalClass$init()`
+
+Initialize safely when the supplied data has no selected variables.
+
+#### Usage
+
+    survivalClass$init(noThrow = FALSE)
+
+#### Arguments
+
+- `noThrow`:
+
+  Whether initialization errors are stored in the results.
+
+------------------------------------------------------------------------
+
+### `survivalClass$clone()`
 
 The objects of this class are cloneable with this method.
 

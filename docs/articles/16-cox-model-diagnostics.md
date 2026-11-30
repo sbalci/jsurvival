@@ -93,18 +93,16 @@ Covariates should not be highly correlated with each other.
 
 ## Getting Started
 
-``` r
-
-# Load required packages
-library(ClinicoPath)
-library(survival)
-library(survminer)
-
-# Load example datasets
-data("melanoma")
-data("colon") 
-data("histopathology")
-```
+\
+`# Load required packages`\
+[`library`](https://rdrr.io/r/base/library.html)`(``ClinicoPath``)`\
+[`library`](https://rdrr.io/r/base/library.html)`(`[`survival`](https://github.com/therneau/survival)`)`\
+[`library`](https://rdrr.io/r/base/library.html)`(`[`survminer`](https://rpkgs.datanovia.com/survminer/index.html)`)`\
+\
+`# Load example datasets`\
+[`data`](https://rdrr.io/r/utils/data.html)`(``"melanoma"``)`\
+[`data`](https://rdrr.io/r/utils/data.html)`(``"colon"``)`` `\
+[`data`](https://rdrr.io/r/utils/data.html)`(``"histopathology"``)`
 
 ## Basic Cox Model Diagnostics
 
@@ -113,20 +111,18 @@ data("histopathology")
 Let’s start with a basic Cox model diagnostic analysis using the
 melanoma dataset.
 
-``` r
-
-# Basic Cox diagnostics for melanoma data
-coxdiagnostics(
-  data = melanoma,
-  time = "time",
-  event = "status", 
-  covariates = c("age", "sex"),
-  show_martingale = TRUE,
-  show_deviance = TRUE,
-  show_ph_test = TRUE,
-  show_model_summary = TRUE
-)
-```
+\
+`# Basic Cox diagnostics for melanoma data`\
+`coxdiagnostics``(`\
+`  data ``=`` ``melanoma``,`\
+`  time ``=`` ``"time"``,`\
+`  event ``=`` ``"status"``, `\
+`  covariates ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"age"``, ``"sex"``)``,`\
+`  show_martingale ``=`` ``TRUE``,`\
+`  show_deviance ``=`` ``TRUE``,`\
+`  show_ph_test ``=`` ``TRUE``,`\
+`  show_model_summary ``=`` ``TRUE`\
+`)`
 
 #### Key Features:
 
@@ -138,21 +134,19 @@ coxdiagnostics(
 
 ### Example 2: Multiple Covariates with VIF Analysis
 
-``` r
-
-# Cox diagnostics with VIF analysis for multicollinearity
-coxdiagnostics(
-  data = melanoma,
-  time = "time",
-  event = "status",
-  covariates = c("age", "sex", "thickness", "ulcer"),
-  show_martingale = TRUE,
-  show_deviance = TRUE,
-  show_vif = TRUE,
-  vif_threshold = 5.0,
-  show_interpretation = TRUE
-)
-```
+\
+`# Cox diagnostics with VIF analysis for multicollinearity`\
+`coxdiagnostics``(`\
+`  data ``=`` ``melanoma``,`\
+`  time ``=`` ``"time"``,`\
+`  event ``=`` ``"status"``,`\
+`  covariates ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"age"``, ``"sex"``, ``"thickness"``, ``"ulcer"``)``,`\
+`  show_martingale ``=`` ``TRUE``,`\
+`  show_deviance ``=`` ``TRUE``,`\
+`  show_vif ``=`` ``TRUE``,`\
+`  vif_threshold ``=`` ``5.0``,`\
+`  show_interpretation ``=`` ``TRUE`\
+`)`
 
 #### VIF Analysis:
 
@@ -164,25 +158,23 @@ coxdiagnostics(
 
 ### Example 3: Comprehensive Diagnostic Panel
 
-``` r
-
-# Comprehensive Cox diagnostics with all plot types
-coxdiagnostics(
-  data = colon,
-  time = "time",
-  event = "status",
-  covariates = c("age", "sex", "nodes", "differ"),
-  show_martingale = TRUE,
-  show_deviance = TRUE,
-  show_score = TRUE,
-  show_schoenfeld = TRUE,
-  show_dfbeta = TRUE,
-  show_ph_test = TRUE,
-  show_vif = TRUE,
-  show_model_summary = TRUE,
-  show_interpretation = TRUE
-)
-```
+\
+`# Comprehensive Cox diagnostics with all plot types`\
+`coxdiagnostics``(`\
+`  data ``=`` ``colon``,`\
+`  time ``=`` ``"time"``,`\
+`  event ``=`` ``"status"``,`\
+`  covariates ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"age"``, ``"sex"``, ``"nodes"``, ``"differ"``)``,`\
+`  show_martingale ``=`` ``TRUE``,`\
+`  show_deviance ``=`` ``TRUE``,`\
+`  show_score ``=`` ``TRUE``,`\
+`  show_schoenfeld ``=`` ``TRUE``,`\
+`  show_dfbeta ``=`` ``TRUE``,`\
+`  show_ph_test ``=`` ``TRUE``,`\
+`  show_vif ``=`` ``TRUE``,`\
+`  show_model_summary ``=`` ``TRUE``,`\
+`  show_interpretation ``=`` ``TRUE`\
+`)`
 
 #### Comprehensive Analysis Includes:
 
@@ -194,21 +186,19 @@ coxdiagnostics(
 
 ### Example 4: Stratified Cox Model Diagnostics
 
-``` r
-
-# Cox diagnostics with stratification
-coxdiagnostics(
-  data = colon,
-  time = "time",
-  event = "status",
-  covariates = c("age", "nodes"),
-  strata_var = "rx",  # Stratify by treatment
-  show_martingale = TRUE,
-  show_deviance = TRUE,
-  show_ph_test = TRUE,
-  exclude_missing = TRUE
-)
-```
+\
+`# Cox diagnostics with stratification`\
+`coxdiagnostics``(`\
+`  data ``=`` ``colon``,`\
+`  time ``=`` ``"time"``,`\
+`  event ``=`` ``"status"``,`\
+`  covariates ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"age"``, ``"nodes"``)``,`\
+`  strata_var ``=`` ``"rx"``,  ``# Stratify by treatment`\
+`  show_martingale ``=`` ``TRUE``,`\
+`  show_deviance ``=`` ``TRUE``,`\
+`  show_ph_test ``=`` ``TRUE``,`\
+`  exclude_missing ``=`` ``TRUE`\
+`)`
 
 #### Stratification Benefits:
 
@@ -220,24 +210,22 @@ coxdiagnostics(
 
 ### Example 5: Pathology Research with Histopathology Data
 
-``` r
-
-# Cox diagnostics for pathology research
-coxdiagnostics(
-  data = histopathology,
-  time = "OverallTime",
-  event = "Outcome",
-  covariates = c("Age", "Sex", "Grade", "TStage"),
-  show_martingale = TRUE,
-  show_deviance = TRUE,
-  show_schoenfeld = TRUE,
-  show_vif = TRUE,
-  show_ph_test = TRUE,
-  show_model_summary = TRUE,
-  exclude_missing = TRUE,
-  confidence_level = 0.95
-)
-```
+\
+`# Cox diagnostics for pathology research`\
+`coxdiagnostics``(`\
+`  data ``=`` ``histopathology``,`\
+`  time ``=`` ``"OverallTime"``,`\
+`  event ``=`` ``"Outcome"``,`\
+`  covariates ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"Age"``, ``"Sex"``, ``"Grade"``, ``"TStage"``)``,`\
+`  show_martingale ``=`` ``TRUE``,`\
+`  show_deviance ``=`` ``TRUE``,`\
+`  show_schoenfeld ``=`` ``TRUE``,`\
+`  show_vif ``=`` ``TRUE``,`\
+`  show_ph_test ``=`` ``TRUE``,`\
+`  show_model_summary ``=`` ``TRUE``,`\
+`  exclude_missing ``=`` ``TRUE``,`\
+`  confidence_level ``=`` ``0.95`\
+`)`
 
 #### Clinical Considerations:
 
@@ -248,67 +236,63 @@ coxdiagnostics(
 
 ### Example 6: Biomarker Validation Study
 
-``` r
-
-# Create biomarker validation dataset
-set.seed(123)
-n_patients <- 200
-
-biomarker_data <- data.frame(
-  patient_id = 1:n_patients,
-  survival_time = rweibull(n_patients, shape = 1.5, scale = 24),
-  event_occurred = rbinom(n_patients, 1, 0.65),
-  age = round(rnorm(n_patients, 65, 12)),
-  sex = factor(sample(c("Male", "Female"), n_patients, replace = TRUE)),
-  biomarker_score = rnorm(n_patients, 50, 15),
-  tumor_stage = factor(sample(c("I", "II", "III", "IV"), n_patients, 
-                             replace = TRUE, prob = c(0.2, 0.3, 0.3, 0.2)))
-)
-
-# Ensure realistic ranges
-biomarker_data$age <- pmax(18, pmin(85, biomarker_data$age))
-biomarker_data$survival_time <- pmax(1, pmin(60, biomarker_data$survival_time))
-biomarker_data$biomarker_score <- pmax(0, pmin(100, biomarker_data$biomarker_score))
-
-# Cox diagnostics for biomarker validation
-coxdiagnostics(
-  data = biomarker_data,
-  time = "survival_time",
-  event = "event_occurred",
-  covariates = c("age", "sex", "biomarker_score", "tumor_stage"),
-  show_martingale = TRUE,
-  show_deviance = TRUE,
-  show_schoenfeld = TRUE,
-  show_vif = TRUE,
-  show_ph_test = TRUE,
-  show_model_summary = TRUE,
-  vif_threshold = 5.0,
-  show_interpretation = TRUE
-)
-```
+\
+`# Create biomarker validation dataset`\
+[`set.seed`](https://rdrr.io/r/base/Random.html)`(``123``)`\
+`n_patients`` ``<-`` ``200`\
+\
+`biomarker_data`` ``<-`` `[`data.frame`](https://rdrr.io/r/base/data.frame.html)`(`\
+`  patient_id ``=`` ``1``:``n_patients``,`\
+`  survival_time ``=`` `[`rweibull`](https://rdrr.io/r/stats/Weibull.html)`(``n_patients``, shape ``=`` ``1.5``, scale ``=`` ``24``)``,`\
+`  event_occurred ``=`` `[`rbinom`](https://rdrr.io/r/stats/Binomial.html)`(``n_patients``, ``1``, ``0.65``)``,`\
+`  age ``=`` `[`round`](https://rdrr.io/r/base/Round.html)`(`[`rnorm`](https://rdrr.io/r/stats/Normal.html)`(``n_patients``, ``65``, ``12``)``)``,`\
+`  sex ``=`` `[`factor`](https://rdrr.io/r/base/factor.html)`(`[`sample`](https://rdrr.io/r/base/sample.html)`(`[`c`](https://rdrr.io/r/base/c.html)`(``"Male"``, ``"Female"``)``, ``n_patients``, replace ``=`` ``TRUE``)``)``,`\
+`  biomarker_score ``=`` `[`rnorm`](https://rdrr.io/r/stats/Normal.html)`(``n_patients``, ``50``, ``15``)``,`\
+`  tumor_stage ``=`` `[`factor`](https://rdrr.io/r/base/factor.html)`(`[`sample`](https://rdrr.io/r/base/sample.html)`(`[`c`](https://rdrr.io/r/base/c.html)`(``"I"``, ``"II"``, ``"III"``, ``"IV"``)``, ``n_patients``, `\
+`                             replace ``=`` ``TRUE``, prob ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``0.2``, ``0.3``, ``0.3``, ``0.2``)``)``)`\
+`)`\
+\
+`# Ensure realistic ranges`\
+`biomarker_data``$``age`` ``<-`` `[`pmax`](https://rdrr.io/r/base/Extremes.html)`(``18``, `[`pmin`](https://rdrr.io/r/base/Extremes.html)`(``85``, ``biomarker_data``$``age``)``)`\
+`biomarker_data``$``survival_time`` ``<-`` `[`pmax`](https://rdrr.io/r/base/Extremes.html)`(``1``, `[`pmin`](https://rdrr.io/r/base/Extremes.html)`(``60``, ``biomarker_data``$``survival_time``)``)`\
+`biomarker_data``$``biomarker_score`` ``<-`` `[`pmax`](https://rdrr.io/r/base/Extremes.html)`(``0``, `[`pmin`](https://rdrr.io/r/base/Extremes.html)`(``100``, ``biomarker_data``$``biomarker_score``)``)`\
+\
+`# Cox diagnostics for biomarker validation`\
+`coxdiagnostics``(`\
+`  data ``=`` ``biomarker_data``,`\
+`  time ``=`` ``"survival_time"``,`\
+`  event ``=`` ``"event_occurred"``,`\
+`  covariates ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"age"``, ``"sex"``, ``"biomarker_score"``, ``"tumor_stage"``)``,`\
+`  show_martingale ``=`` ``TRUE``,`\
+`  show_deviance ``=`` ``TRUE``,`\
+`  show_schoenfeld ``=`` ``TRUE``,`\
+`  show_vif ``=`` ``TRUE``,`\
+`  show_ph_test ``=`` ``TRUE``,`\
+`  show_model_summary ``=`` ``TRUE``,`\
+`  vif_threshold ``=`` ``5.0``,`\
+`  show_interpretation ``=`` ``TRUE`\
+`)`
 
 ## Plot Customization Options
 
 ### Example 7: Custom Plot Settings
 
-``` r
-
-# Customized diagnostic plots
-coxdiagnostics(
-  data = melanoma,
-  time = "time",
-  event = "status",
-  covariates = c("age", "thickness"),
-  show_martingale = TRUE,
-  show_deviance = TRUE,
-  ox_scale = "observation.id",  # Different x-axis scale
-  add_smooth = TRUE,            # Add smoothing line
-  add_reference = TRUE,         # Add reference line at y=0
-  point_size = 1.5,            # Larger points
-  alpha_level = 0.7,           # Semi-transparent points
-  show_interpretation = TRUE
-)
-```
+\
+`# Customized diagnostic plots`\
+`coxdiagnostics``(`\
+`  data ``=`` ``melanoma``,`\
+`  time ``=`` ``"time"``,`\
+`  event ``=`` ``"status"``,`\
+`  covariates ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"age"``, ``"thickness"``)``,`\
+`  show_martingale ``=`` ``TRUE``,`\
+`  show_deviance ``=`` ``TRUE``,`\
+`  ox_scale ``=`` ``"observation.id"``,  ``# Different x-axis scale`\
+`  add_smooth ``=`` ``TRUE``,            ``# Add smoothing line`\
+`  add_reference ``=`` ``TRUE``,         ``# Add reference line at y=0`\
+`  point_size ``=`` ``1.5``,            ``# Larger points`\
+`  alpha_level ``=`` ``0.7``,           ``# Semi-transparent points`\
+`  show_interpretation ``=`` ``TRUE`\
+`)`
 
 #### Plot Customization Options:
 
@@ -373,26 +357,24 @@ etc. - **Machine Learning**: Random forests, neural networks
 
 ### Example 8: Complete Diagnostic Report
 
-``` r
-
-# Complete diagnostic analysis for publication
-results <- coxdiagnostics(
-  data = colon,
-  time = "time",
-  event = "status",
-  covariates = c("age", "sex", "nodes", "differ", "extent"),
-  show_martingale = TRUE,
-  show_deviance = TRUE,
-  show_schoenfeld = TRUE,
-  show_dfbeta = TRUE,
-  show_ph_test = TRUE,
-  show_vif = TRUE,
-  show_model_summary = TRUE,
-  show_interpretation = TRUE,
-  confidence_level = 0.95,
-  exclude_missing = TRUE
-)
-```
+\
+`# Complete diagnostic analysis for publication`\
+`results`` ``<-`` ``coxdiagnostics``(`\
+`  data ``=`` ``colon``,`\
+`  time ``=`` ``"time"``,`\
+`  event ``=`` ``"status"``,`\
+`  covariates ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"age"``, ``"sex"``, ``"nodes"``, ``"differ"``, ``"extent"``)``,`\
+`  show_martingale ``=`` ``TRUE``,`\
+`  show_deviance ``=`` ``TRUE``,`\
+`  show_schoenfeld ``=`` ``TRUE``,`\
+`  show_dfbeta ``=`` ``TRUE``,`\
+`  show_ph_test ``=`` ``TRUE``,`\
+`  show_vif ``=`` ``TRUE``,`\
+`  show_model_summary ``=`` ``TRUE``,`\
+`  show_interpretation ``=`` ``TRUE``,`\
+`  confidence_level ``=`` ``0.95``,`\
+`  exclude_missing ``=`` ``TRUE`\
+`)`
 
 #### Publication Checklist:
 
@@ -411,14 +393,12 @@ results <- coxdiagnostics(
 
 **Rule of thumb:** Minimum 10 events per covariate
 
-``` r
-
-# Check sample size adequacy
-cat("Sample size guidelines:\n")
-cat("- Events per covariate: >= 10\n")
-cat("- Total events: >= 50 for stable estimates\n")
-cat("- Follow-up completeness: >= 80%\n")
-```
+\
+`# Check sample size adequacy`\
+[`cat`](https://rdrr.io/r/base/cat.html)`(``"Sample size guidelines:\n"``)`\
+[`cat`](https://rdrr.io/r/base/cat.html)`(``"- Events per covariate: >= 10\n"``)`\
+[`cat`](https://rdrr.io/r/base/cat.html)`(``"- Total events: >= 50 for stable estimates\n"``)`\
+[`cat`](https://rdrr.io/r/base/cat.html)`(``"- Follow-up completeness: >= 80%\n"``)`
 
 ### Model Selection Strategy
 
@@ -466,26 +446,24 @@ methods - Create composite scores
 
 ### Data Preparation
 
-``` r
-
-# Example of proper data preparation
-clean_data <- function(data) {
-  # Remove invalid time values
-  data <- data[data$time > 0, ]
-  
-  # Check event coding (should be 0/1)
-  data$status <- ifelse(data$status == 2, 1, data$status)
-  
-  # Handle missing values appropriately
-  complete_vars <- c("time", "status", "age", "sex")
-  data <- data[complete.cases(data[complete_vars]), ]
-  
-  return(data)
-}
-
-# Apply to melanoma data
-melanoma_clean <- clean_data(melanoma)
-```
+\
+`# Example of proper data preparation`\
+`clean_data`` ``<-`` ``function``(``data``)`` ``{`\
+`  ``# Remove invalid time values`\
+`  ``data`` ``<-`` ``data``[``data``$``time`` ``>`` ``0``, ``]`\
+`  `\
+`  ``# Check event coding (should be 0/1)`\
+`  ``data``$``status`` ``<-`` `[`ifelse`](https://rdrr.io/r/base/ifelse.html)`(``data``$``status`` ``==`` ``2``, ``1``, ``data``$``status``)`\
+`  `\
+`  ``# Handle missing values appropriately`\
+`  ``complete_vars`` ``<-`` `[`c`](https://rdrr.io/r/base/c.html)`(``"time"``, ``"status"``, ``"age"``, ``"sex"``)`\
+`  ``data`` ``<-`` ``data``[`[`complete.cases`](https://rdrr.io/r/stats/complete.cases.html)`(``data``[``complete_vars``]``)``, ``]`\
+`  `\
+`  `[`return`](https://rdrr.io/r/base/function.html)`(``data``)`\
+`}`\
+\
+`# Apply to melanoma data`\
+`melanoma_clean`` ``<-`` ``clean_data``(``melanoma``)`
 
 ### Systematic Diagnostic Approach
 
@@ -499,26 +477,24 @@ melanoma_clean <- clean_data(melanoma)
 
 ### Documentation Standards
 
-``` r
-
-# Template for documenting Cox diagnostics
-diagnostic_report <- function(model_name, dataset, findings) {
-  cat("=== Cox Model Diagnostic Report ===\n")
-  cat("Model:", model_name, "\n")
-  cat("Dataset:", dataset, "\n")
-  cat("Date:", Sys.Date(), "\n\n")
-  
-  cat("Diagnostic Findings:\n")
-  cat("- Proportional Hazards:", findings$ph_test, "\n")
-  cat("- Linearity:", findings$linearity, "\n")
-  cat("- Influential Observations:", findings$influence, "\n")
-  cat("- Multicollinearity:", findings$vif, "\n\n")
-  
-  cat("Recommendations:\n")
-  cat("- Model Adequacy:", findings$adequacy, "\n")
-  cat("- Required Actions:", findings$actions, "\n")
-}
-```
+\
+`# Template for documenting Cox diagnostics`\
+`diagnostic_report`` ``<-`` ``function``(``model_name``, ``dataset``, ``findings``)`` ``{`\
+`  `[`cat`](https://rdrr.io/r/base/cat.html)`(``"=== Cox Model Diagnostic Report ===\n"``)`\
+`  `[`cat`](https://rdrr.io/r/base/cat.html)`(``"Model:"``, ``model_name``, ``"\n"``)`\
+`  `[`cat`](https://rdrr.io/r/base/cat.html)`(``"Dataset:"``, ``dataset``, ``"\n"``)`\
+`  `[`cat`](https://rdrr.io/r/base/cat.html)`(``"Date:"``, `[`Sys.Date`](https://rdrr.io/r/base/Sys.time.html)`(``)``, ``"\n\n"``)`\
+`  `\
+`  `[`cat`](https://rdrr.io/r/base/cat.html)`(``"Diagnostic Findings:\n"``)`\
+`  `[`cat`](https://rdrr.io/r/base/cat.html)`(``"- Proportional Hazards:"``, ``findings``$``ph_test``, ``"\n"``)`\
+`  `[`cat`](https://rdrr.io/r/base/cat.html)`(``"- Linearity:"``, ``findings``$``linearity``, ``"\n"``)`\
+`  `[`cat`](https://rdrr.io/r/base/cat.html)`(``"- Influential Observations:"``, ``findings``$``influence``, ``"\n"``)`\
+`  `[`cat`](https://rdrr.io/r/base/cat.html)`(``"- Multicollinearity:"``, ``findings``$``vif``, ``"\n\n"``)`\
+`  `\
+`  `[`cat`](https://rdrr.io/r/base/cat.html)`(``"Recommendations:\n"``)`\
+`  `[`cat`](https://rdrr.io/r/base/cat.html)`(``"- Model Adequacy:"``, ``findings``$``adequacy``, ``"\n"``)`\
+`  `[`cat`](https://rdrr.io/r/base/cat.html)`(``"- Required Actions:"``, ``findings``$``actions``, ``"\n"``)`\
+`}`
 
 ## Advanced Topics
 
@@ -527,43 +503,37 @@ diagnostic_report <- function(model_name, dataset, findings) {
 When proportional hazards assumption is violated, consider
 time-dependent covariates:
 
-``` r
-
-# Example of time-dependent covariate approach
-# (This would require additional data preparation)
-# cox_model_td <- coxph(Surv(start, stop, event) ~ age + sex + 
-#                       covariate * log(time), data = long_format_data)
-```
+\
+`# Example of time-dependent covariate approach`\
+`# (This would require additional data preparation)`\
+`# cox_model_td <- coxph(Surv(start, stop, event) ~ age + sex + `\
+`#                       covariate * log(time), data = long_format_data)`
 
 ### Stratified Analysis
 
 For variables that don’t meet proportional hazards:
 
-``` r
-
-# Stratified Cox model diagnostics
-coxdiagnostics(
-  data = colon,
-  time = "time",
-  event = "status",
-  covariates = c("age", "nodes"),
-  strata_var = "differ",  # Stratify by differentiation
-  show_ph_test = TRUE,
-  show_martingale = TRUE
-)
-```
+\
+`# Stratified Cox model diagnostics`\
+`coxdiagnostics``(`\
+`  data ``=`` ``colon``,`\
+`  time ``=`` ``"time"``,`\
+`  event ``=`` ``"status"``,`\
+`  covariates ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"age"``, ``"nodes"``)``,`\
+`  strata_var ``=`` ``"differ"``,  ``# Stratify by differentiation`\
+`  show_ph_test ``=`` ``TRUE``,`\
+`  show_martingale ``=`` ``TRUE`\
+`)`
 
 ### Regularized Cox Models
 
 For high-dimensional data or multicollinearity issues:
 
-``` r
-
-# Note: Regularized Cox models (lasso, ridge) would require
-# additional packages like glmnet
-# These can be useful when standard Cox models show
-# multicollinearity issues
-```
+\
+`# Note: Regularized Cox models (lasso, ridge) would require`\
+`# additional packages like glmnet`\
+`# These can be useful when standard Cox models show`\
+`# multicollinearity issues`
 
 ## Summary
 

@@ -10,6 +10,8 @@ and do not establish causality.
 
 ``` r
 survival(
+  cif_all_causes = TRUE,
+  show_followup_support = TRUE,
   data,
   elapsedtime = NULL,
   tint = FALSE,
@@ -90,6 +92,17 @@ survival(
 
 ## Arguments
 
+- cif_all_causes:
+
+  Report the event-free probability and cumulative incidence of the
+  target and competing events within observed follow-up.
+
+- show_followup_support:
+
+  Show numbers at risk and cumulative event and censoring counts with
+  the all-event cumulative incidence table. A late plateau does not
+  establish cure.
+
 - data:
 
   The data as a data frame.
@@ -158,11 +171,14 @@ survival(
 
 - analysistype:
 
-  .
+  Defines how outcome levels are combined into event and censoring
+  categories. Competing-risk mode reports cumulative incidence and
+  suppresses methods that assume a single event type.
 
 - cutp:
 
-  .
+  Comma-separated follow-up times at which survival probabilities are
+  reported.
 
 - timetypedata:
 
@@ -174,88 +190,100 @@ survival(
 
 - uselandmark:
 
-  .
+  Restricts the analysis to participants still at risk at the landmark
+  time and resets their follow-up clock to zero at that point.
 
 - landmark:
 
-  .
+  Landmark time in the selected survival-time units.
 
 - pw:
 
-  .
+  Performs pairwise survival-distribution comparisons between
+  explanatory-variable levels.
 
 - padjustmethod:
 
-  .
+  Multiple-comparison adjustment applied to pairwise survival-test
+  p-values.
 
 - weightedLogRank:
 
-  .
+  Reports standard log-rank and Fleming-Harrington weighted tests
+  together.
 
 - survivalTestType:
 
-  .
+  Selects the log-rank or Fleming-Harrington weighting used for pairwise
+  comparisons.
 
 - ph_cox:
 
-  .
+  Tests the Cox proportional-hazards assumption using Schoenfeld
+  residuals.
 
 - sc:
 
-  .
+  Displays the Kaplan-Meier survival curve.
 
 - kmunicate:
 
-  .
+  Displays a KMunicate-style Kaplan-Meier plot with
+  communication-focused formatting.
 
 - ce:
 
-  .
+  Displays cumulative event probability over follow-up.
 
 - ch:
 
-  .
+  Displays cumulative hazard over follow-up.
 
 - endplot:
 
-  .
+  Upper limit of the time axis for survival plots. The factory value 60
+  means five years in the selected time unit (1825 days, 260 weeks, 60
+  months, 5 years); any other value is used as entered.
 
 - ybegin_plot:
 
-  .
+  Lower limit of the probability axis for survival plots.
 
 - yend_plot:
 
-  .
+  Upper limit of the probability axis for survival plots.
 
 - byplot:
 
-  .
+  Spacing between labeled time-axis ticks. The factory value 12 means
+  one year in the selected time unit (365 days, 52 weeks, 12 months, 1
+  year); any other value is used as entered.
 
 - multievent:
 
-  .
+  Enables explicit assignment of multiple outcome levels to event and
+  censoring categories.
 
 - ci95:
 
-  .
+  Displays 95 percent confidence intervals on supported survival plots.
 
 - risktable:
 
-  .
+  Displays numbers at risk beneath supported survival plots.
 
 - censored:
 
-  .
+  Displays censoring marks on supported survival plots.
 
 - pplot:
 
-  .
+  Displays the survival-distribution test p-value on supported plots.
 
 - medianline:
 
-  If true, displays a line indicating the median survival time on the
-  survival plot.
+  Selects horizontal, vertical, or both median-survival reference lines
+  on the survival plot.
 
 - person_time:
 
@@ -271,8 +299,9 @@ survival(
 
 - rate_multiplier:
 
-  Specify the multiplier for incidence rates (e.g., 100 for rates per
-  100 person-years, 1000 for rates per 1000 person-years).
+  Specify the multiplier for incidence rates. Rates are per this many
+  person-units of the selected time type, for example per 100
+  person-months when time is in months.
 
 - rmst_analysis:
 
@@ -325,13 +354,15 @@ survival(
 - age_group_cutpoints:
 
   Comma-separated age cutpoints for creating age groups. For example,
-  50, 65, 75 creates groups less than 50, 50-64, 65-74, 75 and above.
+  50, 65, 75 creates groups 50 or younger, over 50 to 65, over 65 to 75,
+  and over 75. Each upper cutpoint is included in the preceding group.
 
 - age_time_scale:
 
-  Use biological age as the time axis instead of follow-up time. The Cox
-  model becomes Surv(age_at_entry, age_at_event, event). Most rigorous
-  for cancer epidemiology where age drives risk.
+  Use chronological age as the time axis instead of follow-up time. The
+  Cox model becomes Surv(age_at_entry, age_at_event, event). Suited to
+  cohorts followed for disease onset; for patients timed from diagnosis
+  it is a sensitivity analysis.
 
 - age_standardization:
 
@@ -351,15 +382,19 @@ survival(
 
 - adjusted_curves:
 
-  Show Kaplan-Meier-style survival curves adjusted for age using the Cox
-  model. Displays what the survival curves would look like after
-  removing the effect of age differences between groups.
+  Show survival curves standardized for age with the Cox model (direct
+  standardization). Every patient is assigned to each group in turn, so
+  all groups share the age distribution of the model cohort. Uses the
+  same fitted model as the age-adjusted table, retaining baseline and
+  age-group stratification when requested. Stratified curves stop at the
+  shortest observed stratum follow-up; standardized confidence bands are
+  not provided.
 
 - remark_checklist:
 
-  Display a REMARK (REporting recommendations for tumor MARKer
-  prognostic studies) checklist showing which reporting items are
-  addressed by the current analysis configuration.
+  Display the 20-item REMARK (REporting recommendations for tumor MARKer
+  prognostic studies) checklist, marking the items reported in this
+  output and those to report in the manuscript.
 
 - residual_diagnostics:
 
@@ -408,8 +443,8 @@ survival(
 
 - spline_scale:
 
-  Scale for spline-based models. Hazard scale models log hazard
-  function, odds scale models log cumulative odds, normal scale models
+  Scale for spline-based models. Hazard scale models log cumulative
+  hazard, odds scale models log cumulative odds, normal scale models
   normal scores.
 
 - compare_distributions:
@@ -457,29 +492,31 @@ survival(
   Select a continuous predictor variable to assess for non-linear
   effects. The variable will be modeled with restricted cubic splines
   and compared to a linear model. Common candidates include age, tumor
-  size, biomarker levels, and follow-up duration.
+  size and biomarker levels.
 
 - rcs_knots:
 
   Number of knots for restricted cubic splines. 3 knots = 2 df
   (simplest), 4 knots = 3 df (recommended default), 5 knots = 4 df (more
-  flexible). Knots are placed at Harrell-recommended percentiles. More
-  knots allow detection of complex non-linear patterns but may overfit
-  with small samples.
+  flexible). Uses natural splines with interior knots at equally spaced
+  quantiles and boundary knots at the observed minimum and maximum, as
+  in splines::ns(). More knots allow detection of complex non-linear
+  patterns but may overfit with small samples.
 
 - bootstrapValidation:
 
-  .
+  Performs bootstrap internal validation of discrimination and
+  calibration slope.
 
 - bootstrapValN:
 
-  .
+  Number of bootstrap resamples used for internal validation.
 
 - seed:
 
   Random seed for the reproducible bootstrap internal validation. Change
   this value to obtain a different bootstrap draw; the default (42)
-  reproduces the previous fixed behaviour.
+  reproduces the previous fixed behavior.
 
 ## Value
 
@@ -487,23 +524,20 @@ A results object containing:
 
 |                                             |     |     |     |     |                |
 |---------------------------------------------|-----|-----|-----|-----|----------------|
+| `results$cifTable`                          |     |     |     |     | a table        |
+| `results$eventRecodeTable`                  |     |     |     |     | a table        |
 | `results$eventRecodeInfo`                   |     |     |     |     | a html         |
 | `results$subtitle`                          |     |     |     |     | a preformatted |
 | `results$todo`                              |     |     |     |     | a html         |
-| `results$errors`                            |     |     |     |     | a html         |
 | `results$strongWarnings`                    |     |     |     |     | a html         |
 | `results$warnings`                          |     |     |     |     | a html         |
 | `results$infoMessages`                      |     |     |     |     | a html         |
-| `results$medianSurvivalHeading`             |     |     |     |     | a preformatted |
 | `results$medianSummary`                     |     |     |     |     | a preformatted |
 | `results$medianTable`                       |     |     |     |     | a table        |
-| `results$medianSurvivalHeading3`            |     |     |     |     | a preformatted |
 | `results$medianSurvivalExplanation`         |     |     |     |     | a html         |
-| `results$coxRegressionHeading`              |     |     |     |     | a preformatted |
 | `results$coxSummary`                        |     |     |     |     | a preformatted |
 | `results$coxTable`                          |     |     |     |     | a table        |
 | `results$tCoxtext2`                         |     |     |     |     | a html         |
-| `results$coxRegressionHeading3`             |     |     |     |     | a preformatted |
 | `results$coxRegressionExplanation`          |     |     |     |     | a html         |
 | `results$ageAdjustedCoxHeading`             |     |     |     |     | a preformatted |
 | `results$ageAdjustedCoxTable`               |     |     |     |     | a table        |
@@ -516,28 +550,24 @@ A results object containing:
 | `results$ageStandardizationInterpretation`  |     |     |     |     | a html         |
 | `results$ageStratifiedKMPlot`               |     |     |     |     | an image       |
 | `results$adjustedCurvesPlot`                |     |     |     |     | an image       |
+| `results$remarkItems`                       |     |     |     |     | a table        |
 | `results$remarkChecklist`                   |     |     |     |     | a html         |
-| `results$cox_ph`                            |     |     |     |     | a preformatted |
+| `results$cox_phTable`                       |     |     |     |     | a table        |
 | `results$phInterpretation`                  |     |     |     |     | a html         |
 | `results$plot8`                             |     |     |     |     | an image       |
-| `results$survivalTablesHeading`             |     |     |     |     | a preformatted |
 | `results$survTableSummary`                  |     |     |     |     | a preformatted |
 | `results$survTable`                         |     |     |     |     | a table        |
-| `results$survivalTablesHeading3`            |     |     |     |     | a preformatted |
 | `results$survivalTablesExplanation`         |     |     |     |     | a html         |
-| `results$personTimeHeading`                 |     |     |     |     | a preformatted |
 | `results$personTimeTable`                   |     |     |     |     | a table        |
 | `results$personTimeSummary`                 |     |     |     |     | a html         |
 | `results$personTimeExplanation`             |     |     |     |     | a html         |
-| `results$rmstHeading`                       |     |     |     |     | a preformatted |
 | `results$rmstTable`                         |     |     |     |     | a table        |
 | `results$rmstSummary`                       |     |     |     |     | a preformatted |
 | `results$rmstExplanation`                   |     |     |     |     | a html         |
 | `results$residualDiagnosticsExplanation`    |     |     |     |     | a html         |
 | `results$residualsTable`                    |     |     |     |     | a table        |
-| `results$survivalExport`                    |     |     |     |     | an output      |
+| `results$export_survival_data`              |     |     |     |     | an output      |
 | `results$survivalExportSummary`             |     |     |     |     | a html         |
-| `results$pairwiseComparisonHeading`         |     |     |     |     | a preformatted |
 | `results$pairwiseTable`                     |     |     |     |     | a table        |
 | `results$pairwiseSummary`                   |     |     |     |     | a preformatted |
 | `results$weightedLogRankTable`              |     |     |     |     | a table        |
@@ -546,7 +576,6 @@ A results object containing:
 | `results$plot2`                             |     |     |     |     | an image       |
 | `results$plot3`                             |     |     |     |     | an image       |
 | `results$plot6`                             |     |     |     |     | an image       |
-| `results$survivalPlotsHeading3`             |     |     |     |     | a preformatted |
 | `results$survivalPlotsExplanation`          |     |     |     |     | a html         |
 | `results$plot7`                             |     |     |     |     | an image       |
 | `results$residualsPlot`                     |     |     |     |     | an image       |
@@ -573,6 +602,6 @@ Tables can be converted to data frames with `asDF` or
 [`as.data.frame`](https://rdrr.io/r/base/as.data.frame.html). For
 example:
 
-`results$medianTable$asDF`
+`results$cifTable$asDF`
 
-`as.data.frame(results$medianTable)`
+`as.data.frame(results$cifTable)`

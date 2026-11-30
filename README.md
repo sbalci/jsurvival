@@ -109,8 +109,13 @@ lasso_fit <- jsurvival::lassocox(
   Composite endpoints need time to the **first** qualifying event;
   Outcome Organizer produces the status, not that time.
 - Precalculated follow-up is used in its supplied unit. Changing **Time
-  Type in Output** does not convert it. Landmark analyses retain only
-  times strictly greater than the landmark.
+  Type in Output** does not convert it, and typed time points are read
+  in the selected unit (the default `12, 36, 60` is in months; use
+  `365, 1095, 1825` for 1, 3 and 5 years in days). Landmark analyses
+  retain only times strictly greater than the landmark.
+- A group with no events has no estimable Cox hazard ratio. Survival
+  Analysis leaves it blank with a note; compare that group with the
+  log-rank or pairwise tests.
 - Use cumulative incidence for absolute event risk with competing
   events. A Cox HR, Fine-Gray subdistribution HR, odds ratio, rate and
   probability have different meanings.
@@ -123,7 +128,7 @@ The [methods and reporting
 guide](https://www.serdarbalci.com/jsurvival/articles/19-methods-and-reporting.html)
 includes executable arithmetic checks and a reporting checklist. Read
 the [release notes
-(1.1.3–1.1.6)](https://www.serdarbalci.com/jsurvival/news/index.html)
+(1.1.3–1.1.7)](https://www.serdarbalci.com/jsurvival/news/index.html)
 before reusing results from earlier versions. Known limits include
 exploratory cutoff selection and apparent model performance.
 Multivariable Survival interaction forests show every fitted

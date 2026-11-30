@@ -16,13 +16,12 @@ timeinterval(
   fu_date = NULL,
   time_format = "auto",
   output_unit = "months",
-  time_basis = "standardized",
+  time_basis = "calendar",
   use_landmark = FALSE,
   landmark_time = 6,
   remove_negative = FALSE,
   remove_extreme = FALSE,
   extreme_multiplier = 2,
-  add_times = FALSE,
   include_quality_metrics = FALSE,
   confidence_level = 95,
   show_summary = FALSE,
@@ -41,19 +40,31 @@ timeinterval(
 - dx_date:
 
   Column containing start dates (e.g., diagnosis date, study entry,
-  treatment start). Supports various date formats including text and
-  numeric representations.
+  treatment start). Accepts text dates and numeric packed dates
+  (YYYYMMDD, YYMMDD). Spreadsheet day-count serial numbers (Excel day
+  counts such as 42370) are not dates and are rejected, because parsing
+  them gives follow-up times wrong by decades; re-export that column as
+  text in YYYY-MM-DD form.
 
 - fu_date:
 
   Column containing end dates (e.g., follow-up date, event date, study
   exit). Must be in the same format as the start date variable.
+  Spreadsheet day-count serial numbers are rejected for the same reason
+  as the start date column.
 
 - time_format:
 
-  Date format specification. 'Auto-detect' attempts to identify the
-  format automatically. Manual selection ensures accurate parsing for
-  specific date formats.
+  Date format specification. 'Auto-detect' identifies the format from
+  the shape of the text, including day-first and month-first dates with
+  a time of day, and year-month dates, which have no day and are set to
+  the 1st of the month with a warning. Manual selection ensures accurate
+  parsing for specific date formats; a value that cannot have the
+  selected format is left empty. A year-first, day-first or month-first
+  choice also reads a time of day after the date, which settles a column
+  whose day and month order cannot be detected. Two-digit years are read
+  as 2000-2068 for 00-68 and as 1969-1999 for 69-99; a message reports
+  how many values were parsed that way.
 
 - output_unit:
 
@@ -63,23 +74,29 @@ timeinterval(
 
 - time_basis:
 
-  Controls how months/years are computed. Standardized uses fixed
-  lengths (30.44 days per month, 365.25 days per year) suited for
-  person-time denominators. Calendar-aware respects actual month lengths
-  (28
-
-  - 31 days) when converting intervals to months/years.
+  Controls how months/years are computed. Calendar-aware (the default)
+  respects actual month lengths (28 - 31 days), like the survival
+  analyses in this module when they compute time from dates; row-level
+  values can still differ slightly for start days 29 - 31, where the two
+  use different month-end conventions. Standardized uses fixed lengths
+  (30.4375 days per month, 365.25 days per year), a constant unit for
+  person-time denominators.
 
 - use_landmark:
 
   Enables conditional analysis from a specific time point. Useful for
-  studying outcomes after a landmark time (e.g., 6-month survivors
-  only).
+  studying outcomes conditional on having been followed to a landmark
+  time (for example, only participants with at least 6 months of
+  follow-up).
 
 - landmark_time:
 
   Time point for landmark analysis in the specified output units. Only
-  participants surviving past this time are included in analysis.
+  participants whose follow-up reaches this time are included. This
+  analysis has no event indicator, so it selects on LENGTH OF FOLLOW-UP,
+  not on survival: a participant excluded here may have died early or
+  may simply have been enrolled recently, and this analysis cannot tell
+  the two apart.
 
 - remove_negative:
 
@@ -88,20 +105,23 @@ timeinterval(
 
 - remove_extreme:
 
-  Identify and flag potentially extreme time intervals for quality
-  review. Uses statistical outlier detection methods.
+  Exclude time intervals above (multiplier x 99th percentile) from the
+  analysis. These rows are dropped from every statistic, including the
+  mean and the total person-time, not merely flagged. The Data Quality
+  Assessment panel reports how many were removed. Leave off to keep all
+  intervals and only see the count. With fewer than 101 intervals the
+  99th percentile is interpolated between the two longest intervals, so
+  the rule can remove at most the single longest one, and none at all
+  when n is 51 or fewer at the default multiplier of 2; the analysis
+  says so when that applies.
 
 - extreme_multiplier:
 
   Multiplier for 99th percentile to define extreme values. Default 2.0
-  means values \>2x the 99th percentile are flagged. Higher values are
-  more conservative (fewer flagged values).
-
-- add_times:
-
-  Appends calculated time intervals as a new variable for downstream
-  analysis. Useful for subsequent survival analysis or person-time
-  calculations.
+  means intervals longer than 2x the 99th percentile are removed when
+  'Remove extreme values' is on. Higher values are more conservative
+  (fewer intervals removed). Has no effect when the 99th percentile is
+  zero.
 
 - include_quality_metrics:
 
@@ -128,8 +148,13 @@ timeinterval(
 
   Timezone for datetime parsing. 'System Default' uses your computer's
   timezone. 'UTC' interprets datetimes as Coordinated Universal Time.
-  Ensures consistent time interval calculations across different systems
-  and time zones.
+  This applies only to values carrying a time of day; date-only formats
+  produce calendar dates that have no timezone, so the setting has no
+  effect on them. Note that it changes the reported DURATIONS as well as
+  the parsing: a zone with daylight saving gains or loses an hour at
+  each transition, so an interval spanning one comes out an hour short
+  under 'System Default' and exact under 'UTC'. Choose UTC if you need
+  durations unaffected by daylight saving.
 
 ## Value
 
@@ -141,9 +166,18 @@ A results object containing:
 | `results$todo`              |     |     |     |     | a html    |
 | `results$aboutPanel`        |     |     |     |     | a html    |
 | `results$personTimeInfo`    |     |     |     |     | a html    |
+| `results$qualityCounts`     |     |     |     |     | a table   |
 | `results$qualityAssessment` |     |     |     |     | a html    |
 | `results$caveatsPanel`      |     |     |     |     | a html    |
 | `results$summary`           |     |     |     |     | a html    |
 | `results$nlSummary`         |     |     |     |     | a html    |
 | `results$glossaryPanel`     |     |     |     |     | a html    |
 | `results$calculated_time`   |     |     |     |     | an output |
+
+Tables can be converted to data frames with `asDF` or
+[`as.data.frame`](https://rdrr.io/r/base/as.data.frame.html). For
+example:
+
+`results$qualityCounts$asDF`
+
+`as.data.frame(results$qualityCounts)`

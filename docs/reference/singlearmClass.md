@@ -1,26 +1,24 @@
-# Single Arm Survival
+# Single Arm Survival backend
 
-This function prepares and cleans data for single-arm survival analysis
-by calculating survival time, filtering based on landmark time, and
-merging survival outcomes with other factors.
+Backend R6 class for the jamovi `singlearm` analysis: single-cohort
+Kaplan-Meier and cumulative-incidence estimates, time-specific survival
+probabilities, person-time incidence rates and piecewise hazard rates.
 
 ## Value
 
-A list containing cleaned data and metadata for plotting and analysis.
-
-## Note
-
-Ensure the input data contains the required variables (elapsed time,
-outcome) and meets specified formatting criteria.
+An `R6` class generator object for the `singlearmClass` backend; used
+internally by the jamovi analysis wrapper and not called directly.
 
 ## Super classes
 
 [`jmvcore::Analysis`](https://rdrr.io/pkg/jmvcore/man/Analysis.html) -\>
-`jsurvival::singlearmBase` -\> `singlearmClass`
+`singlearmBase` -\> `singlearmClass`
 
 ## Methods
 
 ### Public methods
+
+- [`singlearmClass$init()`](#method-singlearmClass-init)
 
 - [`singlearmClass$clone()`](#method-singlearmClass-clone)
 
@@ -29,6 +27,7 @@ Inherited methods
 - [`jmvcore::Analysis$.createImage()`](https://rdrr.io/pkg/jmvcore/man/Analysis.html#method-.createImage)
 - [`jmvcore::Analysis$.createImages()`](https://rdrr.io/pkg/jmvcore/man/Analysis.html#method-.createImages)
 - [`jmvcore::Analysis$.createPlotObject()`](https://rdrr.io/pkg/jmvcore/man/Analysis.html#method-.createPlotObject)
+- [`jmvcore::Analysis$.getSessionTemp()`](https://rdrr.io/pkg/jmvcore/man/Analysis.html#method-.getSessionTemp)
 - [`jmvcore::Analysis$.load()`](https://rdrr.io/pkg/jmvcore/man/Analysis.html#method-.load)
 - [`jmvcore::Analysis$.render()`](https://rdrr.io/pkg/jmvcore/man/Analysis.html#method-.render)
 - [`jmvcore::Analysis$.save()`](https://rdrr.io/pkg/jmvcore/man/Analysis.html#method-.save)
@@ -43,7 +42,6 @@ Inherited methods
 - [`jmvcore::Analysis$asProtoBuf()`](https://rdrr.io/pkg/jmvcore/man/Analysis.html#method-asProtoBuf)
 - [`jmvcore::Analysis$asSource()`](https://rdrr.io/pkg/jmvcore/man/Analysis.html#method-asSource)
 - [`jmvcore::Analysis$check()`](https://rdrr.io/pkg/jmvcore/man/Analysis.html#method-check)
-- [`jmvcore::Analysis$init()`](https://rdrr.io/pkg/jmvcore/man/Analysis.html#method-init)
 - [`jmvcore::Analysis$optionsChangedHandler()`](https://rdrr.io/pkg/jmvcore/man/Analysis.html#method-optionsChangedHandler)
 - [`jmvcore::Analysis$postInit()`](https://rdrr.io/pkg/jmvcore/man/Analysis.html#method-postInit)
 - [`jmvcore::Analysis$print()`](https://rdrr.io/pkg/jmvcore/man/Analysis.html#method-print)
@@ -53,11 +51,27 @@ Inherited methods
 - [`jmvcore::Analysis$setError()`](https://rdrr.io/pkg/jmvcore/man/Analysis.html#method-setError)
 - [`jmvcore::Analysis$setStatus()`](https://rdrr.io/pkg/jmvcore/man/Analysis.html#method-setStatus)
 - [`jmvcore::Analysis$translate()`](https://rdrr.io/pkg/jmvcore/man/Analysis.html#method-translate)
-- [`jsurvival::singlearmBase$initialize()`](https://www.serdarbalci.com/jsurvival/reference/singlearmBase.html#method-initialize)
+- `singlearmBase$initialize()`
 
 ------------------------------------------------------------------------
 
-### Method `clone()`
+### `singlearmClass$init()`
+
+Initialize safely when the supplied data has no selected variables.
+
+#### Usage
+
+    singlearmClass$init(noThrow = FALSE)
+
+#### Arguments
+
+- `noThrow`:
+
+  Whether initialization errors are stored in the results.
+
+------------------------------------------------------------------------
+
+### `singlearmClass$clone()`
 
 The objects of this class are cloneable with this method.
 

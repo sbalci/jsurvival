@@ -11,6 +11,8 @@ analysis of one cohort, not a treatment-effect estimate.
 
 ``` r
 singlearm(
+  cif_all_causes = TRUE,
+  show_followup_support = TRUE,
   data,
   elapsedtime = NULL,
   tint = FALSE,
@@ -54,6 +56,17 @@ singlearm(
 
 ## Arguments
 
+- cif_all_causes:
+
+  Report the event-free probability and cumulative incidence of the
+  target and competing events within observed follow-up.
+
+- show_followup_support:
+
+  Show numbers at risk and cumulative event and censoring counts with
+  the all-event cumulative incidence table. A late plateau does not
+  establish cure.
+
 - data:
 
   The data as a data frame.
@@ -75,23 +88,19 @@ singlearm(
 - dxdate:
 
   The date of diagnosis or study entry. Accepts: (1) Date/datetime text
-  (e.g., "2024-01-15"), (2) Numeric values. Each bare numeric date
-  column is classified by its overall magnitude: values below 100000
-  indicate DAYS since 1970-01-01 (the R Date encoding), whereas values
-  at or above 100000 indicate Unix epoch SECONDS (the DateTime
-  Converter's corrected_datetime_numeric output). Columns with
-  inconsistent scales or values on both sides of this boundary are
-  rejected. Time intervals are calculated as the difference from the
+  (e.g., "2024-01-15"), (2) Numeric values, which must be Unix epoch
+  SECONDS since 1970 (the DateTime Converter's
+  corrected_datetime_numeric output). Day counts, Excel serials,
+  YYYYMMDD numbers and years are refused, because a bare number has no
+  unit. Time intervals are calculated as the difference from the
   follow-up date.
 
 - fudate:
 
   The date of last follow-up or event. Accepts: (1) Date/datetime text
-  (e.g., "2024-01-15"), (2) Numeric values, classified by column
-  magnitude exactly as for the diagnosis date (below 100000 = days since
-  1970-01-01; at or above 100000 = Unix epoch seconds). Mixed values
-  within a column and inconsistent numeric encodings between columns are
-  rejected. Must be in the same format as the diagnosis date.
+  (e.g., "2024-01-15"), (2) Numeric values, which must be Unix epoch
+  SECONDS since 1970, as for the diagnosis date. Must be in the same
+  format as the diagnosis date.
 
 - outcome:
 
@@ -138,7 +147,7 @@ singlearm(
   real-world absolute risk when other-cause death competes. Disease-Free
   counts death and Alive with Disease as events; the supplied time for
   Alive with Disease must be time to recurrence/progression, not last
-  follow-up. Competing Risk estimates cumulative incidence of Dead of
+  follow-up. Competing Risks estimates cumulative incidence of Dead of
   Disease while retaining Dead of Other Causes as a competing terminal
   event.
 
@@ -167,7 +176,7 @@ singlearm(
   possible (the column carries no unit), so this option DECLARES the
   unit that variable is already recorded in. Either way it determines
   how cutpoints and plausibility checks are interpreted, and how axes
-  are labelled - so selecting the wrong unit for pre-calculated time
+  are labeled, so selecting the wrong unit for pre-calculated time
   changes the reported results, not just the labels.
 
 - uselandmark:
@@ -208,7 +217,8 @@ singlearm(
   running count of events: a raw count ignores censoring and is not
   comparable between cohorts of different size or follow-up. Read it as
   "the estimated proportion of the cohort that had had the event by time
-  t".
+  t", except under Cause Specific survival, where other-cause deaths are
+  censored and 1 - S(t) overstates that proportion.
 
 - ch:
 
@@ -221,7 +231,9 @@ singlearm(
   The maximum time point to include in the survival plots. This is the
   end time for the survival curves and cumulative event/hazard plots, in
   the selected Time Unit. Must be greater than zero; zero or a negative
-  value is rejected rather than drawn.
+  value is rejected rather than drawn. The factory value 60 means five
+  years in the selected time unit (1825 days, 260 weeks, 60 months, 5
+  years); any other value is used as entered.
 
 - ybegin_plot:
 
@@ -240,7 +252,9 @@ singlearm(
 - byplot:
 
   The spacing between tick marks on the time axis. Must be greater than
-  zero; zero or a negative value is rejected rather than drawn.
+  zero; zero or a negative value is rejected rather than drawn. The
+  factory value 12 means one year in the selected time unit (365 days,
+  52 weeks, 12 months, 1 year); any other value is used as entered.
 
 - multievent:
 
@@ -257,11 +271,10 @@ singlearm(
 
 - risktable:
 
-  Display the number of subjects still at risk below supported
-  Kaplan-Meier plots. This is a count, not a table of probabilities or
-  hazards. A combined risk panel is not available for the competing-risk
-  CIF plot; use the cumulative-incidence table for counts at selected
-  times.
+  Display the number of subjects still at risk below Kaplan-Meier and
+  cumulative-incidence plots. Counts use the common event-free risk set
+  just before each time point and are restricted to observed follow-up.
+  The all-event table also reports cumulative counts.
 
 - censored:
 
@@ -358,43 +371,34 @@ A results object containing:
 
 |                                          |     |     |     |     |                |
 |------------------------------------------|-----|-----|-----|-----|----------------|
+| `results$cifTable`                       |     |     |     |     | a table        |
+| `results$eventRecodeTable`               |     |     |     |     | a table        |
 | `results$eventRecodeInfo`                |     |     |     |     | a html         |
 | `results$todo`                           |     |     |     |     | a html         |
 | `results$errors`                         |     |     |     |     | a html         |
 | `results$warnings`                       |     |     |     |     | a html         |
 | `results$info`                           |     |     |     |     | a html         |
-| `results$medianHeading`                  |     |     |     |     | a preformatted |
 | `results$medianTable`                    |     |     |     |     | a table        |
 | `results$clinicalSummary`                |     |     |     |     | a html         |
 | `results$medianSummary`                  |     |     |     |     | a preformatted |
-| `results$medianHeading3`                 |     |     |     |     | a preformatted |
 | `results$medianSurvivalExplanation`      |     |     |     |     | a html         |
-| `results$survTableHeading`               |     |     |     |     | a preformatted |
 | `results$survTable`                      |     |     |     |     | a table        |
 | `results$survTableSummary`               |     |     |     |     | a preformatted |
-| `results$survTableHeading3`              |     |     |     |     | a preformatted |
 | `results$survivalProbabilityExplanation` |     |     |     |     | a html         |
-| `results$personTimeHeading`              |     |     |     |     | a preformatted |
 | `results$personTimeTable`                |     |     |     |     | a table        |
-| `results$personTimeHeading2`             |     |     |     |     | a preformatted |
 | `results$personTimeSummary`              |     |     |     |     | a html         |
-| `results$personTimeHeading3`             |     |     |     |     | a preformatted |
 | `results$personTimeExplanation`          |     |     |     |     | a html         |
 | `results$plot`                           |     |     |     |     | an image       |
 | `results$plot_cif`                       |     |     |     |     | an image       |
 | `results$plot6`                          |     |     |     |     | an image       |
 | `results$plot2`                          |     |     |     |     | an image       |
 | `results$plot3`                          |     |     |     |     | an image       |
-| `results$survivalPlotsHeading3`          |     |     |     |     | a preformatted |
 | `results$survivalPlotsExplanation`       |     |     |     |     | a html         |
-| `results$baselineHazardHeading`          |     |     |     |     | a preformatted |
 | `results$baselineHazardTable`            |     |     |     |     | a table        |
 | `results$baselineHazardPlot`             |     |     |     |     | an image       |
 | `results$smoothedHazardPlot`             |     |     |     |     | an image       |
 | `results$baselineHazardSummary`          |     |     |     |     | a html         |
-| `results$baselineHazardHeading3`         |     |     |     |     | a preformatted |
 | `results$baselineHazardExplanation`      |     |     |     |     | a html         |
-| `results$dataQualityHeading`             |     |     |     |     | a preformatted |
 | `results$dataQualityTable`               |     |     |     |     | a table        |
 | `results$dataQualitySummary`             |     |     |     |     | a html         |
 | `results$calculatedtime`                 |     |     |     |     | an output      |
@@ -404,6 +408,6 @@ Tables can be converted to data frames with `asDF` or
 [`as.data.frame`](https://rdrr.io/r/base/as.data.frame.html). For
 example:
 
-`results$medianTable$asDF`
+`results$cifTable$asDF`
 
-`as.data.frame(results$medianTable)`
+`as.data.frame(results$cifTable)`

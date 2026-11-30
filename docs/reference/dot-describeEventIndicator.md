@@ -2,15 +2,15 @@
 
 Turns the result of
 [`.defineEventIndicator()`](https://www.serdarbalci.com/jsurvival/reference/dot-defineEventIndicator.md)
-into the HTML disclosure block shown by every analysis that builds an
-event indicator. A silent recode is a clinical-safety hazard: the reader
-of a survival curve cannot otherwise see which levels were collapsed
-into "censored".
+into the HTML caveats shown by every analysis that builds an event
+indicator (the counts are in `eventRecodeTable`). A silent recode is a
+clinical-safety hazard: the reader of a survival curve cannot otherwise
+see which levels were collapsed into "censored".
 
 ## Usage
 
 ``` r
-.describeEventIndicator(res, outcome_name = "outcome")
+.describeEventIndicator(res, outcome_name = "outcome", followup = TRUE)
 ```
 
 ## Arguments

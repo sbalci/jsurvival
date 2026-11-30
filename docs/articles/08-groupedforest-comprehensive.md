@@ -67,25 +67,21 @@ Your dataset should contain:
 
 Let’s examine the structure of our test data:
 
-``` r
+\
+[`library`](https://rdrr.io/r/base/library.html)`(``ClinicoPath``)`\
+[`library`](https://rdrr.io/r/base/library.html)`(`[`dplyr`](https://dplyr.tidyverse.org)`)`\
+[`library`](https://rdrr.io/r/base/library.html)`(`[`ggplot2`](https://ggplot2.tidyverse.org)`)`\
+\
+`# Load example data`\
+[`data`](https://rdrr.io/r/utils/data.html)`(``"groupedforest_comprehensive_data"``)`\
+\
+`# Examine data structure`\
+[`str`](https://rdrr.io/r/utils/str.html)`(``groupedforest_comprehensive_data``)`
 
-library(ClinicoPath)
-library(dplyr)
-library(ggplot2)
-
-# Load example data
-data("groupedforest_comprehensive_data")
-
-# Examine data structure
-str(groupedforest_comprehensive_data)
-```
-
-``` r
-
-# Preview the data
-head(groupedforest_comprehensive_data) %>%
-  knitr::kable(caption = "Sample of Comprehensive Grouped Forest Data")
-```
+\
+`# Preview the data`\
+[`head`](https://rdrr.io/r/utils/head.html)`(``groupedforest_comprehensive_data``)`` `[`%>%`](https://www.serdarbalci.com/jsurvival/reference/pipe.md)\
+`  ``knitr``::`[`kable`](https://rdrr.io/pkg/knitr/man/kable.html)`(``caption ``=`` ``"Sample of Comprehensive Grouped Forest Data"``)`
 
 ------------------------------------------------------------------------
 
@@ -96,59 +92,53 @@ head(groupedforest_comprehensive_data) %>%
 Let’s start with a basic analysis comparing treatment effects between
 biomarker-positive and biomarker-negative patients:
 
-``` r
-
-# Basic grouped forest plot by biomarker status
-result_biomarker <- groupedforest(
-  data = groupedforest_comprehensive_data,
-  time_var = "survival_months",
-  event_var = "death_event",
-  treatment_var = "treatment",
-  grouping_var = "biomarker_status",
-  show_statistics = TRUE,
-  show_overall = TRUE
-)
-
-# The result object contains the analysis
-class(result_biomarker)
-```
+\
+`# Basic grouped forest plot by biomarker status`\
+`result_biomarker`` ``<-`` ``groupedforest``(`\
+`  data ``=`` ``groupedforest_comprehensive_data``,`\
+`  time_var ``=`` ``"survival_months"``,`\
+`  event_var ``=`` ``"death_event"``,`\
+`  treatment_var ``=`` ``"treatment"``,`\
+`  grouping_var ``=`` ``"biomarker_status"``,`\
+`  show_statistics ``=`` ``TRUE``,`\
+`  show_overall ``=`` ``TRUE`\
+`)`\
+\
+`# The result object contains the analysis`\
+[`class`](https://rdrr.io/r/base/class.html)`(``result_biomarker``)`
 
 ### Tumor Stage Stratification
 
 Compare treatment effects between early and advanced tumor stages:
 
-``` r
-
-# Grouped analysis by tumor stage
-result_stage <- groupedforest(
-  data = groupedforest_comprehensive_data,
-  time_var = "survival_months",
-  event_var = "death_event",
-  treatment_var = "treatment",
-  grouping_var = "tumor_stage",
-  confidence_level = 0.95,
-  sort_by_hr = TRUE,
-  plot_title = "Treatment Effects by Tumor Stage"
-)
-```
+\
+`# Grouped analysis by tumor stage`\
+`result_stage`` ``<-`` ``groupedforest``(`\
+`  data ``=`` ``groupedforest_comprehensive_data``,`\
+`  time_var ``=`` ``"survival_months"``,`\
+`  event_var ``=`` ``"death_event"``,`\
+`  treatment_var ``=`` ``"treatment"``,`\
+`  grouping_var ``=`` ``"tumor_stage"``,`\
+`  confidence_level ``=`` ``0.95``,`\
+`  sort_by_hr ``=`` ``TRUE``,`\
+`  plot_title ``=`` ``"Treatment Effects by Tumor Stage"`\
+`)`
 
 ### Gender-Based Subgroup Analysis
 
 Evaluate treatment effects across gender groups:
 
-``` r
-
-# Analysis by gender
-result_gender <- groupedforest(
-  data = groupedforest_comprehensive_data,
-  time_var = "survival_months",
-  event_var = "death_event",
-  treatment_var = "treatment",
-  grouping_var = "gender",
-  show_counts = TRUE,
-  plot_theme = "clinical"
-)
-```
+\
+`# Analysis by gender`\
+`result_gender`` ``<-`` ``groupedforest``(`\
+`  data ``=`` ``groupedforest_comprehensive_data``,`\
+`  time_var ``=`` ``"survival_months"``,`\
+`  event_var ``=`` ``"death_event"``,`\
+`  treatment_var ``=`` ``"treatment"``,`\
+`  grouping_var ``=`` ``"gender"``,`\
+`  show_counts ``=`` ``TRUE``,`\
+`  plot_theme ``=`` ``"clinical"`\
+`)`
 
 ------------------------------------------------------------------------
 
@@ -158,59 +148,53 @@ result_gender <- groupedforest(
 
 Include covariates to adjust for confounding factors:
 
-``` r
-
-# Analysis with covariate adjustment
-result_adjusted <- groupedforest(
-  data = groupedforest_comprehensive_data,
-  time_var = "survival_months",
-  event_var = "death_event",
-  treatment_var = "treatment",
-  grouping_var = "biomarker_status",
-  covariates = c("age", "performance_status"),
-  reference_treatment = "Control",
-  show_statistics = TRUE
-)
-```
+\
+`# Analysis with covariate adjustment`\
+`result_adjusted`` ``<-`` ``groupedforest``(`\
+`  data ``=`` ``groupedforest_comprehensive_data``,`\
+`  time_var ``=`` ``"survival_months"``,`\
+`  event_var ``=`` ``"death_event"``,`\
+`  treatment_var ``=`` ``"treatment"``,`\
+`  grouping_var ``=`` ``"biomarker_status"``,`\
+`  covariates ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"age"``, ``"performance_status"``)``,`\
+`  reference_treatment ``=`` ``"Control"``,`\
+`  show_statistics ``=`` ``TRUE`\
+`)`
 
 ### Interaction Testing
 
 Test for treatment-by-subgroup interactions:
 
-``` r
-
-# Test for interaction effects
-result_interaction <- groupedforest(
-  data = groupedforest_comprehensive_data,
-  time_var = "survival_months",
-  event_var = "death_event",
-  treatment_var = "treatment",
-  grouping_var = "tumor_stage",
-  interaction_test = TRUE,
-  show_overall = TRUE
-)
-```
+\
+`# Test for interaction effects`\
+`result_interaction`` ``<-`` ``groupedforest``(`\
+`  data ``=`` ``groupedforest_comprehensive_data``,`\
+`  time_var ``=`` ``"survival_months"``,`\
+`  event_var ``=`` ``"death_event"``,`\
+`  treatment_var ``=`` ``"treatment"``,`\
+`  grouping_var ``=`` ``"tumor_stage"``,`\
+`  interaction_test ``=`` ``TRUE``,`\
+`  show_overall ``=`` ``TRUE`\
+`)`
 
 ### Custom Display Options
 
 Customize the appearance and range of the forest plot:
 
-``` r
-
-# Custom forest plot settings
-result_custom <- groupedforest(
-  data = groupedforest_comprehensive_data,
-  time_var = "survival_months",
-  event_var = "death_event",
-  treatment_var = "treatment",
-  grouping_var = "biomarker_status",
-  plot_title = "Biomarker-Stratified Treatment Analysis",
-  plot_theme = "publication",
-  hr_range = "wide",
-  sort_by_hr = TRUE,
-  confidence_level = 0.95
-)
-```
+\
+`# Custom forest plot settings`\
+`result_custom`` ``<-`` ``groupedforest``(`\
+`  data ``=`` ``groupedforest_comprehensive_data``,`\
+`  time_var ``=`` ``"survival_months"``,`\
+`  event_var ``=`` ``"death_event"``,`\
+`  treatment_var ``=`` ``"treatment"``,`\
+`  grouping_var ``=`` ``"biomarker_status"``,`\
+`  plot_title ``=`` ``"Biomarker-Stratified Treatment Analysis"``,`\
+`  plot_theme ``=`` ``"publication"``,`\
+`  hr_range ``=`` ``"wide"``,`\
+`  sort_by_hr ``=`` ``TRUE``,`\
+`  confidence_level ``=`` ``0.95`\
+`)`
 
 ------------------------------------------------------------------------
 
@@ -220,51 +204,45 @@ result_custom <- groupedforest(
 
 Let’s work with a dataset containing multiple molecular subtypes:
 
-``` r
-
-# Load multi-subgroup data
-data("groupedforest_multi_subgroups")
-
-# Examine the subgroups
-table(groupedforest_multi_subgroups$molecular_subtype)
-```
+\
+`# Load multi-subgroup data`\
+[`data`](https://rdrr.io/r/utils/data.html)`(``"groupedforest_multi_subgroups"``)`\
+\
+`# Examine the subgroups`\
+[`table`](https://rdrr.io/r/base/table.html)`(``groupedforest_multi_subgroups``$``molecular_subtype``)`
 
 ### Molecular Subtype Analysis
 
 Analyze treatment effects across molecular subtypes:
 
-``` r
-
-# Molecular subtype forest plot
-result_molecular <- groupedforest(
-  data = groupedforest_multi_subgroups,
-  time_var = "time_to_event",
-  event_var = "event_occurred",
-  treatment_var = "intervention",
-  grouping_var = "molecular_subtype",
-  covariates = "patient_age",
-  show_statistics = TRUE,
-  show_counts = TRUE
-)
-```
+\
+`# Molecular subtype forest plot`\
+`result_molecular`` ``<-`` ``groupedforest``(`\
+`  data ``=`` ``groupedforest_multi_subgroups``,`\
+`  time_var ``=`` ``"time_to_event"``,`\
+`  event_var ``=`` ``"event_occurred"``,`\
+`  treatment_var ``=`` ``"intervention"``,`\
+`  grouping_var ``=`` ``"molecular_subtype"``,`\
+`  covariates ``=`` ``"patient_age"``,`\
+`  show_statistics ``=`` ``TRUE``,`\
+`  show_counts ``=`` ``TRUE`\
+`)`
 
 ### Risk Category Stratification
 
 Compare treatment effects across risk categories:
 
-``` r
-
-# Risk category analysis
-result_risk <- groupedforest(
-  data = groupedforest_multi_subgroups,
-  time_var = "time_to_event",
-  event_var = "event_occurred",
-  treatment_var = "intervention",
-  grouping_var = "risk_category",
-  interaction_test = TRUE,
-  plot_theme = "minimal"
-)
-```
+\
+`# Risk category analysis`\
+`result_risk`` ``<-`` ``groupedforest``(`\
+`  data ``=`` ``groupedforest_multi_subgroups``,`\
+`  time_var ``=`` ``"time_to_event"``,`\
+`  event_var ``=`` ``"event_occurred"``,`\
+`  treatment_var ``=`` ``"intervention"``,`\
+`  grouping_var ``=`` ``"risk_category"``,`\
+`  interaction_test ``=`` ``TRUE``,`\
+`  plot_theme ``=`` ``"minimal"`\
+`)`
 
 ------------------------------------------------------------------------
 
@@ -274,46 +252,40 @@ result_risk <- groupedforest(
 
 Demonstrate precision medicine applications with genomic data:
 
-``` r
+\
+`# Load precision medicine dataset`\
+[`data`](https://rdrr.io/r/utils/data.html)`(``"groupedforest_precision_medicine"``)`\
+\
+`# Examine genomic variants`\
+[`table`](https://rdrr.io/r/base/table.html)`(``groupedforest_precision_medicine``$``genomic_variant``)`
 
-# Load precision medicine dataset
-data("groupedforest_precision_medicine")
-
-# Examine genomic variants
-table(groupedforest_precision_medicine$genomic_variant)
-```
-
-``` r
-
-# Genomic variant forest plot
-result_genomic <- groupedforest(
-  data = groupedforest_precision_medicine,
-  time_var = "progression_free_months",
-  event_var = "progression_event",
-  treatment_var = "therapy_type",
-  grouping_var = "genomic_variant",
-  reference_treatment = "Chemotherapy",
-  plot_title = "Precision Therapy by Genomic Variant"
-)
-```
+\
+`# Genomic variant forest plot`\
+`result_genomic`` ``<-`` ``groupedforest``(`\
+`  data ``=`` ``groupedforest_precision_medicine``,`\
+`  time_var ``=`` ``"progression_free_months"``,`\
+`  event_var ``=`` ``"progression_event"``,`\
+`  treatment_var ``=`` ``"therapy_type"``,`\
+`  grouping_var ``=`` ``"genomic_variant"``,`\
+`  reference_treatment ``=`` ``"Chemotherapy"``,`\
+`  plot_title ``=`` ``"Precision Therapy by Genomic Variant"`\
+`)`
 
 ### Expression Level Stratification
 
 Analyze treatment effects by biomarker expression levels:
 
-``` r
-
-# Expression level analysis
-result_expression <- groupedforest(
-  data = groupedforest_precision_medicine,
-  time_var = "progression_free_months",
-  event_var = "progression_event",
-  treatment_var = "therapy_type",
-  grouping_var = "expression_level",
-  covariates = c("age_at_diagnosis", "tumor_size"),
-  show_overall = TRUE
-)
-```
+\
+`# Expression level analysis`\
+`result_expression`` ``<-`` ``groupedforest``(`\
+`  data ``=`` ``groupedforest_precision_medicine``,`\
+`  time_var ``=`` ``"progression_free_months"``,`\
+`  event_var ``=`` ``"progression_event"``,`\
+`  treatment_var ``=`` ``"therapy_type"``,`\
+`  grouping_var ``=`` ``"expression_level"``,`\
+`  covariates ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"age_at_diagnosis"``, ``"tumor_size"``)``,`\
+`  show_overall ``=`` ``TRUE`\
+`)`
 
 ------------------------------------------------------------------------
 
@@ -323,48 +295,42 @@ result_expression <- groupedforest(
 
 Work with biomarker stratification data:
 
-``` r
+\
+`# Load biomarker data`\
+[`data`](https://rdrr.io/r/utils/data.html)`(``"groupedforest_biomarker_data"``)`\
+\
+`# Examine biomarker levels`\
+[`table`](https://rdrr.io/r/base/table.html)`(``groupedforest_biomarker_data``$``biomarker_level``)`
 
-# Load biomarker data
-data("groupedforest_biomarker_data")
-
-# Examine biomarker levels
-table(groupedforest_biomarker_data$biomarker_level)
-```
-
-``` r
-
-# Biomarker level forest plot
-result_biomarker_level <- groupedforest(
-  data = groupedforest_biomarker_data,
-  time_var = "overall_survival_months",
-  event_var = "death_indicator",
-  treatment_var = "treatment_arm",
-  grouping_var = "biomarker_level",
-  plot_title = "Biomarker-Targeted Therapy by Expression Level",
-  hr_range = "custom",
-  custom_hr_min = 0.2,
-  custom_hr_max = 5.0
-)
-```
+\
+`# Biomarker level forest plot`\
+`result_biomarker_level`` ``<-`` ``groupedforest``(`\
+`  data ``=`` ``groupedforest_biomarker_data``,`\
+`  time_var ``=`` ``"overall_survival_months"``,`\
+`  event_var ``=`` ``"death_indicator"``,`\
+`  treatment_var ``=`` ``"treatment_arm"``,`\
+`  grouping_var ``=`` ``"biomarker_level"``,`\
+`  plot_title ``=`` ``"Biomarker-Targeted Therapy by Expression Level"``,`\
+`  hr_range ``=`` ``"custom"``,`\
+`  custom_hr_min ``=`` ``0.2``,`\
+`  custom_hr_max ``=`` ``5.0`\
+`)`
 
 ### Pathway Status Analysis
 
 Analyze treatment effects by pathway activation status:
 
-``` r
-
-# Pathway status analysis
-result_pathway <- groupedforest(
-  data = groupedforest_biomarker_data,
-  time_var = "overall_survival_months",
-  event_var = "death_indicator",
-  treatment_var = "treatment_arm",
-  grouping_var = "pathway_status",
-  plot_theme = "publication",
-  show_counts = TRUE
-)
-```
+\
+`# Pathway status analysis`\
+`result_pathway`` ``<-`` ``groupedforest``(`\
+`  data ``=`` ``groupedforest_biomarker_data``,`\
+`  time_var ``=`` ``"overall_survival_months"``,`\
+`  event_var ``=`` ``"death_indicator"``,`\
+`  treatment_var ``=`` ``"treatment_arm"``,`\
+`  grouping_var ``=`` ``"pathway_status"``,`\
+`  plot_theme ``=`` ``"publication"``,`\
+`  show_counts ``=`` ``TRUE`\
+`)`
 
 ------------------------------------------------------------------------
 
@@ -374,48 +340,42 @@ result_pathway <- groupedforest(
 
 Demonstrate complex clinical trial analysis:
 
-``` r
+\
+`# Load clinical trial data`\
+[`data`](https://rdrr.io/r/utils/data.html)`(``"groupedforest_interaction_data"``)`\
+\
+`# Examine trial characteristics`\
+[`table`](https://rdrr.io/r/base/table.html)`(``groupedforest_interaction_data``$``genetic_profile``)`\
+[`table`](https://rdrr.io/r/base/table.html)`(``groupedforest_interaction_data``$``disease_severity``)`
 
-# Load clinical trial data
-data("groupedforest_interaction_data")
-
-# Examine trial characteristics
-table(groupedforest_interaction_data$genetic_profile)
-table(groupedforest_interaction_data$disease_severity)
-```
-
-``` r
-
-# Genetic profile analysis
-result_clinical <- groupedforest(
-  data = groupedforest_interaction_data,
-  time_var = "event_free_survival",
-  event_var = "event_status",
-  treatment_var = "randomized_treatment",
-  grouping_var = "genetic_profile",
-  interaction_test = TRUE,
-  export_data = TRUE,
-  plot_title = "Clinical Trial: Treatment by Genetic Profile"
-)
-```
+\
+`# Genetic profile analysis`\
+`result_clinical`` ``<-`` ``groupedforest``(`\
+`  data ``=`` ``groupedforest_interaction_data``,`\
+`  time_var ``=`` ``"event_free_survival"``,`\
+`  event_var ``=`` ``"event_status"``,`\
+`  treatment_var ``=`` ``"randomized_treatment"``,`\
+`  grouping_var ``=`` ``"genetic_profile"``,`\
+`  interaction_test ``=`` ``TRUE``,`\
+`  export_data ``=`` ``TRUE``,`\
+`  plot_title ``=`` ``"Clinical Trial: Treatment by Genetic Profile"`\
+`)`
 
 ### Disease Severity Stratification
 
 Analyze treatment effects across disease severity levels:
 
-``` r
-
-# Disease severity analysis
-result_severity <- groupedforest(
-  data = groupedforest_interaction_data,
-  time_var = "event_free_survival",
-  event_var = "event_status",
-  treatment_var = "randomized_treatment",
-  grouping_var = "disease_severity",
-  covariates = c("age_years", "baseline_severity_score"),
-  confidence_level = 0.90
-)
-```
+\
+`# Disease severity analysis`\
+`result_severity`` ``<-`` ``groupedforest``(`\
+`  data ``=`` ``groupedforest_interaction_data``,`\
+`  time_var ``=`` ``"event_free_survival"``,`\
+`  event_var ``=`` ``"event_status"``,`\
+`  treatment_var ``=`` ``"randomized_treatment"``,`\
+`  grouping_var ``=`` ``"disease_severity"``,`\
+`  covariates ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"age_years"``, ``"baseline_severity_score"``)``,`\
+`  confidence_level ``=`` ``0.90`\
+`)`
 
 ------------------------------------------------------------------------
 
@@ -425,62 +385,58 @@ result_severity <- groupedforest(
 
 Demonstrate different plot themes:
 
-``` r
-
-# Load simple dataset for theme demonstration
-data("groupedforest_simple_data")
-
-# Clinical theme (default)
-result_theme_clinical <- groupedforest(
-  data = groupedforest_simple_data,
-  time_var = "time",
-  event_var = "event",
-  treatment_var = "treatment",
-  grouping_var = "subgroup",
-  plot_theme = "clinical",
-  plot_title = "Clinical Theme"
-)
-
-# Publication theme
-result_theme_pub <- groupedforest(
-  data = groupedforest_simple_data,
-  time_var = "time",
-  event_var = "event",
-  treatment_var = "treatment",
-  grouping_var = "subgroup",
-  plot_theme = "publication",
-  plot_title = "Publication Theme"
-)
-```
+\
+`# Load simple dataset for theme demonstration`\
+[`data`](https://rdrr.io/r/utils/data.html)`(``"groupedforest_simple_data"``)`\
+\
+`# Clinical theme (default)`\
+`result_theme_clinical`` ``<-`` ``groupedforest``(`\
+`  data ``=`` ``groupedforest_simple_data``,`\
+`  time_var ``=`` ``"time"``,`\
+`  event_var ``=`` ``"event"``,`\
+`  treatment_var ``=`` ``"treatment"``,`\
+`  grouping_var ``=`` ``"subgroup"``,`\
+`  plot_theme ``=`` ``"clinical"``,`\
+`  plot_title ``=`` ``"Clinical Theme"`\
+`)`\
+\
+`# Publication theme`\
+`result_theme_pub`` ``<-`` ``groupedforest``(`\
+`  data ``=`` ``groupedforest_simple_data``,`\
+`  time_var ``=`` ``"time"``,`\
+`  event_var ``=`` ``"event"``,`\
+`  treatment_var ``=`` ``"treatment"``,`\
+`  grouping_var ``=`` ``"subgroup"``,`\
+`  plot_theme ``=`` ``"publication"``,`\
+`  plot_title ``=`` ``"Publication Theme"`\
+`)`
 
 ### Hazard Ratio Ranges
 
 Demonstrate different HR range options:
 
-``` r
-
-# Wide range
-result_wide <- groupedforest(
-  data = groupedforest_simple_data,
-  time_var = "time",
-  event_var = "event",
-  treatment_var = "treatment",
-  grouping_var = "subgroup",
-  hr_range = "wide",
-  plot_title = "Wide HR Range (0.1-10)"
-)
-
-# Narrow range
-result_narrow <- groupedforest(
-  data = groupedforest_simple_data,
-  time_var = "time",
-  event_var = "event",
-  treatment_var = "treatment",
-  grouping_var = "subgroup",
-  hr_range = "narrow",
-  plot_title = "Narrow HR Range (0.5-2)"
-)
-```
+\
+`# Wide range`\
+`result_wide`` ``<-`` ``groupedforest``(`\
+`  data ``=`` ``groupedforest_simple_data``,`\
+`  time_var ``=`` ``"time"``,`\
+`  event_var ``=`` ``"event"``,`\
+`  treatment_var ``=`` ``"treatment"``,`\
+`  grouping_var ``=`` ``"subgroup"``,`\
+`  hr_range ``=`` ``"wide"``,`\
+`  plot_title ``=`` ``"Wide HR Range (0.1-10)"`\
+`)`\
+\
+`# Narrow range`\
+`result_narrow`` ``<-`` ``groupedforest``(`\
+`  data ``=`` ``groupedforest_simple_data``,`\
+`  time_var ``=`` ``"time"``,`\
+`  event_var ``=`` ``"event"``,`\
+`  treatment_var ``=`` ``"treatment"``,`\
+`  grouping_var ``=`` ``"subgroup"``,`\
+`  hr_range ``=`` ``"narrow"``,`\
+`  plot_title ``=`` ``"Narrow HR Range (0.5-2)"`\
+`)`
 
 ------------------------------------------------------------------------
 
@@ -490,41 +446,37 @@ result_narrow <- groupedforest(
 
 Understanding the impact of subgroup sample sizes:
 
-``` r
-
-# Examine sample sizes by subgroup
-groupedforest_comprehensive_data %>%
-  group_by(biomarker_status, treatment) %>%
-  summarise(
-    n = n(),
-    events = sum(death_event),
-    event_rate = round(mean(death_event), 3),
-    .groups = 'drop'
-  ) %>%
-  knitr::kable(caption = "Sample Sizes and Event Rates by Subgroup")
-```
+\
+`# Examine sample sizes by subgroup`\
+`groupedforest_comprehensive_data`` `[`%>%`](https://www.serdarbalci.com/jsurvival/reference/pipe.md)\
+`  `[`group_by`](https://dplyr.tidyverse.org/reference/group_by.html)`(``biomarker_status``, ``treatment``)`` `[`%>%`](https://www.serdarbalci.com/jsurvival/reference/pipe.md)\
+`  `[`summarise`](https://dplyr.tidyverse.org/reference/summarise.html)`(`\
+`    n ``=`` `[`n`](https://dplyr.tidyverse.org/reference/context.html)`(``)``,`\
+`    events ``=`` `[`sum`](https://rdrr.io/r/base/sum.html)`(``death_event``)``,`\
+`    event_rate ``=`` `[`round`](https://rdrr.io/r/base/Round.html)`(`[`mean`](https://rdrr.io/r/base/mean.html)`(``death_event``)``, ``3``)``,`\
+`    .groups ``=`` ``'drop'`\
+`  ``)`` `[`%>%`](https://www.serdarbalci.com/jsurvival/reference/pipe.md)\
+`  ``knitr``::`[`kable`](https://rdrr.io/pkg/knitr/man/kable.html)`(``caption ``=`` ``"Sample Sizes and Event Rates by Subgroup"``)`
 
 ### Confidence Intervals
 
 Demonstrate different confidence levels:
 
-``` r
-
-# Different confidence levels
-conf_levels <- c(0.80, 0.90, 0.95, 0.99)
-
-for (conf_level in conf_levels) {
-  result <- groupedforest(
-    data = groupedforest_simple_data,
-    time_var = "time",
-    event_var = "event", 
-    treatment_var = "treatment",
-    grouping_var = "subgroup",
-    confidence_level = conf_level,
-    plot_title = paste0(conf_level * 100, "% Confidence Intervals")
-  )
-}
-```
+\
+`# Different confidence levels`\
+`conf_levels`` ``<-`` `[`c`](https://rdrr.io/r/base/c.html)`(``0.80``, ``0.90``, ``0.95``, ``0.99``)`\
+\
+`for`` ``(``conf_level`` ``in`` ``conf_levels``)`` ``{`\
+`  ``result`` ``<-`` ``groupedforest``(`\
+`    data ``=`` ``groupedforest_simple_data``,`\
+`    time_var ``=`` ``"time"``,`\
+`    event_var ``=`` ``"event"``, `\
+`    treatment_var ``=`` ``"treatment"``,`\
+`    grouping_var ``=`` ``"subgroup"``,`\
+`    confidence_level ``=`` ``conf_level``,`\
+`    plot_title ``=`` `[`paste0`](https://rdrr.io/r/base/paste.html)`(``conf_level`` ``*`` ``100``, ``"% Confidence Intervals"``)`\
+`  ``)`\
+`}`
 
 ------------------------------------------------------------------------
 
@@ -571,39 +523,35 @@ for (conf_level in conf_levels) {
 
 Understanding treatment-by-subgroup interactions:
 
-``` r
-
-# Comprehensive interaction analysis
-result_full_interaction <- groupedforest(
-  data = groupedforest_comprehensive_data,
-  time_var = "survival_months",
-  event_var = "death_event",
-  treatment_var = "treatment",
-  grouping_var = "biomarker_status",
-  interaction_test = TRUE,
-  covariates = c("age", "performance_status"),
-  show_overall = TRUE,
-  show_statistics = TRUE
-)
-```
+\
+`# Comprehensive interaction analysis`\
+`result_full_interaction`` ``<-`` ``groupedforest``(`\
+`  data ``=`` ``groupedforest_comprehensive_data``,`\
+`  time_var ``=`` ``"survival_months"``,`\
+`  event_var ``=`` ``"death_event"``,`\
+`  treatment_var ``=`` ``"treatment"``,`\
+`  grouping_var ``=`` ``"biomarker_status"``,`\
+`  interaction_test ``=`` ``TRUE``,`\
+`  covariates ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"age"``, ``"performance_status"``)``,`\
+`  show_overall ``=`` ``TRUE``,`\
+`  show_statistics ``=`` ``TRUE`\
+`)`
 
 ### Multiple Comparisons
 
 Considerations for multiple subgroup testing:
 
-``` r
-
-# Multiple subgroup analysis
-result_multiple <- groupedforest(
-  data = groupedforest_multi_subgroups,
-  time_var = "time_to_event",
-  event_var = "event_occurred",
-  treatment_var = "intervention",
-  grouping_var = "molecular_subtype",  # 4 subgroups = multiple comparisons
-  show_statistics = TRUE,
-  plot_title = "Multiple Subgroup Analysis (Consider Adjustment)"
-)
-```
+\
+`# Multiple subgroup analysis`\
+`result_multiple`` ``<-`` ``groupedforest``(`\
+`  data ``=`` ``groupedforest_multi_subgroups``,`\
+`  time_var ``=`` ``"time_to_event"``,`\
+`  event_var ``=`` ``"event_occurred"``,`\
+`  treatment_var ``=`` ``"intervention"``,`\
+`  grouping_var ``=`` ``"molecular_subtype"``,  ``# 4 subgroups = multiple comparisons`\
+`  show_statistics ``=`` ``TRUE``,`\
+`  plot_title ``=`` ``"Multiple Subgroup Analysis (Consider Adjustment)"`\
+`)`
 
 ------------------------------------------------------------------------
 
@@ -644,35 +592,33 @@ Guidelines for regulatory use:
 
 #### Data Quality:
 
-``` r
-
-# Check data quality
-check_data_quality <- function(data, time_var, event_var, treatment_var, grouping_var) {
-  cat("Data Quality Checks:\n")
-  cat("Total sample size:", nrow(data), "\n")
-  cat("Complete cases:", sum(complete.cases(data[, c(time_var, event_var, treatment_var, grouping_var)])), "\n")
-  cat("Event rate:", round(mean(data[[event_var]], na.rm = TRUE), 3), "\n")
-  
-  # Subgroup sizes
-  cat("\nSubgroup sizes:\n")
-  print(table(data[[grouping_var]], data[[treatment_var]]))
-  
-  # Event rates by subgroup
-  cat("\nEvent rates by subgroup:\n")
-  event_rates <- data %>%
-    group_by(.data[[grouping_var]], .data[[treatment_var]]) %>%
-    summarise(event_rate = round(mean(.data[[event_var]], na.rm = TRUE), 3), .groups = 'drop')
-  print(event_rates)
-}
-
-check_data_quality(
-  groupedforest_comprehensive_data,
-  "survival_months",
-  "death_event", 
-  "treatment",
-  "biomarker_status"
-)
-```
+\
+`# Check data quality`\
+`check_data_quality`` ``<-`` ``function``(``data``, ``time_var``, ``event_var``, ``treatment_var``, ``grouping_var``)`` ``{`\
+`  `[`cat`](https://rdrr.io/r/base/cat.html)`(``"Data Quality Checks:\n"``)`\
+`  `[`cat`](https://rdrr.io/r/base/cat.html)`(``"Total sample size:"``, `[`nrow`](https://rdrr.io/r/base/nrow.html)`(``data``)``, ``"\n"``)`\
+`  `[`cat`](https://rdrr.io/r/base/cat.html)`(``"Complete cases:"``, `[`sum`](https://rdrr.io/r/base/sum.html)`(`[`complete.cases`](https://rdrr.io/r/stats/complete.cases.html)`(``data``[``, `[`c`](https://rdrr.io/r/base/c.html)`(``time_var``, ``event_var``, ``treatment_var``, ``grouping_var``)``]``)``)``, ``"\n"``)`\
+`  `[`cat`](https://rdrr.io/r/base/cat.html)`(``"Event rate:"``, `[`round`](https://rdrr.io/r/base/Round.html)`(`[`mean`](https://rdrr.io/r/base/mean.html)`(``data``[[``event_var``]``]``, na.rm ``=`` ``TRUE``)``, ``3``)``, ``"\n"``)`\
+`  `\
+`  ``# Subgroup sizes`\
+`  `[`cat`](https://rdrr.io/r/base/cat.html)`(``"\nSubgroup sizes:\n"``)`\
+`  `[`print`](https://rdrr.io/r/base/print.html)`(`[`table`](https://rdrr.io/r/base/table.html)`(``data``[[``grouping_var``]``]``, ``data``[[``treatment_var``]``]``)``)`\
+`  `\
+`  ``# Event rates by subgroup`\
+`  `[`cat`](https://rdrr.io/r/base/cat.html)`(``"\nEvent rates by subgroup:\n"``)`\
+`  ``event_rates`` ``<-`` ``data`` `[`%>%`](https://www.serdarbalci.com/jsurvival/reference/pipe.md)\
+`    `[`group_by`](https://dplyr.tidyverse.org/reference/group_by.html)`(``.data``[[``grouping_var``]``]``, ``.data``[[``treatment_var``]``]``)`` `[`%>%`](https://www.serdarbalci.com/jsurvival/reference/pipe.md)\
+`    `[`summarise`](https://dplyr.tidyverse.org/reference/summarise.html)`(``event_rate ``=`` `[`round`](https://rdrr.io/r/base/Round.html)`(`[`mean`](https://rdrr.io/r/base/mean.html)`(``.data``[[``event_var``]``]``, na.rm ``=`` ``TRUE``)``, ``3``)``, .groups ``=`` ``'drop'``)`\
+`  `[`print`](https://rdrr.io/r/base/print.html)`(``event_rates``)`\
+`}`\
+\
+`check_data_quality``(`\
+`  ``groupedforest_comprehensive_data``,`\
+`  ``"survival_months"``,`\
+`  ``"death_event"``, `\
+`  ``"treatment"``,`\
+`  ``"biomarker_status"`\
+`)`
 
 ### Common Error Messages
 

@@ -24,13 +24,11 @@ The package ships with a small demonstration data frame
 - `Death`
 - `DeathTime`
 
-``` r
-
-# load the included data
-library(jsurvival)
-data(histopathology)
-head(histopathology)
-```
+\
+`# load the included data`\
+[`library`](https://rdrr.io/r/base/library.html)`(`[`jsurvival`](https://github.com/sbalci/ClinicoPathJamoviModule/)`)`\
+[`data`](https://rdrr.io/r/utils/data.html)`(``histopathology``)`\
+[`head`](https://rdrr.io/r/utils/head.html)`(``histopathology``)`
 
 ## Overall survival
 
@@ -40,21 +38,19 @@ which calculates Kaplan–Meier estimates and related summaries. The
 minimal usage requires a data frame with the follow up time and an event
 indicator.
 
-``` r
-
-res <- survival(
-  data = histopathology,
-  elapsedtime = DeathTime,
-  outcome = Death,
-  outcomeLevel = "1",
-  explanatory = Group,
-  ci95 = TRUE,
-  risktable = TRUE
-)
-
-# results object contains tables and plots
-res$plot
-```
+\
+`res`` ``<-`` `[`survival`](https://www.serdarbalci.com/jsurvival/reference/survival.md)`(`\
+`  data ``=`` ``histopathology``,`\
+`  elapsedtime ``=`` ``DeathTime``,`\
+`  outcome ``=`` ``Death``,`\
+`  outcomeLevel ``=`` ``"1"``,`\
+`  explanatory ``=`` ``Group``,`\
+`  ci95 ``=`` ``TRUE``,`\
+`  risktable ``=`` ``TRUE`\
+`)`\
+\
+`# results object contains tables and plots`\
+`res``$``plot`
 
 ## Continuous predictors
 
@@ -63,17 +59,15 @@ For analyses with a continuous explanatory variable the
 function provides an interface that can optionally find a cut‑point for
 dichotomisation.
 
-``` r
-
-res <- survivalcont(
-  data = histopathology,
-  elapsedtime = DeathTime,
-  outcome = Death,
-  outcomeLevel = "1",
-  contexpl = `Anti-X-intensity`,
-  findcut = TRUE
-)
-```
+\
+`res`` ``<-`` `[`survivalcont`](https://www.serdarbalci.com/jsurvival/reference/survivalcont.md)`(`\
+`  data ``=`` ``histopathology``,`\
+`  elapsedtime ``=`` ``DeathTime``,`\
+`  outcome ``=`` ``Death``,`\
+`  outcomeLevel ``=`` ``"1"``,`\
+`  contexpl ``=`` ``` `Anti-X-intensity` ```,`\
+`  findcut ``=`` ``TRUE`\
+`)`
 
 ## Odds ratios
 
@@ -81,14 +75,12 @@ res <- survivalcont(
 computes odds ratios for binary outcomes with optional adjustment for
 explanatory factors.
 
-``` r
-
-res <- oddsratio(
-  data = histopathology,
-  outcome = Mortality5yr,
-  explanatory = Group
-)
-```
+\
+`res`` ``<-`` `[`oddsratio`](https://www.serdarbalci.com/jsurvival/reference/oddsratio.md)`(`\
+`  data ``=`` ``histopathology``,`\
+`  outcome ``=`` ``Mortality5yr``,`\
+`  explanatory ``=`` ``Group`\
+`)`
 
 ## Single arm analyses
 
@@ -96,15 +88,13 @@ In situations where only a single treatment group is available,
 [`singlearm()`](https://www.serdarbalci.com/jsurvival/reference/singlearm.md)
 summarises survival and provides median estimates.
 
-``` r
-
-res <- singlearm(
-  data = histopathology,
-  elapsedtime = DeathTime,
-  outcome = Death,
-  outcomeLevel = "1"
-)
-```
+\
+`res`` ``<-`` `[`singlearm`](https://www.serdarbalci.com/jsurvival/reference/singlearm.md)`(`\
+`  data ``=`` ``histopathology``,`\
+`  elapsedtime ``=`` ``DeathTime``,`\
+`  outcome ``=`` ``Death``,`\
+`  outcomeLevel ``=`` ``"1"`\
+`)`
 
 ## Multiple groups
 
@@ -113,16 +103,14 @@ The
 function extends the framework to multiple explanatory variables for a
 comprehensive analysis across several groups.
 
-``` r
-
-res <- multisurvival(
-  data = histopathology,
-  elapsedtime = DeathTime,
-  outcome = Death,
-  outcomeLevel = "1",
-  explanatory = c(Group, Grade, Race)
-)
-```
+\
+`res`` ``<-`` `[`multisurvival`](https://www.serdarbalci.com/jsurvival/reference/multisurvival.md)`(`\
+`  data ``=`` ``histopathology``,`\
+`  elapsedtime ``=`` ``DeathTime``,`\
+`  outcome ``=`` ``Death``,`\
+`  outcomeLevel ``=`` ``"1"``,`\
+`  explanatory ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``Group``, ``Grade``, ``Race``)`\
+`)`
 
 ## Further reading
 

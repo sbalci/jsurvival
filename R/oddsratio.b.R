@@ -77,6 +77,7 @@
 #' @importFrom R6 R6Class
 #' @importFrom pROC roc
 #'
+#' @keywords internal
 #' @return An \code{R6} class generator object for the \code{oddsratioClass} backend; used internally by the jamovi analysis wrapper and not called directly.
 
 oddsratioClass <- if (requireNamespace('jmvcore')) R6::R6Class(
@@ -2258,7 +2259,7 @@ oddsratioClass <- if (requireNamespace('jmvcore')) R6::R6Class(
                         next
                     }
                     # "<OR> (<lo>-<hi>, p=<p>)" -- handle optional scientific notation
-                    num_re <- "[+-]?[0-9.]+(?:[eE][+-]?[0-9]+)?"
+                    num_re <- "[+-]?(?:[0-9.]+(?:[eE][+-]?[0-9]+)?|Inf)"
                     m <- regmatches(cell, regexec(paste0("^(", num_re, ") \\((", num_re, ")-(", num_re, "),"), cell))[[1]]
                     if (length(m) != 4) next
                     shown <- suppressWarnings(as.numeric(m[2:4]))

@@ -9,199 +9,191 @@ stable](https://img.shields.io/badge/lifecycle-stable-brightgreen.svg)](https://
 
 ## Abstract
 
-**jsurvival** is a comprehensive survival analysis module for jamovi
-that bridges the gap between advanced statistical methods and clinical
-research accessibility. As part of the ClinicoPath statistical suite, it
-transforms complex survival analyses into intuitive, publication-ready
-outputs with natural language interpretations. The module implements
-state-of-the-art survival analysis techniques including Kaplan-Meier
-estimation, Cox proportional hazards regression, and time-dependent
-analyses, while maintaining a user-friendly interface designed for
-medical researchers. By automating person-time calculations, providing
-automated statistical summaries in plain language, and generating
-high-quality visualizations, jsurvival enables clinicians and
-researchers to conduct sophisticated survival analyses without extensive
-programming knowledge, ultimately accelerating the translation of
-clinical data into actionable insights.
-
-## 🎯 Key Features
-
-### Core Survival Analysis Capabilities
-
-- **Kaplan-Meier Analysis**: Generate survival curves with confidence
-  intervals, risk tables, and median survival times
-- **Cox Proportional Hazards Models**: Both univariate and multivariable
-  regression with hazard ratios and forest plots
-- **Person-Time Calculations**: Automated computation of person-years at
-  risk with incidence rate calculations
-- **Cut-point Analysis**: Optimal threshold determination for continuous
-  biomarkers using multiple methods
-- **Time-Dependent Analyses**: Support for time-varying covariates and
-  landmark analysis
-- **Competing Risks**: Handle multiple event types with cause-specific
-  hazard functions
-
-### Clinical Research Features
-
-- **Natural Language Summaries**: Automated generation of plain-English
-  interpretations of results
-- **Clinical Trial Metrics**: 1-, 3-, and 5-year survival rates with
-  confidence intervals
-- **Stage Migration Analysis**: Evaluate the Will Rogers phenomenon in
-  cancer staging with advanced TNM staging validation
-- **Treatment Pathway Visualization**: Alluvial plots for treatment
-  sequences over time
-- **Subgroup Forest Plots**: Systematic evaluation of treatment effects
-  across patient subgroups
-- **Educational Explanations**: Built-in HTML explanations for key
-  analysis concepts and methods
-
-### Advanced Statistical Methods
-
-- **Restricted Mean Survival Time (RMST)**: Alternative to median
-  survival for skewed distributions
-- **Time-Dependent ROC Curves**: Evaluate biomarker performance over
-  time
-- **LASSO-Cox Regression**: Variable selection for high-dimensional
-  survival data
-- **Integrated Discrimination Improvement (IDI)**: Compare predictive
-  models
-- **Schoenfeld Residual Diagnostics**: Test proportional hazards
-  assumptions
-
-### User Experience Enhancements
-
-- **Intuitive GUI**: Point-and-click interface within jamovi, no coding
-  required
-- **Clinical Analysis Presets**: Pre-configured settings for common
-  study types (overall survival, disease-free survival, treatment
-  effectiveness, post-surgical outcomes)
-- **Guided Setup Mode**: Step-by-step guidance for users new to survival
-  analysis
-- **Smart Defaults**: Evidence-based default settings for common
-  analyses
-- **Educational Tooltips**: Context-sensitive help explaining
-  statistical concepts
-- **Export Options**: Publication-ready tables and figures in multiple
-  formats
-- **Reproducible Reports**: Generate complete analysis reports with code
-
-## 📊 Available Analysis Modules
-
-| Module | Description | Key Features |
-|----|----|----|
-| **Single Arm Survival** | Analyze survival in a single cohort | Clinical presets, guided mode, overall survival rates, median survival, person-time calculations |
-| **Survival Analysis** | Compare survival between groups | Educational explanations, log-rank test, Cox regression, stratified analysis |
-| **Continuous Survival** | Analyze continuous predictors | Educational explanations, optimal cut-point detection, tertile/quartile analysis |
-| **Multivariable Survival** | Adjust for multiple factors | Educational explanations, stepwise selection, interaction terms, adjusted curves |
-| **Odds Ratio Analysis** | Binary outcome analysis | Educational explanations, 2x2 tables, forest plots, Mantel-Haenszel methods |
-| **Stage Migration** | Will Rogers phenomenon | Advanced TNM staging, stage-specific survival, migration matrices, trend analysis |
-
-## 🚀 Installation
-
-### In jamovi (Recommended)
-
-1.  Open jamovi
-2.  Click the **+** button → **jamovi library**
-3.  Search for “ClinicoPath” or “jsurvival”
-4.  Click **Install**
-
-### As R Package
-
-``` r
-
-# Install from GitHub
-devtools::install_github("sbalci/jsurvival")
-
-# Load the package
-library(jsurvival)
-```
-
-### System Requirements
-
-- jamovi \>= 1.8.1
-- R \>= 4.1.0
-- Dependencies: survival, survminer, finalfit, ggplot2, dplyr
-
-## 📖 Documentation
-
-- **Package Documentation**: <https://www.serdarbalci.com/jsurvival/>
-- **ClinicoPath Suite**:
-  <https://www.serdarbalci.com/ClinicoPathJamoviModule/>
-- **Tutorials**: Available in the `vignettes/` directory
-- **Example Data**: Included datasets for learning and testing
-
-## 💡 Quick Example
-
-### In jamovi
-
-1.  Load your survival data
-2.  Navigate to **Survival** → **ClinicoPath Survival** → **Survival
-    Analysis**
-3.  Set variables:
-    - **Time Elapsed**: Time to event variable
-    - **Outcome**: Event indicator (0/1)
-    - **Explanatory**: Grouping variable
-4.  Click **Run**
-
-### In R
-
-``` r
-
-# Load example data
-data("melanoma", package = "jsurvival")
-
-# Run survival analysis
-result <- jsurvival::survival(
-    data = melanoma,
-    elapsedtime = "time",
-    outcome = "status", 
-    explanatory = "sex"
-)
-
-# View results
-result$run()
-```
-
-## 📝 Citation
-
-If you use jsurvival in your research, please cite the main ClinicoPath
-project:
-
-    Serdar Balci (2025). ClinicoPath jamovi Module. doi:10.5281/zenodo.3997188
-    [R package]. Retrieved from https://github.com/sbalci/ClinicoPathJamoviModule
-
-## 🤝 Contributing
-
-Contributions are welcome! Please feel free to submit a Pull Request.
-For major changes, please open an issue first to discuss what you would
-like to change.
-
-## 📄 License
-
-This project is licensed under the GPL (\>= 2) License - see the
-[LICENSE.md](https://github.com/sbalci/jsurvival/blob/master/LICENSE.md)
-file for details.
-
-## 💬 Support
-
-- **Bug Reports**: [GitHub
-  Issues](https://github.com/sbalci/ClinicoPathJamoviModule/issues/)
-- **Questions**:
-  [Discussions](https://github.com/sbalci/jsurvival/issues)
-- **Email**: <serdarbalci@serdarbalci.com>
-- **ORCID**:
-  [0000-0002-7852-3851](https://orcid.org/0000-0002-7852-3851)
-
-## 🙏 Acknowledgments
-
-This project builds upon the excellent work of the R survival analysis
-community, particularly the authors of the survival, survminer, and
-finalfit packages. Special thanks to the jamovi team for creating an
-accessible statistical platform.
+**jsurvival** provides time-to-event analyses and data preparation in
+jamovi and R, as part of the **ClinicoPath** suite. Its nine analyses
+cover Kaplan-Meier estimation, Cox and Fine-Gray regression, exploratory
+LASSO Cox modeling, odds ratios, dates and endpoint recoding. Results
+support research analysis; clinical interpretation depends on the
+endpoint definition, study design, data quality and model assumptions.
 
 ------------------------------------------------------------------------
 
-Part of the
-[ClinicoPath](https://www.serdarbalci.com/ClinicoPathJamoviModule/)
-suite of statistical modules for biomedical research.
+## 🎯 Key Features & Analysis Suite (9 Analyses)
+
+jsurvival provides **9 dedicated analyses** under the **Survival** menu
+in jamovi:
+
+| Analysis | Function | Category | Key Clinical Features |
+|:---|:---|:---|:---|
+| **Survival Analysis** | `survival` | Core Time-to-Event | Kaplan-Meier estimation, log-rank comparisons between groups, Cox proportional hazards regression, median survival with CIs, 1-, 3-, and 5-year survival rates, person-time calculations, and publication-ready risk tables. |
+| **Single Arm Survival** | `singlearm` | Cohort Follow-up | Cohort-wide survival analysis for single-arm clinical trials or registry cohorts without an explanatory group; includes milestone survival rates, and person-time metrics. |
+| **Multivariable Survival** | `multisurvival` | Advanced Modeling | Multivariable Cox proportional hazards modeling with covariate adjustment, Fine-Gray regression for competing events, hazard ratio forest plots, model diagnostics, and adjusted survival curves. |
+| **Continuous Survival** | `survivalcont` | Biomarker Thresholds | Survival analysis for continuous variables and biomarkers; features a data-derived cut-off (maximally selected rank statistic, with a p-value adjusted for the search; it needs independent validation), multiple cut-offs by quantile, recursive, tree or minimum-p methods, and Kaplan-Meier plots by group. |
+| **Odds Ratio Analysis** | `oddsratio` | Association Studies | Logistic-regression odds ratios with profile-likelihood confidence intervals, optional Firth penalized estimation, forest plot, prediction nomogram and optional diagnostic metrics. Both outcome levels are named explicitly. |
+| **LASSO-Cox Regression** | `lassocox` | High-Dimensional Modeling | L1-penalized Cox regression via glmnet for high-dimensional feature selection (clinical, molecular, genomic), k-fold cross-validation, optimal lambda selection, and coefficient path plots. |
+| **Time Interval Calculator** | `timeinterval` | Clinical Data Prep | Robust calculation of follow-up durations from diagnosis and event/censoring dates, supporting days, weeks, months, and years with date sequence and consistency checks. |
+| **DateTime Converter** | `datetimeconverter` | Clinical Data Prep | Flexible date and timestamp parsing, standardization, and conversion into standardized temporal formats required for time-to-event analysis. |
+| **Outcome Organizer** | `outcomeorganizer` | Endpoint Derivation | Clinical endpoint mapping and standardization, recoding event statuses into analysis-ready indicators for OS, cause-specific, competing-risk, RFS, PFS, DFS, TTP and multistate analyses. |
+
+------------------------------------------------------------------------
+
+## 🚀 Installation
+
+### In jamovi
+
+1.  Open **jamovi** (\>= 2.7.27).
+2.  Click the **+** button in the top-right corner → **jamovi library**.
+3.  Search for **jsurvival** and install the available library version.
+
+For a release candidate supplied by the maintainer, use **Sideload** in
+the module library and select its `.jmo` file. A local candidate may
+differ from the library version.
+
+### As an R Package
+
+\
+`# Install from GitHub`\
+`remotes``::`[`install_github`](https://remotes.r-lib.org/reference/install_github.html)`(``"sbalci/jsurvival"``)`
+
+------------------------------------------------------------------------
+
+## 💡 Quick Start (R Interface)
+
+\
+[`library`](https://rdrr.io/r/base/library.html)`(`[`jsurvival`](https://github.com/sbalci/ClinicoPathJamoviModule/)`)`\
+[`data`](https://rdrr.io/r/utils/data.html)`(``"melanoma"``, package ``=`` ``"jsurvival"``)`\
+`# status: 1 = died of melanoma, 2 = alive, 3 = died of other causes. time is in days.`\
+`# Only status 1 is an event here, so other-cause deaths are censored (cause-specific).`\
+\
+`# 1. Kaplan-Meier, log-rank and Cox by group`\
+`fit`` ``<-`` ``jsurvival``::`[`survival`](https://www.serdarbalci.com/jsurvival/reference/survival.md)`(`\
+`  data ``=`` ``melanoma``, elapsedtime ``=`` ``"time"``,`\
+`  outcome ``=`` ``"status"``, outcomeLevel ``=`` ``"1"``,`\
+`  dod ``=`` ``NULL``, dooc ``=`` ``NULL``, awd ``=`` ``NULL``, awod ``=`` ``NULL``,`\
+`  explanatory ``=`` ``"sex"``,`\
+`  timetypeoutput ``=`` ``"days"``, cutp ``=`` ``"365, 1095, 1825"`\
+`)`\
+\
+`# 2. Continuous variable, with a data-derived cut-off`\
+`cut_fit`` ``<-`` ``jsurvival``::`[`survivalcont`](https://www.serdarbalci.com/jsurvival/reference/survivalcont.md)`(`\
+`  data ``=`` ``melanoma``, elapsedtime ``=`` ``"time"``,`\
+`  outcome ``=`` ``"status"``, outcomeLevel ``=`` ``"1"``,`\
+`  dod ``=`` ``NULL``, dooc ``=`` ``NULL``, awd ``=`` ``NULL``, awod ``=`` ``NULL``,`\
+`  contexpl ``=`` ``"age"``, findcut ``=`` ``TRUE``,`\
+`  timetypeoutput ``=`` ``"days"``, cutp ``=`` ``"365, 1095, 1825"`\
+`)`\
+\
+`# 3. LASSO Cox`\
+[`data`](https://rdrr.io/r/utils/data.html)`(``"lassocox_breast_cancer"``, package ``=`` ``"jsurvival"``)`\
+`lasso_fit`` ``<-`` ``jsurvival``::`[`lassocox`](https://www.serdarbalci.com/jsurvival/reference/lassocox.md)`(`\
+`  data ``=`` ``lassocox_breast_cancer``, elapsedtime ``=`` ``"survival_months"``,`\
+`  outcome ``=`` ``"death"``, outcomeLevel ``=`` ``"Dead"``, censorLevel ``=`` ``"Alive"``,`\
+`  explanatory ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"age"``, ``"tumor_size_cm"``, ``"grade"``, ``"stage"``, ``"lymph_nodes_positive"``,`\
+`                  ``"er_status"``, ``"pr_status"``, ``"her2_status"``, ``"ki67_percent"``, ``"lvi"``)``,`\
+`  lambda ``=`` ``"lambda.min"`\
+`)`
+
+## Before reporting results
+
+- Use one row per independent patient. Recurrent events, repeated
+  visits, delayed entry and time-dependent covariates require analyses
+  designed for those data.
+- DateTime Converter parsing-count percentages use all observations; its
+  separate parse rate excludes originally missing values. Successful
+  parsing does not establish that the chosen date order is correct.
+- Confirm the event value and censoring rule. Missing status or a
+  missing death date does not establish that a patient is alive.
+  Composite endpoints need time to the **first** qualifying event;
+  Outcome Organizer produces the status, not that time.
+- Precalculated follow-up is used in its supplied unit. Changing **Time
+  Type in Output** does not convert it, and typed time points are read
+  in the selected unit (the default `12, 36, 60` is in months; use
+  `365, 1095, 1825` for 1, 3 and 5 years in days). Landmark analyses
+  retain only times strictly greater than the landmark.
+- A group with no events has no estimable Cox hazard ratio. Survival
+  Analysis leaves it blank with a note; compare that group with the
+  log-rank or pairwise tests.
+- Use cumulative incidence for absolute event risk with competing
+  events. A Cox HR, Fine-Gray subdistribution HR, odds ratio, rate and
+  probability have different meanings.
+- Treat data-derived cutoffs and LASSO selection as exploratory.
+  Preserve the exact cutoff (**Low ≤ cutoff; High \> cutoff**). Lambda
+  cross-validation tunes the penalty; displayed C-indices and same-data
+  risk groups do not establish validated predictive performance.
+
+The [methods and reporting
+guide](https://www.serdarbalci.com/jsurvival/articles/19-methods-and-reporting.html)
+includes executable arithmetic checks and a reporting checklist. Read
+the [release notes
+(1.1.3–1.1.7)](https://www.serdarbalci.com/jsurvival/news/index.html)
+before reusing results from earlier versions. Known limits include
+exploratory cutoff selection and apparent model performance.
+Multivariable Survival interaction forests show every fitted
+coefficient, conditioning values and a caption; interaction rows are
+ratios of hazard ratios, not subgroup HRs. Both forest styles use this
+coefficient display for interaction models. When stratification is
+enabled in Multivariable Survival, pooled cross-stratum risk scores are
+withheld because baseline hazards differ across strata. Survival
+Analysis adjusted curves use the age-adjusted table’s fitted model,
+retaining requested baseline and age-group strata. Stratified
+standardized curves end at the shortest observed stratum follow-up;
+confidence bands for these averages are not provided.
+
+## Example data
+
+In jamovi, open ☰ → Open → Data Library → jsurvival → *histopathology
+including analysis*. It holds a simulated cohort, with invented patient
+names, and a saved analysis: Time Elapsed = OverallTime (months),
+Outcome = Outcome, Event Level = 1. From R, nine datasets are bundled:
+`histopathology`, `melanoma`, `data_longitudinal`, and six `lassocox_*`
+cohorts (`lassocox_breast_cancer`, `lassocox_cardiovascular`,
+`lassocox_genomic`, `lassocox_lung_cancer`, `lassocox_multicollinear`,
+and `lassocox_small_cohort`).
+
+Ten teaching `.omv` workbooks in
+[`data/`](https://github.com/sbalci/jsurvival/tree/master/data) contain
+thirteen GUI-configured analyses covering every function. Each opens
+with instructions explaining its synthetic study, variables, coding,
+selected settings and results. Paired examples compare LASSO penalty
+rules, overall-survival versus competing-risk coding, and standardized
+versus calendar-aware months. A separate pathology cohort demonstrates
+ordinary logistic regression, a prediction nomogram and explicit
+diagnostic-test coding; the original odds-ratio file retains the Firth
+nomogram safeguard. See the [example
+guide](https://www.serdarbalci.com/jsurvival/GUI_EXAMPLES.html) for
+direct file links and verified features. Open the files directly, or use
+Open → Data Library → jsurvival directly in jamovi.
+
+------------------------------------------------------------------------
+
+## 📖 Documentation & Resources
+
+- **Module Website & Vignettes**:
+  <https://www.serdarbalci.com/jsurvival/>
+- **ClinicoPath Umbrella Ecosystem**:
+  <https://www.serdarbalci.com/ClinicoPathJamoviModule/>
+- **GitHub Repository**: <https://github.com/sbalci/jsurvival/>
+- **Issue Tracker**: [GitHub
+  Issues](https://github.com/sbalci/ClinicoPathJamoviModule/issues)
+
+------------------------------------------------------------------------
+
+## 📝 Citation
+
+If you use jsurvival in your research or publications, please cite:
+
+``` bibtex
+@manual{balci2026clinicopath,
+  title  = {ClinicoPath: jamovi Module for Clinicopathological Research},
+  author = {Serdar Balci},
+  year   = {2026},
+  url    = {https://www.serdarbalci.com/ClinicoPathJamoviModule/},
+  doi    = {10.5281/zenodo.3997188}
+}
+```
+
+## 📄 License
+
+This project is licensed under the GPL (\>= 2) License — see the
+[LICENSE.md](https://www.serdarbalci.com/jsurvival/LICENSE.md) file for
+details.

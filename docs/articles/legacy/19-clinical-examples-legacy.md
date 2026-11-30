@@ -20,36 +20,32 @@ A and Treatment B?
 
 ### Data Structure
 
-``` r
-
-# Example data structure
-cancer_data <- data.frame(
-  PatientID = 1:200,
-  Treatment = rep(c("Treatment A", "Treatment B"), each = 100),
-  OS_months = c(rnorm(100, 24, 8), rnorm(100, 30, 10)),
-  Death = rbinom(200, 1, 0.6),
-  Age = rnorm(200, 65, 10),
-  Stage = sample(c("I", "II", "III", "IV"), 200, replace = TRUE),
-  ECOG = sample(0:2, 200, replace = TRUE)
-)
-```
+\
+`# Example data structure`\
+`cancer_data`` ``<-`` `[`data.frame`](https://rdrr.io/r/base/data.frame.html)`(`\
+`  PatientID ``=`` ``1``:``200``,`\
+`  Treatment ``=`` `[`rep`](https://rdrr.io/r/base/rep.html)`(`[`c`](https://rdrr.io/r/base/c.html)`(``"Treatment A"``, ``"Treatment B"``)``, each ``=`` ``100``)``,`\
+`  OS_months ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(`[`rnorm`](https://rdrr.io/r/stats/Normal.html)`(``100``, ``24``, ``8``)``, `[`rnorm`](https://rdrr.io/r/stats/Normal.html)`(``100``, ``30``, ``10``)``)``,`\
+`  Death ``=`` `[`rbinom`](https://rdrr.io/r/stats/Binomial.html)`(``200``, ``1``, ``0.6``)``,`\
+`  Age ``=`` `[`rnorm`](https://rdrr.io/r/stats/Normal.html)`(``200``, ``65``, ``10``)``,`\
+`  Stage ``=`` `[`sample`](https://rdrr.io/r/base/sample.html)`(`[`c`](https://rdrr.io/r/base/c.html)`(``"I"``, ``"II"``, ``"III"``, ``"IV"``)``, ``200``, replace ``=`` ``TRUE``)``,`\
+`  ECOG ``=`` `[`sample`](https://rdrr.io/r/base/sample.html)`(``0``:``2``, ``200``, replace ``=`` ``TRUE``)`\
+`)`
 
 ### Analysis Steps
 
 #### Step 1: Single Arm Analysis (Overall Population)
 
-``` r
-
-# First, examine overall survival characteristics
-singlearm_result <- singlearm(
-  data = cancer_data,
-  elapsedtime = OS_months,
-  outcome = Death,
-  outcomeLevel = "1",
-  cutp = "12, 24, 36",
-  timetypeoutput = "months"
-)
-```
+\
+`# First, examine overall survival characteristics`\
+`singlearm_result`` ``<-`` `[`singlearm`](https://www.serdarbalci.com/jsurvival/reference/singlearm.md)`(`\
+`  data ``=`` ``cancer_data``,`\
+`  elapsedtime ``=`` ``OS_months``,`\
+`  outcome ``=`` ``Death``,`\
+`  outcomeLevel ``=`` ``"1"``,`\
+`  cutp ``=`` ``"12, 24, 36"``,`\
+`  timetypeoutput ``=`` ``"months"`\
+`)`
 
 **Interpretation**: - Median overall survival for the entire cohort - 1,
 2, and 3-year survival rates - 95% confidence intervals for all
@@ -57,21 +53,19 @@ estimates
 
 #### Step 2: Treatment Comparison
 
-``` r
-
-# Compare survival between treatments
-survival_result <- survival(
-  data = cancer_data,
-  elapsedtime = OS_months,
-  outcome = Death,
-  outcomeLevel = "1",
-  explanatory = Treatment,
-  analysistype = "overall",
-  ph_cox = TRUE,
-  ci95 = TRUE,
-  risktable = TRUE
-)
-```
+\
+`# Compare survival between treatments`\
+`survival_result`` ``<-`` `[`survival`](https://www.serdarbalci.com/jsurvival/reference/survival.md)`(`\
+`  data ``=`` ``cancer_data``,`\
+`  elapsedtime ``=`` ``OS_months``,`\
+`  outcome ``=`` ``Death``,`\
+`  outcomeLevel ``=`` ``"1"``,`\
+`  explanatory ``=`` ``Treatment``,`\
+`  analysistype ``=`` ``"overall"``,`\
+`  ph_cox ``=`` ``TRUE``,`\
+`  ci95 ``=`` ``TRUE``,`\
+`  risktable ``=`` ``TRUE`\
+`)`
 
 **Key Outputs**: - Log-rank test p-value for treatment difference -
 Hazard ratio comparing Treatment B vs. Treatment A - Kaplan-Meier curves
@@ -79,17 +73,15 @@ with risk tables - Median survival times by treatment group
 
 #### Step 3: Multivariable Analysis
 
-``` r
-
-# Adjust for potential confounders
-multi_result <- multisurvival(
-  data = cancer_data,
-  elapsedtime = OS_months,
-  outcome = Death,
-  outcomeLevel = "1",
-  explanatory = c(Treatment, Age, Stage, ECOG)
-)
-```
+\
+`# Adjust for potential confounders`\
+`multi_result`` ``<-`` `[`multisurvival`](https://www.serdarbalci.com/jsurvival/reference/multisurvival.md)`(`\
+`  data ``=`` ``cancer_data``,`\
+`  elapsedtime ``=`` ``OS_months``,`\
+`  outcome ``=`` ``Death``,`\
+`  outcomeLevel ``=`` ``"1"``,`\
+`  explanatory ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``Treatment``, ``Age``, ``Stage``, ``ECOG``)`\
+`)`
 
 **Interpretation**: - Adjusted hazard ratio for treatment effect -
 Independent prognostic factors - Model fit statistics (concordance
@@ -118,19 +110,17 @@ survival?
 
 #### Step 1: Continuous Variable Analysis
 
-``` r
-
-# Find optimal cut-point for biomarker
-biomarker_result <- survivalcont(
-  data = biomarker_data,
-  elapsedtime = OS_months,
-  outcome = Death,
-  outcomeLevel = "1",
-  contexpl = Biomarker_X,
-  findcut = TRUE,
-  cutp = "12, 36, 60"
-)
-```
+\
+`# Find optimal cut-point for biomarker`\
+`biomarker_result`` ``<-`` `[`survivalcont`](https://www.serdarbalci.com/jsurvival/reference/survivalcont.md)`(`\
+`  data ``=`` ``biomarker_data``,`\
+`  elapsedtime ``=`` ``OS_months``,`\
+`  outcome ``=`` ``Death``,`\
+`  outcomeLevel ``=`` ``"1"``,`\
+`  contexpl ``=`` ``Biomarker_X``,`\
+`  findcut ``=`` ``TRUE``,`\
+`  cutp ``=`` ``"12, 36, 60"`\
+`)`
 
 **Outputs**: - Optimal cut-point value - Hazard ratio for high vs. low
 biomarker groups - ROC analysis for cut-point validation - Sensitivity
@@ -138,21 +128,19 @@ and specificity at optimal cut-point
 
 #### Step 2: Validation Analysis
 
-``` r
-
-# Validate cut-point using dichotomized variable
-# (Assuming cut-point = 15.2 was identified)
-biomarker_data$Biomarker_High <- ifelse(biomarker_data$Biomarker_X >= 15.2, "High", "Low")
-
-validation_result <- survival(
-  data = biomarker_data,
-  elapsedtime = OS_months,
-  outcome = Death,
-  outcomeLevel = "1",
-  explanatory = Biomarker_High,
-  ph_cox = TRUE
-)
-```
+\
+`# Validate cut-point using dichotomized variable`\
+`# (Assuming cut-point = 15.2 was identified)`\
+`biomarker_data``$``Biomarker_High`` ``<-`` `[`ifelse`](https://rdrr.io/r/base/ifelse.html)`(``biomarker_data``$``Biomarker_X`` ``>=`` ``15.2``, ``"High"``, ``"Low"``)`\
+\
+`validation_result`` ``<-`` `[`survival`](https://www.serdarbalci.com/jsurvival/reference/survival.md)`(`\
+`  data ``=`` ``biomarker_data``,`\
+`  elapsedtime ``=`` ``OS_months``,`\
+`  outcome ``=`` ``Death``,`\
+`  outcomeLevel ``=`` ``"1"``,`\
+`  explanatory ``=`` ``Biomarker_High``,`\
+`  ph_cox ``=`` ``TRUE`\
+`)`
 
 ### Clinical Translation
 
@@ -175,34 +163,32 @@ mortality as a competing risk?
 
 ### Analysis Approach
 
-``` r
-
-# For competing risks, use cause-specific outcomes
-# Death_cancer: 1 = cancer death, 0 = alive or other death
-# Death_other: 1 = other death, 0 = alive or cancer death
-
-# Cancer-specific survival analysis
-cancer_specific <- survival(
-  data = competing_data,
-  elapsedtime = OS_months,
-  outcome = Death_cancer,
-  outcomeLevel = "1",
-  explanatory = Treatment,
-  analysistype = "overall",
-  ph_cox = TRUE
-)
-
-# Other-cause mortality analysis
-other_cause <- survival(
-  data = competing_data,
-  elapsedtime = OS_months,
-  outcome = Death_other,
-  outcomeLevel = "1",
-  explanatory = Treatment,
-  analysistype = "overall",
-  ph_cox = TRUE
-)
-```
+\
+`# For competing risks, use cause-specific outcomes`\
+`# Death_cancer: 1 = cancer death, 0 = alive or other death`\
+`# Death_other: 1 = other death, 0 = alive or cancer death`\
+\
+`# Cancer-specific survival analysis`\
+`cancer_specific`` ``<-`` `[`survival`](https://www.serdarbalci.com/jsurvival/reference/survival.md)`(`\
+`  data ``=`` ``competing_data``,`\
+`  elapsedtime ``=`` ``OS_months``,`\
+`  outcome ``=`` ``Death_cancer``,`\
+`  outcomeLevel ``=`` ``"1"``,`\
+`  explanatory ``=`` ``Treatment``,`\
+`  analysistype ``=`` ``"overall"``,`\
+`  ph_cox ``=`` ``TRUE`\
+`)`\
+\
+`# Other-cause mortality analysis`\
+`other_cause`` ``<-`` `[`survival`](https://www.serdarbalci.com/jsurvival/reference/survival.md)`(`\
+`  data ``=`` ``competing_data``,`\
+`  elapsedtime ``=`` ``OS_months``,`\
+`  outcome ``=`` ``Death_other``,`\
+`  outcomeLevel ``=`` ``"1"``,`\
+`  explanatory ``=`` ``Treatment``,`\
+`  analysistype ``=`` ``"overall"``,`\
+`  ph_cox ``=`` ``TRUE`\
+`)`
 
 **Interpretation**: - Separate hazard ratios for cancer-specific and
 other-cause mortality - Treatment effects may differ between competing
@@ -222,26 +208,24 @@ Does tumor response at 3 months predict long-term survival?
 
 ### Analysis Strategy
 
-``` r
-
-# Create landmark dataset (patients alive at 3 months)
-landmark_data <- subset(original_data, OS_months > 3 | (OS_months <= 3 & Death == 0))
-
-# Adjust survival times for landmark point
-landmark_data$OS_months_landmark <- landmark_data$OS_months - 3
-landmark_data$OS_months_landmark[landmark_data$OS_months_landmark < 0] <- 0
-
-# Analyze survival from landmark time
-landmark_result <- survival(
-  data = landmark_data,
-  elapsedtime = OS_months_landmark,
-  outcome = Death,
-  outcomeLevel = "1",
-  explanatory = Response_3month,
-  uselandmark = TRUE,
-  landmark = 3
-)
-```
+\
+`# Create landmark dataset (patients alive at 3 months)`\
+`landmark_data`` ``<-`` `[`subset`](https://rdrr.io/r/base/subset.html)`(``original_data``, ``OS_months`` ``>`` ``3`` ``|`` ``(``OS_months`` ``<=`` ``3`` ``&`` ``Death`` ``==`` ``0``)``)`\
+\
+`# Adjust survival times for landmark point`\
+`landmark_data``$``OS_months_landmark`` ``<-`` ``landmark_data``$``OS_months`` ``-`` ``3`\
+`landmark_data``$``OS_months_landmark``[``landmark_data``$``OS_months_landmark`` ``<`` ``0``]`` ``<-`` ``0`\
+\
+`# Analyze survival from landmark time`\
+`landmark_result`` ``<-`` `[`survival`](https://www.serdarbalci.com/jsurvival/reference/survival.md)`(`\
+`  data ``=`` ``landmark_data``,`\
+`  elapsedtime ``=`` ``OS_months_landmark``,`\
+`  outcome ``=`` ``Death``,`\
+`  outcomeLevel ``=`` ``"1"``,`\
+`  explanatory ``=`` ``Response_3month``,`\
+`  uselandmark ``=`` ``TRUE``,`\
+`  landmark ``=`` ``3`\
+`)`
 
 **Key Points**: - Only includes patients who survived to landmark time -
 Eliminates guarantee-time bias - Useful for post-treatment predictors
@@ -261,38 +245,34 @@ Is there a dose-response relationship for treatment efficacy?
 
 #### Step 1: Categorical Dose Analysis
 
-``` r
-
-# Treat dose as categorical variable
-dose_categorical <- survival(
-  data = dose_data,
-  elapsedtime = OS_months,
-  outcome = Death,
-  outcomeLevel = "1",
-  explanatory = Dose_category,  # Low, Medium, High
-  analysistype = "pairwise",
-  padjustmethod = "holm"
-)
-```
+\
+`# Treat dose as categorical variable`\
+`dose_categorical`` ``<-`` `[`survival`](https://www.serdarbalci.com/jsurvival/reference/survival.md)`(`\
+`  data ``=`` ``dose_data``,`\
+`  elapsedtime ``=`` ``OS_months``,`\
+`  outcome ``=`` ``Death``,`\
+`  outcomeLevel ``=`` ``"1"``,`\
+`  explanatory ``=`` ``Dose_category``,  ``# Low, Medium, High`\
+`  analysistype ``=`` ``"pairwise"``,`\
+`  padjustmethod ``=`` ``"holm"`\
+`)`
 
 #### Step 2: Trend Analysis
 
-``` r
-
-# Test for linear trend across dose levels
-# Create ordinal dose variable (1, 2, 3)
-dose_data$Dose_ordinal <- as.numeric(factor(dose_data$Dose_category, 
-                                           levels = c("Low", "Medium", "High")))
-
-trend_result <- survival(
-  data = dose_data,
-  elapsedtime = OS_months,
-  outcome = Death,
-  outcomeLevel = "1",
-  explanatory = Dose_ordinal,
-  ph_cox = TRUE
-)
-```
+\
+`# Test for linear trend across dose levels`\
+`# Create ordinal dose variable (1, 2, 3)`\
+`dose_data``$``Dose_ordinal`` ``<-`` `[`as.numeric`](https://rdrr.io/r/base/numeric.html)`(`[`factor`](https://rdrr.io/r/base/factor.html)`(``dose_data``$``Dose_category``, `\
+`                                           levels ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"Low"``, ``"Medium"``, ``"High"``)``)``)`\
+\
+`trend_result`` ``<-`` `[`survival`](https://www.serdarbalci.com/jsurvival/reference/survival.md)`(`\
+`  data ``=`` ``dose_data``,`\
+`  elapsedtime ``=`` ``OS_months``,`\
+`  outcome ``=`` ``Death``,`\
+`  outcomeLevel ``=`` ``"1"``,`\
+`  explanatory ``=`` ``Dose_ordinal``,`\
+`  ph_cox ``=`` ``TRUE`\
+`)`
 
 **Interpretation**: - Test for overall dose effect (3-group
 comparison) - Test for linear trend (ordinal dose variable) - HR per
@@ -312,31 +292,29 @@ between groups?
 
 ### Analysis Workflow
 
-``` r
-
-# Step 1: Create matched dataset (outside jsurvival)
-# matched_data <- created using propensity score matching
-
-# Step 2: Analyze matched cohort
-matched_result <- survival(
-  data = matched_data,
-  elapsedtime = OS_months,
-  outcome = Death,
-  outcomeLevel = "1",
-  explanatory = Treatment,
-  analysistype = "overall",
-  ph_cox = TRUE
-)
-
-# Step 3: Sensitivity analysis with additional adjustment
-sensitivity_result <- multisurvival(
-  data = matched_data,
-  elapsedtime = OS_months,
-  outcome = Death,
-  outcomeLevel = "1",
-  explanatory = c(Treatment, remaining_confounders)
-)
-```
+\
+`# Step 1: Create matched dataset (outside jsurvival)`\
+`# matched_data <- created using propensity score matching`\
+\
+`# Step 2: Analyze matched cohort`\
+`matched_result`` ``<-`` `[`survival`](https://www.serdarbalci.com/jsurvival/reference/survival.md)`(`\
+`  data ``=`` ``matched_data``,`\
+`  elapsedtime ``=`` ``OS_months``,`\
+`  outcome ``=`` ``Death``,`\
+`  outcomeLevel ``=`` ``"1"``,`\
+`  explanatory ``=`` ``Treatment``,`\
+`  analysistype ``=`` ``"overall"``,`\
+`  ph_cox ``=`` ``TRUE`\
+`)`\
+\
+`# Step 3: Sensitivity analysis with additional adjustment`\
+`sensitivity_result`` ``<-`` `[`multisurvival`](https://www.serdarbalci.com/jsurvival/reference/multisurvival.md)`(`\
+`  data ``=`` ``matched_data``,`\
+`  elapsedtime ``=`` ``OS_months``,`\
+`  outcome ``=`` ``Death``,`\
+`  outcomeLevel ``=`` ``"1"``,`\
+`  explanatory ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``Treatment``, ``remaining_confounders``)`\
+`)`
 
 ## Reporting Guidelines
 

@@ -1,6 +1,10 @@
-# Survival Analysis for Continuous Variable
+# Survival Analysis for Continuous Explanatory Variable
 
-Survival Analysis for Continuous Variable
+Survival analysis for one continuous explanatory variable: Cox
+regression on the continuous scale, and optional data-derived cut-offs
+with Kaplan-Meier groups. A cut-off chosen from the same data overstates
+the effect and needs independent validation. These methods describe
+associations and do not establish causality.
 
 ## Usage
 
@@ -103,7 +107,9 @@ survivalcont(
 - outcomeLevel:
 
   The level of the outcome variable that represents the event of
-  interest.
+  interest. Required for a factor outcome, and never taken from the
+  order of the levels: without it the analysis stops and lists the
+  levels. A numeric 0/1 outcome is read as 1 = event.
 
 - dod:
 
@@ -130,7 +136,7 @@ survivalcont(
   events; Cause Specific treats other-cause death as censored;
   Disease-Free counts disease, recurrence, and death categories as
   events according to the selected mapping. Competing-risk coding is
-  retained for compatibility but is not analysed by this continuous
+  retained for compatibility but is not analyzed by this continuous
   cut-off function; select it to receive guidance to a competing-risk
   analysis.
 
@@ -149,7 +155,14 @@ survivalcont(
 
 - timetypeoutput:
 
-  select the time type in output
+  The time unit used throughout the analysis. When survival time is
+  calculated from dates, dates are CONVERTED to this unit. When a
+  pre-calculated elapsed-time variable is supplied, no conversion is
+  possible (the column carries no unit), so this option DECLARES the
+  unit that variable is already recorded in. Either way it determines
+  how cutpoints and plausibility checks are interpreted, and how axes
+  are labeled, so selecting the wrong unit for pre-calculated time
+  changes the reported results, not just the labels.
 
 - uselandmark:
 
@@ -159,8 +172,9 @@ survivalcont(
 - landmark:
 
   Specify the landmark time at which to evaluate survival probabilities
-  in landmark analysis. This option is only available if you enable the
-  "Use Landmark Time" option.
+  in landmark analysis. Patients with an event or censoring at or before
+  this time are excluded. This option is only available if you enable
+  the "Use Landmark Time" option.
 
 - sc:
 
@@ -231,10 +245,14 @@ survivalcont(
 
 - cutoff_method:
 
-  Method for finding multiple cut-offs. Quantile-based uses
-  tertiles/quartiles, Recursive finds sequential optimal points,
-  Tree-based uses survival trees, Minimum P-value finds points that
-  minimize log-rank p-values.
+  Method for finding multiple cut-offs. Quantile-based uses equally
+  spaced quantiles. Recursive repeatedly finds an optimal split after
+  excluding observations close to earlier splits. Tree-based uses
+  survival-tree splits. Minimum P-value exhaustively searches up to 1000
+  admissible combinations; for larger candidate spaces it evaluates 1000
+  unique combinations selected reproducibly from the Random seed. All
+  data-derived cut-offs and their group comparisons are exploratory and
+  require external validation.
 
 - min_group_size:
 
@@ -294,9 +312,10 @@ survivalcont(
 
 - rmst_tau:
 
-  Specify the time horizon for RMST calculation. If left as 0, will use
-  75th percentile of observed survival times. This represents the
-  maximum follow-up time for RMST calculation.
+  Specify the time horizon for RMST calculation. If left as 0, uses the
+  75th percentile of observed survival times, bounded by the maximum
+  follow-up supported in every displayed group. This is a common
+  descriptive horizon, not the maximum observed follow-up.
 
 - residual_diagnostics:
 
@@ -316,7 +335,7 @@ survivalcont(
   Categorical variable used for stratification in Cox regression,
   allowing a different baseline hazard in each stratum. Must be a factor
   with a small number of reasonably sized groups (for example treating
-  centre or stage). A near-continuous variable would give one stratum
+  center or stage). A near-continuous variable would give one stratum
   per patient and no estimable hazard ratio.
 
 - loglog:
@@ -339,8 +358,8 @@ survivalcont(
 
 - seed:
 
-  Random seed for Monte Carlo components of minimum-p-value and
-  selection-adjusted cut-point calculations.
+  Random seed used to select candidate combinations when the
+  minimum-P-value search space is too large for exhaustive evaluation.
 
 ## Value
 
@@ -348,6 +367,7 @@ A results object containing:
 
 |                                          |     |     |     |     |                |
 |------------------------------------------|-----|-----|-----|-----|----------------|
+| `results$eventRecodeTable`               |     |     |     |     | a table        |
 | `results$eventRecodeInfo`                |     |     |     |     | a html         |
 | `results$todo`                           |     |     |     |     | a html         |
 | `results$clinicalWarnings`               |     |     |     |     | a html         |
@@ -355,27 +375,21 @@ A results object containing:
 | `results$strongWarnings`                 |     |     |     |     | a html         |
 | `results$warnings`                       |     |     |     |     | a html         |
 | `results$infoMessages`                   |     |     |     |     | a html         |
-| `results$coxRegressionHeading`           |     |     |     |     | a preformatted |
-| `results$coxSummary`                     |     |     |     |     | a preformatted |
+| `results$coxSummary`                     |     |     |     |     | a html         |
 | `results$coxTable`                       |     |     |     |     | a table        |
 | `results$stratifiedCoxTable`             |     |     |     |     | a table        |
 | `results$tCoxtext2`                      |     |     |     |     | a html         |
-| `results$coxRegressionHeading3`          |     |     |     |     | a preformatted |
 | `results$coxRegressionExplanation`       |     |     |     |     | a html         |
-| `results$personTimeHeading`              |     |     |     |     | a preformatted |
 | `results$personTimeTable`                |     |     |     |     | a table        |
 | `results$personTimeSummary`              |     |     |     |     | a html         |
 | `results$personTimeExplanation`          |     |     |     |     | a html         |
-| `results$rmstHeading`                    |     |     |     |     | a preformatted |
 | `results$rmstTable`                      |     |     |     |     | a table        |
 | `results$rmstSummary`                    |     |     |     |     | a preformatted |
 | `results$rmstExplanation`                |     |     |     |     | a html         |
 | `results$residualsTable`                 |     |     |     |     | a table        |
 | `results$schoenfeldResidualsTable`       |     |     |     |     | a table        |
 | `results$residualDiagnosticsExplanation` |     |     |     |     | a html         |
-| `results$cutoffAnalysisHeading`          |     |     |     |     | a preformatted |
 | `results$rescutTable`                    |     |     |     |     | a table        |
-| `results$cutoffAnalysisHeading3`         |     |     |     |     | a preformatted |
 | `results$cutoffAnalysisExplanation`      |     |     |     |     | a html         |
 | `results$plot4`                          |     |     |     |     | an image       |
 | `results$plot5`                          |     |     |     |     | an image       |
@@ -386,7 +400,6 @@ A results object containing:
 | `results$plot2`                          |     |     |     |     | an image       |
 | `results$plot3`                          |     |     |     |     | an image       |
 | `results$plot6`                          |     |     |     |     | an image       |
-| `results$survivalPlotsHeading3`          |     |     |     |     | a preformatted |
 | `results$survivalPlotsExplanation`       |     |     |     |     | a html         |
 | `results$plot7`                          |     |     |     |     | an image       |
 | `results$loglogPlotExplanation`          |     |     |     |     | a html         |
@@ -406,6 +419,6 @@ Tables can be converted to data frames with `asDF` or
 [`as.data.frame`](https://rdrr.io/r/base/as.data.frame.html). For
 example:
 
-`results$coxTable$asDF`
+`results$eventRecodeTable$asDF`
 
-`as.data.frame(results$coxTable)`
+`as.data.frame(results$eventRecodeTable)`

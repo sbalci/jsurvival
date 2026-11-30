@@ -1,151 +1,109 @@
 # Use jsurvival in R
 
-``` r
+\
+[`library`](https://rdrr.io/r/base/library.html)`(``ClinicoPath``)`
 
-library(ClinicoPath)
-```
+\
+[`data`](https://rdrr.io/r/utils/data.html)`(``"histopathology"``)`
 
-``` r
+\
+`dplyr``::`[`glimpse`](https://pillar.r-lib.org/reference/glimpse.html)`(``histopathology``)`
 
-data("histopathology")
-```
+\
+`ClinicoPath``::``survival``(`\
+`    data ``=`` ``histopathology``,`\
+`    elapsedtime ``=`` ``"OverallTime"``,`\
+`    tint ``=`` ``TRUE``,`\
+`    dxdate ``=`` ``SurgeryDate``,`\
+`    fudate ``=`` ``LastFollowUpDate``,`\
+`    explanatory ``=`` ``LVI``,`\
+`    outcome ``=`` ``Outcome``,`\
+`    outcomeLevel ``=`` ``NULL``,`\
+`    dod ``=`` ``NULL``,`\
+`    dooc ``=`` ``NULL``,`\
+`    awd ``=`` ``NULL``,`\
+`    awod ``=`` ``NULL``,`\
+`    timetypedata ``=`` ``"ymdhms"``,`\
+`    sc ``=`` ``TRUE``,`\
+`    ce ``=`` ``TRUE``,`\
+`    ch ``=`` ``TRUE`\
+`    ``)`
 
-``` r
+\
+`overall_survival`` ``<-`\
+`ClinicoPath``::``survival``(`\
+`    data ``=`` ``histopathology``,`\
+`    elapsedtime ``=`` ``"OverallTime"``,`\
+`    tint ``=`` ``TRUE``,`\
+`    dxdate ``=`` ``SurgeryDate``,`\
+`    fudate ``=`` ``LastFollowUpDate``,`\
+`    explanatory ``=`` ``LVI``,`\
+`    outcome ``=`` ``Outcome``,`\
+`    outcomeLevel ``=`` ``NULL``,`\
+`    dod ``=`` ``NULL``,`\
+`    dooc ``=`` ``NULL``,`\
+`    awd ``=`` ``NULL``,`\
+`    awod ``=`` ``NULL``,`\
+`    timetypedata ``=`` ``"ymdhms"``,`\
+`    sc ``=`` ``TRUE``,`\
+`    ce ``=`` ``TRUE``,`\
+`    ch ``=`` ``TRUE`\
+`    ``)`
 
-dplyr::glimpse(histopathology)
-```
+\
+[`ls`](https://rdrr.io/r/base/ls.html)`(``overall_survival``)`
 
-``` r
+\
+`overall_survival``$``tCoxtext2`
 
-ClinicoPath::survival(
-    data = histopathology,
-    elapsedtime = "OverallTime",
-    tint = TRUE,
-    dxdate = SurgeryDate,
-    fudate = LastFollowUpDate,
-    explanatory = LVI,
-    outcome = Outcome,
-    outcomeLevel = NULL,
-    dod = NULL,
-    dooc = NULL,
-    awd = NULL,
-    awod = NULL,
-    timetypedata = "ymdhms",
-    sc = TRUE,
-    ce = TRUE,
-    ch = TRUE
-    )
-```
+\
+`overall_survival``$``survTableSummary`
 
-``` r
+\
+`overall_survival``$``survTable`
 
-overall_survival <-
-ClinicoPath::survival(
-    data = histopathology,
-    elapsedtime = "OverallTime",
-    tint = TRUE,
-    dxdate = SurgeryDate,
-    fudate = LastFollowUpDate,
-    explanatory = LVI,
-    outcome = Outcome,
-    outcomeLevel = NULL,
-    dod = NULL,
-    dooc = NULL,
-    awd = NULL,
-    awod = NULL,
-    timetypedata = "ymdhms",
-    sc = TRUE,
-    ce = TRUE,
-    ch = TRUE
-    )
-```
+\
+`overall_survival``$``subtitle`
 
-``` r
+\
+`overall_survival``$``plot3`
 
-ls(overall_survival)
-```
+\
+`overall_survival``$``plot2`
 
-``` r
+\
+`overall_survival``$``plot`
 
-overall_survival$tCoxtext2
-```
+\
+`overall_survival``$``medianTable`
 
-``` r
+\
+`overall_survival``$``medianSummary`
 
-overall_survival$survTableSummary
-```
+\
+`overall_survival``$``coxTable`
 
-``` r
+\
+`overall_survival``$``coxTable``$``asDF`
 
-overall_survival$survTable
-```
+\
+`overall_survival``$``coxSummary`
 
-``` r
+\
+`overall_survival``$``plot`
 
-overall_survival$subtitle
-```
+\
+`# overall_survival$plot$saveAs("overall_survival.png")`\
+`# `\
+`# overall_survival <- png::readPNG("overall_survival.png")`\
+`# `\
+`# tiff::writeTIFF(what = overall_survival, where = "overall_survival.tiff", compression = "none")`
 
-``` r
-
-overall_survival$plot3
-```
-
-``` r
-
-overall_survival$plot2
-```
-
-``` r
-
-overall_survival$plot
-```
-
-``` r
-
-overall_survival$medianTable
-```
-
-``` r
-
-overall_survival$medianSummary
-```
-
-``` r
-
-overall_survival$coxTable
-```
-
-``` r
-
-overall_survival$coxTable$asDF
-```
-
-``` r
-
-overall_survival$coxSummary
-```
-
-``` r
-
-overall_survival$plot
-```
-
-``` r
-
-# overall_survival$plot$saveAs("overall_survival.png")
-# 
-# overall_survival <- png::readPNG("overall_survival.png")
-# 
-# tiff::writeTIFF(what = overall_survival, where = "overall_survival.tiff", compression = "none")
-```
-
-``` r
-
-# htmlTable::htmlTable(
-#   kableExtra::kable(
-#     overall_survival$coxTable$asDF
-#     ))
-```
+\
+`# htmlTable::htmlTable(`\
+`#   kableExtra::kable(`\
+`#     overall_survival$coxTable$asDF`\
+`#     ))`
 
 All functions
 

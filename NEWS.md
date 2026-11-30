@@ -1,3 +1,78 @@
+# jsurvival 1.1.7
+
+Pre-library-submission statistical review (2026-11-30). Every main table of the nine
+analyses was re-checked against an independent oracle (`survival`, `cmprsk`, `survRM2`,
+`maxstat`, `rms`, `glmnet`, `riskRegression`, `logistf`, `glm`); the numbers matched. The
+changes below correct what was written about them.
+
+- **Survival Analysis (`survival`):**
+  - *Zero-event groups:* a group with no events gave a divergent Cox hazard ratio, printed
+    as `0.00 (0.00-Inf, p=0.997)` and written up as "compatible with no difference" even
+    when the log-rank test was significant. That cell is now blank with a footnote pointing
+    to the log-rank and pairwise tests, and the group is left out of the Cox summary,
+    clinical interpretation and copy-ready sentences. When the reference level has no
+    events, every contrast is withheld.
+  - *Time points and units:* the time-unit note no longer claims that typed time points are
+    rescaled; they are read in the selected unit as typed. With days, weeks or years
+    selected and the months-based default `12, 36, 60` left in place, a table note now says
+    so and gives the values for 1, 3 and 5 years. "1-year survival" in the explanation is
+    no longer described as "the curve at 12 months".
+  - *Median summary:* a median with an estimated lower limit and no upper limit reads
+    "[49.6 - not reached, 95% CI]" instead of "95% CI not estimable". The definition
+    "the median is when 50% of subjects have experienced the event", printed even when no
+    median existed, is replaced by the Kaplan-Meier definition used in Single Arm Survival,
+    and shown only when a median exists.
+  - *Excluded rows:* rows dropped for a missing time or explanatory value are now counted
+    in a warning (only missing outcomes were reported before).
+  - *Wording:* a bootstrap calibration slope above 1.1 is described as under-fitting rather
+    than good calibration; the spline HR text now matches the plot's log-scale axis.
+
+- **Continuous Survival (`survivalcont`):**
+  - The median summary no longer prints the incorrect "50% of subjects have experienced
+    the event" definition, or a median sentence for a group without a median.
+  - Landmark exclusions are reported as "Excluded by landmark" in the Cox model metrics,
+    not as missing data (`Missing = 72` became `Missing = 0, Excluded by landmark = 72`).
+  - When every group's curve has reached 0, survival at later time points is reported as
+    0% instead of being omitted as beyond the data.
+  - Quantile cut-offs lost to tied marker values are reported as coincident cut-offs, not
+    as groups below the minimum size.
+  - The proportional-hazards warning prints `p < 0.001` instead of `p=0.000`.
+
+- **Multivariable Survival (`multisurvival`):**
+  - In interaction models the Clinical Summary and the Natural Language Summary gave
+    different counts ("3 out of 4" and "3 out of 7" factors) and both counted interaction
+    terms and conditional main effects as significant risk factors. Both now count only
+    variables outside interactions and say that interaction variables are not counted.
+  - The nomogram summary calls Harrell's C-index apparent (in-sample), and no longer says
+    the nomogram "applies within a stratum" next to the notice that none is drawn for a
+    stratified model.
+  - When more than 10% of bootstrap resamples are excluded from the optimism-corrected
+    C-index (typically a sparse factor level), the table note says the remaining
+    resamples are not a random sample and the corrected value may be biased.
+
+- **Single Arm Survival (`singlearm`):** the person-time summary calls the mean of observed
+  times "mean observed time (to event or censoring)", not "average follow-up duration",
+  which reverse Kaplan-Meier median follow-up measures.
+
+- **Odds Ratio (`oddsratio`):** an odds ratio whose confidence limit is infinite (complete
+  separation) is now recognised and shown as "too extreme to print" with a footnote.
+
+- **Outcome Organizer (`outcomeorganizer`):** for a composite RFS/PFS/DFS status the censored
+  row and the censoring note now read `"Alive" (only without recurrence/progression)`; an
+  alive patient with progression was correctly coded as an event but was listed as censored.
+
+- **Time Interval (`timeinterval`):** the calendar-basis caveat no longer says it matches the
+  survival analyses exactly; for start dates on the 29th-31st a row can differ by one day.
+
+- **Shared follow-up helper:** reverse Kaplan-Meier median follow-up excludes rows whose
+  censoring indicator is missing or invalid, instead of counting them as events.
+
+- **Documentation and translations:** methods and reporting guide (zero-event HRs, median
+  definition, typed time points, interaction summaries, bootstrap exclusions), README,
+  release checklist; 20 new Turkish strings (100% coverage). Regression tests:
+  `tests/testthat/test-jsurvival-audit-fixes-20261130.R` (13 blocks, 33 expectations; 12 of
+  the 13 blocks fail on 1.1.6).
+
 # jsurvival 1.1.6
 
 - **Survival Analysis (`survival`):**

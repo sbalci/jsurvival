@@ -44,108 +44,96 @@ For each method category, you can calculate:
 
 ### Basic Log-rank Test Power Analysis
 
-``` r
-
-# Calculate sample size for a two-group survival study
-result <- survivalPowerComprehensive(
-  method_category = "standard",
-  calculation_type = "sample_size",
-  statistical_method = "logrank_test",
-  alpha = 0.05,
-  power = 0.80,
-  hazard_ratio = 0.70,
-  allocation_ratio = 1.0,
-  event_rate = 0.60
-)
-```
+\
+`# Calculate sample size for a two-group survival study`\
+`result`` ``<-`` ``survivalPowerComprehensive``(`\
+`  method_category ``=`` ``"standard"``,`\
+`  calculation_type ``=`` ``"sample_size"``,`\
+`  statistical_method ``=`` ``"logrank_test"``,`\
+`  alpha ``=`` ``0.05``,`\
+`  power ``=`` ``0.80``,`\
+`  hazard_ratio ``=`` ``0.70``,`\
+`  allocation_ratio ``=`` ``1.0``,`\
+`  event_rate ``=`` ``0.60`\
+`)`
 
 ### Competing Risks Analysis
 
-``` r
-
-# Power analysis for competing risks scenario
-result <- survivalPowerComprehensive(
-  method_category = "competing_risks",
-  calculation_type = "power",
-  sample_size = 300,
-  alpha = 0.05,
-  competing_event_rate = 0.20,
-  cumulative_incidence_control = 0.30,
-  cumulative_incidence_treatment = 0.20
-)
-```
+\
+`# Power analysis for competing risks scenario`\
+`result`` ``<-`` ``survivalPowerComprehensive``(`\
+`  method_category ``=`` ``"competing_risks"``,`\
+`  calculation_type ``=`` ``"power"``,`\
+`  sample_size ``=`` ``300``,`\
+`  alpha ``=`` ``0.05``,`\
+`  competing_event_rate ``=`` ``0.20``,`\
+`  cumulative_incidence_control ``=`` ``0.30``,`\
+`  cumulative_incidence_treatment ``=`` ``0.20`\
+`)`
 
 ### Genetic Association Studies
 
-``` r
-
-# Sample size for SNP-based survival analysis
-result <- survivalPowerComprehensive(
-  method_category = "genetic",
-  calculation_type = "sample_size",
-  statistical_method = "snp_additive",
-  alpha = 5e-8,  # Genome-wide significance
-  power = 0.80,
-  snp_maf = 0.20,
-  genetic_model = "additive",
-  genetic_effect_size = 1.3,
-  event_rate = 0.40
-)
-```
+\
+`# Sample size for SNP-based survival analysis`\
+`result`` ``<-`` ``survivalPowerComprehensive``(`\
+`  method_category ``=`` ``"genetic"``,`\
+`  calculation_type ``=`` ``"sample_size"``,`\
+`  statistical_method ``=`` ``"snp_additive"``,`\
+`  alpha ``=`` ``5e-8``,  ``# Genome-wide significance`\
+`  power ``=`` ``0.80``,`\
+`  snp_maf ``=`` ``0.20``,`\
+`  genetic_model ``=`` ``"additive"``,`\
+`  genetic_effect_size ``=`` ``1.3``,`\
+`  event_rate ``=`` ``0.40`\
+`)`
 
 ### Cure Models
 
-``` r
-
-# Power analysis for mixture cure models
-result <- survivalPowerComprehensive(
-  method_category = "cure_models",
-  calculation_type = "power",
-  sample_size = 400,
-  alpha = 0.05,
-  cure_rate_control = 0.20,
-  cure_rate_treatment = 0.40,
-  survival_distribution = "weibull",
-  accrual_distribution = "uniform"
-)
-```
+\
+`# Power analysis for mixture cure models`\
+`result`` ``<-`` ``survivalPowerComprehensive``(`\
+`  method_category ``=`` ``"cure_models"``,`\
+`  calculation_type ``=`` ``"power"``,`\
+`  sample_size ``=`` ``400``,`\
+`  alpha ``=`` ``0.05``,`\
+`  cure_rate_control ``=`` ``0.20``,`\
+`  cure_rate_treatment ``=`` ``0.40``,`\
+`  survival_distribution ``=`` ``"weibull"``,`\
+`  accrual_distribution ``=`` ``"uniform"`\
+`)`
 
 ### Sequential Trial Design
 
-``` r
-
-# Group sequential design with interim analyses
-result <- survivalPowerComprehensive(
-  method_category = "sequential",
-  calculation_type = "sample_size",
-  statistical_method = "group_sequential",
-  alpha = 0.05,
-  power = 0.80,
-  hazard_ratio = 0.75,
-  number_of_looks = 3,
-  spending_function = "obrien_fleming",
-  interim_futility_boundary = 0.30
-)
-```
+\
+`# Group sequential design with interim analyses`\
+`result`` ``<-`` ``survivalPowerComprehensive``(`\
+`  method_category ``=`` ``"sequential"``,`\
+`  calculation_type ``=`` ``"sample_size"``,`\
+`  statistical_method ``=`` ``"group_sequential"``,`\
+`  alpha ``=`` ``0.05``,`\
+`  power ``=`` ``0.80``,`\
+`  hazard_ratio ``=`` ``0.75``,`\
+`  number_of_looks ``=`` ``3``,`\
+`  spending_function ``=`` ``"obrien_fleming"``,`\
+`  interim_futility_boundary ``=`` ``0.30`\
+`)`
 
 ### Epidemiological Studies
 
-``` r
-
-# Multi-covariate observational study
-result <- survivalPowerComprehensive(
-  method_category = "epidemiological",
-  calculation_type = "sample_size",
-  statistical_method = "multivariable_cox",
-  alpha = 0.05,
-  power = 0.80,
-  hazard_ratio = 1.50,
-  number_of_covariates = 5,
-  covariate_correlation = 0.30,
-  covariate_distribution = "mixed",
-  adjust_for_confounders = TRUE
-)
-```
+\
+`# Multi-covariate observational study`\
+`result`` ``<-`` ``survivalPowerComprehensive``(`\
+`  method_category ``=`` ``"epidemiological"``,`\
+`  calculation_type ``=`` ``"sample_size"``,`\
+`  statistical_method ``=`` ``"multivariable_cox"``,`\
+`  alpha ``=`` ``0.05``,`\
+`  power ``=`` ``0.80``,`\
+`  hazard_ratio ``=`` ``1.50``,`\
+`  number_of_covariates ``=`` ``5``,`\
+`  covariate_correlation ``=`` ``0.30``,`\
+`  covariate_distribution ``=`` ``"mixed"``,`\
+`  adjust_for_confounders ``=`` ``TRUE`\
+`)`
 
 ## Parameter Guide
 
@@ -227,47 +215,41 @@ When enabled, the function can provide:
 
 For restricted mean survival time analysis:
 
-``` r
-
-result <- survivalPowerComprehensive(
-  method_category = "advanced",
-  statistical_method = "rmst",
-  rmst_timepoint = 36,  # months
-  calculation_type = "sample_size",
-  alpha = 0.05,
-  power = 0.80
-)
-```
+\
+`result`` ``<-`` ``survivalPowerComprehensive``(`\
+`  method_category ``=`` ``"advanced"``,`\
+`  statistical_method ``=`` ``"rmst"``,`\
+`  rmst_timepoint ``=`` ``36``,  ``# months`\
+`  calculation_type ``=`` ``"sample_size"``,`\
+`  alpha ``=`` ``0.05``,`\
+`  power ``=`` ``0.80`\
+`)`
 
 ### Non-inferiority Trials
 
 For non-inferiority margin testing:
 
-``` r
-
-result <- survivalPowerComprehensive(
-  method_category = "advanced",
-  statistical_method = "non_inferiority",
-  non_inferiority_margin = 1.25,
-  superiority_test = TRUE,
-  calculation_type = "sample_size"
-)
-```
+\
+`result`` ``<-`` ``survivalPowerComprehensive``(`\
+`  method_category ``=`` ``"advanced"``,`\
+`  statistical_method ``=`` ``"non_inferiority"``,`\
+`  non_inferiority_margin ``=`` ``1.25``,`\
+`  superiority_test ``=`` ``TRUE``,`\
+`  calculation_type ``=`` ``"sample_size"`\
+`)`
 
 ### Interaction Effects
 
 For testing gene-environment or treatment-covariate interactions:
 
-``` r
-
-result <- survivalPowerComprehensive(
-  method_category = "epidemiological",
-  statistical_method = "interaction_effects",
-  interaction_effect_size = 1.8,
-  number_of_covariates = 3,
-  calculation_type = "power"
-)
-```
+\
+`result`` ``<-`` ``survivalPowerComprehensive``(`\
+`  method_category ``=`` ``"epidemiological"``,`\
+`  statistical_method ``=`` ``"interaction_effects"``,`\
+`  interaction_effect_size ``=`` ``1.8``,`\
+`  number_of_covariates ``=`` ``3``,`\
+`  calculation_type ``=`` ``"power"`\
+`)`
 
 ## Best Practices
 

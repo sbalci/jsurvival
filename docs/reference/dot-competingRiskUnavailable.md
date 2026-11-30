@@ -9,7 +9,7 @@ explicitly and say why, rather than silently rendering inverted results.
 ## Usage
 
 ``` r
-.competingRiskUnavailable(feature)
+.competingRiskUnavailable(feature, self = NULL)
 ```
 
 ## Arguments

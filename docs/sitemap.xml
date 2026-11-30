@@ -1,5 +1,6 @@
 <urlset xmlns = 'http://www.sitemaps.org/schemas/sitemap/0.9'>
 <url><loc>https://www.serdarbalci.com/jsurvival/404.html</loc></url>
+<url><loc>https://www.serdarbalci.com/jsurvival/GUI_EXAMPLES.html</loc></url>
 <url><loc>https://www.serdarbalci.com/jsurvival/LICENSE.html</loc></url>
 <url><loc>https://www.serdarbalci.com/jsurvival/articles/01-introduction-user-friendly.html</loc></url>
 <url><loc>https://www.serdarbalci.com/jsurvival/articles/01-introduction.html</loc></url>
@@ -25,6 +26,7 @@
 <url><loc>https://www.serdarbalci.com/jsurvival/articles/16-cox-model-diagnostics.html</loc></url>
 <url><loc>https://www.serdarbalci.com/jsurvival/articles/17-jiwillsurvive-comprehensive.html</loc></url>
 <url><loc>https://www.serdarbalci.com/jsurvival/articles/18-cox-brief-for-clinicians.html</loc></url>
+<url><loc>https://www.serdarbalci.com/jsurvival/articles/19-methods-and-reporting.html</loc></url>
 <url><loc>https://www.serdarbalci.com/jsurvival/articles/index.html</loc></url>
 <url><loc>https://www.serdarbalci.com/jsurvival/articles/jsurvival-01-oncodatasets-examples.html</loc></url>
 <url><loc>https://www.serdarbalci.com/jsurvival/articles/jsurvival-02-comprehensive-survival-power-analysis.html</loc></url>
@@ -82,6 +84,7 @@
 <url><loc>https://www.serdarbalci.com/jsurvival/reference/dot-defineEventIndicator.html</loc></url>
 <url><loc>https://www.serdarbalci.com/jsurvival/reference/dot-describeEventIndicator.html</loc></url>
 <url><loc>https://www.serdarbalci.com/jsurvival/reference/dot-escapeVariableNames.html</loc></url>
+<url><loc>https://www.serdarbalci.com/jsurvival/reference/dot-fmt.html</loc></url>
 <url><loc>https://www.serdarbalci.com/jsurvival/reference/dot-fmtTimeLabel.html</loc></url>
 <url><loc>https://www.serdarbalci.com/jsurvival/reference/dot-formatDiagnosticTable.html</loc></url>
 <url><loc>https://www.serdarbalci.com/jsurvival/reference/dot-get_lognormal_parameters.html</loc></url>
@@ -90,10 +93,16 @@
 <url><loc>https://www.serdarbalci.com/jsurvival/reference/dot-interpretDOR.html</loc></url>
 <url><loc>https://www.serdarbalci.com/jsurvival/reference/dot-interpretLR.html</loc></url>
 <url><loc>https://www.serdarbalci.com/jsurvival/reference/dot-lognormal_survival.html</loc></url>
+<url><loc>https://www.serdarbalci.com/jsurvival/reference/dot-medianFollowUp.html</loc></url>
+<url><loc>https://www.serdarbalci.com/jsurvival/reference/dot-medianFollowUpExplanation.html</loc></url>
+<url><loc>https://www.serdarbalci.com/jsurvival/reference/dot-medianFollowUpLabel.html</loc></url>
+<url><loc>https://www.serdarbalci.com/jsurvival/reference/dot-medianFollowUpText.html</loc></url>
 <url><loc>https://www.serdarbalci.com/jsurvival/reference/dot-piecewise_exponential_survival.html</loc></url>
+<url><loc>https://www.serdarbalci.com/jsurvival/reference/dot-quietly.html</loc></url>
 <url><loc>https://www.serdarbalci.com/jsurvival/reference/dot-sensitivityCI.html</loc></url>
 <url><loc>https://www.serdarbalci.com/jsurvival/reference/dot-simulate_survival_trial.html</loc></url>
 <url><loc>https://www.serdarbalci.com/jsurvival/reference/dot-specificityCI.html</loc></url>
+<url><loc>https://www.serdarbalci.com/jsurvival/reference/dot-stripBackticks.html</loc></url>
 <url><loc>https://www.serdarbalci.com/jsurvival/reference/dot-validate_power_by_simulation.html</loc></url>
 <url><loc>https://www.serdarbalci.com/jsurvival/reference/dot-weibull_hazard.html</loc></url>
 <url><loc>https://www.serdarbalci.com/jsurvival/reference/dot-weibull_survival.html</loc></url>
@@ -102,6 +111,14 @@
 <url><loc>https://www.serdarbalci.com/jsurvival/reference/is_in_range.html</loc></url>
 <url><loc>https://www.serdarbalci.com/jsurvival/reference/jsurvival-package.html</loc></url>
 <url><loc>https://www.serdarbalci.com/jsurvival/reference/large_performance_data.html</loc></url>
+<url><loc>https://www.serdarbalci.com/jsurvival/reference/lassocox.html</loc></url>
+<url><loc>https://www.serdarbalci.com/jsurvival/reference/lassocoxClass.html</loc></url>
+<url><loc>https://www.serdarbalci.com/jsurvival/reference/lassocox_breast_cancer.html</loc></url>
+<url><loc>https://www.serdarbalci.com/jsurvival/reference/lassocox_cardiovascular.html</loc></url>
+<url><loc>https://www.serdarbalci.com/jsurvival/reference/lassocox_genomic.html</loc></url>
+<url><loc>https://www.serdarbalci.com/jsurvival/reference/lassocox_lung_cancer.html</loc></url>
+<url><loc>https://www.serdarbalci.com/jsurvival/reference/lassocox_multicollinear.html</loc></url>
+<url><loc>https://www.serdarbalci.com/jsurvival/reference/lassocox_small_cohort.html</loc></url>
 <url><loc>https://www.serdarbalci.com/jsurvival/reference/load_required_package.html</loc></url>
 <url><loc>https://www.serdarbalci.com/jsurvival/reference/lung.html</loc></url>
 <url><loc>https://www.serdarbalci.com/jsurvival/reference/lung_cancer_data.html</loc></url>

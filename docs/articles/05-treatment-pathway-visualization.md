@@ -28,17 +28,15 @@ using real clinical datasets.
 
 ## Loading Required Libraries and Data
 
-``` r
-
-library(ClinicoPath)
-
-# Load the treatment pathways dataset
-data("treatment_pathways")
-
-# Preview the data structure
-str(treatment_pathways)
-head(treatment_pathways)
-```
+\
+[`library`](https://rdrr.io/r/base/library.html)`(``ClinicoPath``)`\
+\
+`# Load the treatment pathways dataset`\
+[`data`](https://rdrr.io/r/utils/data.html)`(``"treatment_pathways"``)`\
+\
+`# Preview the data structure`\
+[`str`](https://rdrr.io/r/utils/str.html)`(``treatment_pathways``)`\
+[`head`](https://rdrr.io/r/utils/head.html)`(``treatment_pathways``)`
 
 ## Data Requirements
 
@@ -67,17 +65,15 @@ structure:
 
 ### Simple Pathway Analysis
 
-``` r
-
-# Basic treatment pathway visualization
-alluvialSurvival(
-    data = treatment_pathways,
-    timeVar = "Time",
-    stageVar = "Disease_Stage",
-    treatmentVar = "Treatment",
-    patientId = "ID"
-)
-```
+\
+`# Basic treatment pathway visualization`\
+`alluvialSurvival``(`\
+`    data ``=`` ``treatment_pathways``,`\
+`    timeVar ``=`` ``"Time"``,`\
+`    stageVar ``=`` ``"Disease_Stage"``,`\
+`    treatmentVar ``=`` ``"Treatment"``,`\
+`    patientId ``=`` ``"ID"`\
+`)`
 
 ### Understanding the Visualization
 
@@ -92,45 +88,41 @@ by default
 
 The function provides two carefully designed color palettes:
 
-``` r
-
-# Clinical color scheme (default)
-alluvialSurvival(
-    data = treatment_pathways,
-    timeVar = "Time",
-    stageVar = "Disease_Stage",
-    treatmentVar = "Treatment",
-    patientId = "ID",
-    colorScheme = "clinical"
-)
-
-# Colorblind-safe palette
-alluvialSurvival(
-    data = treatment_pathways,
-    timeVar = "Time",
-    stageVar = "Disease_Stage",
-    treatmentVar = "Treatment",
-    patientId = "ID",
-    colorScheme = "colorblind"
-)
-```
+\
+`# Clinical color scheme (default)`\
+`alluvialSurvival``(`\
+`    data ``=`` ``treatment_pathways``,`\
+`    timeVar ``=`` ``"Time"``,`\
+`    stageVar ``=`` ``"Disease_Stage"``,`\
+`    treatmentVar ``=`` ``"Treatment"``,`\
+`    patientId ``=`` ``"ID"``,`\
+`    colorScheme ``=`` ``"clinical"`\
+`)`\
+\
+`# Colorblind-safe palette`\
+`alluvialSurvival``(`\
+`    data ``=`` ``treatment_pathways``,`\
+`    timeVar ``=`` ``"Time"``,`\
+`    stageVar ``=`` ``"Disease_Stage"``,`\
+`    treatmentVar ``=`` ``"Treatment"``,`\
+`    patientId ``=`` ``"ID"``,`\
+`    colorScheme ``=`` ``"colorblind"`\
+`)`
 
 ### Percentage Axis
 
 Add a secondary axis showing percentages:
 
-``` r
-
-# Show percentage of patients on right axis
-alluvialSurvival(
-    data = treatment_pathways,
-    timeVar = "Time",
-    stageVar = "Disease_Stage",
-    treatmentVar = "Treatment",
-    patientId = "ID",
-    showRightAxis = TRUE
-)
-```
+\
+`# Show percentage of patients on right axis`\
+`alluvialSurvival``(`\
+`    data ``=`` ``treatment_pathways``,`\
+`    timeVar ``=`` ``"Time"``,`\
+`    stageVar ``=`` ``"Disease_Stage"``,`\
+`    treatmentVar ``=`` ``"Treatment"``,`\
+`    patientId ``=`` ``"ID"``,`\
+`    showRightAxis ``=`` ``TRUE`\
+`)`
 
 ## Survival Analysis Integration
 
@@ -139,36 +131,32 @@ alluvialSurvival(
 When survival data is available, the function provides survival
 statistics:
 
-``` r
-
-# Add survival variable for statistics
-alluvialSurvival(
-    data = treatment_pathways,
-    timeVar = "Time",
-    stageVar = "Disease_Stage",
-    treatmentVar = "Treatment",
-    patientId = "ID",
-    survivalVar = "Survival_Status"
-)
-```
+\
+`# Add survival variable for statistics`\
+`alluvialSurvival``(`\
+`    data ``=`` ``treatment_pathways``,`\
+`    timeVar ``=`` ``"Time"``,`\
+`    stageVar ``=`` ``"Disease_Stage"``,`\
+`    treatmentVar ``=`` ``"Treatment"``,`\
+`    patientId ``=`` ``"ID"``,`\
+`    survivalVar ``=`` ``"Survival_Status"`\
+`)`
 
 ### Survival Curves
 
 Enable survival curve visualization:
 
-``` r
-
-# Complete analysis with survival curves
-alluvialSurvival(
-    data = treatment_pathways,
-    timeVar = "Time",
-    stageVar = "Disease_Stage",
-    treatmentVar = "Treatment",
-    patientId = "ID",
-    survivalVar = "Survival_Status",
-    showSurvival = TRUE
-)
-```
+\
+`# Complete analysis with survival curves`\
+`alluvialSurvival``(`\
+`    data ``=`` ``treatment_pathways``,`\
+`    timeVar ``=`` ``"Time"``,`\
+`    stageVar ``=`` ``"Disease_Stage"``,`\
+`    treatmentVar ``=`` ``"Treatment"``,`\
+`    patientId ``=`` ``"ID"``,`\
+`    survivalVar ``=`` ``"Survival_Status"``,`\
+`    showSurvival ``=`` ``TRUE`\
+`)`
 
 The survival plots show: - **Kaplan-Meier curves** by initial disease
 stage - **Risk tables** showing patients at risk - **P-values** for
@@ -179,56 +167,50 @@ estimates
 
 ### All Features Combined
 
-``` r
-
-# Complete treatment pathway analysis
-alluvialSurvival(
-    data = treatment_pathways,
-    timeVar = "Time",
-    stageVar = "Disease_Stage",
-    treatmentVar = "Treatment",
-    patientId = "ID",
-    survivalVar = "Survival_Status",
-    showRightAxis = TRUE,
-    colorScheme = "colorblind",
-    showSurvival = TRUE
-)
-```
+\
+`# Complete treatment pathway analysis`\
+`alluvialSurvival``(`\
+`    data ``=`` ``treatment_pathways``,`\
+`    timeVar ``=`` ``"Time"``,`\
+`    stageVar ``=`` ``"Disease_Stage"``,`\
+`    treatmentVar ``=`` ``"Treatment"``,`\
+`    patientId ``=`` ``"ID"``,`\
+`    survivalVar ``=`` ``"Survival_Status"``,`\
+`    showRightAxis ``=`` ``TRUE``,`\
+`    colorScheme ``=`` ``"colorblind"``,`\
+`    showSurvival ``=`` ``TRUE`\
+`)`
 
 ## Advanced Examples
 
 ### Cancer Treatment Progression
 
-``` r
-
-# Focus on cancer stage progression
-alluvialSurvival(
-    data = treatment_pathways,
-    timeVar = "Time",
-    stageVar = "Disease_Stage",
-    treatmentVar = "Treatment",
-    patientId = "ID",
-    survivalVar = "Survival_Status",
-    colorScheme = "clinical"
-)
-```
+\
+`# Focus on cancer stage progression`\
+`alluvialSurvival``(`\
+`    data ``=`` ``treatment_pathways``,`\
+`    timeVar ``=`` ``"Time"``,`\
+`    stageVar ``=`` ``"Disease_Stage"``,`\
+`    treatmentVar ``=`` ``"Treatment"``,`\
+`    patientId ``=`` ``"ID"``,`\
+`    survivalVar ``=`` ``"Survival_Status"``,`\
+`    colorScheme ``=`` ``"clinical"`\
+`)`
 
 ### Treatment Sequence Analysis
 
-``` r
-
-# Analyze treatment sequences with outcomes
-alluvialSurvival(
-    data = treatment_pathways,
-    timeVar = "Time",
-    stageVar = "Disease_Stage",
-    treatmentVar = "Treatment",
-    patientId = "ID",
-    survivalVar = "Survival_Status",
-    showRightAxis = TRUE,
-    showSurvival = TRUE
-)
-```
+\
+`# Analyze treatment sequences with outcomes`\
+`alluvialSurvival``(`\
+`    data ``=`` ``treatment_pathways``,`\
+`    timeVar ``=`` ``"Time"``,`\
+`    stageVar ``=`` ``"Disease_Stage"``,`\
+`    treatmentVar ``=`` ``"Treatment"``,`\
+`    patientId ``=`` ``"ID"``,`\
+`    survivalVar ``=`` ``"Survival_Status"``,`\
+`    showRightAxis ``=`` ``TRUE``,`\
+`    showSurvival ``=`` ``TRUE`\
+`)`
 
 ## Clinical Interpretation
 
@@ -369,76 +351,70 @@ The function includes comprehensive data validation:
 
 ### Multi-Center Studies
 
-``` r
-
-# Analyze pathways across different centers
-# (assuming center variable exists)
-if ("Center" %in% names(treatment_pathways)) {
-    # Subset by center for comparison
-    center_data <- treatment_pathways[treatment_pathways$Center == "A", ]
-
-    alluvialSurvival(
-        data = center_data,
-        timeVar = "Time",
-        stageVar = "Disease_Stage",
-        treatmentVar = "Treatment",
-        patientId = "ID",
-        survivalVar = "Survival_Status",
-        showSurvival = TRUE
-    )
-}
-```
+\
+`# Analyze pathways across different centers`\
+`# (assuming center variable exists)`\
+`if`` ``(``"Center"`` `[`%in%`](https://rdrr.io/r/base/match.html)` `[`names`](https://rdrr.io/r/base/names.html)`(``treatment_pathways``)``)`` ``{`\
+`    ``# Subset by center for comparison`\
+`    ``center_data`` ``<-`` ``treatment_pathways``[``treatment_pathways``$``Center`` ``==`` ``"A"``, ``]`\
+\
+`    ``alluvialSurvival``(`\
+`        data ``=`` ``center_data``,`\
+`        timeVar ``=`` ``"Time"``,`\
+`        stageVar ``=`` ``"Disease_Stage"``,`\
+`        treatmentVar ``=`` ``"Treatment"``,`\
+`        patientId ``=`` ``"ID"``,`\
+`        survivalVar ``=`` ``"Survival_Status"``,`\
+`        showSurvival ``=`` ``TRUE`\
+`    ``)`\
+`}`
 
 ### Subgroup Analysis
 
-``` r
-
-# Analyze by age groups or other demographics
-if ("Age" %in% names(treatment_pathways)) {
-    # Create age groups
-    treatment_pathways$AgeGroup <- cut(
-        treatment_pathways$Age,
-        breaks = c(0, 65, Inf),
-        labels = c("<=65", ">65")
-    )
-
-    # Analyze younger patients
-    young_patients <- treatment_pathways[treatment_pathways$AgeGroup == "<=65", ]
-
-    alluvialSurvival(
-        data = young_patients,
-        timeVar = "Time",
-        stageVar = "Disease_Stage",
-        treatmentVar = "Treatment",
-        patientId = "ID",
-        survivalVar = "Survival_Status",
-        colorScheme = "colorblind"
-    )
-}
-```
+\
+`# Analyze by age groups or other demographics`\
+`if`` ``(``"Age"`` `[`%in%`](https://rdrr.io/r/base/match.html)` `[`names`](https://rdrr.io/r/base/names.html)`(``treatment_pathways``)``)`` ``{`\
+`    ``# Create age groups`\
+`    ``treatment_pathways``$``AgeGroup`` ``<-`` `[`cut`](https://rdrr.io/r/base/cut.html)`(`\
+`        ``treatment_pathways``$``Age``,`\
+`        breaks ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``0``, ``65``, ``Inf``)``,`\
+`        labels ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"<=65"``, ``">65"``)`\
+`    ``)`\
+\
+`    ``# Analyze younger patients`\
+`    ``young_patients`` ``<-`` ``treatment_pathways``[``treatment_pathways``$``AgeGroup`` ``==`` ``"<=65"``, ``]`\
+\
+`    ``alluvialSurvival``(`\
+`        data ``=`` ``young_patients``,`\
+`        timeVar ``=`` ``"Time"``,`\
+`        stageVar ``=`` ``"Disease_Stage"``,`\
+`        treatmentVar ``=`` ``"Treatment"``,`\
+`        patientId ``=`` ``"ID"``,`\
+`        survivalVar ``=`` ``"Survival_Status"``,`\
+`        colorScheme ``=`` ``"colorblind"`\
+`    ``)`\
+`}`
 
 ## Integration with Other ClinicoPath Functions
 
 ### Workflow Integration
 
-``` r
-
-# 1. Start with descriptive analysis
-# (Use other ClinicoPath descriptive functions)
-
-# 2. Perform pathway visualization
-alluvialSurvival(
-    data = treatment_pathways,
-    timeVar = "Time",
-    stageVar = "Disease_Stage",
-    treatmentVar = "Treatment",
-    patientId = "ID",
-    survivalVar = "Survival_Status"
-)
-
-# 3. Follow with detailed survival analysis
-# (Use other ClinicoPath survival functions)
-```
+\
+`# 1. Start with descriptive analysis`\
+`# (Use other ClinicoPath descriptive functions)`\
+\
+`# 2. Perform pathway visualization`\
+`alluvialSurvival``(`\
+`    data ``=`` ``treatment_pathways``,`\
+`    timeVar ``=`` ``"Time"``,`\
+`    stageVar ``=`` ``"Disease_Stage"``,`\
+`    treatmentVar ``=`` ``"Treatment"``,`\
+`    patientId ``=`` ``"ID"``,`\
+`    survivalVar ``=`` ``"Survival_Status"`\
+`)`\
+\
+`# 3. Follow with detailed survival analysis`\
+`# (Use other ClinicoPath survival functions)`
 
 ## Export and Reporting
 
@@ -451,14 +427,12 @@ Statistical annotations
 
 ### Reproducible Analysis
 
-``` r
-
-# Set seed for reproducible examples
-set.seed(123)
-
-# Document session info for reproducibility
-sessionInfo()
-```
+\
+`# Set seed for reproducible examples`\
+[`set.seed`](https://rdrr.io/r/base/Random.html)`(``123``)`\
+\
+`# Document session info for reproducibility`\
+[`sessionInfo`](https://rdrr.io/r/utils/sessionInfo.html)`(``)`
 
 ## Conclusion
 
@@ -482,13 +456,11 @@ and clinical outcomes.
 ## References
 
 - Alluvial Diagrams in Medical Research
-- Survival Analysis Methods in Clinical Studies  
+- Survival Analysis Methods in Clinical Studies\
 - Treatment Pathway Visualization Best Practices
 - ClinicoPath Package Documentation
 
 ## Session Information
 
-``` r
-
-sessionInfo()
-```
+\
+[`sessionInfo`](https://rdrr.io/r/utils/sessionInfo.html)`(``)`

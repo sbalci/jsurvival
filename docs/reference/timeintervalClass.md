@@ -7,8 +7,9 @@ data quality assessment.
 
 ## Value
 
-List containing calculated intervals, filtered data, quality metrics,
-and metadata
+A `timeintervalResults` object: a jamovi results group holding the
+summary, person-time, quality-assessment and glossary panels plus the
+optional calculated-time output column. Not a plain list.
 
 ## Details
 
@@ -19,7 +20,8 @@ capabilities including:
 
 - Flexible output units (days, weeks, months, years)
 
-- Landmark analysis for conditional survival
+- Landmark analysis for follow-up conditional on reaching a specified
+  time point
 
 - Person-time calculations for epidemiological studies
 
@@ -45,6 +47,8 @@ landmark criteria cannot be determined.
 
 ### Public methods
 
+- [`timeintervalClass$init()`](#method-timeintervalClass-init)
+
 - [`timeintervalClass$clone()`](#method-timeintervalClass-clone)
 
 Inherited methods
@@ -67,7 +71,6 @@ Inherited methods
 - [`jmvcore::Analysis$asProtoBuf()`](https://rdrr.io/pkg/jmvcore/man/Analysis.html#method-asProtoBuf)
 - [`jmvcore::Analysis$asSource()`](https://rdrr.io/pkg/jmvcore/man/Analysis.html#method-asSource)
 - [`jmvcore::Analysis$check()`](https://rdrr.io/pkg/jmvcore/man/Analysis.html#method-check)
-- [`jmvcore::Analysis$init()`](https://rdrr.io/pkg/jmvcore/man/Analysis.html#method-init)
 - [`jmvcore::Analysis$optionsChangedHandler()`](https://rdrr.io/pkg/jmvcore/man/Analysis.html#method-optionsChangedHandler)
 - [`jmvcore::Analysis$postInit()`](https://rdrr.io/pkg/jmvcore/man/Analysis.html#method-postInit)
 - [`jmvcore::Analysis$print()`](https://rdrr.io/pkg/jmvcore/man/Analysis.html#method-print)
@@ -78,6 +81,22 @@ Inherited methods
 - [`jmvcore::Analysis$setStatus()`](https://rdrr.io/pkg/jmvcore/man/Analysis.html#method-setStatus)
 - [`jmvcore::Analysis$translate()`](https://rdrr.io/pkg/jmvcore/man/Analysis.html#method-translate)
 - `timeintervalBase$initialize()`
+
+------------------------------------------------------------------------
+
+### `timeintervalClass$init()`
+
+Initialize safely when the supplied data has no selected variables.
+
+#### Usage
+
+    timeintervalClass$init(noThrow = FALSE)
+
+#### Arguments
+
+- `noThrow`:
+
+  Whether initialization errors are stored in the results.
 
 ------------------------------------------------------------------------
 

@@ -50,7 +50,10 @@ outcomeorganizer(
 - outcomeLevel:
 
   The level of the outcome variable that represents the event of
-  interest (e.g., "Death", "Relapse").
+  interest (e.g., "Death", "Relapse"). Required for a factor outcome,
+  and never taken from the order of the levels: without it the analysis
+  stops and lists the levels. A numeric 0/1 outcome is read as 1 =
+  event.
 
 - recurrence:
 
@@ -59,7 +62,10 @@ outcomeorganizer(
 
 - recurrenceLevel:
 
-  The level indicating recurrence or progression has occurred.
+  The level indicating recurrence or progression has occurred. Required
+  when a recurrence/progression variable is used, and never taken from
+  the order of the levels: without it the analysis stops and asks for
+  it.
 
 - patientID:
 
@@ -71,8 +77,11 @@ outcomeorganizer(
   Optional follow-up time. Supplying it lets administrative censoring
   actually truncate follow-up and reset event status, and lets the event
   hierarchy keep the earliest priority event per patient instead of
-  writing a later one back onto earlier records. Leave empty to keep the
-  previous behaviour.
+  writing a later one back onto earlier records. For RFS, PFS, DFS and
+  TTP with a cut-off it must be the time to that endpoint's event, not
+  last contact: there is no recurrence date here, so a recurrence before
+  the cut-off is erased when last contact falls after it. Leave empty to
+  keep the previous behavior.
 
 - analysistype:
 
@@ -81,7 +90,9 @@ outcomeorganizer(
 - multievent:
 
   If true, allows for multiple event types (e.g., death from disease vs
-  death from other causes).
+  death from other causes). For RFS, PFS and DFS every death category
+  then counts as an event; DFS also counts Alive with Disease when no
+  recurrence variable is selected.
 
 - dod:
 
@@ -107,13 +118,19 @@ outcomeorganizer(
 
 - eventPriority:
 
-  The event code (e.g., 1, 2) that takes precedence when multiple events
-  occur.
+  The event code (1, 2, ...) that takes precedence when a patient has
+  several records. Minimum 1: code 0 is the censored/baseline code, and
+  giving it priority would make "censored" outrank every event and
+  silently erase them all. If the code entered here never occurs in the
+  recoded outcome the hierarchy cannot act, and the analysis says so
+  rather than reporting that it was applied.
 
 - intervalCensoring:
 
-  If true, prepares data for interval-censored analysis where exact
-  event times are unknown.
+  If true, checks the two interval columns (start not later than end,
+  both on one scale) and reports the result. The recoded outcome and the
+  exported columns do not change: this analysis does not export
+  interval-censored data.
 
 - intervalStart:
 
@@ -162,6 +179,7 @@ A results object containing:
 
 |                            |     |     |     |     |           |
 |----------------------------|-----|-----|-----|-----|-----------|
+| `results$eventRecodeTable` |     |     |     |     | a table   |
 | `results$eventRecodeInfo`  |     |     |     |     | a html    |
 | `results$todo`             |     |     |     |     | a html    |
 | `results$errors`           |     |     |     |     | a html    |
@@ -175,11 +193,12 @@ A results object containing:
 | `results$naturalSummary`   |     |     |     |     | a html    |
 | `results$glossary`         |     |     |     |     | a html    |
 | `results$addOutcome`       |     |     |     |     | an output |
+| `results$addAdminTime`     |     |     |     |     | an output |
 
 Tables can be converted to data frames with `asDF` or
 [`as.data.frame`](https://rdrr.io/r/base/as.data.frame.html). For
 example:
 
-`results$outputTable$asDF`
+`results$eventRecodeTable$asDF`
 
-`as.data.frame(results$outputTable)`
+`as.data.frame(results$eventRecodeTable)`

@@ -3,8 +3,8 @@
 Backend implementation class for comprehensive multivariable survival
 analysis. This R6 class provides the core functionality for the
 multisurvival jamovi module, handling Cox proportional hazards
-regression, risk stratification, machine learning survival methods, and
-advanced survival modeling techniques.
+regression, Fine-Gray competing-risks models, risk stratification,
+adjusted survival curves and nomograms.
 
 ## Value
 
@@ -22,19 +22,18 @@ following components:
 
 - Cox proportional hazards modeling
 
-- Competing risks and cause-specific survival
+- Competing risks (Fine-Gray) and cause-specific survival
 
-- Time-dependent covariate handling
+- Landmark analysis and date-derived follow-up time
 
 **Advanced Methods:**
 
 - Stratified analysis for non-proportional hazards
 
-- Frailty models for clustered data
+- Interaction (effect-modification) terms with within-subgroup hazard
+  ratios
 
-- Spline-based time-varying effects
-
-- Machine learning survival algorithms
+- Single-term-deletion covariate contribution tests
 
 **Risk Assessment:**
 
@@ -44,7 +43,7 @@ following components:
 
 - Nomogram generation
 
-- Decision tree analysis
+- Optimism-corrected C-index, IPCW Brier score and time-dependent AUC
 
 **Visualization & Output:**
 
@@ -70,6 +69,8 @@ for the main user interface function
 
 ### Public methods
 
+- [`multisurvivalClass$init()`](#method-multisurvivalClass-init)
+
 - [`multisurvivalClass$clone()`](#method-multisurvivalClass-clone)
 
 Inherited methods
@@ -92,7 +93,6 @@ Inherited methods
 - [`jmvcore::Analysis$asProtoBuf()`](https://rdrr.io/pkg/jmvcore/man/Analysis.html#method-asProtoBuf)
 - [`jmvcore::Analysis$asSource()`](https://rdrr.io/pkg/jmvcore/man/Analysis.html#method-asSource)
 - [`jmvcore::Analysis$check()`](https://rdrr.io/pkg/jmvcore/man/Analysis.html#method-check)
-- [`jmvcore::Analysis$init()`](https://rdrr.io/pkg/jmvcore/man/Analysis.html#method-init)
 - [`jmvcore::Analysis$optionsChangedHandler()`](https://rdrr.io/pkg/jmvcore/man/Analysis.html#method-optionsChangedHandler)
 - [`jmvcore::Analysis$postInit()`](https://rdrr.io/pkg/jmvcore/man/Analysis.html#method-postInit)
 - [`jmvcore::Analysis$print()`](https://rdrr.io/pkg/jmvcore/man/Analysis.html#method-print)
@@ -103,6 +103,22 @@ Inherited methods
 - [`jmvcore::Analysis$setStatus()`](https://rdrr.io/pkg/jmvcore/man/Analysis.html#method-setStatus)
 - [`jmvcore::Analysis$translate()`](https://rdrr.io/pkg/jmvcore/man/Analysis.html#method-translate)
 - `multisurvivalBase$initialize()`
+
+------------------------------------------------------------------------
+
+### `multisurvivalClass$init()`
+
+Initialize safely when the supplied data has no selected variables.
+
+#### Usage
+
+    multisurvivalClass$init(noThrow = FALSE)
+
+#### Arguments
+
+- `noThrow`:
+
+  Whether initialization errors are stored in the results.
 
 ------------------------------------------------------------------------
 

@@ -17,20 +17,18 @@ results.
 
 #### Visual Assessment
 
-``` r
-
-# Use survival analysis with extended follow-up time
-ph_check <- survival(
-  data = mydata,
-  elapsedtime = time_months,
-  outcome = death,
-  outcomeLevel = "1",
-  explanatory = treatment,
-  ph_cox = TRUE,
-  endplot = 120,  # Extended follow-up for visual inspection
-  sc = TRUE       # Schoenfeld residuals (if available)
-)
-```
+\
+`# Use survival analysis with extended follow-up time`\
+`ph_check`` ``<-`` `[`survival`](https://www.serdarbalci.com/jsurvival/reference/survival.md)`(`\
+`  data ``=`` ``mydata``,`\
+`  elapsedtime ``=`` ``time_months``,`\
+`  outcome ``=`` ``death``,`\
+`  outcomeLevel ``=`` ``"1"``,`\
+`  explanatory ``=`` ``treatment``,`\
+`  ph_cox ``=`` ``TRUE``,`\
+`  endplot ``=`` ``120``,  ``# Extended follow-up for visual inspection`\
+`  sc ``=`` ``TRUE``       ``# Schoenfeld residuals (if available)`\
+`)`
 
 **Visual Signs of PH Violation**: - Crossing survival curves - Changing
 hazard ratios over time - Non-random patterns in Schoenfeld residuals
@@ -39,20 +37,18 @@ hazard ratios over time - Non-random patterns in Schoenfeld residuals
 
 ##### Option 1: Stratified Cox Model
 
-``` r
-
-# When PH assumption is violated for a categorical variable
-# Use stratification approach in multivariable analysis
-stratified_result <- multisurvival(
-  data = mydata,
-  elapsedtime = time_months,
-  outcome = death,
-  outcomeLevel = "1",
-  explanatory = c(treatment, age, sex),
-  # Note: Stratification would need to be implemented
-  # This is conceptual - actual implementation may vary
-)
-```
+\
+`# When PH assumption is violated for a categorical variable`\
+`# Use stratification approach in multivariable analysis`\
+`stratified_result`` ``<-`` `[`multisurvival`](https://www.serdarbalci.com/jsurvival/reference/multisurvival.md)`(`\
+`  data ``=`` ``mydata``,`\
+`  elapsedtime ``=`` ``time_months``,`\
+`  outcome ``=`` ``death``,`\
+`  outcomeLevel ``=`` ``"1"``,`\
+`  explanatory ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``treatment``, ``age``, ``sex``)``,`\
+`  ``# Note: Stratification would need to be implemented`\
+`  ``# This is conceptual - actual implementation may vary`\
+`)`
 
 ##### Option 2: Time-Dependent Effects
 
@@ -64,94 +60,86 @@ parametric models
 
 #### Forward/Backward Selection
 
-``` r
-
-# Start with univariate screening
-candidate_vars <- c("age", "sex", "stage", "grade", "biomarker")
-univariate_results <- list()
-
-for(var in candidate_vars) {
-  univariate_results[[var]] <- survival(
-    data = mydata,
-    elapsedtime = time_months,
-    outcome = death,
-    outcomeLevel = "1",
-    explanatory = !!sym(var),
-    ph_cox = TRUE
-  )
-}
-
-# Variables with p < 0.20 in univariate analysis
-# proceed to multivariable model
-significant_vars <- c("age", "stage", "biomarker")  # Based on results
-
-final_model <- multisurvival(
-  data = mydata,
-  elapsedtime = time_months,
-  outcome = death,
-  outcomeLevel = "1",
-  explanatory = significant_vars
-)
-```
+\
+`# Start with univariate screening`\
+`candidate_vars`` ``<-`` `[`c`](https://rdrr.io/r/base/c.html)`(``"age"``, ``"sex"``, ``"stage"``, ``"grade"``, ``"biomarker"``)`\
+`univariate_results`` ``<-`` `[`list`](https://rdrr.io/r/base/list.html)`(``)`\
+\
+`for``(``var`` ``in`` ``candidate_vars``)`` ``{`\
+`  ``univariate_results``[[``var``]``]`` ``<-`` `[`survival`](https://www.serdarbalci.com/jsurvival/reference/survival.md)`(`\
+`    data ``=`` ``mydata``,`\
+`    elapsedtime ``=`` ``time_months``,`\
+`    outcome ``=`` ``death``,`\
+`    outcomeLevel ``=`` ``"1"``,`\
+`    explanatory ``=`` ``!``!`[`sym`](https://rlang.r-lib.org/reference/sym.html)`(``var``)``,`\
+`    ph_cox ``=`` ``TRUE`\
+`  ``)`\
+`}`\
+\
+`# Variables with p < 0.20 in univariate analysis`\
+`# proceed to multivariable model`\
+`significant_vars`` ``<-`` `[`c`](https://rdrr.io/r/base/c.html)`(``"age"``, ``"stage"``, ``"biomarker"``)``  ``# Based on results`\
+\
+`final_model`` ``<-`` `[`multisurvival`](https://www.serdarbalci.com/jsurvival/reference/multisurvival.md)`(`\
+`  data ``=`` ``mydata``,`\
+`  elapsedtime ``=`` ``time_months``,`\
+`  outcome ``=`` ``death``,`\
+`  outcomeLevel ``=`` ``"1"``,`\
+`  explanatory ``=`` ``significant_vars`\
+`)`
 
 #### Model Validation
 
-``` r
-
-# Internal validation using bootstrap or cross-validation
-# External validation in independent dataset
-
-validation_result <- multisurvival(
-  data = validation_data,
-  elapsedtime = time_months,
-  outcome = death,
-  outcomeLevel = "1",
-  explanatory = final_model_variables
-)
-```
+\
+`# Internal validation using bootstrap or cross-validation`\
+`# External validation in independent dataset`\
+\
+`validation_result`` ``<-`` `[`multisurvival`](https://www.serdarbalci.com/jsurvival/reference/multisurvival.md)`(`\
+`  data ``=`` ``validation_data``,`\
+`  elapsedtime ``=`` ``time_months``,`\
+`  outcome ``=`` ``death``,`\
+`  outcomeLevel ``=`` ``"1"``,`\
+`  explanatory ``=`` ``final_model_variables`\
+`)`
 
 ### Handling Missing Data
 
 #### Complete Case Analysis
 
-``` r
-
-# Default approach - uses only complete cases
-complete_result <- survival(
-  data = mydata,
-  elapsedtime = time_months,
-  outcome = death,
-  outcomeLevel = "1",
-  explanatory = treatment
-)
-```
+\
+`# Default approach - uses only complete cases`\
+`complete_result`` ``<-`` `[`survival`](https://www.serdarbalci.com/jsurvival/reference/survival.md)`(`\
+`  data ``=`` ``mydata``,`\
+`  elapsedtime ``=`` ``time_months``,`\
+`  outcome ``=`` ``death``,`\
+`  outcomeLevel ``=`` ``"1"``,`\
+`  explanatory ``=`` ``treatment`\
+`)`
 
 #### Multiple Imputation Approach
 
-``` r
-
-# Conceptual approach for multiple imputation
-# 1. Create multiple imputed datasets
-# 2. Analyze each dataset separately
-# 3. Pool results using Rubin's rules
-
-# Example workflow (implementation details may vary):
-imputed_results <- list()
-for(i in 1:5) {  # 5 imputed datasets
-  imputed_results[[i]] <- survival(
-    data = imputed_data[[i]],
-    elapsedtime = time_months,
-    outcome = death,
-    outcomeLevel = "1",
-    explanatory = treatment
-  )
-}
-
-# Pool results (conceptual)
-pooled_hr <- mean(sapply(imputed_results, function(x) x$hazard_ratio))
-pooled_se <- sqrt(mean(sapply(imputed_results, function(x) x$se^2)) + 
-                  (1 + 1/5) * var(sapply(imputed_results, function(x) x$hazard_ratio)))
-```
+\
+`# Conceptual approach for multiple imputation`\
+`# 1. Create multiple imputed datasets`\
+`# 2. Analyze each dataset separately`\
+`# 3. Pool results using Rubin's rules`\
+\
+`# Example workflow (implementation details may vary):`\
+`imputed_results`` ``<-`` `[`list`](https://rdrr.io/r/base/list.html)`(``)`\
+`for``(``i`` ``in`` ``1``:``5``)`` ``{``  ``# 5 imputed datasets`\
+`  ``imputed_results``[[``i``]``]`` ``<-`` `[`survival`](https://www.serdarbalci.com/jsurvival/reference/survival.md)`(`\
+`    data ``=`` ``imputed_data``[[``i``]``]``,`\
+`    elapsedtime ``=`` ``time_months``,`\
+`    outcome ``=`` ``death``,`\
+`    outcomeLevel ``=`` ``"1"``,`\
+`    explanatory ``=`` ``treatment`\
+`  ``)`\
+`}`\
+\
+`# Pool results (conceptual)`\
+`pooled_hr`` ``<-`` `[`mean`](https://rdrr.io/r/base/mean.html)`(`[`sapply`](https://rdrr.io/r/base/lapply.html)`(``imputed_results``, ``function``(``x``)`` ``x``$``hazard_ratio``)``)`\
+`pooled_se`` ``<-`` `[`sqrt`](https://rdrr.io/r/base/MathFun.html)`(`[`mean`](https://rdrr.io/r/base/mean.html)`(`[`sapply`](https://rdrr.io/r/base/lapply.html)`(``imputed_results``, ``function``(``x``)`` ``x``$``se``^``2``)``)`` ``+`` `\
+`                  ``(``1`` ``+`` ``1``/``5``)`` ``*`` `[`var`](https://rdrr.io/r/stats/cor.html)`(`[`sapply`](https://rdrr.io/r/base/lapply.html)`(``imputed_results``, ``function``(``x``)`` ``x``$``hazard_ratio``)``)``)`
 
 ## Cut-point Optimization
 
@@ -159,85 +147,77 @@ pooled_se <- sqrt(mean(sapply(imputed_results, function(x) x$se^2)) +
 
 #### Multiple Cut-point Testing
 
-``` r
-
-# When testing multiple cut-points, adjust for multiple comparisons
-cutpoint_analysis <- survivalcont(
-  data = biomarker_data,
-  elapsedtime = time_months,
-  outcome = death,
-  outcomeLevel = "1",
-  contexpl = biomarker_value,
-  findcut = TRUE,
-  # Consider correction for multiple testing
-  padjustmethod = "holm"
-)
-```
+\
+`# When testing multiple cut-points, adjust for multiple comparisons`\
+`cutpoint_analysis`` ``<-`` `[`survivalcont`](https://www.serdarbalci.com/jsurvival/reference/survivalcont.md)`(`\
+`  data ``=`` ``biomarker_data``,`\
+`  elapsedtime ``=`` ``time_months``,`\
+`  outcome ``=`` ``death``,`\
+`  outcomeLevel ``=`` ``"1"``,`\
+`  contexpl ``=`` ``biomarker_value``,`\
+`  findcut ``=`` ``TRUE``,`\
+`  ``# Consider correction for multiple testing`\
+`  padjustmethod ``=`` ``"holm"`\
+`)`
 
 #### Cross-Validation of Cut-points
 
-``` r
-
-# Split data into training and validation sets
-set.seed(123)
-train_idx <- sample(nrow(biomarker_data), nrow(biomarker_data) * 0.7)
-train_data <- biomarker_data[train_idx, ]
-test_data <- biomarker_data[-train_idx, ]
-
-# Find cut-point in training data
-train_cutpoint <- survivalcont(
-  data = train_data,
-  elapsedtime = time_months,
-  outcome = death,
-  outcomeLevel = "1",
-  contexpl = biomarker_value,
-  findcut = TRUE
-)
-
-# Apply cut-point to test data
-test_data$biomarker_high <- ifelse(test_data$biomarker_value >= optimal_cutpoint, 
-                                   "High", "Low")
-
-validation_result <- survival(
-  data = test_data,
-  elapsedtime = time_months,
-  outcome = death,
-  outcomeLevel = "1",
-  explanatory = biomarker_high
-)
-```
+\
+`# Split data into training and validation sets`\
+[`set.seed`](https://rdrr.io/r/base/Random.html)`(``123``)`\
+`train_idx`` ``<-`` `[`sample`](https://rdrr.io/r/base/sample.html)`(`[`nrow`](https://rdrr.io/r/base/nrow.html)`(``biomarker_data``)``, `[`nrow`](https://rdrr.io/r/base/nrow.html)`(``biomarker_data``)`` ``*`` ``0.7``)`\
+`train_data`` ``<-`` ``biomarker_data``[``train_idx``, ``]`\
+`test_data`` ``<-`` ``biomarker_data``[``-``train_idx``, ``]`\
+\
+`# Find cut-point in training data`\
+`train_cutpoint`` ``<-`` `[`survivalcont`](https://www.serdarbalci.com/jsurvival/reference/survivalcont.md)`(`\
+`  data ``=`` ``train_data``,`\
+`  elapsedtime ``=`` ``time_months``,`\
+`  outcome ``=`` ``death``,`\
+`  outcomeLevel ``=`` ``"1"``,`\
+`  contexpl ``=`` ``biomarker_value``,`\
+`  findcut ``=`` ``TRUE`\
+`)`\
+\
+`# Apply cut-point to test data`\
+`test_data``$``biomarker_high`` ``<-`` `[`ifelse`](https://rdrr.io/r/base/ifelse.html)`(``test_data``$``biomarker_value`` ``>=`` ``optimal_cutpoint``, `\
+`                                   ``"High"``, ``"Low"``)`\
+\
+`validation_result`` ``<-`` `[`survival`](https://www.serdarbalci.com/jsurvival/reference/survival.md)`(`\
+`  data ``=`` ``test_data``,`\
+`  elapsedtime ``=`` ``time_months``,`\
+`  outcome ``=`` ``death``,`\
+`  outcomeLevel ``=`` ``"1"``,`\
+`  explanatory ``=`` ``biomarker_high`\
+`)`
 
 ### Alternative Approaches to Dichotomization
 
 #### Tertiles or Quartiles
 
-``` r
-
-# Instead of single cut-point, use tertiles
-biomarker_data$biomarker_tertile <- cut(biomarker_data$biomarker_value,
-                                        breaks = quantile(biomarker_data$biomarker_value,
-                                                         c(0, 1/3, 2/3, 1), na.rm = TRUE),
-                                        labels = c("Low", "Medium", "High"),
-                                        include.lowest = TRUE)
-
-tertile_analysis <- survival(
-  data = biomarker_data,
-  elapsedtime = time_months,
-  outcome = death,
-  outcomeLevel = "1",
-  explanatory = biomarker_tertile,
-  analysistype = "overall"
-)
-```
+\
+`# Instead of single cut-point, use tertiles`\
+`biomarker_data``$``biomarker_tertile`` ``<-`` `[`cut`](https://rdrr.io/r/base/cut.html)`(``biomarker_data``$``biomarker_value``,`\
+`                                        breaks ``=`` `[`quantile`](https://rdrr.io/r/stats/quantile.html)`(``biomarker_data``$``biomarker_value``,`\
+`                                                         `[`c`](https://rdrr.io/r/base/c.html)`(``0``, ``1``/``3``, ``2``/``3``, ``1``)``, na.rm ``=`` ``TRUE``)``,`\
+`                                        labels ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"Low"``, ``"Medium"``, ``"High"``)``,`\
+`                                        include.lowest ``=`` ``TRUE``)`\
+\
+`tertile_analysis`` ``<-`` `[`survival`](https://www.serdarbalci.com/jsurvival/reference/survival.md)`(`\
+`  data ``=`` ``biomarker_data``,`\
+`  elapsedtime ``=`` ``time_months``,`\
+`  outcome ``=`` ``death``,`\
+`  outcomeLevel ``=`` ``"1"``,`\
+`  explanatory ``=`` ``biomarker_tertile``,`\
+`  analysistype ``=`` ``"overall"`\
+`)`
 
 #### Spline Analysis
 
-``` r
-
-# For truly continuous relationships
-# Consider restricted cubic splines or other flexible approaches
-# This would require additional implementation beyond basic jsurvival
-```
+\
+`# For truly continuous relationships`\
+`# Consider restricted cubic splines or other flexible approaches`\
+`# This would require additional implementation beyond basic jsurvival`
 
 ## Time-Dependent Covariates
 
@@ -245,242 +225,218 @@ tertile_analysis <- survival(
 
 #### Multiple Landmark Points
 
-``` r
-
-# Analyze survival at different landmark times
-landmark_times <- c(6, 12, 24)  # months
-landmark_results <- list()
-
-for(t in landmark_times) {
-  # Create landmark dataset
-  landmark_data <- subset(original_data, 
-                         time_months > t | (time_months <= t & death == 0))
-  
-  # Adjust survival times
-  landmark_data$time_from_landmark <- pmax(0, landmark_data$time_months - t)
-  
-  # Analyze
-  landmark_results[[paste0("Month_", t)]] <- survival(
-    data = landmark_data,
-    elapsedtime = time_from_landmark,
-    outcome = death,
-    outcomeLevel = "1",
-    explanatory = response_status,
-    uselandmark = TRUE,
-    landmark = t
-  )
-}
-```
+\
+`# Analyze survival at different landmark times`\
+`landmark_times`` ``<-`` `[`c`](https://rdrr.io/r/base/c.html)`(``6``, ``12``, ``24``)``  ``# months`\
+`landmark_results`` ``<-`` `[`list`](https://rdrr.io/r/base/list.html)`(``)`\
+\
+`for``(``t`` ``in`` ``landmark_times``)`` ``{`\
+`  ``# Create landmark dataset`\
+`  ``landmark_data`` ``<-`` `[`subset`](https://rdrr.io/r/base/subset.html)`(``original_data``, `\
+`                         ``time_months`` ``>`` ``t`` ``|`` ``(``time_months`` ``<=`` ``t`` ``&`` ``death`` ``==`` ``0``)``)`\
+`  `\
+`  ``# Adjust survival times`\
+`  ``landmark_data``$``time_from_landmark`` ``<-`` `[`pmax`](https://rdrr.io/r/base/Extremes.html)`(``0``, ``landmark_data``$``time_months`` ``-`` ``t``)`\
+`  `\
+`  ``# Analyze`\
+`  ``landmark_results``[[`[`paste0`](https://rdrr.io/r/base/paste.html)`(``"Month_"``, ``t``)``]``]`` ``<-`` `[`survival`](https://www.serdarbalci.com/jsurvival/reference/survival.md)`(`\
+`    data ``=`` ``landmark_data``,`\
+`    elapsedtime ``=`` ``time_from_landmark``,`\
+`    outcome ``=`` ``death``,`\
+`    outcomeLevel ``=`` ``"1"``,`\
+`    explanatory ``=`` ``response_status``,`\
+`    uselandmark ``=`` ``TRUE``,`\
+`    landmark ``=`` ``t`\
+`  ``)`\
+`}`
 
 #### Dynamic Prediction
 
-``` r
-
-# Conditional survival probabilities
-# Probability of surviving additional 2 years given survival to 1 year
-
-# Patients alive at 12 months
-alive_12m <- subset(mydata, time_months > 12 | (time_months <= 12 & death == 0))
-alive_12m$time_conditional <- pmax(0, alive_12m$time_months - 12)
-
-conditional_survival <- singlearm(
-  data = alive_12m,
-  elapsedtime = time_conditional,
-  outcome = death,
-  outcomeLevel = "1",
-  cutp = "24",  # Additional 2 years
-  timetypeoutput = "months"
-)
-```
+\
+`# Conditional survival probabilities`\
+`# Probability of surviving additional 2 years given survival to 1 year`\
+\
+`# Patients alive at 12 months`\
+`alive_12m`` ``<-`` `[`subset`](https://rdrr.io/r/base/subset.html)`(``mydata``, ``time_months`` ``>`` ``12`` ``|`` ``(``time_months`` ``<=`` ``12`` ``&`` ``death`` ``==`` ``0``)``)`\
+`alive_12m``$``time_conditional`` ``<-`` `[`pmax`](https://rdrr.io/r/base/Extremes.html)`(``0``, ``alive_12m``$``time_months`` ``-`` ``12``)`\
+\
+`conditional_survival`` ``<-`` `[`singlearm`](https://www.serdarbalci.com/jsurvival/reference/singlearm.md)`(`\
+`  data ``=`` ``alive_12m``,`\
+`  elapsedtime ``=`` ``time_conditional``,`\
+`  outcome ``=`` ``death``,`\
+`  outcomeLevel ``=`` ``"1"``,`\
+`  cutp ``=`` ``"24"``,  ``# Additional 2 years`\
+`  timetypeoutput ``=`` ``"months"`\
+`)`
 
 ## Competing Risks Analysis
 
 ### Cause-Specific Hazards
 
-``` r
-
-# Separate analyses for different causes of death
-# Cancer-specific mortality
-cancer_death <- survival(
-  data = competing_data,
-  elapsedtime = time_months,
-  outcome = death_cancer,  # 1 = cancer death, 0 = alive or other death
-  outcomeLevel = "1",
-  explanatory = treatment,
-  ph_cox = TRUE
-)
-
-# Other-cause mortality
-other_death <- survival(
-  data = competing_data,
-  elapsedtime = time_months,
-  outcome = death_other,   # 1 = other death, 0 = alive or cancer death
-  outcomeLevel = "1",
-  explanatory = treatment,
-  ph_cox = TRUE
-)
-```
+\
+`# Separate analyses for different causes of death`\
+`# Cancer-specific mortality`\
+`cancer_death`` ``<-`` `[`survival`](https://www.serdarbalci.com/jsurvival/reference/survival.md)`(`\
+`  data ``=`` ``competing_data``,`\
+`  elapsedtime ``=`` ``time_months``,`\
+`  outcome ``=`` ``death_cancer``,  ``# 1 = cancer death, 0 = alive or other death`\
+`  outcomeLevel ``=`` ``"1"``,`\
+`  explanatory ``=`` ``treatment``,`\
+`  ph_cox ``=`` ``TRUE`\
+`)`\
+\
+`# Other-cause mortality`\
+`other_death`` ``<-`` `[`survival`](https://www.serdarbalci.com/jsurvival/reference/survival.md)`(`\
+`  data ``=`` ``competing_data``,`\
+`  elapsedtime ``=`` ``time_months``,`\
+`  outcome ``=`` ``death_other``,   ``# 1 = other death, 0 = alive or cancer death`\
+`  outcomeLevel ``=`` ``"1"``,`\
+`  explanatory ``=`` ``treatment``,`\
+`  ph_cox ``=`` ``TRUE`\
+`)`
 
 ### Subdistribution Hazards (Fine-Gray Model)
 
-``` r
-
-# Fine-Gray model for cumulative incidence
-# This approach treats competing events as censoring at the time they occur
-# but keeps subjects in the risk set
-
-# Implementation would require specialized competing risks functions
-# Currently beyond basic jsurvival functionality
-```
+\
+`# Fine-Gray model for cumulative incidence`\
+`# This approach treats competing events as censoring at the time they occur`\
+`# but keeps subjects in the risk set`\
+\
+`# Implementation would require specialized competing risks functions`\
+`# Currently beyond basic jsurvival functionality`
 
 ## Sample Size and Power Calculations
 
 ### Post-hoc Power Analysis
 
-``` r
-
-# Given observed data, calculate achieved power
-observed_events <- 120
-observed_hr <- 0.75
-alpha <- 0.05
-
-# Use standard formulas or specialized software for power calculation
-# Example calculation (conceptual):
-log_hr <- log(observed_hr)
-se_log_hr <- 1.96 / abs(qnorm(alpha/2))  # Approximate from CI
-power <- pnorm(abs(log_hr)/se_log_hr - qnorm(1-alpha/2))
-```
+\
+`# Given observed data, calculate achieved power`\
+`observed_events`` ``<-`` ``120`\
+`observed_hr`` ``<-`` ``0.75`\
+`alpha`` ``<-`` ``0.05`\
+\
+`# Use standard formulas or specialized software for power calculation`\
+`# Example calculation (conceptual):`\
+`log_hr`` ``<-`` `[`log`](https://rdrr.io/r/base/Log.html)`(``observed_hr``)`\
+`se_log_hr`` ``<-`` ``1.96`` ``/`` `[`abs`](https://rdrr.io/r/base/MathFun.html)`(`[`qnorm`](https://rdrr.io/r/stats/Normal.html)`(``alpha``/``2``)``)``  ``# Approximate from CI`\
+`power`` ``<-`` `[`pnorm`](https://rdrr.io/r/stats/Normal.html)`(`[`abs`](https://rdrr.io/r/base/MathFun.html)`(``log_hr``)``/``se_log_hr`` ``-`` `[`qnorm`](https://rdrr.io/r/stats/Normal.html)`(``1``-``alpha``/``2``)``)`
 
 ### Required Sample Size
 
-``` r
-
-# For planning future studies
-target_hr <- 0.70        # Clinically meaningful difference
-alpha <- 0.05            # Type I error
-power <- 0.80            # Desired power
-accrual_time <- 24       # months
-followup_time <- 36      # months
-median_survival <- 30    # months in control group
-
-# Use specialized software or formulas for calculation
-# Required events ≈ 4 * (Z_α/2 + Z_β)² / (log(HR))²
-```
+\
+`# For planning future studies`\
+`target_hr`` ``<-`` ``0.70``        ``# Clinically meaningful difference`\
+`alpha`` ``<-`` ``0.05``            ``# Type I error`\
+`power`` ``<-`` ``0.80``            ``# Desired power`\
+`accrual_time`` ``<-`` ``24``       ``# months`\
+`followup_time`` ``<-`` ``36``      ``# months`\
+`median_survival`` ``<-`` ``30``    ``# months in control group`\
+\
+`# Use specialized software or formulas for calculation`\
+`# Required events ≈ 4 * (Z_α/2 + Z_β)² / (log(HR))²`
 
 ## Meta-Analysis of Survival Data
 
 ### Individual Patient Data Meta-Analysis
 
-``` r
-
-# Combine multiple datasets
-combined_data <- rbind(
-  transform(study1_data, study = "Study1"),
-  transform(study2_data, study = "Study2"),
-  transform(study3_data, study = "Study3")
-)
-
-# Stratified analysis by study
-meta_result <- multisurvival(
-  data = combined_data,
-  elapsedtime = time_months,
-  outcome = death,
-  outcomeLevel = "1",
-  explanatory = c(treatment, age, sex, study)
-  # Consider stratification by study
-)
-```
+\
+`# Combine multiple datasets`\
+`combined_data`` ``<-`` `[`rbind`](https://amices.org/mice/reference/cbind.html)`(`\
+`  `[`transform`](https://rdrr.io/r/base/transform.html)`(``study1_data``, study ``=`` ``"Study1"``)``,`\
+`  `[`transform`](https://rdrr.io/r/base/transform.html)`(``study2_data``, study ``=`` ``"Study2"``)``,`\
+`  `[`transform`](https://rdrr.io/r/base/transform.html)`(``study3_data``, study ``=`` ``"Study3"``)`\
+`)`\
+\
+`# Stratified analysis by study`\
+`meta_result`` ``<-`` `[`multisurvival`](https://www.serdarbalci.com/jsurvival/reference/multisurvival.md)`(`\
+`  data ``=`` ``combined_data``,`\
+`  elapsedtime ``=`` ``time_months``,`\
+`  outcome ``=`` ``death``,`\
+`  outcomeLevel ``=`` ``"1"``,`\
+`  explanatory ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``treatment``, ``age``, ``sex``, ``study``)`\
+`  ``# Consider stratification by study`\
+`)`
 
 ### Fixed Effects vs. Random Effects
 
-``` r
-
-# Fixed effects: assumes same treatment effect across studies
-fixed_effects <- survival(
-  data = combined_data,
-  elapsedtime = time_months,
-  outcome = death,
-  outcomeLevel = "1",
-  explanatory = treatment
-)
-
-# Random effects: allows heterogeneity between studies
-# Would require specialized meta-analysis functions
-```
+\
+`# Fixed effects: assumes same treatment effect across studies`\
+`fixed_effects`` ``<-`` `[`survival`](https://www.serdarbalci.com/jsurvival/reference/survival.md)`(`\
+`  data ``=`` ``combined_data``,`\
+`  elapsedtime ``=`` ``time_months``,`\
+`  outcome ``=`` ``death``,`\
+`  outcomeLevel ``=`` ``"1"``,`\
+`  explanatory ``=`` ``treatment`\
+`)`\
+\
+`# Random effects: allows heterogeneity between studies`\
+`# Would require specialized meta-analysis functions`
 
 ## Quality Control and Validation
 
 ### Data Quality Checks
 
-``` r
-
-# Check for data inconsistencies
-data_checks <- list(
-  # Negative survival times
-  negative_times = sum(mydata$time_months < 0, na.rm = TRUE),
-  
-  # Events after last follow-up
-  impossible_events = sum(mydata$death == 1 & mydata$time_months > max_followup),
-  
-  # Missing key variables
-  missing_time = sum(is.na(mydata$time_months)),
-  missing_event = sum(is.na(mydata$death)),
-  
-  # Extreme values
-  extreme_times = sum(mydata$time_months > 200, na.rm = TRUE)  # >16 years
-)
-
-print(data_checks)
-```
+\
+`# Check for data inconsistencies`\
+`data_checks`` ``<-`` `[`list`](https://rdrr.io/r/base/list.html)`(`\
+`  ``# Negative survival times`\
+`  negative_times ``=`` `[`sum`](https://rdrr.io/r/base/sum.html)`(``mydata``$``time_months`` ``<`` ``0``, na.rm ``=`` ``TRUE``)``,`\
+`  `\
+`  ``# Events after last follow-up`\
+`  impossible_events ``=`` `[`sum`](https://rdrr.io/r/base/sum.html)`(``mydata``$``death`` ``==`` ``1`` ``&`` ``mydata``$``time_months`` ``>`` ``max_followup``)``,`\
+`  `\
+`  ``# Missing key variables`\
+`  missing_time ``=`` `[`sum`](https://rdrr.io/r/base/sum.html)`(`[`is.na`](https://rdrr.io/r/base/NA.html)`(``mydata``$``time_months``)``)``,`\
+`  missing_event ``=`` `[`sum`](https://rdrr.io/r/base/sum.html)`(`[`is.na`](https://rdrr.io/r/base/NA.html)`(``mydata``$``death``)``)``,`\
+`  `\
+`  ``# Extreme values`\
+`  extreme_times ``=`` `[`sum`](https://rdrr.io/r/base/sum.html)`(``mydata``$``time_months`` ``>`` ``200``, na.rm ``=`` ``TRUE``)``  ``# >16 years`\
+`)`\
+\
+[`print`](https://rdrr.io/r/base/print.html)`(``data_checks``)`
 
 ### Model Diagnostics
 
-``` r
-
-# Concordance index (C-index)
-# Measures discriminative ability of the model
-# Values >0.7 generally considered good
-
-# Calibration assessment
-# Agreement between predicted and observed survival
-
-# Model comparison using AIC/BIC
-# Lower values indicate better fit
-```
+\
+`# Concordance index (C-index)`\
+`# Measures discriminative ability of the model`\
+`# Values >0.7 generally considered good`\
+\
+`# Calibration assessment`\
+`# Agreement between predicted and observed survival`\
+\
+`# Model comparison using AIC/BIC`\
+`# Lower values indicate better fit`
 
 ## Reporting and Interpretation
 
 ### Effect Size Interpretation
 
-``` r
-
-# Hazard Ratio Interpretation:
-# HR = 0.50: 50% reduction in hazard (strong effect)
-# HR = 0.75: 25% reduction in hazard (moderate effect)
-# HR = 0.90: 10% reduction in hazard (small effect)
-# HR = 1.00: No effect
-# HR = 1.25: 25% increase in hazard (moderate harm)
-# HR = 2.00: 100% increase in hazard (strong harm)
-
-# Number Needed to Treat (NNT) calculation
-survival_control <- 0.60  # 5-year survival in control
-survival_treatment <- 0.70  # 5-year survival in treatment
-absolute_benefit <- survival_treatment - survival_control
-nnt <- 1 / absolute_benefit  # Number needed to treat
-```
+\
+`# Hazard Ratio Interpretation:`\
+`# HR = 0.50: 50% reduction in hazard (strong effect)`\
+`# HR = 0.75: 25% reduction in hazard (moderate effect)`\
+`# HR = 0.90: 10% reduction in hazard (small effect)`\
+`# HR = 1.00: No effect`\
+`# HR = 1.25: 25% increase in hazard (moderate harm)`\
+`# HR = 2.00: 100% increase in hazard (strong harm)`\
+\
+`# Number Needed to Treat (NNT) calculation`\
+`survival_control`` ``<-`` ``0.60``  ``# 5-year survival in control`\
+`survival_treatment`` ``<-`` ``0.70``  ``# 5-year survival in treatment`\
+`absolute_benefit`` ``<-`` ``survival_treatment`` ``-`` ``survival_control`\
+`nnt`` ``<-`` ``1`` ``/`` ``absolute_benefit``  ``# Number needed to treat`
 
 ### Confidence Interval Interpretation
 
-``` r
-
-# HR = 0.75 (95% CI: 0.60-0.95)
-# Interpretation:
-# - Point estimate suggests 25% reduction in hazard
-# - We can be 95% confident the true HR is between 0.60 and 0.95
-# - Since CI excludes 1.0, result is statistically significant
-# - Minimum plausible benefit is 5% (HR=0.95)
-# - Maximum plausible benefit is 40% (HR=0.60)
-```
+\
+`# HR = 0.75 (95% CI: 0.60-0.95)`\
+`# Interpretation:`\
+`# - Point estimate suggests 25% reduction in hazard`\
+`# - We can be 95% confident the true HR is between 0.60 and 0.95`\
+`# - Since CI excludes 1.0, result is statistically significant`\
+`# - Minimum plausible benefit is 5% (HR=0.95)`\
+`# - Maximum plausible benefit is 40% (HR=0.60)`
 
 ## Conclusion
 
