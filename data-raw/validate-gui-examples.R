@@ -124,7 +124,8 @@ event_code <- function(x) if (is.logical(x)) as.numeric(x) else as.numeric(as.ch
 for (entry in metadata) {
   file <- file.path("data", entry$path)
   name <- sub("_example[.]omv$", "", entry$path)
-  function_name <- if (name == "oddsratio_binary") "oddsratio" else name
+  function_name <- switch(name, oddsratio_binary = "oddsratio",
+                          histopathologySurvival.omv = "survival", name)
   listing <- unzip(file, list = TRUE)
   streams <- grep("/analysis$", listing$Name, value = TRUE)
   analyses <- lapply(streams, function(stream) {
@@ -173,7 +174,8 @@ for (entry in metadata) {
   data <- if (name == "outcomeorganizer") read_integer_output_example(file) else {
     jmvReadWrite::read_omv(file)
   }
-  expected_rows <- switch(name, datetimeconverter = 8L, oddsratio_binary = 240L, 150L)
+  expected_rows <- switch(name, datetimeconverter = 8L, oddsratio_binary = 240L,
+                          histopathologySurvival.omv = 250L, 150L)
   check(nrow(data) == expected_rows,
         paste(name, "row count"))
   saved[[name]] <- c(list(data = data, analyses = records), records[[1]])
@@ -192,6 +194,24 @@ for (name in c("singlearm", "survival", "survivalcont", "multisurvival", "lassoc
   check(sum(event_code(x$data$event) == 1) == 106L, paste(name, "event count"))
   check(x$options$outcomeLevel == "1", paste(name, "event coding"))
 }
+x <- saved$singlearm
+check(identical(x$options$cutp, "12, 24, 36") &&
+        identical(x$options$time_intervals, "12, 24, 36") &&
+        isTRUE(x$options$advancedDiagnostics),
+      "Single Arm shared time boundaries and enabled diagnostics")
+x <- saved$histopathologySurvival.omv
+check(length(x$analyses) == 1L && identical(x$options$elapsedtime, "OverallTime") &&
+        identical(x$options$outcome, "Outcome") && identical(x$options$explanatory, "LVI") &&
+        isTRUE(x$options$sc) && isTRUE(x$options$ci95) && isTRUE(x$options$risktable) &&
+        isTRUE(x$options$censored), "Histopathology saved LVI comparison and plot options")
+check(sum(stats::complete.cases(x$data[c("OverallTime", "Outcome", "LVI")])) == 246L,
+      "Histopathology complete-case LVI analysis cohort")
+lvi_fit <- survival::coxph(survival::Surv(OverallTime, event_code(Outcome)) ~ LVI,
+                           data = x$data)
+lvi_hr <- suppressWarnings(as.numeric(sub(" .*", "", column(x$elements$coxTable,
+                                                            "HR_univariable"))))
+check(identical(lvi_hr[is.finite(lvi_hr)], round(unname(exp(stats::coef(lvi_fit))), 2)),
+      "Histopathology cached LVI hazard ratio matches independent Cox fit")
 x <- saved$survival
 check(isTRUE(x$options$rmst_analysis) && x$options$rmst_tau == 24,
       "Survival prespecified 24-month RMST horizon")
@@ -199,10 +219,33 @@ x <- saved$datetimeconverter
 check(identical(as.numeric(x$data[["Year - from iso_date"]]),
                 as.numeric(format(as.Date(as.character(x$data$iso_date)), "%Y"))),
       "DateTime exported year")
-check(identical(as.numeric(column(x$elements$qualityCounts, "column2")), c(8, 1, 7, 0)),
+check(length(x$analyses) == 2L, "Saved ISO and Excel date analyses")
+by_date_source <- setNames(x$analyses, vapply(x$analyses, function(model) {
+  model$options$datetime_var
+}, character(1)))
+iso <- by_date_source$iso_date
+excel <- by_date_source$excel_date
+check(identical(as.numeric(column(iso$elements$qualityCounts, "column2")), c(8, 1, 7, 0)),
       "DateTime parsing counts")
-check(identical(as.numeric(column(x$elements$qualityCounts, "column3")), c(100, 12.5, 87.5, 0)),
+check(identical(as.numeric(column(iso$elements$qualityCounts, "column3")), c(100, 12.5, 87.5, 0)),
       "DateTime percentages")
+check(identical(excel$options$datetime_var, "excel_date") &&
+        identical(excel$options$datetime_format, "excel_serial") &&
+        identical(excel$options$timezone, "UTC") &&
+        all(vapply(excel$options[c("extract_year", "extract_month", "extract_day")],
+                   isTRUE, logical(1))), "Excel date source, origin, UTC and preview settings")
+check(identical(as.numeric(column(excel$elements$qualityCounts, "column2")), c(8, 1, 7, 0)),
+      "Excel date parsing counts")
+excel_dates <- as.Date(as.numeric(x$data$excel_date), origin = "1899-12-30")
+check(identical(column(excel$elements$conversionRows, "column3"),
+                format(excel_dates, "%Y-%m-%d 00:00:00")),
+      "Excel UTC date conversion matches independent serial arithmetic")
+for (format_index in seq_len(3L)) {
+  expected_component <- as.integer(format(excel_dates, c("%Y", "%m", "%d")[[format_index]]))
+  actual_component <- as.integer(column(excel$elements$componentRows,
+                                        paste0("column", format_index + 1L)))
+  check(identical(actual_component, expected_component), "Excel cached component preview")
+}
 x <- saved$timeinterval
 expected <- as.numeric(as.Date(as.character(x$data$end_date)) -
                        as.Date(as.character(x$data$start_date))) / 30.4375

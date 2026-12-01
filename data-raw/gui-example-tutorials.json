@@ -5,8 +5,8 @@
     "heading": "Single-cohort survival: follow-up, censoring and person-time",
     "paragraphs": [
       "Teaching example — entirely synthetic data. Imagine a cohort of 150 patients followed after cancer surgery. Each row represents one independent patient. The time column is follow-up in months; event = 1 means an observed endpoint and event = 0 means right-censored follow-up. Censoring means the endpoint was not observed before the last contact; it does not mean that the patient can never experience it.",
-      "Inspect the saved setup: time is the elapsed-time variable and 1 is the event level of event. The analysis displays a Kaplan–Meier curve with confidence intervals, censor marks and a risk table, together with survival summaries and person-time output. Check the time unit before interpreting either a time-specific survival estimate or an event rate.",
-      "Read the results: the Kaplan–Meier vertical axis gives estimated event-free survival, whereas the risk table counts people still under observation and at risk just before each displayed time. The median is the time at which estimated survival first reaches 50%; an unreached median is not an infinitely long survival time. Person-time rates describe events per accumulated follow-up and are not the same quantity as a survival probability.",
+      "Inspect the saved setup. Assign time to Time Elapsed and select 1 as the event level of event. Survival Tables uses cutpoints at 12, 24 and 36 months. Person-Time Analysis uses the same values to split observed time into intervals, with rates per 100 person-months. Descriptive Data Diagnostics gives the sample and observed time range.",
+      "Read the results. The Kaplan–Meier curve estimates event-free survival. The risk table counts patients still under observation and at risk immediately before a time. The median is the time when the curve crosses 50%. If it sits exactly at 50% before the next drop, the estimate is the midpoint of that plateau. Person-time rates count events per accumulated observation time.",
       "Try next: select the saved analysis to reveal its controls; change the displayed time horizon or plot settings, then compare the survival curve, risk table and confidence intervals. Use the grouped Survival Analysis example when your question concerns differences between patient groups.",
       "Interpretation: confidence intervals describe sampling uncertainty under the model assumptions. Sparse late follow-up gives less reliable tail estimates. These invented records demonstrate the interface and assume independent, non-informative censoring; they do not establish outcomes for a real cancer population."
     ]
@@ -89,10 +89,10 @@
     "heading": "Preparing dates: format, timezone and missing values",
     "paragraphs": [
       "Teaching example — entirely synthetic data. Eight rows illustrate dates that might have been copied from a clinical spreadsheet. iso_date contains year-month-day text, including a leap-day date and an originally missing value. mixed_date includes deliberately malformed text, and excel_date contains numeric Excel serial dates. These are parallel demonstrations of date representation, not patient identifiers or real clinical dates.",
-      "Inspect the saved setup: iso_date is converted using the explicit YMD format and UTC timezone. The saved analysis previews ten rows, extracts year, month and day, and exports the year into a data column. Quality checks, summaries, notes and the glossary are enabled to explain the conversion and common date pitfalls. With only eight records, the preview naturally contains fewer rows than its limit.",
-      "Read the results: distinguish originally missing input from a non-missing value that failed to parse. Seven iso_date values are parseable and one is originally missing. Check the extracted components against the source text, including the leap day, and inspect the exported year column in the data grid.",
-      "Try next: select mixed_date to see how malformed text affects the quality counts, then return to iso_date. Explore excel_date with the appropriate Excel input format; do not apply YMD text parsing to serial numbers. For timestamps, explicitly choose the intended timezone before comparing dates or calculating intervals.",
-      "Interpretation: parsing a value successfully does not prove that it is the correct clinical date. Day-month ambiguity, spreadsheet date origins and timezone boundaries can change meaning. Some native missing-component preview cells may display NaN; use the quality counts and exported column to distinguish missing values from real dates."
+      "Inspect both saved setups. The first reads iso_date as YMD in UTC, previews up to ten rows, and adds the year to the data. The second reads excel_date with Excel Serial (Days since 1900) in UTC. Both preview year, month and day.",
+      "Read the results. Seven iso_date values parse, with one originally missing. Check the extracted components against the source text, including the leap day. In the Excel analysis, the serial 43832 represents 2020-01-02 using the 1900 date system. Inspect the exported year column from the first analysis in the data grid.",
+      "Try next. In a copy of the workbook, select mixed_date in the ISO analysis to see how malformed text changes the quality counts. Use the legacy Mac 1904 system only when the source workbook actually uses it.",
+      "Interpretation. Confirm date order, spreadsheet origin and timezone against the source. For local times in the repeated hour at the end of daylight saving, supply the actual UTC offset or convert to UTC before import."
     ]
   },
   {
@@ -117,6 +117,17 @@
       "Read the results: compare both exported durations with their two source dates. The elapsed-day difference is end_date minus start_date. Dividing by 30.4375 gives the standardized result; calendar-aware results can differ because the same number of days occupies a different fraction of months with different lengths. Date rounding means neither result must equal an originally simulated continuous survival time exactly. Quality counts help identify missing or reversed dates before downstream modeling.",
       "Try next: compare the two saved analyses and their exported month columns, then switch an analysis to days and verify the subtraction directly. These examples reuse the original simulated cohort dates; they are not a dedicated leap-day or month-end boundary test. Explicitly select the intended basis and unit before assigning either generated column as a survival-time variable.",
       "Interpretation: a valid arithmetic interval does not establish the correct clinical origin, last-contact date or endpoint time. For censored observations, choose the appropriate last verified follow-up date. Review zero and negative intervals in real data rather than treating them as ordinary positive event times."
+    ]
+  },
+  {
+    "file": "histopathologySurvival.omv",
+    "function": "survival",
+    "heading": "Histopathology: overall survival by LVI",
+    "paragraphs": [
+      "This simulated histopathology cohort contains 250 records with invented patient names. OverallTime measures months from the recorded origin to death or last observed follow-up. Outcome is coded 1 for death and 0 for right-censoring. LVI records lymphovascular invasion.",
+      "Select the saved Survival Analysis to inspect its assignments. OverallTime is the elapsed time, Outcome supplies the event indicator, and LVI defines the groups. With a 0/1 outcome, the analysis uses 1 as the event. The Kaplan–Meier curve includes pointwise 95% confidence intervals, censor marks and a risk table.",
+      "Read the risk table before interpreting the tail of either curve. Compare the median estimates and Cox hazard ratio with their confidence intervals. The group comparison illustrates an unadjusted association in teaching data.",
+      "Try a different grouping variable in a copy of the workbook. Review which observations are eligible, the reference group and the number at risk before comparing the results."
     ]
   }
 ]

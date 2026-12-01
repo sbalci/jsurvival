@@ -1,3 +1,41 @@
+# jsurvival 1.1.8
+
+- **Cox convergence safeguards.** Continuous Survival and Multivariable Survival
+  withhold fitted model outputs when the main Cox fit fails to converge or has
+  potentially infinite coefficients. Continuous Survival retains descriptive
+  outputs that do not depend on the failed model. The survival explanations
+  distinguish estimated medians from observed patient counts.
+- **Continuous Survival RMST.** If a group has no event before the horizon,
+  the result keeps its restricted mean and leaves its standard error and
+  confidence limits blank with a note. The summary also explains why the
+  between-group confidence interval is unavailable when either group
+  lacks a usable standard error.
+- **LASSO Cox.** Fitting stops with a message identifying a selected predictor
+  that is missing for every row with recorded follow-up and outcome. Genuine
+  missing factor codes are treated as missing. An observed text level spelled
+  `NA` remains a valid level. With glmnet 5.0 or later, the penalty search
+  checks scores from each fold model across the full analysis cohort.
+  Penalties with clipped scores are excluded before selection, including in
+  the exported R code.
+- **Odds Ratio.** The apparent C-statistic uses increasing fitted probability of
+  the selected positive outcome, preserving values below 0.5 when the fitted
+  ordering warrants them. Diagnostic output identifies boundary likelihood-ratio
+  intervals that the log method cannot estimate.
+- **Outcome Organizer.** Administrative censoring is skipped if a numeric
+  cut-off precedes the time origin for a row with recorded follow-up. The
+  analysis reports the affected row count, preserves ordinary recoded
+  outcomes, and leaves the truncated follow-up output empty. An event exactly
+  at the cut-off remains an observed event.
+- **Saved jamovi examples.** The eight-row DateTime workbook now has separate
+  analyses for ISO year-month-day text and Excel 1900-system serial dates.
+  Single Arm Survival saves time points and person-time boundaries at 12,
+  24 and 36 months. The histopathology workbook opens with a refreshed
+  survival comparison by lymphovascular invasion.
+- **Teaching and reporting.** The README and vignettes now follow the saved jamovi
+  assignments and clarify event coding, Kaplan–Meier medians, restricted mean
+  survival, competing-event probabilities, Cox interactions, matched cohorts and
+  binary diagnostic metrics. The methods guide includes executable arithmetic checks.
+
 # jsurvival 1.1.7
 
 Pre-library-submission statistical review (2026-11-30). Every main table of the nine

@@ -79,6 +79,15 @@ nothing in the value itself says which was intended. `timezone` defaults
 to the system zone. The analysis states which zone it used, so check
 that line if your times matter to the hour.
 
+When daylight saving time ends, a local clock time can occur twice. For
+example, `2024-11-03 01:30:00` in New York can describe two instants an
+hour apart. DateTime Converter and Time Interval Calculator may both
+accept the ambiguous time. When elapsed hours matter, use timestamps
+exported in UTC or retain each timestamp’s original offset, such as
+`-04:00` or `-05:00`. Review ambiguous source records when the offset is
+unavailable. [Repeated local
+times](https://lubridate.tidyverse.org/reference/force_tz.html)
+
 A numeric column is not automatically a date. `auto` reads numbers as
 Excel serials or Unix epoch values and warns when the result is
 implausible, so a column of clock times such as `930` is read as a date
@@ -172,8 +181,15 @@ These divisions use fixed-duration units. The Time Interval Calculator
 defaults to calendar intervals for months and years and also offers a
 standardized-duration basis; dates around month ends or leap days can
 therefore give different fractional values. Choose and report one
-convention. Precalculated times in the survival analyses are used as
-supplied: selecting an output unit does not convert them.
+convention. In the **Time Intervals: standardized and calendar-aware
+months** workbook, compare the two exports row by row. In the **DateTime
+Converter** workbook, compare the saved analyses for ISO year-month-day
+text and Excel 1900-system serial dates. Check the matching dates and
+the missing row before calculating an interval. Switch to the mixed-date
+column on a copy to see a parse failure. [Saved jamovi
+examples](https://www.serdarbalci.com/jsurvival/GUI_EXAMPLES.html)
+Precalculated times in the survival analyses are used as supplied:
+selecting an output unit does not convert them.
 
 ### Handling Time Zero Issues
 
@@ -381,8 +397,8 @@ with the Comprehensive Time Interval Calculator.
 \
 `# Missing data summary (avoid shadowing column names inside summarize())`\
 `missing_summary`` ``<-`` ``clinical_data`` `[`%>%`](https://www.serdarbalci.com/jsurvival/reference/pipe.md)\
-`  `[`summarize`](https://dplyr.tidyverse.org/reference/summarise.html)`(`\
-`    n_total ``=`` `[`n`](https://dplyr.tidyverse.org/reference/context.html)`(``)``,`\
+`  `[`summarize`](https://rdrr.io/pkg/dplyr/man/summarise.html)`(`\
+`    n_total ``=`` `[`n`](https://rdrr.io/pkg/dplyr/man/context.html)`(``)``,`\
 `    n_time_missing ``=`` `[`sum`](https://rdrr.io/r/base/sum.html)`(``time_missing``)``,`\
 `    n_event_missing ``=`` `[`sum`](https://rdrr.io/r/base/sum.html)`(``event_missing``)``,`\
 `    n_both_missing ``=`` `[`sum`](https://rdrr.io/r/base/sum.html)`(``time_missing`` ``&`` ``event_missing``)``,`\
@@ -521,13 +537,13 @@ is assigned a censored outcome.
 `# Create final analysis dataset`\
 `analysis_data`` ``<-`` ``clinical_data`` `[`%>%`](https://www.serdarbalci.com/jsurvival/reference/pipe.md)\
 `  ``# Include only complete cases for primary analysis`\
-`  `[`filter`](https://dplyr.tidyverse.org/reference/filter.html)`(``!`[`is.na`](https://rdrr.io/r/base/NA.html)`(``time_months``)``, ``!`[`is.na`](https://rdrr.io/r/base/NA.html)`(``death_binary``)``)`` `[`%>%`](https://www.serdarbalci.com/jsurvival/reference/pipe.md)\
+`  `[`filter`](https://rdrr.io/pkg/dplyr/man/filter.html)`(``!`[`is.na`](https://rdrr.io/r/base/NA.html)`(``time_months``)``, ``!`[`is.na`](https://rdrr.io/r/base/NA.html)`(``death_binary``)``)`` `[`%>%`](https://www.serdarbalci.com/jsurvival/reference/pipe.md)\
 `  ``# Remove patients with negative or zero follow-up time`\
-`  `[`filter`](https://dplyr.tidyverse.org/reference/filter.html)`(``time_months`` ``>`` ``0``)`` `[`%>%`](https://www.serdarbalci.com/jsurvival/reference/pipe.md)\
+`  `[`filter`](https://rdrr.io/pkg/dplyr/man/filter.html)`(``time_months`` ``>`` ``0``)`` `[`%>%`](https://www.serdarbalci.com/jsurvival/reference/pipe.md)\
 `  ``# Remove patients with missing key covariates`\
-`  `[`filter`](https://dplyr.tidyverse.org/reference/filter.html)`(``!`[`is.na`](https://rdrr.io/r/base/NA.html)`(``age_at_diagnosis``)``, ``!`[`is.na`](https://rdrr.io/r/base/NA.html)`(``stage``)``)`` `[`%>%`](https://www.serdarbalci.com/jsurvival/reference/pipe.md)\
+`  `[`filter`](https://rdrr.io/pkg/dplyr/man/filter.html)`(``!`[`is.na`](https://rdrr.io/r/base/NA.html)`(``age_at_diagnosis``)``, ``!`[`is.na`](https://rdrr.io/r/base/NA.html)`(``stage``)``)`` `[`%>%`](https://www.serdarbalci.com/jsurvival/reference/pipe.md)\
 `  ``# Select relevant variables`\
-`  `[`select`](https://dplyr.tidyverse.org/reference/select.html)`(`\
+`  `[`select`](https://rdrr.io/pkg/dplyr/man/select.html)`(`\
 `    ``patient_id``,`\
 `    ``time_months``,`\
 `    ``death_binary``,`\

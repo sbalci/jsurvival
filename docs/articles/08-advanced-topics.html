@@ -20,7 +20,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">jsurvival</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.7</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.8</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -237,12 +237,11 @@ search over all candidate cut-offs; the note under the table names the
 approximations used. It is conservative. A p-value computed afterwards
 on the low and high groups ignores the search and is not a valid
 test.</p>
-<p>With several cut-offs chosen from the outcome
-(<code>cutoff_method</code> of <code>"recursive"</code>,
-<code>"tree"</code> or <code>"minpval"</code>) no adjusted p-value
-exists, so the log-rank p-value is labeled unadjusted and is not printed
-on the plot. Any data-derived cut-off needs validation in independent
-data.</p>
+<p>For several cut-offs chosen from the outcome
+(<code>"recursive"</code>, <code>"tree"</code> or
+<code>"minpval"</code>), jsurvival labels the log-rank p-value as
+unadjusted and suppresses it on the plot. Validate any selected cut-off
+in independent data.</p>
 <p>The analysis also offers control over how the cut-offs themselves are
 derived, via <code>multiple_cutoffs</code>, <code>num_cutoffs</code> and
 <code>cutoff_method</code>:</p>
@@ -433,12 +432,13 @@ options that pair with it.</p>
 <div class="section level3">
 <h3 id="subdistribution-hazards-fine-gray-model">Subdistribution Hazards (Fine-Gray Model)<a class="anchor" aria-label="anchor" href="#subdistribution-hazards-fine-gray-model"></a>
 </h3>
-<p>The Fine-Gray model keeps patients who had a competing event in the
-risk set, with decreasing weights. In Multivariable Survival, use
-<strong>Multiple event levels</strong> with <strong>Survival
-Type</strong> set to <strong>Competing Risks</strong>. Its
-subdistribution hazard ratios describe cumulative incidence, not the
-cause-specific rate.</p>
+<p>Fine–Gray regression uses a weighted risk set that includes patients
+after a competing event. In Multivariable Survival, use <strong>Multiple
+event levels</strong> with <strong>Survival Type</strong> set to
+<strong>Competing Risks</strong>. Report the ratio as a subdistribution
+hazard ratio. Use a cumulative incidence estimate to report event
+probabilities at a particular time. <a href="https://doi.org/10.1080/01621459.1999.10474144" class="external-link">Fine and
+Gray</a></p>
 </div>
 </div>
 <div class="section level2">

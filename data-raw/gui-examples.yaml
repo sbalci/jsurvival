@@ -6,7 +6,7 @@ datasets:
     description: >-
       Synthetic cohort of 150 independent patients, with a saved single-cohort
       Kaplan-Meier analysis, confidence intervals, risk table, censor marks and
-      person-time rates. time is in months; event 1 = observed event, 0 =
+      person-time rates at explicit 12-, 24- and 36-month boundaries. time is in months; event 1 = observed event, 0 =
       right-censored (106 events, 44 censored). Demonstration only.
     tags: [Survival, Kaplan-Meier, Person-time]
   - name: 'Survival Analysis: groups and age adjustment'
@@ -69,14 +69,13 @@ datasets:
       Simulation parameters and sample associations are illustrative, not
       validated clinical effects or test performance.
     tags: [Logistic regression, Odds ratio, Diagnostic coding, Synthetic pathology]
-  - name: 'DateTime Converter: ISO dates and missing values'
+  - name: 'DateTime Converter: ISO text and Excel serial dates'
     path: datetimeconverter_example.omv
     description: >-
-      Eight synthetic rows with ISO dates, a missing value, alternative mixed text
-      and Excel serial-date columns. Saved analysis converts iso_date using YMD
-      and UTC, previews ten rows, extracts year/month/day and exports year.
-      Seven values parse and one is originally missing. Alternative columns allow
-      manual checks of malformed input and Excel dates. Demonstration only.
+      Eight simulated rows compare ISO text with Excel serial dates. The first
+      saved analysis uses YMD and UTC and adds year to the data. The second
+      uses the Excel 1900 date system and UTC. Both preview year, month and day.
+      Use mixed_date to explore malformed input.
     tags: [Data preparation, Dates, Missing values]
   - name: 'Outcome Organizer: overall survival and competing-risk coding'
     path: outcomeorganizer_example.omv
@@ -100,3 +99,11 @@ datasets:
       intervals. Calendar and standardized durations have different meanings;
       select the time basis explicitly before using the output in survival analysis.
     tags: [Data preparation, Dates, Time intervals, Person-time]
+  - name: 'Histopathology: overall survival by LVI'
+    path: histopathologySurvival.omv
+    description: >-
+      Simulated histopathology data with invented names and a saved Kaplan-Meier
+      comparison by lymphovascular invasion (LVI). OverallTime is in months;
+      Outcome 1 = death and 0 = right-censored. Includes confidence intervals,
+      censor marks, a risk table and an unadjusted Cox hazard ratio.
+    tags: [Survival, Kaplan-Meier, Histopathology, LVI]

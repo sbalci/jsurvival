@@ -36,8 +36,9 @@ for each patient:
 1.  **Time:** The duration of follow-up for each patient. This could be
     in days, months, or years.
 2.  **Event:** Whether the event of interest occurred during the
-    follow-up time. This is recorded in one column; any coding works,
-    because you tell jamovi which value is the event.
+    follow-up time. Record it in one column with a verified event value
+    and a right-censoring value. Select the event value and review all
+    remaining levels before fitting.
 
 #### What is “Censoring”?
 
@@ -45,10 +46,11 @@ In many clinical studies, we don’t get to observe the event for every
 patient. This can happen for several reasons:
 
 - The study ends before the event has occurred for all patients.
-- A patient is lost to follow-up.
-- A patient dies from a cause other than the one being studied (this is
-  a competing event, not ordinary censoring; see the competing risks
-  guide).
+- A patient is lost to follow-up. When an event prevents the endpoint
+  from occurring, such as death from another cause before cancer death,
+  treat it according to the competing-risk estimand. [Cumulative
+  incidence
+  guide](https://www.serdarbalci.com/jsurvival/articles/15-competing-survival-user-friendly.html)
 
 When observation ends while a patient is known to be event-free, their
 time is censored. Kaplan-Meier inference assumes non-informative
@@ -58,8 +60,12 @@ missing death date must not automatically be recoded as alive.
 
 ## Performing a Survival Analysis in jamovi
 
-Let’s walk through an example. We will use a sample dataset to compare
-the survival of patients with and without a specific gene mutation.
+Use the histopathology example to compare overall survival by
+lymphovascular invasion (LVI). It contains synthetic observations. The
+teaching workbook **Survival Analysis: groups and age adjustment** uses
+the same steps with `time`, `event` and `group` in a different synthetic
+cohort. [Saved jamovi
+examples](https://www.serdarbalci.com/jsurvival/GUI_EXAMPLES.html)
 
 **Step 1: Open the jSurvival Module**
 
@@ -73,13 +79,12 @@ Now, you will see the user interface for the survival analysis. You need
 to tell jamovi which columns in your data correspond to the time and
 event variables.
 
-1.  **Time Elapsed:** the column with follow-up time.
-2.  **Outcome:** the column with the event information.
-3.  **Event Level:** the value in that column that means the event
-    happened (for example “Dead” or 1). jamovi never guesses this.
-4.  **Explanatory Variable:** the column that defines your groups (e.g.,
-    “Gene Mutation Status”).
-5.  Open **Survival Plots**, then tick **Survival curves**, **P-values**
+1.  Assign `OverallTime` to **Time Elapsed** and keep months as the
+    output unit.
+2.  Assign `Outcome` to **Outcome** and select `1` as the **Event
+    Level**.
+3.  Assign `LVI` to **Explanatory Variable**.
+4.  Open **Survival Plots**, then tick **Survival curves**, **P-values**
     and **Censored points**.
 
 **Step 3: Interpret the Results**
@@ -120,9 +125,9 @@ lymphovascular invasion (LVI) as the Explanatory Variable:
   9.3 months (95% CI 8.6 to 10.1) with LVI.
 - The log-rank p-value was below 0.001, providing evidence against equal
   survival under the test’s assumptions.
-- This is an association in observational data. It does not show that
-  LVI causes the shorter survival. Consider whether the difference is
-  clinically meaningful in this disease.
+- These results demonstrate reporting in synthetic data. For a clinical
+  study, interpret the size and uncertainty of the observed association
+  in the context of the study design.
 
 ### Statistical Significance: The Log-Rank Test
 

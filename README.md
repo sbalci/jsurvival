@@ -26,8 +26,8 @@ in jamovi:
 
 | Analysis | Function | Category | Key Clinical Features |
 |:---|:---|:---|:---|
-| **Survival Analysis** | `survival` | Core Time-to-Event | Kaplan-Meier estimation, log-rank comparisons between groups, Cox proportional hazards regression, median survival with CIs, 1-, 3-, and 5-year survival rates, person-time calculations, and publication-ready risk tables. |
-| **Single Arm Survival** | `singlearm` | Cohort Follow-up | Cohort-wide survival analysis for single-arm clinical trials or registry cohorts without an explanatory group; includes milestone survival rates, and person-time metrics. |
+| **Survival Analysis** | `survival` | Core Time-to-Event | Kaplan-Meier estimation, log-rank comparisons between groups, Cox proportional hazards regression, median survival with CIs, survival probabilities at selected times, person-time rates, and risk tables. |
+| **Single Arm Survival** | `singlearm` | Cohort Follow-up | Cohort-wide survival analysis for single-arm clinical trials or registry cohorts without an explanatory group; includes milestone survival probabilities and person-time rates. |
 | **Multivariable Survival** | `multisurvival` | Advanced Modeling | Multivariable Cox proportional hazards modeling with covariate adjustment, Fine-Gray regression for competing events, hazard ratio forest plots, model diagnostics, and adjusted survival curves. |
 | **Continuous Survival** | `survivalcont` | Biomarker Thresholds | Survival analysis for continuous variables and biomarkers; features a data-derived cut-off (maximally selected rank statistic, with a p-value adjusted for the search; it needs independent validation), multiple cut-offs by quantile, recursive, tree or minimum-p methods, and Kaplan-Meier plots by group. |
 | **Odds Ratio Analysis** | `oddsratio` | Association Studies | Logistic-regression odds ratios with profile-likelihood confidence intervals, optional Firth penalized estimation, forest plot, prediction nomogram and optional diagnostic metrics. Both outcome levels are named explicitly. |
@@ -59,13 +59,28 @@ remotes::install_github("sbalci/jsurvival")
 
 ------------------------------------------------------------------------
 
+## Start with a saved jamovi analysis
+
+1.  In jamovi, open **☰ → Open → Data Library → jsurvival**.
+2.  Choose **Survival Analysis: groups and age adjustment**. Select its
+    result in the results pane to see the assignments. `time` is in
+    months, `event = 1` is an observed event, and `group` is the
+    comparison variable.
+3.  Inspect the **Risk table** and the 24-month restricted mean survival
+    time (RMST). Change the horizon on a copy and check how the estimate
+    changes.
+
+Downloads and a settings guide are available for all nine analyses.
+[Saved jamovi
+examples](https://www.serdarbalci.com/jsurvival/GUI_EXAMPLES.html)
+
 ## 💡 Quick Start (R Interface)
 
 ``` r
 library(jsurvival)
 data("melanoma", package = "jsurvival")
 # status: 1 = died of melanoma, 2 = alive, 3 = died of other causes. time is in days.
-# Only status 1 is an event here, so other-cause deaths are censored (cause-specific).
+# Treat other-cause deaths as censored for a cause-specific hazard analysis.
 
 # 1. Kaplan-Meier, log-rank and Cox by group
 fit <- jsurvival::survival(
@@ -117,24 +132,26 @@ lasso_fit <- jsurvival::lassocox(
   Analysis leaves it blank with a note; compare that group with the
   log-rank or pairwise tests.
 - Use cumulative incidence for absolute event risk with competing
-  events. A Cox HR, Fine-Gray subdistribution HR, odds ratio, rate and
-  probability have different meanings.
+  events. Report a Cox hazard ratio for a cause-specific hazard, a
+  Fine-Gray subdistribution hazard ratio for its regression estimand, or
+  a logistic odds ratio for a defined binary endpoint. For diagnostic
+  performance, specify the reference outcome and both levels of the
+  binary test. The ordinary logistic nomogram maps model points to
+  fitted probabilities.
 - Treat data-derived cutoffs and LASSO selection as exploratory.
   Preserve the exact cutoff (**Low ≤ cutoff; High \> cutoff**). Lambda
   cross-validation tunes the penalty; displayed C-indices and same-data
   risk groups do not establish validated predictive performance.
 
-The [methods and reporting
-guide](https://www.serdarbalci.com/jsurvival/articles/19-methods-and-reporting.html)
-includes executable arithmetic checks and a reporting checklist. Read
-the [release notes
-(1.1.3–1.1.7)](https://www.serdarbalci.com/jsurvival/news/index.html)
-before reusing results from earlier versions. Known limits include
-exploratory cutoff selection and apparent model performance.
-Multivariable Survival interaction forests show every fitted
-coefficient, conditioning values and a caption; interaction rows are
-ratios of hazard ratios, not subgroup HRs. Both forest styles use this
-coefficient display for interaction models. When stratification is
+The methods and reporting guide includes executable arithmetic checks
+and a reporting checklist. Review the release notes and recalculate
+analyses saved with earlier versions. [Methods and
+reporting](https://www.serdarbalci.com/jsurvival/articles/19-methods-and-reporting.html)
+[Release notes](https://www.serdarbalci.com/jsurvival/news/index.html)
+
+For interaction models, both forest styles in Multivariable Survival
+display each fitted coefficient, conditioning values and a caption. Read
+interaction rows as ratios of hazard ratios. When stratification is
 enabled in Multivariable Survival, pooled cross-stratum risk scores are
 withheld because baseline hazards differ across strata. Survival
 Analysis adjusted curves use the age-adjusted table’s fitted model,
@@ -144,28 +161,25 @@ confidence bands for these averages are not provided.
 
 ## Example data
 
-In jamovi, open ☰ → Open → Data Library → jsurvival → *histopathology
-including analysis*. It holds a simulated cohort, with invented patient
-names, and a saved analysis: Time Elapsed = OverallTime (months),
-Outcome = Outcome, Event Level = 1. From R, nine datasets are bundled:
+The histopathology example illustrates overall survival by
+lymphovascular invasion (LVI) in a synthetic cohort. The analysis uses
+`OverallTime` in months, `Outcome` with event level `1`, and `LVI` as
+the grouping variable. From R, nine datasets are bundled:
 `histopathology`, `melanoma`, `data_longitudinal`, and six `lassocox_*`
 cohorts (`lassocox_breast_cancer`, `lassocox_cardiovascular`,
 `lassocox_genomic`, `lassocox_lung_cancer`, `lassocox_multicollinear`,
 and `lassocox_small_cohort`).
 
-Ten teaching `.omv` workbooks in
-[`data/`](https://github.com/sbalci/jsurvival/tree/master/data) contain
-thirteen GUI-configured analyses covering every function. Each opens
-with instructions explaining its synthetic study, variables, coding,
-selected settings and results. Paired examples compare LASSO penalty
-rules, overall-survival versus competing-risk coding, and standardized
-versus calendar-aware months. A separate pathology cohort demonstrates
-ordinary logistic regression, a prediction nomogram and explicit
-diagnostic-test coding; the original odds-ratio file retains the Firth
-nomogram safeguard. See the [example
-guide](https://www.serdarbalci.com/jsurvival/GUI_EXAMPLES.html) for
-direct file links and verified features. Open the files directly, or use
-Open → Data Library → jsurvival directly in jamovi.
+The teaching workbooks in `data/` cover every function. Their notes
+explain the synthetic study, variable coding, selected settings and how
+to interpret the results. Compare LASSO penalty rules, overall-survival
+and competing-risk coding, standardized and calendar-aware months, or
+ISO text and Excel serial dates. A binary pathology workbook shows
+ordinary logistic regression with a prediction nomogram and an
+explicitly coded diagnostic test. A separate example shows the safeguard
+that applies when Firth estimation is selected. Save any changes to the
+teaching files under a new name. [Workbooks and
+settings](https://www.serdarbalci.com/jsurvival/GUI_EXAMPLES.html)
 
 ------------------------------------------------------------------------
 

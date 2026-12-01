@@ -20,7 +20,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">jsurvival</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.7</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.8</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -184,6 +184,14 @@ under <code>mdy</code>, and nothing in the value itself says which was
 intended. <code>timezone</code> defaults to the system zone. The
 analysis states which zone it used, so check that line if your times
 matter to the hour.</p>
+<p>When daylight saving time ends, a local clock time can occur twice.
+For example, <code>2024-11-03 01:30:00</code> in New York can describe
+two instants an hour apart. DateTime Converter and Time Interval
+Calculator may both accept the ambiguous time. When elapsed hours
+matter, use timestamps exported in UTC or retain each timestamp’s
+original offset, such as <code>-04:00</code> or <code>-05:00</code>.
+Review ambiguous source records when the offset is unavailable. <a href="https://lubridate.tidyverse.org/reference/force_tz.html" class="external-link">Repeated
+local times</a></p>
 <p>A numeric column is not automatically a date. <code>auto</code> reads
 numbers as Excel serials or Unix epoch values and warns when the result
 is implausible, so a column of clock times such as <code>930</code> is
@@ -288,8 +296,15 @@ directly from jamovi or R:</p>
 Calculator defaults to calendar intervals for months and years and also
 offers a standardized-duration basis; dates around month ends or leap
 days can therefore give different fractional values. Choose and report
-one convention. Precalculated times in the survival analyses are used as
-supplied: selecting an output unit does not convert them.</p>
+one convention. In the <strong>Time Intervals: standardized and
+calendar-aware months</strong> workbook, compare the two exports row by
+row. In the <strong>DateTime Converter</strong> workbook, compare the
+saved analyses for ISO year-month-day text and Excel 1900-system serial
+dates. Check the matching dates and the missing row before calculating
+an interval. Switch to the mixed-date column on a copy to see a parse
+failure. <a href="https://www.serdarbalci.com/jsurvival/GUI_EXAMPLES.html">Saved
+jamovi examples</a> Precalculated times in the survival analyses are
+used as supplied: selecting an output unit does not convert them.</p>
 </div>
 </div>
 <div class="section level3">
@@ -513,8 +528,8 @@ Interval Calculator.</p>
 <span></span>
 <span><span class="co"># Missing data summary (avoid shadowing column names inside summarize())</span></span>
 <span><span class="va">missing_summary</span> <span class="op">&lt;-</span> <span class="va">clinical_data</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/summarise.html" class="external-link">summarize</a></span><span class="op">(</span></span>
-<span>    n_total <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/context.html" class="external-link">n</a></span><span class="op">(</span><span class="op">)</span>,</span>
+<span>  <span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/summarise.html" class="external-link">summarize</a></span><span class="op">(</span></span>
+<span>    n_total <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/context.html" class="external-link">n</a></span><span class="op">(</span><span class="op">)</span>,</span>
 <span>    n_time_missing <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html" class="external-link">sum</a></span><span class="op">(</span><span class="va">time_missing</span><span class="op">)</span>,</span>
 <span>    n_event_missing <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html" class="external-link">sum</a></span><span class="op">(</span><span class="va">event_missing</span><span class="op">)</span>,</span>
 <span>    n_both_missing <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html" class="external-link">sum</a></span><span class="op">(</span><span class="va">time_missing</span> <span class="op">&amp;</span> <span class="va">event_missing</span><span class="op">)</span>,</span>
@@ -670,13 +685,13 @@ is assigned a censored outcome.</p>
 <code class="sourceCode R"><span><span class="co"># Create final analysis dataset</span></span>
 <span><span class="va">analysis_data</span> <span class="op">&lt;-</span> <span class="va">clinical_data</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span></span>
 <span>  <span class="co"># Include only complete cases for primary analysis</span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html" class="external-link">is.na</a></span><span class="op">(</span><span class="va">time_months</span><span class="op">)</span>, <span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html" class="external-link">is.na</a></span><span class="op">(</span><span class="va">death_binary</span><span class="op">)</span><span class="op">)</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html" class="external-link">is.na</a></span><span class="op">(</span><span class="va">time_months</span><span class="op">)</span>, <span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html" class="external-link">is.na</a></span><span class="op">(</span><span class="va">death_binary</span><span class="op">)</span><span class="op">)</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span></span>
 <span>  <span class="co"># Remove patients with negative or zero follow-up time</span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="va">time_months</span> <span class="op">&gt;</span> <span class="fl">0</span><span class="op">)</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="va">time_months</span> <span class="op">&gt;</span> <span class="fl">0</span><span class="op">)</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span></span>
 <span>  <span class="co"># Remove patients with missing key covariates</span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html" class="external-link">is.na</a></span><span class="op">(</span><span class="va">age_at_diagnosis</span><span class="op">)</span>, <span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html" class="external-link">is.na</a></span><span class="op">(</span><span class="va">stage</span><span class="op">)</span><span class="op">)</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html" class="external-link">is.na</a></span><span class="op">(</span><span class="va">age_at_diagnosis</span><span class="op">)</span>, <span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html" class="external-link">is.na</a></span><span class="op">(</span><span class="va">stage</span><span class="op">)</span><span class="op">)</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span></span>
 <span>  <span class="co"># Select relevant variables</span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html" class="external-link">select</a></span><span class="op">(</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/select.html" class="external-link">select</a></span><span class="op">(</span></span>
 <span>    <span class="va">patient_id</span>,</span>
 <span>    <span class="va">time_months</span>,</span>
 <span>    <span class="va">death_binary</span>,</span>

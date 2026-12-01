@@ -391,6 +391,9 @@
             "{summaryText}Difference in RMST ({v1} vs {v2}): {diffRmst} {timetypeoutput} {lb}95% CI: {diffCi} to {diffCi2}]\nDescriptive interpretation: Patients in '{v1}' group had on average {v3} {v4} {timetypeoutput} of observed restricted survival up to {tau} {timetypeoutput}. Cut-off groups are data-derived, so this comparison is exploratory and requires external validation.": [
                 ""
             ],
+            "{summaryText}Difference in RMST ({v1} vs {v2}): {diffRmst} {timetypeoutput}. A 95% confidence interval is unavailable because at least one group has no usable standard error. Cut-off groups are data-derived, so this comparison is exploratory and requires external validation.": [
+                ""
+            ],
             "{tooltip}<p><b>Model Metrics:</b> {metrics}</p>": [
                 ""
             ],
@@ -1027,7 +1030,7 @@
             "<strong>Contextual comparisons:</strong> Confidence intervals do not remove differences in case mix, endpoint definition, or follow-up": [
                 ""
             ],
-            "<strong>Cox Regression:</strong> Statistical model comparing hazard rates between groups adjusting for time": [
+            "<strong>Cox Regression:</strong> Model for how predictors relate to the instantaneous event rate over follow-up. Under proportional hazards, their hazard ratios are constant over time.": [
                 ""
             ],
             "<strong>Crossing or converging curves:</strong> Suggest the hazard ratio changes over time (PH violated); interpret the single Cox hazard ratio with caution.": [
@@ -1204,7 +1207,7 @@
             "<strong>Mean calibration</strong>: Observed minus predicted survival near 0 means no systematic over- or under-prediction at the chosen time point.": [
                 ""
             ],
-            "<strong>Median Survival:</strong> Time point when 50% of patients have experienced the event": [
+            "<strong>Median Survival:</strong> Time at which the Kaplan-Meier estimate of event-free probability reaches 50% or lower. If it stays at exactly 50% over an interval, the midpoint is reported.": [
                 ""
             ],
             "<strong>Median survival:</strong> Where curve crosses 50% line": [
@@ -1949,6 +1952,9 @@
                 ""
             ],
             "Administrative censoring applied at the supplied cut-off: follow-up truncated for %d patient(s); %d event(s) with a recorded time after the cut-off were reset to censored. Use the truncated follow-up time this analysis writes back, not the original follow-up column.": [
+                ""
+            ],
+            "Administrative censoring could not be applied because {n} row(s) have cut-off durations before the time origin. Check the input units and exclude patients whose follow-up began after the cut-off before rerunning.": [
                 ""
             ],
             "Administrative Censoring Date": [
@@ -3517,6 +3523,9 @@
             "Cox model convergence problem": [
                 ""
             ],
+            "Cox model did not converge": [
+                ""
+            ],
             "Cox model residual calculation failed: {msg}": [
                 ""
             ],
@@ -3910,7 +3919,7 @@
             "DateTime Converter": [
                 ""
             ],
-            "DateTime Converter: ISO dates and missing values": [
+            "DateTime Converter: ISO text and Excel serial dates": [
                 ""
             ],
             "DateTime Format": [
@@ -4390,7 +4399,7 @@
             "Effects are Fine-Gray subdistribution hazard ratios for the event of interest; they are not cause-specific hazard ratios or cumulative-risk ratios.": [
                 ""
             ],
-            "Eight synthetic rows with ISO dates, a missing value, alternative mixed text and Excel serial-date columns. Saved analysis converts iso_date using YMD and UTC, previews ten rows, extracts year/month/day and exports year. Seven values parse and one is originally missing. Alternative columns allow manual checks of malformed input and Excel dates. Demonstration only.": [
+            "Eight simulated rows compare ISO text with Excel serial dates. The first saved analysis uses YMD and UTC and adds year to the data. The second uses the Excel 1900 date system and UTC. Both preview year, month and day. Use mixed_date to explore malformed input.": [
                 ""
             ],
             "Elapsed time and outcome must be different variables.": [
@@ -5515,6 +5524,9 @@
             "hazard ratios": [
                 ""
             ],
+            "Hazard ratios and their confidence intervals and p-values are withheld because the Cox model did not yield a reliable fit.": [
+                ""
+            ],
             "Hazard ratios are now relative to {level}.": [
                 ""
             ],
@@ -5590,7 +5602,7 @@
             "Highest interval rate: {peakText}": [
                 ""
             ],
-            "histopathology including analysis": [
+            "Histopathology: overall survival by LVI": [
                 ""
             ],
             "Historical controls from your institution": [
@@ -6916,6 +6928,12 @@
             "Model Estimates": [
                 ""
             ],
+            "Model estimates are withheld because the Cox model did not yield a reliable fit.": [
+                ""
+            ],
+            "Model estimates are withheld because the Cox model did not yield a reliable fit. The model fitter reported: {message}": [
+                ""
+            ],
             "Model estimates may be unstable with {count} events. Simplify the model, combine sparse categories, or increase the sample size.": [
                 ""
             ],
@@ -7337,6 +7355,9 @@
                 ""
             ],
             "No event of interest was observed, so its cumulative incidence is zero throughout follow-up and no time can be reported.": [
+                ""
+            ],
+            "No event was observed before the RMST horizon. The standard error and confidence interval are unavailable.": [
                 ""
             ],
             "No event was observed, so the restricted mean is the longest follow-up and has no standard error.": [
@@ -9991,7 +10012,7 @@
             "Significant non-linearity ({lrP}). Use spline model.": [
                 ""
             ],
-            "Simulated histopathology cohort with a saved survival analysis, for demonstration only. Patient names are invented. Outcome 1 = dead, 0 = alive; OverallTime is in months.": [
+            "Simulated histopathology data with invented names and a saved Kaplan-Meier comparison by lymphovascular invasion (LVI). OverallTime is in months; Outcome 1 = death and 0 = right-censored. Includes confidence intervals, censor marks, a risk table and an unadjusted Cox hazard ratio.": [
                 ""
             ],
             "Single Arm Survival": [
@@ -10339,6 +10360,9 @@
             "Stratified Cox model could not be fitted": [
                 ""
             ],
+            "Stratified Cox model did not converge": [
+                ""
+            ],
             "Stratified Cox regression": [
                 ""
             ],
@@ -10648,7 +10672,7 @@
             "Synthetic binary-outcome example (150 rows): event 1 = positive, 0 = negative; predictors are group, age and marker. Saved Firth logistic fit includes explanations and deliberately requests prediction/diagnostic output to demonstrate the Firth nomogram safeguard. No nomogram is produced; diagnostic metrics await explicit predictor-level coding. This illustrates binary associations, not censoring-aware survival risks or clinical accuracy.": [
                 ""
             ],
-            "Synthetic cohort of 150 independent patients, with a saved single-cohort Kaplan-Meier analysis, confidence intervals, risk table, censor marks and person-time rates. time is in months; event 1 = observed event, 0 = right-censored (106 events, 44 censored). Demonstration only.": [
+            "Synthetic cohort of 150 independent patients, with a saved single-cohort Kaplan-Meier analysis, confidence intervals, risk table, censor marks and person-time rates at explicit 12-, 24- and 36-month boundaries. time is in months; event 1 = observed event, 0 = right-censored (106 events, 44 censored). Demonstration only.": [
                 ""
             ],
             "Synthetic cohort of 150 patients with group, stage, age and marker as candidate predictors. Two saved LASSO Cox analyses compare lambda.min and lambda.1se using five-fold cross-validation, seed 123456 and internal standardization. Teaching outputs include encoding and reproducibility details, R code, coefficient paths, CV and development-sample risk-group plots, with exported risk scores. time is in months; event 1 = event, 0 = censored. Displayed performance is apparent, not externally validated.": [
@@ -11668,13 +11692,13 @@
             "This is NOT a two-level survival indicator. Kaplan-Meier and Cox treat any non-zero status as the same event, so use a competing-risks method (cumulative incidence, Fine-Gray) instead.": [
                 ""
             ],
-            "This is not median survival. It is the first time at which the estimated cumulative incidence of the event of interest reaches 50% or greater, with competing risks accounted for. Because the curve changes in steps, it need not equal exactly 50% at that time; the estimate indicates that at least half the cohort has had the event of interest by then.": [
-                ""
-            ],
             "This is required for correct calculation of:": [
                 ""
             ],
             "This is standard coding for Cox regression and Kaplan-Meier analysis.": [
+                ""
+            ],
+            "This is the first time at which the estimated cumulative incidence of the event of interest reaches at least 50%, accounting for censoring and competing events. The curve can jump over 50%, and the estimate can differ from the observed proportion with the event.": [
                 ""
             ],
             "This means:": [

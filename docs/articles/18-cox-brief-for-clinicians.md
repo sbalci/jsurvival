@@ -29,8 +29,11 @@
 - Meaning: The HR between groups is roughly constant over time.
 - Check: Schoenfeld residual plots/tests in jSurvival (Proportional
   hazards assumption option).
-- If violated: Consider stratification or RMST (or time-varying effects
-  in R outside jSurvival).
+- If PH is doubtful for a categorical adjustment variable,
+  stratification allows it to have different baseline hazards across
+  levels. If PH is doubtful for the comparison of interest, consider a
+  time-specific survival contrast, a common-horizon RMST contrast, or a
+  model with a time-varying HR.
 
 ## Practical Tips
 

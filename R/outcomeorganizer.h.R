@@ -618,7 +618,7 @@ outcomeorganizerBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Cla
             super$initialize(
                 package = "jsurvival",
                 name = "outcomeorganizer",
-                version = c(1,1,7),
+                version = c(1,1,8),
                 options = options,
                 results = outcomeorganizerResults$new(options=options),
                 data = data,

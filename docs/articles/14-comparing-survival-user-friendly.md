@@ -61,8 +61,7 @@ From the `histopathology` example data, comparing lymphovascular
 invasion (LVI) absent and present:
 
 - Patients with LVI had lower survival over time (log-rank p \< 0.001).
-  This is an association in observational data, not proof of a causal
-  effect.
+  These simulated observations demonstrate how to report an association.
 - Median survival was 26.0 months without LVI and 9.3 months with LVI,
   an absolute difference of 16.7 months. Assess its clinical importance
   in context.
@@ -78,15 +77,11 @@ variable (e.g., “Tumor Grade”) as the **Explanatory Variable**.
 
 **Interpreting the Results with Multiple Groups:**
 
-When you have more than two groups, the log-rank test will give you a
-single p-value. This p-value tells you if there is a significant
-difference *somewhere* among the groups, but it doesn’t tell you *which*
-specific groups are different from each other.
-
-For example, if the overall p-value is 0.02, you know that there is a
-significant difference in survival between at least two of the tumor
-grades, but you don’t know if the difference is between Grade 1 and
-Grade 2, Grade 1 and Grade 3, or Grade 2 and Grade 3.
+With more than two groups, the overall log-rank test gives one p-value
+for the hypothesis of equal survival across all groups. For example, a
+p-value of 0.02 provides evidence against equal survival under the test
+assumptions. Use planned contrasts or multiplicity-adjusted pairwise
+tests to investigate specific differences.
 
 **Pairwise Comparisons**
 
@@ -130,10 +125,11 @@ matter of clinical judgment.
 **How to Assess Clinical Significance:**
 
 - **Look at the Median Survival:** The jSurvival module will report the
-  median survival time for each group. The median survival is the time
-  by which half of the patients have had the event. Comparing the median
-  survival times between groups can give you a sense of the magnitude of
-  the difference.
+  median survival time for each group. The median is the time at which
+  estimated survival crosses 50%, with the midpoint used for a plateau
+  at exactly 50% before the next drop. If a group’s median is unreached,
+  compare estimates at a prespecified time with adequate follow-up in
+  both groups.
 - **Consider the Context:** The clinical context is crucial. A small
   improvement in survival might be very important for a disease with a
   very poor prognosis, while the same improvement might be less

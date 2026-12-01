@@ -20,7 +20,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">jsurvival</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.7</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.8</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -534,9 +534,10 @@ concordance reference</a>.</p>
 <h4 id="coefficient-path-plot-path_plot-true">2. Coefficient Path Plot (<code>path_plot = TRUE</code>)<a class="anchor" aria-label="anchor" href="#coefficient-path-plot-path_plot-true"></a>
 </h4>
 <ul>
-<li>Shows how each standardized predictor’s coefficient shrinks toward
-zero as log(λ) increases, with vertical markers at
-<code>lambda.min</code> and <code>lambda.1se</code>.</li>
+<li>Shows coefficients in the original design-column units across
+log(λ), with vertical markers at <code>lambda.min</code> and
+<code>lambda.1se</code>. Internal standardization affects the fit.
+Reported coefficients are returned on the original scale.</li>
 </ul>
 </div>
 <div class="section level4">
@@ -628,6 +629,18 @@ confidence interval.</p>
 not show which patients benefit from a treatment, because that requires
 a treatment-by-marker interaction, preferably in a randomized trial.</p>
 </div>
+<div class="section level3">
+<h3 id="try-both-penalty-rules-in-jamovi">Try both penalty rules in jamovi<a class="anchor" aria-label="anchor" href="#try-both-penalty-rules-in-jamovi"></a>
+</h3>
+<p>Open <strong>LASSO Cox: reproducible penalty selection</strong> from
+<strong>☰ → Open → Data Library → jsurvival</strong>. The workbook fits
+both rules to the same 150 simulated patients, with five folds, seed
+123456 and internal standardization. Compare the two
+<strong>Reproducibility details</strong> tables to check the fold counts
+and exact lambda values. Read the encoding table alongside the
+coefficient paths to see which factor contrasts each rule retained. <a href="https://www.serdarbalci.com/jsurvival/GUI_EXAMPLES.html">Saved
+jamovi examples</a></p>
+</div>
 </div>
 <div class="section level2">
 <h2 id="advanced-topics">Advanced Topics<a class="anchor" aria-label="anchor" href="#advanced-topics"></a>
@@ -693,8 +706,10 @@ clinical and statistical input</li>
 </ol>
 <p>The analysis drops rows with a missing value in any selected
 variable, and <strong>Rows Excluded (Missing Data)</strong> in the Model
-Summary reports how many. Multiple imputation is done with other tools
-before this analysis.</p>
+Summary reports how many. If a selected predictor has no observed values
+among rows with recorded follow-up and outcome, the analysis asks you to
+review that predictor before fitting. Multiple imputation can be
+performed with other tools.</p>
 <p>For performance assessment, fit learned imputation and other learned
 preprocessing within each training resample. jsurvival does not pool
 LASSO fits across multiply imputed datasets.</p>
@@ -767,12 +782,12 @@ value only because it is extreme.</li>
 <li>Check for a predictor that almost perfectly separates events from
 non-events.</li>
 </ul>
-<p>With few events per column, the penalty search can stop early. The
-analysis then warns that it stopped after some of the lambda values,
-because smaller penalties gave a patient a linear predictor above 30,
-where <code>glmnet</code> cannot compute the cross-validation curve
-reliably. The <strong>Lambda values used / searched</strong> row in
-<strong>Reproducibility details</strong> shows how many were kept.</p>
+<p>With sparse events, some small penalties can produce extreme model
+scores. In glmnet 5.0 or later, jsurvival checks each fold fit on the
+full analysis cohort and excludes penalties whose scores exceed glmnet’s
+clipping threshold for the grouped cross-validation calculation. If the
+search stops early, check <strong>Lambda values used / searched</strong>
+in <strong>Reproducibility details</strong>.</p>
 </div>
 </div>
 <div class="section level2">
@@ -830,7 +845,8 @@ read a dropped predictor as unimportant.</p>
 <strong>Results Section</strong>:
 <ul>
 <li>Number of variables considered and selected</li>
-<li>Cross-validation performance</li>
+<li>Cross-validation criterion used for tuning and validation design for
+any generalization estimates</li>
 <li>Final model coefficients and hazard ratios</li>
 <li>Discrimination metrics (C-index)</li>
 <li>Risk stratification results</li>
@@ -889,8 +905,9 @@ jamovi or R.</p>
 </h3>
 <ul>
 <li>
-<strong>Choose appropriate λ</strong>: lambda.1se for sparsity,
-lambda.min for performance</li>
+<strong>Choose the tuning rule</strong>. <code>lambda.min</code>
+minimizes the estimated CV loss. <code>lambda.1se</code> allows up to
+one standard error above that minimum to favor a larger penalty.</li>
 <li>
 <strong>Validate externally</strong>: Internal CV is not sufficient
 for clinical use</li>

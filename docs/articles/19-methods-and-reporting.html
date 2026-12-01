@@ -20,7 +20,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">jsurvival</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.7</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.8</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -82,10 +82,11 @@
 
     
     
-<p>This guide describes the research methods in jsurvival 1.1.7. The
-small numerical examples execute when this article is rendered. They
-check specific arithmetic and output contracts; they do not validate
-every option or a clinical application.</p>
+<p>The numerical examples in this guide execute when the article is
+rendered. Use them to check the arithmetic and interpret selected
+results. For the same workflows in jamovi, open the teaching workbooks.
+<a href="https://www.serdarbalci.com/jsurvival/GUI_EXAMPLES.html">Saved
+jamovi examples</a></p>
 <div class="section level2">
 <h2 id="choose-the-quantity-before-choosing-the-analysis">Choose the quantity before choosing the analysis<a class="anchor" aria-label="anchor" href="#choose-the-quantity-before-choosing-the-analysis"></a>
 </h2>
@@ -120,7 +121,7 @@ present?</td>
 <tr class="even">
 <td>Which covariates are associated with cumulative incidence?</td>
 <td>Multivariable Fine-Gray</td>
-<td>Subdistribution hazard ratios, not probability ratios</td>
+<td>Subdistribution hazard ratios</td>
 </tr>
 <tr class="odd">
 <td>How many events per observation time?</td>
@@ -140,11 +141,14 @@ design</td>
 </tr>
 </tbody>
 </table>
-<p>Kaplan-Meier and cumulative incidence are different estimands in the
-presence of competing events. One minus cause-specific Kaplan-Meier is
-not the real-world probability of the cause. See the survival authors’
-<a href="https://stat.ethz.ch/R-manual/R-devel/library/survival/doc/compete.pdf" class="external-link">competing-risk
-guide</a>.</p>
+<p>Use the Aalen–Johansen cumulative incidence estimate for the
+probability that a given event occurs by a specified time in the
+presence of competing events. Censoring competing events in Kaplan–Meier
+instead answers a net survival question. The Fine–Gray model relates
+covariates to cumulative incidence through the subdistribution hazard,
+so report its hazard ratios on that scale. <a href="https://stat.ethz.ch/R-manual/R-devel/library/survival/doc/compete.pdf" class="external-link">Competing-risk
+guide</a> <a href="https://doi.org/10.1080/01621459.1999.10474144" class="external-link">Fine
+and Gray</a></p>
 <p>DateTime Converter’s native parsing-count percentages use all
 observations. For four rows containing two valid dates, one missing
 value and one unparseable string, the parsed share is 50%, missing is
@@ -195,16 +199,46 @@ confidence limit.</p>
 <span><span class="va">rate</span></span>
 <span><span class="co">#&gt;          interval events person_time     rate rate_ci_lower rate_ci_upper</span></span>
 <span><span class="co">#&gt; 1 Overall (0-max)      3          17 17.64706      3.639248      51.57219</span></span></code></pre></div>
-<p>The Kaplan-Meier median is the first time at which estimated survival
-is 50% or lower. Under censoring this is not the time by which half of
-the patients had the event, and a group whose curve stays above 50% has
-no median (“not reached”). The mean observed time (to event or
-censoring) is not follow-up either: it is shortened by early events.</p>
+<p>The Kaplan–Meier median is the time where the estimate crosses 50%.
+When it stays at exactly 50% before dropping below, the midpoint of that
+plateau is reported. If the curve reaches 50% and stays there through
+the end of follow-up, the table reports when it first reached 50%. If
+estimated survival stays above 50%, the median is unreached. Censored
+observations contribute to the risk sets. The mean observed time ends at
+the event or censoring and can therefore be shortened by early events.
+<a href="https://stat.ethz.ch/R-manual/R-devel/library/survival/html/quantile.survfit.html" class="external-link">Kaplan–Meier
+quantiles</a></p>
+<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">plateau</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span>time <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">2</span>, <span class="fl">4</span>, <span class="fl">5</span>, <span class="fl">8</span><span class="op">)</span>, event <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/rep.html" class="external-link">rep</a></span><span class="op">(</span><span class="fl">1L</span>, <span class="fl">4</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">fit</span> <span class="op">&lt;-</span> <span class="fu">survival</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/survival/man/survfit.html" class="external-link">survfit</a></span><span class="op">(</span><span class="fu">survival</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/survival/man/Surv.html" class="external-link">Surv</a></span><span class="op">(</span><span class="va">time</span>, <span class="va">event</span><span class="op">)</span> <span class="op">~</span> <span class="fl">1</span>, data <span class="op">=</span> <span class="va">plateau</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/stopifnot.html" class="external-link">stopifnot</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/Logic.html" class="external-link">isTRUE</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/all.equal.html" class="external-link">all.equal</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/unname.html" class="external-link">unname</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary</a></span><span class="op">(</span><span class="va">fit</span><span class="op">)</span><span class="op">$</span><span class="va">table</span><span class="op">[</span><span class="st">"median"</span><span class="op">]</span><span class="op">)</span>, <span class="fl">4.5</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">terminal_plateau</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/transform.html" class="external-link">transform</a></span><span class="op">(</span><span class="va">plateau</span>, event <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1L</span>, <span class="fl">1L</span>, <span class="fl">0L</span>, <span class="fl">0L</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">fit</span> <span class="op">&lt;-</span> <span class="fu">survival</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/survival/man/survfit.html" class="external-link">survfit</a></span><span class="op">(</span><span class="fu">survival</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/survival/man/Surv.html" class="external-link">Surv</a></span><span class="op">(</span><span class="va">time</span>, <span class="va">event</span><span class="op">)</span> <span class="op">~</span> <span class="fl">1</span>, data <span class="op">=</span> <span class="va">terminal_plateau</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/stopifnot.html" class="external-link">stopifnot</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/Logic.html" class="external-link">isTRUE</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/all.equal.html" class="external-link">all.equal</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/unname.html" class="external-link">unname</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary</a></span><span class="op">(</span><span class="va">fit</span><span class="op">)</span><span class="op">$</span><span class="va">table</span><span class="op">[</span><span class="st">"median"</span><span class="op">]</span><span class="op">)</span>, <span class="fl">4</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 <p>Report the multiplier and time unit, the eligible cohort and
 censoring rules. Different follow-up patterns and case mixes can change
 crude rate comparisons even when the rate denominators are
 arithmetically correct. Median follow-up uses reverse Kaplan-Meier; it
 is distinct from median survival and median observed time.</p>
+</div>
+<div class="section level2">
+<h2 id="compare-restricted-mean-survival-at-a-common-horizon">Compare restricted mean survival at a common horizon<a class="anchor" aria-label="anchor" href="#compare-restricted-mean-survival-at-a-common-horizon"></a>
+</h2>
+<p>Through time 4, the area under the earlier Kaplan–Meier curve is
+<code>1 × 1 + 1 × (5/6) + 2 × (2/3) = 19/6</code> time units. In a group
+comparison, choose the same horizon for all groups and check that each
+has adequate follow-up through that time. The RMST difference describes
+additional mean event-free time through the stated horizon.</p>
+<p>When a Continuous Survival group’s Kaplan–Meier curve has no observed
+event before the horizon, its restricted mean equals the horizon. The
+group table leaves the standard error and confidence interval blank. The
+difference’s confidence interval also requires estimable uncertainty in
+both groups.</p>
+<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">fit</span> <span class="op">&lt;-</span> <span class="fu">survival</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/survival/man/survfit.html" class="external-link">survfit</a></span><span class="op">(</span><span class="fu">survival</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/survival/man/Surv.html" class="external-link">Surv</a></span><span class="op">(</span><span class="va">time</span>, <span class="va">event</span><span class="op">)</span> <span class="op">~</span> <span class="fl">1</span>, data <span class="op">=</span> <span class="va">cohort</span><span class="op">)</span></span>
+<span><span class="va">rmst</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/unname.html" class="external-link">unname</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary</a></span><span class="op">(</span><span class="va">fit</span>, rmean <span class="op">=</span> <span class="fl">4</span><span class="op">)</span><span class="op">$</span><span class="va">table</span><span class="op">[</span><span class="st">"rmean"</span><span class="op">]</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/stopifnot.html" class="external-link">stopifnot</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/Logic.html" class="external-link">isTRUE</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/all.equal.html" class="external-link">all.equal</a></span><span class="op">(</span><span class="va">rmst</span>, <span class="fl">19</span><span class="op">/</span><span class="fl">6</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="prepare-endpoints-and-times-together">Prepare endpoints and times together<a class="anchor" aria-label="anchor" href="#prepare-endpoints-and-times-together"></a>
@@ -217,9 +251,13 @@ its first qualifying event. Do not pair recurrence-or-death status with
 time to death when recurrence occurred earlier.</p>
 <p>An unknown vital status stays unknown until verified. Administrative
 censoring truncates follow-up at a fixed date and keeps qualifying
-events on or before that date. Check the origin, date convention,
-timezone, last verified event-free assessment and follow-up end. The
-interval calculator defaults to calendar months/years and also offers
+events on or before that date. A negative numeric cut-off duration
+places the cut-off before a patient’s time origin. Outcome Organizer
+reports such rows with recorded follow-up and skips the
+administrative-censoring step. Review cohort eligibility and time units
+before rerunning. Check the origin, date convention, timezone, last
+verified event-free assessment and follow-up end. The interval
+calculator defaults to calendar months/years and also offers
 standardized durations. Fixed divisions of days by 365.25 or 30.4375 use
 the latter convention. Precalculated times are never converted just by
 changing the output-unit selector, and time points you type are read in
@@ -233,6 +271,33 @@ answer a conditional question and do not implement delayed entry.
 Standard survival analyses disclose zero-time events; LASSO Cox requires
 strictly positive follow-up. Do not add an arbitrary constant to make
 data fit.</p>
+<p>For competing risks, the probability of the event of interest, the
+competing event probability and the event-free probability sum to one at
+a given time. In the six-patient fixture, change the observed event at
+time 2 to a competing event. By time 4 the event of interest has
+estimated probability <code>1/6 + (2/3) × (1/2) = 1/2</code>, the
+competing event probability is <code>1/6</code>, and the event-free
+probability is <code>1/3</code>.</p>
+<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">competing</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/transform.html" class="external-link">transform</a></span><span class="op">(</span><span class="va">cohort</span>, status <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html" class="external-link">factor</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Target"</span>, <span class="st">"Other"</span>, <span class="st">"Censored"</span>,</span>
+<span>                                                <span class="st">"Censored"</span>, <span class="st">"Target"</span>, <span class="st">"Censored"</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">cr</span> <span class="op">&lt;-</span> <span class="fu">jsurvival</span><span class="fu">::</span><span class="fu"><a href="../reference/singlearm.html">singlearm</a></span><span class="op">(</span></span>
+<span>  data <span class="op">=</span> <span class="va">competing</span>, elapsedtime <span class="op">=</span> <span class="st">"time"</span>, outcome <span class="op">=</span> <span class="st">"status"</span>, outcomeLevel <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  multievent <span class="op">=</span> <span class="cn">TRUE</span>, analysistype <span class="op">=</span> <span class="st">"compete"</span>, dod <span class="op">=</span> <span class="st">"Target"</span>, dooc <span class="op">=</span> <span class="st">"Other"</span>,</span>
+<span>  awd <span class="op">=</span> <span class="cn">NULL</span>, awod <span class="op">=</span> <span class="st">"Censored"</span>, timetypeoutput <span class="op">=</span> <span class="st">"months"</span>, cutp <span class="op">=</span> <span class="st">"4"</span>,</span>
+<span>  cif_all_causes <span class="op">=</span> <span class="cn">TRUE</span></span>
+<span><span class="op">)</span></span>
+<span><span class="va">cif</span> <span class="op">&lt;-</span> <span class="va">cr</span><span class="op">$</span><span class="va">cifTable</span><span class="op">$</span><span class="va">asDF</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/stopifnot.html" class="external-link">stopifnot</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/Logic.html" class="external-link">isTRUE</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/all.equal.html" class="external-link">all.equal</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/sort.html" class="external-link">sort</a></span><span class="op">(</span><span class="va">cif</span><span class="op">$</span><span class="va">estimate</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span><span class="op">/</span><span class="fl">6</span>, <span class="fl">1</span><span class="op">/</span><span class="fl">3</span>, <span class="fl">1</span><span class="op">/</span><span class="fl">2</span><span class="op">)</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">cif</span></span>
+<span><span class="co">#&gt;     group time              cause  estimate       lower     upper n_risk</span></span>
+<span><span class="co">#&gt; 1 Overall    4         Event-free 0.3333333 0.013684878 0.7548440      2</span></span>
+<span><span class="co">#&gt; 2 Overall    4  Event of interest 0.5000000 0.046122308 0.8554131      2</span></span>
+<span><span class="co">#&gt; 3 Overall    4 Competing event(s) 0.1666667 0.007723104 0.5168018      2</span></span>
+<span><span class="co">#&gt;   n_events n_censored</span></span>
+<span><span class="co">#&gt; 1        3          2</span></span>
+<span><span class="co">#&gt; 2        2          2</span></span>
+<span><span class="co">#&gt; 3        1          2</span></span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="preserve-scaling-and-cutoff-definitions">Preserve scaling and cutoff definitions<a class="anchor" aria-label="anchor" href="#preserve-scaling-and-cutoff-definitions"></a>
@@ -245,7 +310,7 @@ trend.</p>
 <p>For a cutoff selected by <code>survivalcont</code>, the grouping rule
 is <strong>Low ≤ cutoff; High &gt; cutoff</strong>. Use the unrounded
 value and the same equality rule for a held-out cohort:</p>
-<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">cutoff</span> <span class="op">&lt;-</span> <span class="fl">15.2</span></span>
 <span><span class="va">marker</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">15.1</span>, <span class="fl">15.2</span>, <span class="fl">15.3</span>, <span class="cn">NA_real_</span><span class="op">)</span></span>
 <span><span class="va">group</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/ifelse.html" class="external-link">ifelse</a></span><span class="op">(</span><span class="va">marker</span> <span class="op">&gt;</span> <span class="va">cutoff</span>, <span class="st">"High"</span>, <span class="st">"Low"</span><span class="op">)</span></span>
@@ -266,8 +331,12 @@ diverges, and the Wald interval (0 to infinity) and p-value (near 1)
 carry no information even when the log-rank test is clearly significant.
 Survival Analysis leaves those cells blank with a footnote and keeps the
 group out of the written summaries; compare such groups with the
-log-rank or pairwise tests.</p>
-<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
+log-rank or pairwise tests. When the principal Cox model for Continuous
+Survival or Multivariable Survival reports nonconvergence or a
+potentially infinite coefficient, the module withholds its fitted model
+outputs. Review sparse levels, coding and separation before interpreting
+a refit.</p>
+<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed</a></span><span class="op">(</span><span class="fl">1</span><span class="op">)</span></span>
 <span><span class="va">zero</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span></span>
 <span>  time <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/Exponential.html" class="external-link">rexp</a></span><span class="op">(</span><span class="fl">20</span>, <span class="fl">0.1</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/stats/Exponential.html" class="external-link">rexp</a></span><span class="op">(</span><span class="fl">15</span>, <span class="fl">0.1</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/stats/Uniform.html" class="external-link">runif</a></span><span class="op">(</span><span class="fl">8</span>, <span class="fl">1</span>, <span class="fl">30</span><span class="op">)</span><span class="op">)</span>,</span>
@@ -322,10 +391,41 @@ significant “factors” only among variables outside interactions, and say
 so; a conditional main effect or a ratio of hazard ratios is not a risk
 factor on its own.</p>
 <p>The optimism-corrected C-index refits the model in bootstrap
-resamples. A resample in which a sparse factor level is absent cannot be
-refitted and is excluded; when more than 10% are excluded, the remaining
-resamples are no longer a random sample and the table says so. Collapse
-sparse levels before relying on the corrected value.</p>
+resamples. Missing factor levels can make a resample unusable for
+validation. When exclusions exceed 10%, the table flags possible
+selection bias in the corrected estimate. If clinically justified,
+prespecify a grouping of levels, refit the model and repeat validation.
+Report the exclusion count and the limitation if sparse levels
+remain.</p>
+</div>
+<div class="section level2">
+<h2 id="binary-endpoints-and-diagnostic-tests">Binary endpoints and diagnostic tests<a class="anchor" aria-label="anchor" href="#binary-endpoints-and-diagnostic-tests"></a>
+</h2>
+<p>In the binary pathology workbook, nodal status at surgery is the
+reference outcome. The ordinary logistic model estimates adjusted odds
+ratios and its prediction nomogram converts model points to predicted
+probabilities. The separate diagnostic predictor uses paired
+observations and explicitly selected positive and negative levels. For
+the saved test, 79 true positive, 20 false positive, 12 false negative
+and 129 true negative observations give the following fractions.</p>
+<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">sensitivity</span> <span class="op">&lt;-</span> <span class="fl">79</span> <span class="op">/</span> <span class="op">(</span><span class="fl">79</span> <span class="op">+</span> <span class="fl">12</span><span class="op">)</span></span>
+<span><span class="va">specificity</span> <span class="op">&lt;-</span> <span class="fl">129</span> <span class="op">/</span> <span class="op">(</span><span class="fl">129</span> <span class="op">+</span> <span class="fl">20</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span>sensitivity <span class="op">=</span> <span class="va">sensitivity</span>, specificity <span class="op">=</span> <span class="va">specificity</span>,</span>
+<span>  LR_positive <span class="op">=</span> <span class="va">sensitivity</span> <span class="op">/</span> <span class="op">(</span><span class="fl">1</span> <span class="op">-</span> <span class="va">specificity</span><span class="op">)</span>,</span>
+<span>  LR_negative <span class="op">=</span> <span class="op">(</span><span class="fl">1</span> <span class="op">-</span> <span class="va">sensitivity</span><span class="op">)</span> <span class="op">/</span> <span class="va">specificity</span><span class="op">)</span></span>
+<span><span class="co">#&gt; sensitivity specificity LR_positive LR_negative </span></span>
+<span><span class="co">#&gt;   0.8681319   0.8657718   6.4675824   0.1523128</span></span></code></pre></div>
+<p>For clinical studies, report how the reference diagnosis was
+obtained, which patients had paired observations, the test threshold,
+and uncertainty. Predictive values depend on the population’s outcome
+prevalence. The apparent C-statistic orders patients by their fitted
+probability of the selected positive outcome. Evaluate discrimination
+and calibration on new data before applying the prediction nomogram.
+Case-control sampling can support odds-ratio estimation under suitable
+design assumptions, while probabilities from the fitted intercept
+reflect the sampled outcome distribution. Boundary diagnostic counts can
+leave log-method likelihood-ratio confidence intervals unavailable.</p>
 </div>
 <div class="section level2">
 <h2 id="reporting-checklist">Reporting checklist<a class="anchor" aria-label="anchor" href="#reporting-checklist"></a>

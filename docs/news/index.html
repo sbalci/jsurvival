@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">jsurvival</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.7</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.8</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -53,6 +53,23 @@
       <small>Source: <a href="https://github.com/sbalci/ClinicoPathJamoviModule/blob/HEAD/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="1.1.8" id="jsurvival-118">jsurvival 1.1.8<a class="anchor" aria-label="anchor" href="#jsurvival-118"></a></h2>
+<ul><li>
+<strong>Cox convergence safeguards.</strong> Continuous Survival and Multivariable Survival withhold fitted model outputs when the main Cox fit fails to converge or has potentially infinite coefficients. Continuous Survival retains descriptive outputs that do not depend on the failed model. The survival explanations distinguish estimated medians from observed patient counts.</li>
+<li>
+<strong>Continuous Survival RMST.</strong> If a group has no event before the horizon, the result keeps its restricted mean and leaves its standard error and confidence limits blank with a note. The summary also explains why the between-group confidence interval is unavailable when either group lacks a usable standard error.</li>
+<li>
+<strong>LASSO Cox.</strong> Fitting stops with a message identifying a selected predictor that is missing for every row with recorded follow-up and outcome. Genuine missing factor codes are treated as missing. An observed text level spelled <code>NA</code> remains a valid level. With glmnet 5.0 or later, the penalty search checks scores from each fold model across the full analysis cohort. Penalties with clipped scores are excluded before selection, including in the exported R code.</li>
+<li>
+<strong>Odds Ratio.</strong> The apparent C-statistic uses increasing fitted probability of the selected positive outcome, preserving values below 0.5 when the fitted ordering warrants them. Diagnostic output identifies boundary likelihood-ratio intervals that the log method cannot estimate.</li>
+<li>
+<strong>Outcome Organizer.</strong> Administrative censoring is skipped if a numeric cut-off precedes the time origin for a row with recorded follow-up. The analysis reports the affected row count, preserves ordinary recoded outcomes, and leaves the truncated follow-up output empty. An event exactly at the cut-off remains an observed event.</li>
+<li>
+<strong>Saved jamovi examples.</strong> The eight-row DateTime workbook now has separate analyses for ISO year-month-day text and Excel 1900-system serial dates. Single Arm Survival saves time points and person-time boundaries at 12, 24 and 36 months. The histopathology workbook opens with a refreshed survival comparison by lymphovascular invasion.</li>
+<li>
+<strong>Teaching and reporting.</strong> The README and vignettes now follow the saved jamovi assignments and clarify event coding, Kaplan–Meier medians, restricted mean survival, competing-event probabilities, Cox interactions, matched cohorts and binary diagnostic metrics. The methods guide includes executable arithmetic checks.</li>
+</ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="1.1.7" id="jsurvival-117">jsurvival 1.1.7<a class="anchor" aria-label="anchor" href="#jsurvival-117"></a></h2>
 <p>Pre-library-submission statistical review (2026-11-30). Every main table of the nine analyses was re-checked against an independent oracle (<code>survival</code>, <code>cmprsk</code>, <code>survRM2</code>, <code>maxstat</code>, <code>rms</code>, <code>glmnet</code>, <code>riskRegression</code>, <code>logistf</code>, <code>glm</code>); the numbers matched. The changes below correct what was written about them.</p>
@@ -154,7 +171,7 @@
 <li><p><strong>Dates typed as text are no longer misread:</strong> When follow-up time is calculated from two date columns, Survival, Continuous Survival, Single Arm Survival and Multivariable Survival now refuse text that cannot have the selected date type. Before, such text could be read as a different date without any message: <code>15/01/2020 14:30</code> under the date-time type became 20 January 2015. Those values are now reported as unreadable, with a pointer to DateTime Converter. Dates written with a two-digit year raise a warning that quotes one value and how it was read. <strong>This changes results for affected files:</strong> a patient whose date was misread before is now excluded with a warning.</p></li>
 <li><p><strong>Outcome Organizer, multi-state counts:</strong> The recode panel showed n = 0 for all four states. It now shows the real counts. For time to progression, the summary text names the recurrence variable the coding came from.</p></li>
 <li><p><strong>Survival, spline curve with stratification:</strong> When a stratification variable had missing values, the plotted hazard-ratio curve was built on different spline knots than the fitted model. The curve now uses the rows the model used. The spline results also refresh when stratification is switched on or off.</p></li>
-<li><p><strong>Survival, other corrections:</strong> The restricted-mean columns of the median table are titled and carry a note naming their horizon. The parametric model follows the same rule as the other models and is not fitted below 10 events. The calibration note lists the variables in the model it assessed. The weighted log-rank p-value now matches <code><a href="https://rdrr.io/pkg/survival/man/survdiff.html" class="external-link">survdiff()</a></code> when a group has no expected events.</p></li>
+<li><p><strong>Survival, other corrections:</strong> The restricted-mean columns of the median table are titled and carry a note naming their horizon. The parametric model follows the same rule as the other models and is not fitted below 10 events. The calibration note lists the variables in the model it assessed. The weighted log-rank p-value now matches <code>survdiff()</code> when a group has no expected events.</p></li>
 <li><p><strong>Continuous Survival:</strong> The cut-off explanation no longer says that no adjusted p-value is reported (the table reports one). The restricted-mean horizon and the multi-cut-off medians are no longer rounded to one decimal, which matters when time is in years.</p></li>
 <li><p><strong>Multivariable Survival:</strong> Kaplan-Meier curves have a legend. The “Analysis complete” notice no longer shows raw HTML when explanations are on. A competing-risk model fitted from a landmark states the landmark. The “strongest predictor” sentence was removed, because it ranked a per-year hazard ratio against a categorical one. When an optional step fails, the reason is shown on its table even with summaries off.</p></li>
 <li><p><strong>DateTime Converter:</strong> A numeric column that only partly lies in the serial-date range is questioned. A text format that does not fit a numeric column is reported as replaced by the serial reading. A few too-large values in a serial column get their own message. The copy-ready sentence carries a caveat whenever a notice questions the dates.</p></li>
@@ -637,7 +654,7 @@
 <li>
 <strong><code>singlearm</code> multi-event level validation missed unset levels.</strong> The check collected the four level options with <code><a href="https://rdrr.io/r/base/c.html" class="external-link">c()</a></code>, which silently drops <code>NULL</code>s, so a missing assignment went undetected instead of being reported. Each level is now checked individually.</li>
 <li>
-<strong><code>singlearm</code> named the wrong confidence-interval method for the median.</strong> The note said <code>conf.type = 'log-log'</code>; <code><a href="https://rdrr.io/pkg/survival/man/survfit.html" class="external-link">survfit()</a></code>’s default is <code>'log'</code> – Greenwood’s variance on the log scale. No interval changed, only the label.</li>
+<strong><code>singlearm</code> named the wrong confidence-interval method for the median.</strong> The note said <code>conf.type = 'log-log'</code>; <code>survfit()</code>’s default is <code>'log'</code> – Greenwood’s variance on the log scale. No interval changed, only the label.</li>
 <li>
 <strong><code>singlearm</code> described its survival table’s event rate inaccurately.</strong>”Event rate by this timepoint” is events <em>within the interval</em> expressed as a proportion of the initial cohort, and now says so.</li>
 <li>

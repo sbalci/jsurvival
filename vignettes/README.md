@@ -12,6 +12,11 @@ Recommended learning path
 - Cox regression, briefly: 18-cox-brief-for-clinicians.Rmd
 - Methods, estimands and reporting (with executable arithmetic checks): 19-methods-and-reporting.Rmd
 
+Open a saved analysis from **☰ → Open → Data Library → jsurvival**, then select
+it to inspect the variables and options. See the workbook notes for coding and
+exercises.
+[Saved analyses](https://www.serdarbalci.com/jsurvival/GUI_EXAMPLES.html)
+
 What you’ll learn
 -----------------
 - Basic concepts: time-to-event, censoring, Kaplan–Meier (KM) plots
@@ -26,7 +31,7 @@ Pick the right analysis (all 9 tools in jsurvival)
 - Continuous biomarker (`survivalcont`): Model a continuous predictor on its own scale and explore cut-offs
 - Multivariable Cox / Fine-Gray (`multisurvival`): Adjust for multiple factors, interactions, strata, and adjusted survival curves
 - Penalized Cox (`lassocox`): High-dimensional variable selection via L1-penalized Cox regression
-- Binary outcomes (`oddsratio`): Odds ratios, forest plot, Firth logistic regression, and Fagan nomogram
+- Binary outcomes (`oddsratio`): Odds ratios, forest plot, Firth logistic regression, an ordinary logistic prediction nomogram, and separate binary test metrics
 - Data preparation (`datetimeconverter`, `timeinterval`, `outcomeorganizer`): Clean dates, calculate follow-up intervals, and recode survival or competing-risk outcomes
 
 Key terms (plain language)
@@ -34,8 +39,8 @@ Key terms (plain language)
 - Time-to-event: Follow-up time until an outcome (or last contact)
 - Censoring: Patient didn’t have the event during observed follow-up
 - Kaplan–Meier curve: Probability of remaining event-free over time
-- Log-rank test: Are KM curves different beyond chance?
-- Median survival: Time at which 50% have had the event
+- Log-rank test: Tests the hypothesis of equal survival across groups
+- Median survival: Time where estimated survival crosses 50%, using the midpoint if it plateaus at exactly 50% before dropping further
 - Hazard ratio (HR): Ratio of hazards at any moment (HR < 1 is a lower hazard); an association, not a cause
 - Proportional hazards: HR stays roughly constant over time
 - Cumulative incidence (CIF): Probability an event has happened by a time accounting for competing risks

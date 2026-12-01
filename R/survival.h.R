@@ -3258,7 +3258,7 @@ survivalBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             super$initialize(
                 package = "jsurvival",
                 name = "survival",
-                version = c(1,1,7),
+                version = c(1,1,8),
                 options = options,
                 results = survivalResults$new(options=options),
                 data = data,

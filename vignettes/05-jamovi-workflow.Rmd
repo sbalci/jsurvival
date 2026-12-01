@@ -24,6 +24,11 @@ This vignette demonstrates how to use the jSurvival module within jamovi for sur
 4. Search for "jsurvival"
 5. Click **Install**
 
+Download a teaching workbook or open it from **☰ → Open → Data Library → jsurvival**.
+Select the saved analysis in the results pane and read the teaching note before
+changing settings. The examples cover all nine analyses.
+[Saved jamovi examples](https://www.serdarbalci.com/jsurvival/GUI_EXAMPLES.html)
+
 # Data Preparation
 
 ## Required Variables
@@ -31,7 +36,7 @@ This vignette demonstrates how to use the jSurvival module within jamovi for sur
 For survival analysis, you need at minimum:
 
 - **Time variable**: Time from start of study to event or censoring
-- **Event indicator**: A column recording whether the event occurred. Any coding works, because you choose the value that means the event
+- **Event indicator**: A column with a verified event value and right-censoring value. In a single-event analysis, select the event level and check that all other observed levels represent censoring for the chosen estimand
 
 ## Optional Variables
 
@@ -68,8 +73,8 @@ Patient_ID | Time_months | Death | Treatment | Age | Grade
    - **Risk table**: Show numbers at risk
 
 **Output includes**:
-- Median survival time with 95% CI
-- Survival rates at specified time points
+- Median survival time with available 95% confidence limits
+- Estimated survival probabilities at specified time points
 - Overall survival curve, if ticked
 - Natural language summary, if **Natural language summaries** is ticked
 
@@ -125,7 +130,7 @@ Patient_ID | Time_months | Death | Treatment | Age | Grade
 - Median survival and survival tables for the groups it creates
 - Survival curves for those groups, if **Survival curves (Kaplan-Meier)** is ticked
 
-A cut-off chosen from the same data overstates the difference between the groups, so a data-derived cut-off needs validation in independent data. With several cut-offs chosen from the outcome, no adjusted p-value exists: the p-value is labeled unadjusted and is not printed on the plot.
+Outcome-guided searches favor cut-offs with stronger apparent separation. Validate the exact threshold and its equality rule in independent data. For multiple outcome-guided cut-offs, jsurvival labels the group-comparison p-value as unadjusted and suppresses it on the plot.
 
 ## 4. Multivariable Survival Analysis
 
@@ -153,7 +158,7 @@ A cut-off chosen from the same data overstates the difference between the groups
 **Use case**: Variable selection and penalized hazard modeling when there are many candidate predictors relative to events
 
 **Steps**:
-1. Navigate to **Survival** → **ClinicoPath Survival** → **LASSO-Cox Regression**
+1. Navigate to **Survival** → **Penalized Cox Regression** → **LASSO Cox**
 2. Assign variables:
    - **Time Elapsed**: Your strictly positive time variable
    - **Outcome**: Your event indicator, plus **Event Level** and **Censored Level**
@@ -177,26 +182,36 @@ A cut-off chosen from the same data overstates the difference between the groups
    - **Explanatory Variables**: risk factors
    - **Outcome Variable**: the binary outcome
    - **Positive Level** and **Negative Level**: name both outcome levels. Any other outcome levels are excluded, not pooled.
-3. Optional: **Firth penalized logistic regression** (recommended under sparse events or separation); **Diagnostic Predictor (binary)** with **Predictor Positive Level** and **Predictor Negative Level** for likelihood ratios and nomogram.
+3. Consider **Firth penalized logistic regression** with sparse events or separation.
+4. Enable **Prediction nomogram and diagnostic metrics** to request the ordinary
+   logistic prediction nomogram. For diagnostic metrics, also set **Diagnostic
+   Predictor (binary)** and both predictor levels.
 
 **Output includes**:
-- Univariable and multivariable odds ratio table
-- Forest plot
-- Optional Fagan nomogram and diagnostic metrics
+
+- Univariable and multivariable odds ratios and a forest plot.
+- A prediction nomogram for an estimable ordinary logistic model. Firth
+  estimation suppresses this plot.
+- Separate unadjusted sensitivity, specificity and likelihood ratios from
+  the paired outcome and diagnostic predictor observations.
+
+When case-control sampling fixes the proportion of positive outcomes, the
+fitted ordinary logistic nomogram reflects that sample's outcome mix. Absolute
+probability prediction for a target population requires appropriate calibration.
 
 ## 7. Data Preparation Tools
 
 1. **DateTime Converter** (**Survival** → **Data Preparation** → **DateTime Converter**): Parses mixed or non-standard text/numeric date strings, inspects parse quality, and outputs standardized dates or extracted calendar components (year, month, day, etc.).
 2. **Comprehensive Time Interval Calculator** (**Survival** → **Data Preparation** → **Comprehensive Time Interval Calculator**): Computes follow-up durations from **Start Date Variable** and **End Date Variable** in days, weeks, months, or years, with selectable **Time basis** (calendar intervals vs. standardized fixed durations).
-3. **Outcome Organizer** (**Survival** → **Data Preparation** → **Outcome Organizer**): Recodes vital status and recurrence/progression columns into OS, CSS, Competing Risks (`Censored`/`Event`/`Competing` hand-off), RFS, PFS, DFS, TTP, or multi-state outcomes, with optional administrative censoring and patient-level event hierarchy.
+3. **Outcome Organizer** (**Survival** → **Data Preparation** → **Outcome Organizer for Survival Analysis**): Recodes vital status and recurrence/progression columns into OS, CSS, Competing Risks (`Censored`/`Event`/`Competing` hand-off), RFS, PFS, DFS, TTP, or multi-state outcomes, with optional administrative censoring and patient-level event hierarchy.
 
 # Interpretation Guidelines
 
 ## Kaplan-Meier Curves
 
-- **Steep drops**: High event rate at specific times
-- **Flat portions**: Low event rate (check numbers at risk before interpreting a flat tail as long-term cure)
-- **Wide confidence intervals**: High uncertainty due to small sample size or few events
+- Each drop depends on the number of events and the size of the risk set at that time.
+- A flat portion has no observed events. Check the numbers at risk and censor marks for support, especially near the end of follow-up.
+- Wide confidence intervals indicate limited precision.
 - **Crossing curves**: Proportional hazards assumption may be violated
 
 ## Statistical Tests
@@ -209,10 +224,10 @@ A cut-off chosen from the same data overstates the difference between the groups
 
 ## Clinical Interpretation
 
-- **Median survival**: Time by which half of the subjects have had the event
-- **5-year survival rate**: Percentage alive at 5 years
-- **Confidence intervals**: Uncertainty range around estimates
-- **Numbers at risk**: Sample size remaining at each time point
+- **Median survival** is where estimated survival reaches or crosses 50%. If the curve is flat at exactly 50% before its next drop, the midpoint convention applies.
+- **5-year overall survival** estimates the probability of being alive at 5 years.
+- **Confidence intervals** show the uncertainty around estimates.
+- **Numbers at risk** count patients who remain under observation and event-free just before each time point.
 
 # Best Practices
 

@@ -20,7 +20,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">jsurvival</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.7</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.8</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -104,6 +104,11 @@ without programming.</p>
 <li>Click <strong>Install</strong>
 </li>
 </ol>
+<p>Download a teaching workbook or open it from <strong>☰ → Open → Data
+Library → jsurvival</strong>. Select the saved analysis in the results
+pane and read the teaching note before changing settings. The examples
+cover all nine analyses. <a href="https://www.serdarbalci.com/jsurvival/GUI_EXAMPLES.html">Saved
+jamovi examples</a></p>
 </div>
 <div class="section level2">
 <h2 id="data-preparation">Data Preparation<a class="anchor" aria-label="anchor" href="#data-preparation"></a>
@@ -117,9 +122,10 @@ without programming.</p>
 <strong>Time variable</strong>: Time from start of study to event or
 censoring</li>
 <li>
-<strong>Event indicator</strong>: A column recording whether the
-event occurred. Any coding works, because you choose the value that
-means the event</li>
+<strong>Event indicator</strong>: A column with a verified event
+value and right-censoring value. In a single-event analysis, select the
+event level and check that all other observed levels represent censoring
+for the chosen estimand</li>
 </ul>
 </div>
 <div class="section level3">
@@ -167,10 +173,11 @@ unit for time calculated from dates - <strong>Survival /
 cumulative-incidence plot</strong> (under Plots) - <strong>95 percent
 CI</strong>: Enable the confidence band - <strong>Risk table</strong>:
 Show numbers at risk</p>
-<p><strong>Output includes</strong>: - Median survival time with 95% CI
-- Survival rates at specified time points - Overall survival curve, if
-ticked - Natural language summary, if <strong>Natural language
-summaries</strong> is ticked</p>
+<p><strong>Output includes</strong>: - Median survival time with
+available 95% confidence limits - Estimated survival probabilities at
+specified time points - Overall survival curve, if ticked - Natural
+language summary, if <strong>Natural language summaries</strong> is
+ticked</p>
 </div>
 <div class="section level3">
 <h3 id="survival-analysis-group-comparisons">2. Survival Analysis (Group Comparisons)<a class="anchor" aria-label="anchor" href="#survival-analysis-group-comparisons"></a>
@@ -222,10 +229,10 @@ one-unit increase in the predictor - Data-derived cut-off, with an
 Median survival and survival tables for the groups it creates - Survival
 curves for those groups, if <strong>Survival curves
 (Kaplan-Meier)</strong> is ticked</p>
-<p>A cut-off chosen from the same data overstates the difference between
-the groups, so a data-derived cut-off needs validation in independent
-data. With several cut-offs chosen from the outcome, no adjusted p-value
-exists: the p-value is labeled unadjusted and is not printed on the
+<p>Outcome-guided searches favor cut-offs with stronger apparent
+separation. Validate the exact threshold and its equality rule in
+independent data. For multiple outcome-guided cut-offs, jsurvival labels
+the group-comparison p-value as unadjusted and suppresses it on the
 plot.</p>
 </div>
 <div class="section level3">
@@ -253,16 +260,15 @@ are apparent and therefore optimistic - Adjusted survival curves, if
 <p><strong>Use case</strong>: Variable selection and penalized hazard
 modeling when there are many candidate predictors relative to events</p>
 <p><strong>Steps</strong>: 1. Navigate to <strong>Survival</strong> →
-<strong>ClinicoPath Survival</strong> → <strong>LASSO-Cox
-Regression</strong> 2. Assign variables: - <strong>Time
-Elapsed</strong>: Your strictly positive time variable -
-<strong>Outcome</strong>: Your event indicator, plus <strong>Event
-Level</strong> and <strong>Censored Level</strong> - <strong>Explanatory
-Variables</strong>: Candidate clinical or biomarker predictors 3.
-Configure penalty options: - <strong>Lambda selection rule</strong>:
-<strong>1-SE rule</strong> (more parsimonious) or <strong>Minimum CV
-error</strong> - <strong>CV folds</strong> and <strong>Random
-seed</strong> for reproducible tuning</p>
+<strong>Penalized Cox Regression</strong> → <strong>LASSO Cox</strong>
+2. Assign variables: - <strong>Time Elapsed</strong>: Your strictly
+positive time variable - <strong>Outcome</strong>: Your event indicator,
+plus <strong>Event Level</strong> and <strong>Censored Level</strong> -
+<strong>Explanatory Variables</strong>: Candidate clinical or biomarker
+predictors 3. Configure penalty options: - <strong>Lambda selection
+rule</strong>: <strong>1-SE rule</strong> (more parsimonious) or
+<strong>Minimum CV error</strong> - <strong>CV folds</strong> and
+<strong>Random seed</strong> for reproducible tuning</p>
 <p><strong>Output includes</strong>: - Model summary and selected
 penalized coefficients / hazard ratios (without post-selection CIs) -
 Cross-validation error plot, coefficient path plot, and coefficient plot
@@ -281,14 +287,24 @@ Plot</strong> 2. Assign variables: - <strong>Explanatory
 Variables</strong>: risk factors - <strong>Outcome Variable</strong>:
 the binary outcome - <strong>Positive Level</strong> and
 <strong>Negative Level</strong>: name both outcome levels. Any other
-outcome levels are excluded, not pooled. 3. Optional: <strong>Firth
-penalized logistic regression</strong> (recommended under sparse events
-or separation); <strong>Diagnostic Predictor (binary)</strong> with
-<strong>Predictor Positive Level</strong> and <strong>Predictor Negative
-Level</strong> for likelihood ratios and nomogram.</p>
-<p><strong>Output includes</strong>: - Univariable and multivariable
-odds ratio table - Forest plot - Optional Fagan nomogram and diagnostic
-metrics</p>
+outcome levels are excluded, not pooled. 3. Consider <strong>Firth
+penalized logistic regression</strong> with sparse events or separation.
+4. Enable <strong>Prediction nomogram and diagnostic metrics</strong> to
+request the ordinary logistic prediction nomogram. For diagnostic
+metrics, also set <strong>Diagnostic Predictor (binary)</strong> and
+both predictor levels.</p>
+<p><strong>Output includes</strong>:</p>
+<ul>
+<li>Univariable and multivariable odds ratios and a forest plot.</li>
+<li>A prediction nomogram for an estimable ordinary logistic model.
+Firth estimation suppresses this plot.</li>
+<li>Separate unadjusted sensitivity, specificity and likelihood ratios
+from the paired outcome and diagnostic predictor observations.</li>
+</ul>
+<p>When case-control sampling fixes the proportion of positive outcomes,
+the fitted ordinary logistic nomogram reflects that sample’s outcome
+mix. Absolute probability prediction for a target population requires
+appropriate calibration.</p>
 </div>
 <div class="section level3">
 <h3 id="data-preparation-tools">7. Data Preparation Tools<a class="anchor" aria-label="anchor" href="#data-preparation-tools"></a>
@@ -310,9 +326,9 @@ with selectable <strong>Time basis</strong> (calendar intervals
 vs. standardized fixed durations).</li>
 <li>
 <strong>Outcome Organizer</strong> (<strong>Survival</strong> →
-<strong>Data Preparation</strong> → <strong>Outcome Organizer</strong>):
-Recodes vital status and recurrence/progression columns into OS, CSS,
-Competing Risks
+<strong>Data Preparation</strong> → <strong>Outcome Organizer for
+Survival Analysis</strong>): Recodes vital status and
+recurrence/progression columns into OS, CSS, Competing Risks
 (<code>Censored</code>/<code>Event</code>/<code>Competing</code>
 hand-off), RFS, PFS, DFS, TTP, or multi-state outcomes, with optional
 administrative censoring and patient-level event hierarchy.</li>
@@ -326,14 +342,11 @@ administrative censoring and patient-level event hierarchy.</li>
 <h3 id="kaplan-meier-curves">Kaplan-Meier Curves<a class="anchor" aria-label="anchor" href="#kaplan-meier-curves"></a>
 </h3>
 <ul>
-<li>
-<strong>Steep drops</strong>: High event rate at specific times</li>
-<li>
-<strong>Flat portions</strong>: Low event rate (check numbers at
-risk before interpreting a flat tail as long-term cure)</li>
-<li>
-<strong>Wide confidence intervals</strong>: High uncertainty due to
-small sample size or few events</li>
+<li>Each drop depends on the number of events and the size of the risk
+set at that time.</li>
+<li>A flat portion has no observed events. Check the numbers at risk and
+censor marks for support, especially near the end of follow-up.</li>
+<li>Wide confidence intervals indicate limited precision.</li>
 <li>
 <strong>Crossing curves</strong>: Proportional hazards assumption
 may be violated</li>
@@ -366,17 +379,18 @@ causes the difference</li>
 </h3>
 <ul>
 <li>
-<strong>Median survival</strong>: Time by which half of the subjects
-have had the event</li>
+<strong>Median survival</strong> is where estimated survival reaches
+or crosses 50%. If the curve is flat at exactly 50% before its next
+drop, the midpoint convention applies.</li>
 <li>
-<strong>5-year survival rate</strong>: Percentage alive at 5
-years</li>
+<strong>5-year overall survival</strong> estimates the probability
+of being alive at 5 years.</li>
 <li>
-<strong>Confidence intervals</strong>: Uncertainty range around
-estimates</li>
+<strong>Confidence intervals</strong> show the uncertainty around
+estimates.</li>
 <li>
-<strong>Numbers at risk</strong>: Sample size remaining at each time
-point</li>
+<strong>Numbers at risk</strong> count patients who remain under
+observation and event-free just before each time point.</li>
 </ul>
 </div>
 </div>

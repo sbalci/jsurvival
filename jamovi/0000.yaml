@@ -1,12 +1,12 @@
 ---
 title: Survival Module of ClinicoPath for jamovi
 name: jsurvival
-version: 1.1.7
+version: 1.1.8
 jms: '1.0'
 authors:
   - Serdar Balci
 maintainer: Serdar Balci <serdarbalci@serdarbalci.com>
-date: '2026-11-30'
+date: '2026-12-01'
 type: R
 description: >-
   Time-to-event analysis for clinicopathological research in 'jamovi':
@@ -151,28 +151,27 @@ analyses:
       Logistic regression odds-ratio table, forest plot, prediction nomogram,
       and optional binary diagnostic metrics.
 datasets:
-  - name: histopathology including analysis
+  - name: 'Histopathology: overall survival by LVI'
     path: histopathologySurvival.omv
-    description: >-
-      Simulated histopathology cohort with a saved survival analysis, for
-      demonstration only. Patient names are invented. Outcome 1 = dead, 0 =
-      alive; OverallTime is in months.
+    description: Simulated histopathology data with invented names and a saved Kaplan-Meier
+      comparison by lymphovascular invasion (LVI). OverallTime is in months; Outcome
+      1 = death and 0 = right-censored. Includes confidence intervals, censor marks,
+      a risk table and an unadjusted Cox hazard ratio.
     tags:
-      - Survival
-      - Natural Language
-  - name: 'DateTime Converter: ISO dates and missing values'
+    - Survival
+    - Kaplan-Meier
+    - Histopathology
+    - LVI
+  - name: 'DateTime Converter: ISO text and Excel serial dates'
     path: datetimeconverter_example.omv
-    description: >-
-      Eight synthetic rows with ISO dates, a missing value, alternative mixed
-      text and Excel serial-date columns. Saved analysis converts iso_date using
-      YMD and UTC, previews ten rows, extracts year/month/day and exports year.
-      Seven values parse and one is originally missing. Alternative columns
-      allow manual checks of malformed input and Excel dates. Demonstration
-      only.
+    description: Eight simulated rows compare ISO text with Excel serial dates. The
+      first saved analysis uses YMD and UTC and adds year to the data. The second uses
+      the Excel 1900 date system and UTC. Both preview year, month and day. Use mixed_date
+      to explore malformed input.
     tags:
-      - Data preparation
-      - Dates
-      - Missing values
+    - Data preparation
+    - Dates
+    - Missing values
   - name: 'LASSO Cox: reproducible penalty selection'
     path: lassocox_example.omv
     description: >-
@@ -234,15 +233,15 @@ datasets:
       - Competing risks
   - name: 'Single Arm Survival: Kaplan-Meier and person-time'
     path: singlearm_example.omv
-    description: >-
-      Synthetic cohort of 150 independent patients, with a saved single-cohort
-      Kaplan-Meier analysis, confidence intervals, risk table, censor marks and
-      person-time rates. time is in months; event 1 = observed event, 0 =
-      right-censored (106 events, 44 censored). Demonstration only.
+    description: Synthetic cohort of 150 independent patients, with a saved single-cohort
+      Kaplan-Meier analysis, confidence intervals, risk table, censor marks and person-time
+      rates at explicit 12-, 24- and 36-month boundaries. time is in months; event 1
+      = observed event, 0 = right-censored (106 events, 44 censored). Demonstration
+      only.
     tags:
-      - Survival
-      - Kaplan-Meier
-      - Person-time
+    - Survival
+    - Kaplan-Meier
+    - Person-time
   - name: 'Survival Analysis: groups and age adjustment'
     path: survival_example.omv
     description: >-

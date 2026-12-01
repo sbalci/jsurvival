@@ -724,6 +724,14 @@ msgid ""
 msgstr ""
 
 #: R/survivalcont.b.R
+msgid ""
+"{summaryText}Difference in RMST ({v1} vs {v2}): {diffRmst} {timetypeoutput}. "
+"A 95% confidence interval is unavailable because at least one group has no "
+"usable standard error. Cut-off groups are data-derived, so this comparison "
+"is exploratory and requires external validation."
+msgstr ""
+
+#: R/survivalcont.b.R
 msgid "{tooltip}<p><b>Model Metrics:</b> {metrics}</p>"
 msgstr ""
 
@@ -2013,8 +2021,9 @@ msgstr ""
 
 #: R/survival.b.R
 msgid ""
-"<strong>Cox Regression:</strong> Statistical model comparing hazard rates "
-"between groups adjusting for time"
+"<strong>Cox Regression:</strong> Model for how predictors relate to the "
+"instantaneous event rate over follow-up. Under proportional hazards, their "
+"hazard ratios are constant over time."
 msgstr ""
 
 #: R/survivalcont.b.R
@@ -2375,8 +2384,9 @@ msgstr ""
 
 #: R/survival.b.R
 msgid ""
-"<strong>Median Survival:</strong> Time point when 50% of patients have "
-"experienced the event"
+"<strong>Median Survival:</strong> Time at which the Kaplan-Meier estimate of "
+"event-free probability reaches 50% or lower. If it stays at exactly 50% over "
+"an interval, the midpoint is reported."
 msgstr ""
 
 #: R/survival.b.R
@@ -3179,6 +3189,7 @@ msgstr ""
 msgid "95% CI Lower"
 msgstr ""
 
+#: R/oddsratio.b.R
 #: R/survival.b.R
 msgid "95% CI not estimable"
 msgstr ""
@@ -3783,6 +3794,13 @@ msgid ""
 "truncated for %d patient(s); %d event(s) with a recorded time after the "
 "cut-off were reset to censored. Use the truncated follow-up time this "
 "analysis writes back, not the original follow-up column."
+msgstr ""
+
+#: R/outcomeorganizer.b.R
+msgid ""
+"Administrative censoring could not be applied because {n} row(s) have "
+"cut-off durations before the time origin. Check the input units and exclude "
+"patients whose follow-up began after the cut-off before rerunning."
 msgstr ""
 
 #: outcomeorganizer/options/adminDate.title
@@ -6447,6 +6465,10 @@ msgid "Cox model convergence problem"
 msgstr ""
 
 #: R/survivalcont.b.R
+msgid "Cox model did not converge"
+msgstr ""
+
+#: R/survivalcont.b.R
 msgid "Cox model residual calculation failed: {msg}"
 msgstr ""
 
@@ -7084,8 +7106,8 @@ msgstr ""
 msgid "DateTime Converter"
 msgstr ""
 
-#: package/datasets/DateTimeConverter:ISOdatesandmissingvalues.name
-msgid "DateTime Converter: ISO dates and missing values"
+#: package/datasets/DateTimeConverter:ISOtextandExcelserialdates.name
+msgid "DateTime Converter: ISO text and Excel serial dates"
 msgstr ""
 
 #: datetimeconverter/options/datetime_format.title
@@ -7936,13 +7958,12 @@ msgid ""
 "ratios."
 msgstr ""
 
-#: package/datasets/DateTimeConverter:ISOdatesandmissingvalues.description
+#: package/datasets/DateTimeConverter:ISOtextandExcelserialdates.description
 msgid ""
-"Eight synthetic rows with ISO dates, a missing value, alternative mixed text "
-"and Excel serial-date columns. Saved analysis converts iso_date using YMD "
-"and UTC, previews ten rows, extracts year/month/day and exports year. Seven "
-"values parse and one is originally missing. Alternative columns allow manual "
-"checks of malformed input and Excel dates. Demonstration only."
+"Eight simulated rows compare ISO text with Excel serial dates. The first "
+"saved analysis uses YMD and UTC and adds year to the data. The second uses "
+"the Excel 1900 date system and UTC. Both preview year, month and day. Use "
+"mixed_date to explore malformed input."
 msgstr ""
 
 #: R/singlearm.b.R
@@ -9854,6 +9875,12 @@ msgstr ""
 msgid "hazard ratios"
 msgstr ""
 
+#: R/survivalcont.b.R
+msgid ""
+"Hazard ratios and their confidence intervals and p-values are withheld "
+"because the Cox model did not yield a reliable fit."
+msgstr ""
+
 #: R/survival.b.R
 msgid "Hazard ratios are now relative to {level}."
 msgstr ""
@@ -9974,8 +10001,8 @@ msgstr ""
 msgid "Highest interval rate: {peakText}"
 msgstr ""
 
-#: package/datasets/histopathologyincludinganalysis.name
-msgid "histopathology including analysis"
+#: package/datasets/Histopathology:overallsurvivalbyLVI.name
+msgid "Histopathology: overall survival by LVI"
 msgstr ""
 
 #: R/singlearm.b.R
@@ -12227,6 +12254,18 @@ msgstr ""
 msgid "Model Estimates"
 msgstr ""
 
+#: R/multisurvival.b.R
+msgid ""
+"Model estimates are withheld because the Cox model did not yield a reliable "
+"fit."
+msgstr ""
+
+#: R/multisurvival.b.R
+msgid ""
+"Model estimates are withheld because the Cox model did not yield a reliable "
+"fit. The model fitter reported: {message}"
+msgstr ""
+
 #: R/survival.b.R
 msgid ""
 "Model estimates may be unstable with {count} events. Simplify the model, "
@@ -12931,6 +12970,12 @@ msgstr ""
 msgid ""
 "No event of interest was observed, so its cumulative incidence is zero "
 "throughout follow-up and no time can be reported."
+msgstr ""
+
+#: R/survivalcont.b.R
+msgid ""
+"No event was observed before the RMST horizon. The standard error and "
+"confidence interval are unavailable."
 msgstr ""
 
 #: R/singlearm.b.R
@@ -17487,11 +17532,12 @@ msgstr ""
 msgid "Significant non-linearity ({lrP}). Use spline model."
 msgstr ""
 
-#: package/datasets/histopathologyincludinganalysis.description
+#: package/datasets/Histopathology:overallsurvivalbyLVI.description
 msgid ""
-"Simulated histopathology cohort with a saved survival analysis, for "
-"demonstration only. Patient names are invented. Outcome 1 = dead, 0 = alive; "
-"OverallTime is in months."
+"Simulated histopathology data with invented names and a saved Kaplan-Meier "
+"comparison by lymphovascular invasion (LVI). OverallTime is in months; "
+"Outcome 1 = death and 0 = right-censored. Includes confidence intervals, "
+"censor marks, a risk table and an unadjusted Cox hazard ratio."
 msgstr ""
 
 #: package/analyses/singlearm.title
@@ -18116,6 +18162,10 @@ msgstr ""
 msgid "Stratified Cox model could not be fitted"
 msgstr ""
 
+#: R/survivalcont.b.R
+msgid "Stratified Cox model did not converge"
+msgstr ""
+
 #: survival/options/stratified_cox.title
 #: survivalcont/options/stratified_cox.title
 msgid "Stratified Cox regression"
@@ -18660,8 +18710,9 @@ msgstr ""
 msgid ""
 "Synthetic cohort of 150 independent patients, with a saved single-cohort "
 "Kaplan-Meier analysis, confidence intervals, risk table, censor marks and "
-"person-time rates. time is in months; event 1 = observed event, 0 = "
-"right-censored (106 events, 44 censored). Demonstration only."
+"person-time rates at explicit 12-, 24- and 36-month boundaries. time is in "
+"months; event 1 = observed event, 0 = right-censored (106 events, 44 "
+"censored). Demonstration only."
 msgstr ""
 
 #: package/datasets/LASSOCox:reproduciblepenaltyselection.description
@@ -20810,21 +20861,20 @@ msgid ""
 "(cumulative incidence, Fine-Gray) instead."
 msgstr ""
 
-#: R/singlearm.b.R
-msgid ""
-"This is not median survival. It is the first time at which the estimated "
-"cumulative incidence of the event of interest reaches 50% or greater, with "
-"competing risks accounted for. Because the curve changes in steps, it need "
-"not equal exactly 50% at that time; the estimate indicates that at least "
-"half the cohort has had the event of interest by then."
-msgstr ""
-
 #: R/oddsratio.b.R
 msgid "This is required for correct calculation of:"
 msgstr ""
 
 #: R/outcomeorganizer.b.R
 msgid "This is standard coding for Cox regression and Kaplan-Meier analysis."
+msgstr ""
+
+#: R/singlearm.b.R
+msgid ""
+"This is the first time at which the estimated cumulative incidence of the "
+"event of interest reaches at least 50%, accounting for censoring and "
+"competing events. The curve can jump over 50%, and the estimate can differ "
+"from the observed proportion with the event."
 msgstr ""
 
 #: R/survival.b.R
