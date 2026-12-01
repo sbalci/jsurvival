@@ -19,7 +19,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">jsurvival</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.7</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.8</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -183,6 +183,14 @@ under <code>mdy</code>, and nothing in the value itself says which was
 intended. <code>timezone</code> defaults to the system zone. The
 analysis states which zone it used, so check that line if your times
 matter to the hour.</p>
+<p>When daylight saving time ends, a local clock time can occur twice.
+For example, <code>2024-11-03 01:30:00</code> in New York can describe
+two instants an hour apart. DateTime Converter and Time Interval
+Calculator may both accept the ambiguous time. When elapsed hours
+matter, use timestamps exported in UTC or retain each timestamp’s
+original offset, such as <code>-04:00</code> or <code>-05:00</code>.
+Review ambiguous source records when the offset is unavailable. <a href="https://lubridate.tidyverse.org/reference/force_tz.html" class="external-link">Repeated
+local times</a></p>
 <p>A numeric column is not automatically a date. <code>auto</code> reads
 numbers as Excel serials or Unix epoch values and warns when the result
 is implausible, so a column of clock times such as <code>930</code> is
@@ -287,8 +295,15 @@ directly from jamovi or R:</p>
 Calculator defaults to calendar intervals for months and years and also
 offers a standardized-duration basis; dates around month ends or leap
 days can therefore give different fractional values. Choose and report
-one convention. Precalculated times in the survival analyses are used as
-supplied: selecting an output unit does not convert them.</p>
+one convention. In the <strong>Time Intervals: standardized and
+calendar-aware months</strong> workbook, compare the two exports row by
+row. In the <strong>DateTime Converter</strong> workbook, compare the
+saved analyses for ISO year-month-day text and Excel 1900-system serial
+dates. Check the matching dates and the missing row before calculating
+an interval. Switch to the mixed-date column on a copy to see a parse
+failure. <a href="https://www.serdarbalci.com/jsurvival/GUI_EXAMPLES.html">Saved
+jamovi examples</a> Precalculated times in the survival analyses are
+used as supplied: selecting an output unit does not convert them.</p>
 </div>
 </div>
 <div class="section level3">

@@ -60,7 +60,9 @@ overall_survival <- jsurvival::survival(
 
 ## Read the results
 
-The result is a list of the items you see in jamovi.
+The returned jamovi results object exposes the same result items as the
+GUI. Use `itemNames` to find an item and `asDF` to access a populated
+table.
 
 ``` r
 
@@ -269,6 +271,9 @@ file.exists(png_file)
 
 ## Notes
 
-- Keep event coding and time units consistent with your dataset.
-- These results describe associations in the data. They do not establish
-  causes.
+- Check the event level and use the analysis’s declared time unit for
+  all typed time points. If you supply an elapsed-time column, convert
+  its values separately before changing the output unit.
+- Report the fitted associations with uncertainty and specify the
+  cohort, event definition and censoring rule. [Methods and
+  reporting](https://www.serdarbalci.com/jsurvival/articles/19-methods-and-reporting.html)

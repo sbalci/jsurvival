@@ -1,31 +1,22 @@
 # jsurvival release qualification
 
-The adjusted-curve model mismatch identified on 2026-11-08 has been
-repaired. See `docs/audit/ADJUSTED_CURVES_FIX_20261108.md` for the
-repair evidence and the earlier
-`docs/audit/MODULE_AUDIT_REPORT_20261108-RELEASE.md` for the original
-assessment. The review directory is gitignored; retain both reports with
-the submission records. The interaction-forest repair and follow-up
-evidence are recorded in `docs/audit/REMAINING_FIXES_20261108.md`.
-Retain all reports with the submission records. Complete the remaining
-desktop and website acceptance coverage before submission.
+Record evidence for the exact candidate identified by source commit,
+module version, artifact SHA-256, build platform and jamovi series. The
+historical records below describe earlier source and artifacts. The
+teaching workbooks, download links and saved options are indexed in
+`GUI_EXAMPLES.md`.
 
-Ten teaching workbooks with thirteen GUI-configured analyses are in
-`data/` and registered in the maintained datasets section of
-`jamovi/0000.yaml`. All ten were reopened and saved in jamovi on
-2026-11-18. See `GUI_EXAMPLES.md` for the 252 archive/numerical checks,
-saved variants and remaining DateTime component preview issue. The
-separately built examples candidate is described in that guide; verify
-its bytes against the current source before distribution. The example
-pass does not close the full desktop acceptance matrix below.
+Keep the numerical and native checks alongside the candidate. Prior
+audit records, including the adjusted-curve and interaction-forest
+repairs, are in the maintainer’s `docs/audit/` review directory.
 
 ## Before submission
 
-1.  Verify the repaired Survival Analysis adjusted curves on the final
-    candidate. The curves and table share one fitted model, retaining
-    baseline strata, age strata or both. Keep the independent
-    baseline-hazard probability regressions and restored drawing-state
-    checks green. Recalculate figures from earlier candidates.
+1.  Verify the Survival Analysis adjusted curves on the final candidate.
+    The curves and table share one fitted model, retaining baseline
+    strata, age strata or both. Keep the independent baseline-hazard
+    probability regressions and restored drawing-state checks green.
+    Recalculate figures from earlier candidates.
 2.  Verify the repaired interaction forests on the final candidate. Both
     styles show every fitted coefficient, its conditioning values,
     confidence interval and caption. Restore the caption layout with
@@ -50,11 +41,13 @@ pass does not close the full desktop acceptance matrix below.
     platform and jamovi series; repeat archive/source and bundled-engine
     checks on that exact file. A matching version number alone does not
     identify an artifact.
-6.  In the desktop app, test the final candidate with empty, valid and
-    invalid inputs; change options and data; save and reopen `.omv`;
-    resize plots; check light/dark themes; inspect copied tables and
-    PNG/PDF exports. Record the app version and candidate digest. Engine
-    serialization checks do not complete desktop acceptance.
+6.  In the desktop app, test empty, valid and invalid analyses. Change
+    options and data, save and reopen `.omv` files, resize plots, and
+    inspect light and dark themes, copied tables and PNG/PDF exports.
+    Open the bundled workbooks through the Data Library and compare
+    saved assignments, native notes and recalculated results. Record the
+    app version and candidate digest with the results for each desktop
+    workflow.
 7.  Recalculate older saved adjusted curves, interaction forests and
     DateTime parsing tables; cached output can still contain the former
     labels/percentages.
@@ -62,6 +55,80 @@ pass does not close the full desktop acceptance matrix below.
     licenses again. Update website sources and confirm a normal online
     site build on the release checkout. Do not describe numerical
     agreement as external clinical validation.
+
+## Candidate 1.1.8 · 2026-12-01
+
+The audit covered all nine analyses registered in `jamovi/0000.yaml`.
+The reviewed source is the working tree based on `4271388` (`v1.1.7`)
+with the 1.1.8 changes. Statistical defaults and clinical cutoffs were
+retained. See [NEWS](https://www.serdarbalci.com/jsurvival/NEWS.md) for
+the changes and [Methods and
+reporting](https://www.serdarbalci.com/jsurvival/vignettes/19-methods-and-reporting.Rmd)
+for worked examples.
+
+| Analysis | Main audit evidence |
+|----|----|
+| Single Arm Survival | Hand product-limit and cumulative-incidence calculations, event counts, person-time and reverse Kaplan–Meier follow-up. Corrected median wording. |
+| Survival Analysis | Grouped Kaplan–Meier, RMST and Cox comparisons. Corrected explanations of the median and Cox model. The rebuilt LVI teaching data give a complete-case HR of 2.55 (95% CI 1.85–3.51). |
+| Continuous Survival | Withholds unreliable Cox inference. With no event before RMST’s horizon, retains the point estimate and explains unavailable uncertainty. Original fixtures produced near-zero Cox HRs with infinite limits and zero-width RMST intervals. |
+| Multivariable Survival | Withholds estimates, performance and model-dependent outputs for failed Cox fits. Valid → failed → valid regression verifies clearing and recovery. Separate fixtures exercise converged and nonconverged Fine–Gray fits. |
+| LASSO Cox | Refuses predictors entirely missing on rows eligible for fitting. Checks grouped CV fold scores for clipping in glmnet 5.0+, including exported R code. The boundary fixture’s retained deviance matched uncapped Breslow calculations to within 2.67e-15. |
+| Odds Ratio | The apparent C-statistic follows the selected event probability. A hand-ranked fixture gives 0.45, previously 0.55. Boundary likelihood ratios now label intervals unavailable under the log method. |
+| Outcome Organizer | Refuses administrative truncation with a negative numeric cutoff. The original fixture exported a negative duration and changed an observed death to censoring. Save and restore checks verified that valid output disappears after invalidation and returns after correction. |
+| DateTime Converter | Independent UTC, leap-day, Excel origin and Unix epoch checks. The teaching workbook saves separate ISO and Excel 1900-system analyses with integer previews. |
+| Time Interval Calculator | Independent standardized duration, calendar anniversary and elapsed-hour checks. The saved workbook demonstrates both month bases with exported values. |
+
+### Qualification evidence
+
+- The shipped R source suite passed **1,827 assertions across 352
+  tests**, with zero failures, warnings or skips. Installed-namespace
+  smoke found zero unresolved calls among 1,283 functions and methods.
+  The test namespace audit found zero umbrella resolutions in 39 files.
+  The release gate returned zero blockers and zero advisories. All 4,356
+  Turkish messages are translated. The final source tarball passed
+  `R CMD build` and `R CMD check --no-manual --no-vignettes` with
+  `Status: OK`.
+- Final archive **`jsurvival_1.1.8.jmo`**, 51,561,652 bytes, macOS
+  arm64, jamovi 28.17.0 and R 4.6.0. SHA-256
+  `b58535215378b6d1e2e29f79d8704ca248bf31e83eb124bf55d745feb56d777e`.
+  The archive passed CRC and matched all 1,283 source signatures and
+  bodies. The bundled engine passed 86 cross-analysis comparisons, 40
+  focused regression assertions, 33 independent model and
+  data-preparation checks and three administrative output lifecycle
+  stages. The cross-analysis reference model used the same grouping
+  factor under a plain column name for `survival` 3.8.6, while the
+  module received its original spaced column name.
+- All 11 workbooks passed CRC and 287 saved-output checks covering 15
+  analyses, 22 cached figures, native teaching notes and argument
+  values. Both catalog files and all 22 archive workbook copies match
+  the source. Reopened the three revised workbooks in the desktop app.
+  All 250 rows and 38 columns of the histopathology dataset retained
+  their values and levels. Installed the 1.1.8 archive and opened the
+  updated Data Library entries. The LVI plot redrew after toggling the
+  risk table, and the final DateTime workbook reopened with both
+  component tables.
+- The README R quick start and the R scripts extracted from all 14
+  vignettes passed. The online pkgdown site built and the revised
+  article links resolved.
+
+### Remaining qualification scope
+
+- For the repeated hour at the end of daylight saving, DateTime
+  Converter and Time Interval Calculator require an explicit UTC offset
+  to distinguish the two possible local instants. Offset-free input may
+  be interpreted as the later occurrence. The data-preparation guide
+  shows the remedy.
+- LASSO emits a warning if clipping occurs too early to retain the
+  minimum two-value CV grid. Results in that condition require review.
+  The verified grouped-deviance fixture had a usable prefix.
+- The 1.1.8 standalone source includes Odds Ratio. The adjacent umbrella
+  working tree currently routes Odds Ratio to `SurvivalT`. Verify the
+  intended module membership before regenerating the standalone source
+  from the umbrella.
+- The desktop evidence covers macOS arm64 and the exercised workbook
+  workflows. Full plot resizing, theme and clipboard/PDF/PNG export
+  coverage, other platforms, and independent clinical validation remain
+  open. No 1.1.8 source tag or library submission has been made.
 
 ## Evidence for 1.1.7 (2026-11-30 statistical review & repairs)
 
@@ -107,8 +174,7 @@ the text, labels and edge-case handling around the numbers were fixed
   after the eight backend `*Class` help topics were marked
   `@keywords internal` (current pkgdown refused unindexed topics).
   Umbrella `jmvtools::prepare()` run; its `R/*.h.R` now carry 1.1.7.
-- **Before submitting:** commit both repositories and tag `v1.1.7` on
-  the jsurvival release commit (`v1.1.6` stays on `01dd6ca`).
+- **Source tag:** `v1.1.7` points to `4271388`.
 
 ## Evidence after 2026-11-29 pre-release audit & repairs
 
@@ -153,10 +219,7 @@ the text, labels and edge-case handling around the numbers were fixed
     KM, multi-contrast Schoenfeld (`plot8`), spaced-name calibration,
     stratified risk-score refusal, and integer DateTime component
     preview checks with verified PNG outputs.
-- **Note on git tag & website:** Commit `01dd6ca` was already tagged
-  `v1.1.6`; before submitting to the jamovi library, either re-tag
-  `v1.1.6` or bump to `1.1.7`, and run `Rscript _build_site.R` to
-  refresh the committed `docs/` site.
+- **Source tag:** `v1.1.6` points to `01dd6ca`.
 
 ## Evidence after follow-up repairs (2026-11-08)
 
@@ -197,10 +260,16 @@ statistical defaults or clinical cutoffs changed.
 
 ## Library submission
 
-Once the remaining work is complete, follow the current [official jamovi
-distribution
-instructions](https://dev.jamovi.org/tutorial/tuts0111-distributing-modules/).
-Provide the source repository and release identifier to the jamovi team.
-A sideloaded `.jmo` is specific to its build platform and jamovi series;
-the library team builds the supported variants. No submission or
-external message was sent by this review.
+1.  Confirm that `DESCRIPTION` and `jamovi/0000.yaml` declare the same
+    version. For an update, use a new version and keep earlier release
+    tags attached to their original commits.
+2.  Verify the public source URL, license, maintainer/contact, English
+    descriptions and Data Library entries. Check that the release commit
+    excludes generated binaries and build directories.
+3.  Submit the source repository and release identifier through the
+    module submission form. The maintainer must confirm the submission
+    by email. The jamovi team builds the platform variants. A sideloaded
+    `.jmo` is specific to its build platform and jamovi series.
+
+[Official jamovi distribution
+instructions](https://dev.jamovi.org/tutorial/tuts0111-distributing-modules/)

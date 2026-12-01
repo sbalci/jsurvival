@@ -241,8 +241,11 @@ rates (early vs. late) - Confidence intervals for safety assessment
 
 ### Time-Stratified Analysis
 
-Person-time analysis can be stratified by time intervals to detect: -
-Changing hazards over time - Early vs. late event patterns
+Time-stratified rates summarize observed events per exposure in each
+interval. Later intervals describe patients who have remained under
+observation and event-free until those intervals. Differences can
+reflect changes in that risk set as well as changes in individual
+hazards.
 
 **Setup**: Specify intervals in “Time Interval Stratification” option
 
@@ -340,7 +343,7 @@ A layout example with made-up counts:
 
     Group           N    Events   Person-Time   Rate/100 PT   95% CI
     Control        150    25       4,200        0.60         0.39-0.88
-    Treatment      145    18       4,150        0.43         0.26-0.68
+    Treatment      145    18       4,150        0.43         0.26-0.69
     Total          295    43       8,350        0.51         0.37-0.69
 
 #### Figure: Incidence Rates by Time Period

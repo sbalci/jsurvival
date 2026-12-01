@@ -19,7 +19,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">jsurvival</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.7</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.8</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -183,10 +183,10 @@ treatment group</p>
 <span>  explanatory <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Treatment"</span>, <span class="st">"Stage"</span>, <span class="st">"ECOG"</span><span class="op">)</span>,</span>
 <span>  contexpl <span class="op">=</span> <span class="st">"Age"</span></span>
 <span><span class="op">)</span></span></code></pre></div>
-<p><strong>Interpretation</strong>: - Adjusted hazard ratio for
-treatment effect - Factors associated with the outcome after adjustment
-- Model fit statistics (concordance index, an apparent value that is
-optimistic)</p>
+<p><strong>Interpretation</strong>: - Adjusted hazard ratio for the
+treatment-group comparison - Factors associated with the outcome after
+adjustment - Model fit statistics (concordance index, an apparent value
+that is optimistic)</p>
 </div>
 </div>
 <div class="section level3">
@@ -295,8 +295,8 @@ other causes.</p>
 <div class="section level3">
 <h3 id="research-question-2">Research Question<a class="anchor" aria-label="anchor" href="#research-question-2"></a>
 </h3>
-<p>What factors predict cancer-specific death, considering other-cause
-mortality as a competing risk?</p>
+<p>How does the cumulative incidence of cancer death differ by treatment
+group when other deaths can occur?</p>
 </div>
 <div class="section level3">
 <h3 id="analysis-approach">Analysis Approach<a class="anchor" aria-label="anchor" href="#analysis-approach"></a>
@@ -311,11 +311,11 @@ mortality as a competing risk?</p>
 <span><span class="va">competing_data</span><span class="op">$</span><span class="va">Death_cancer</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/numeric.html" class="external-link">as.numeric</a></span><span class="op">(</span><span class="va">competing_data</span><span class="op">$</span><span class="va">death_cause</span> <span class="op">==</span> <span class="st">"Cancer"</span><span class="op">)</span></span>
 <span><span class="va">competing_data</span><span class="op">$</span><span class="va">Death_other</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/numeric.html" class="external-link">as.numeric</a></span><span class="op">(</span><span class="va">competing_data</span><span class="op">$</span><span class="va">death_cause</span> <span class="op">==</span> <span class="st">"Other"</span><span class="op">)</span></span>
 <span></span>
-<span><span class="co"># For competing risks, use cause-specific outcomes</span></span>
+<span><span class="co"># For separate cause-specific Cox models, define two binary outcomes.</span></span>
 <span><span class="co"># Death_cancer: 1 = cancer death, 0 = alive or other death</span></span>
 <span><span class="co"># Death_other: 1 = other death, 0 = alive or cancer death</span></span>
 <span></span>
-<span><span class="co"># Cancer-specific survival analysis</span></span>
+<span><span class="co"># Cox hazard of cancer death, treating other deaths as censored</span></span>
 <span><span class="va">cancer_specific</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/survival.html">survival</a></span><span class="op">(</span></span>
 <span>  data <span class="op">=</span> <span class="va">competing_data</span>,</span>
 <span>  elapsedtime <span class="op">=</span> <span class="va">OS_months</span>,</span>
@@ -327,7 +327,7 @@ mortality as a competing risk?</p>
 <span>  ph_cox <span class="op">=</span> <span class="cn">TRUE</span></span>
 <span><span class="op">)</span></span>
 <span></span>
-<span><span class="co"># Other-cause mortality analysis</span></span>
+<span><span class="co"># Cox hazard of other-cause death, treating cancer deaths as censored</span></span>
 <span><span class="va">other_cause</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/survival.html">survival</a></span><span class="op">(</span></span>
 <span>  data <span class="op">=</span> <span class="va">competing_data</span>,</span>
 <span>  elapsedtime <span class="op">=</span> <span class="va">OS_months</span>,</span>
@@ -337,13 +337,25 @@ mortality as a competing risk?</p>
 <span>  explanatory <span class="op">=</span> <span class="va">Treatment</span>,</span>
 <span>  analysistype <span class="op">=</span> <span class="st">"overall"</span>,</span>
 <span>  ph_cox <span class="op">=</span> <span class="cn">TRUE</span></span>
-<span><span class="op">)</span></span></code></pre></div>
-<p><strong>Interpretation</strong>: - Separate hazard ratios for
-cancer-specific and other-cause mortality - Treatment effects may differ
-between competing outcomes - For cumulative incidence use the
-competing-risk mode of Survival Analysis (Analysis type: Competing
-Risks); for regression, Multivariable Survival fits a Fine-Gray
-model.</p>
+<span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># Cumulative incidence uses one outcome column and preserves both death categories.</span></span>
+<span><span class="va">event_probabilities</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/survival.html">survival</a></span><span class="op">(</span></span>
+<span>  data <span class="op">=</span> <span class="va">competing_data</span>,</span>
+<span>  elapsedtime <span class="op">=</span> <span class="st">"OS_months"</span>,</span>
+<span>  outcome <span class="op">=</span> <span class="st">"death_cause"</span>,</span>
+<span>  outcomeLevel <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  dod <span class="op">=</span> <span class="st">"Cancer"</span>, dooc <span class="op">=</span> <span class="st">"Other"</span>, awd <span class="op">=</span> <span class="cn">NULL</span>, awod <span class="op">=</span> <span class="st">"Alive"</span>,</span>
+<span>  explanatory <span class="op">=</span> <span class="st">"Treatment"</span>,</span>
+<span>  multievent <span class="op">=</span> <span class="cn">TRUE</span>, analysistype <span class="op">=</span> <span class="st">"compete"</span>,</span>
+<span>  cutp <span class="op">=</span> <span class="st">"12, 24"</span>, timetypeoutput <span class="op">=</span> <span class="st">"months"</span>, cif_all_causes <span class="op">=</span> <span class="cn">TRUE</span></span>
+<span><span class="op">)</span></span>
+<span><span class="va">event_probabilities</span><span class="op">$</span><span class="va">cifTable</span><span class="op">$</span><span class="va">asDF</span></span></code></pre></div>
+<p>Use the cumulative incidence table for probabilities at 12 and 24
+months. The cause-specific Cox models describe instantaneous hazards
+among patients still event-free. Multivariable Survival’s Fine–Gray
+model uses the subdistribution hazard for covariate associations with
+the cumulative incidence of the event of interest.</p>
 </div>
 </div>
 <div class="section level2">
@@ -364,11 +376,16 @@ biomarkers or response markers.</p>
 <h3 id="analysis-strategy">Analysis Strategy<a class="anchor" aria-label="anchor" href="#analysis-strategy"></a>
 </h3>
 <div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co"># Simulated data for this example</span></span>
+<code class="sourceCode R"><span><span class="co"># Simulated landmark data. Response is known at month 3 only for eligible patients.</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed</a></span><span class="op">(</span><span class="fl">28</span><span class="op">)</span></span>
 <span><span class="va">original_data</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span></span>
 <span>  OS_months <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/Exponential.html" class="external-link">rexp</a></span><span class="op">(</span><span class="fl">200</span>, rate <span class="op">=</span> <span class="fl">1</span> <span class="op">/</span> <span class="fl">30</span><span class="op">)</span>,</span>
-<span>  Death <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/Binomial.html" class="external-link">rbinom</a></span><span class="op">(</span><span class="fl">200</span>, <span class="fl">1</span>, <span class="fl">0.6</span><span class="op">)</span>,</span>
-<span>  Response_3month <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/sample.html" class="external-link">sample</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Responder"</span>, <span class="st">"Non-responder"</span><span class="op">)</span>, <span class="fl">200</span>, replace <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
+<span>  Death <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/Binomial.html" class="external-link">rbinom</a></span><span class="op">(</span><span class="fl">200</span>, <span class="fl">1</span>, <span class="fl">0.6</span><span class="op">)</span></span>
+<span><span class="op">)</span></span>
+<span><span class="va">eligible</span> <span class="op">&lt;-</span> <span class="va">original_data</span><span class="op">$</span><span class="va">OS_months</span> <span class="op">&gt;</span> <span class="fl">3</span></span>
+<span><span class="va">original_data</span><span class="op">$</span><span class="va">Response_3month</span> <span class="op">&lt;-</span> <span class="cn">NA_character_</span></span>
+<span><span class="va">original_data</span><span class="op">$</span><span class="va">Response_3month</span><span class="op">[</span><span class="va">eligible</span><span class="op">]</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/sample.html" class="external-link">sample</a></span><span class="op">(</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Responder"</span>, <span class="st">"Non-responder"</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/sum.html" class="external-link">sum</a></span><span class="op">(</span><span class="va">eligible</span><span class="op">)</span>, replace <span class="op">=</span> <span class="cn">TRUE</span></span>
 <span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># jsurvival applies the landmark itself: pass the ORIGINAL time column. It keeps</span></span>
@@ -383,8 +400,10 @@ biomarkers or response markers.</p>
 <p><strong>Key Points</strong>: - Only includes patients with follow-up
 time longer than the landmark; a patient whose time equals the landmark
 exactly is excluded - Do not shift the time column yourself as well, or
-time is shifted twice - Addresses guarantee-time bias for a marker known
-by the landmark time - Useful for post-treatment predictors</p>
+time is shifted twice - Classify response using information available by
+month 3. The comparison applies to patients who are event-free and still
+under observation beyond that date. - Report exclusions and the
+distribution of the response marker among the eligible patients.</p>
 </div>
 </div>
 <div class="section level2">
@@ -454,51 +473,17 @@ categorical - HR per dose level</p>
 </div>
 </div>
 <div class="section level2">
-<h2 id="example-6-propensity-score-matching">Example 6: Propensity Score Matching<a class="anchor" aria-label="anchor" href="#example-6-propensity-score-matching"></a>
+<h2 id="example-6-survival-after-propensity-score-matching">Example 6: Survival after propensity-score matching<a class="anchor" aria-label="anchor" href="#example-6-survival-after-propensity-score-matching"></a>
 </h2>
-<div class="section level3">
-<h3 id="background-5">Background<a class="anchor" aria-label="anchor" href="#background-5"></a>
-</h3>
-<p>Comparing treatments in observational data while reducing confounding
-by measured baseline variables. Unmeasured confounding remains.</p>
-</div>
-<div class="section level3">
-<h3 id="research-question-5">Research Question<a class="anchor" aria-label="anchor" href="#research-question-5"></a>
-</h3>
-<p>What is the treatment effect after accounting for baseline
-differences between groups?</p>
-</div>
-<div class="section level3">
-<h3 id="analysis-workflow-1">Analysis Workflow<a class="anchor" aria-label="anchor" href="#analysis-workflow-1"></a>
-</h3>
-<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co"># Step 1: Create matched dataset (outside jSurvival)</span></span>
-<span><span class="co"># Here cancer_data stands in for a matched dataset.</span></span>
-<span><span class="va">matched_data</span> <span class="op">&lt;-</span> <span class="va">cancer_data</span></span>
-<span></span>
-<span><span class="co"># Step 2: Analyze matched cohort</span></span>
-<span><span class="va">matched_result</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/survival.html">survival</a></span><span class="op">(</span></span>
-<span>  data <span class="op">=</span> <span class="va">matched_data</span>,</span>
-<span>  elapsedtime <span class="op">=</span> <span class="va">OS_months</span>,</span>
-<span>  outcome <span class="op">=</span> <span class="va">Death</span>,</span>
-<span>  outcomeLevel <span class="op">=</span> <span class="st">"1"</span>,</span>
-<span>  dod <span class="op">=</span> <span class="cn">NULL</span>, dooc <span class="op">=</span> <span class="cn">NULL</span>, awd <span class="op">=</span> <span class="cn">NULL</span>, awod <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>  explanatory <span class="op">=</span> <span class="va">Treatment</span>,</span>
-<span>  analysistype <span class="op">=</span> <span class="st">"overall"</span>,</span>
-<span>  ph_cox <span class="op">=</span> <span class="cn">TRUE</span></span>
-<span><span class="op">)</span></span>
-<span></span>
-<span><span class="co"># Step 3: Sensitivity analysis with additional adjustment</span></span>
-<span><span class="va">sensitivity_result</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/multisurvival.html">multisurvival</a></span><span class="op">(</span></span>
-<span>  data <span class="op">=</span> <span class="va">matched_data</span>,</span>
-<span>  elapsedtime <span class="op">=</span> <span class="va">OS_months</span>,</span>
-<span>  outcome <span class="op">=</span> <span class="va">Death</span>,</span>
-<span>  outcomeLevel <span class="op">=</span> <span class="st">"1"</span>,</span>
-<span>  dod <span class="op">=</span> <span class="cn">NULL</span>, dooc <span class="op">=</span> <span class="cn">NULL</span>, awd <span class="op">=</span> <span class="cn">NULL</span>, awod <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>  explanatory <span class="op">=</span> <span class="st">"Treatment"</span>,</span>
-<span>  contexpl <span class="op">=</span> <span class="st">"Age"</span></span>
-<span><span class="op">)</span></span></code></pre></div>
-</div>
+<p>Matching defines a new comparison cohort. A matched analysis needs to
+retain pair or set identifiers, review balance of measured baseline
+variables and account for dependence within matched sets. The ordinary
+jsurvival group comparison uses independent observations. Fit the
+matched analysis with a method that supports the study’s matching
+design, such as a Cox model with variance clustered by matched set for
+appropriate matching designs. Report the population represented by the
+matches and consider residual confounding. <a href="https://doi.org/10.1002/sim.5984" class="external-link">Survival analysis after
+propensity-score matching</a></p>
 </div>
 <div class="section level2">
 <h2 id="reporting-guidelines">Reporting Guidelines<a class="anchor" aria-label="anchor" href="#reporting-guidelines"></a>
@@ -589,30 +574,59 @@ patterns</p>
 <h2 id="example-7-binary-outcome-odds-ratio-analysis">Example 7: Binary Outcome Odds Ratio Analysis<a class="anchor" aria-label="anchor" href="#example-7-binary-outcome-odds-ratio-analysis"></a>
 </h2>
 <div class="section level3">
-<h3 id="background-6">Background<a class="anchor" aria-label="anchor" href="#background-6"></a>
+<h3 id="background-5">Background<a class="anchor" aria-label="anchor" href="#background-5"></a>
 </h3>
-<p>When a clinical endpoint is evaluated at a fixed horizon (such as
-30-day mortality or complete pathological response) without censoring,
-logistic regression estimates odds ratios.</p>
-<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/data.html" class="external-link">data</a></span><span class="op">(</span><span class="st">"histopathology"</span>, package <span class="op">=</span> <span class="st">"jsurvival"</span><span class="op">)</span></span>
-<span></span>
-<span><span class="va">or_result</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/oddsratio.html">oddsratio</a></span><span class="op">(</span></span>
-<span>  data <span class="op">=</span> <span class="va">histopathology</span>,</span>
-<span>  explanatory <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"LVI"</span>, <span class="st">"PNI"</span>, <span class="st">"Age"</span><span class="op">)</span>,</span>
-<span>  outcome <span class="op">=</span> <span class="st">"Outcome"</span>,</span>
-<span>  outcomeLevel <span class="op">=</span> <span class="st">"1"</span>,</span>
-<span>  outcomeNegativeLevel <span class="op">=</span> <span class="st">"0"</span>,</span>
+<p>For a binary endpoint observed for every patient, such as nodal
+involvement at surgery, logistic regression estimates odds ratios. If
+the outcome is defined by a fixed follow-up horizon, verify whether
+every patient was followed through that horizon or had the event
+earlier.</p>
+<p>The <strong>Odds Ratios: postoperative pathology and diagnostic
+coding</strong> workbook shows a fitted model and diagnostic metrics for
+a separate test. The R example below simulates its own binary data and
+fits the same type of model. <a href="https://www.serdarbalci.com/jsurvival/GUI_EXAMPLES.html">Saved
+jamovi examples</a></p>
+<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed</a></span><span class="op">(</span><span class="fl">92</span><span class="op">)</span></span>
+<span><span class="va">pathology</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span></span>
+<span>  age <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/Uniform.html" class="external-link">runif</a></span><span class="op">(</span><span class="fl">240</span>, <span class="fl">40</span>, <span class="fl">80</span><span class="op">)</span>,</span>
+<span>  tumor_size <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/Uniform.html" class="external-link">runif</a></span><span class="op">(</span><span class="fl">240</span>, <span class="fl">5</span>, <span class="fl">60</span><span class="op">)</span>,</span>
+<span>  grade <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html" class="external-link">factor</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/sample.html" class="external-link">sample</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Low"</span>, <span class="st">"High"</span><span class="op">)</span>, <span class="fl">240</span>, replace <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="op">)</span></span>
+<span><span class="va">log_odds</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/with.html" class="external-link">with</a></span><span class="op">(</span><span class="va">pathology</span>, <span class="op">-</span><span class="fl">1.8</span> <span class="op">+</span> <span class="fl">.02</span> <span class="op">*</span> <span class="op">(</span><span class="va">age</span> <span class="op">-</span> <span class="fl">60</span><span class="op">)</span> <span class="op">+</span></span>
+<span>                   <span class="fl">.04</span> <span class="op">*</span> <span class="op">(</span><span class="va">tumor_size</span> <span class="op">-</span> <span class="fl">30</span><span class="op">)</span> <span class="op">+</span> <span class="fl">.9</span> <span class="op">*</span> <span class="op">(</span><span class="va">grade</span> <span class="op">==</span> <span class="st">"High"</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">pathology</span><span class="op">$</span><span class="va">nodal_status</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html" class="external-link">factor</a></span><span class="op">(</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/ifelse.html" class="external-link">ifelse</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/Binomial.html" class="external-link">rbinom</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">pathology</span><span class="op">)</span>, <span class="fl">1</span>, <span class="fu"><a href="https://rdrr.io/r/stats/Logistic.html" class="external-link">plogis</a></span><span class="op">(</span><span class="va">log_odds</span><span class="op">)</span><span class="op">)</span> <span class="op">==</span> <span class="fl">1</span>, <span class="st">"Positive"</span>, <span class="st">"Negative"</span><span class="op">)</span></span>
+<span><span class="op">)</span></span>
+<span><span class="va">or_result</span> <span class="op">&lt;-</span> <span class="fu">jsurvival</span><span class="fu">::</span><span class="fu"><a href="../reference/oddsratio.html">oddsratio</a></span><span class="op">(</span></span>
+<span>  data <span class="op">=</span> <span class="va">pathology</span>,</span>
+<span>  explanatory <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"age"</span>, <span class="st">"tumor_size"</span>, <span class="st">"grade"</span><span class="op">)</span>,</span>
+<span>  outcome <span class="op">=</span> <span class="st">"nodal_status"</span>,</span>
+<span>  outcomeLevel <span class="op">=</span> <span class="st">"Positive"</span>,</span>
+<span>  outcomeNegativeLevel <span class="op">=</span> <span class="st">"Negative"</span>,</span>
 <span>  predictorLevel <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  predictorNegativeLevel <span class="op">=</span> <span class="cn">NULL</span></span>
 <span><span class="op">)</span></span>
-<span><span class="va">or_result</span><span class="op">$</span><span class="va">fittedTable</span><span class="op">$</span><span class="va">asDF</span></span></code></pre></div>
+<span><span class="co">#&gt; Registered S3 method overwritten by 'riskRegression':</span></span>
+<span><span class="co">#&gt;   method        from </span></span>
+<span><span class="co">#&gt;   nobs.multinom broom</span></span>
+<span><span class="va">or_result</span><span class="op">$</span><span class="va">fittedTable</span><span class="op">$</span><span class="va">asDF</span></span>
+<span><span class="co">#&gt;        column1   column2     column3     column4                   column5</span></span>
+<span><span class="co">#&gt; "1"        age Mean (SD) 60.6 (11.6) 61.6 (11.8) 1.01 (0.98-1.03, p=0.536)</span></span>
+<span><span class="co">#&gt; "2" tumor_size Mean (SD) 29.1 (15.9) 37.8 (16.3) 1.03 (1.02-1.05, p&lt;0.001)</span></span>
+<span><span class="co">#&gt; "3"      grade      High   73 (64.0)   41 (36.0)                         -</span></span>
+<span><span class="co">#&gt; "4"       &lt;NA&gt;       Low  105 (83.3)   21 (16.7) 0.36 (0.19-0.65, p=0.001)</span></span>
+<span><span class="co">#&gt;                       column6</span></span>
+<span><span class="co">#&gt; "1" 1.01 (0.98-1.04, p=0.433)</span></span>
+<span><span class="co">#&gt; "2" 1.04 (1.02-1.06, p&lt;0.001)</span></span>
+<span><span class="co">#&gt; "3"                         -</span></span>
+<span><span class="co">#&gt; "4" 0.30 (0.16-0.56, p&lt;0.001)</span></span></code></pre></div>
 <p><strong>Key Points</strong>: - Always specify both
 <code>outcomeLevel</code> (positive event) and
 <code>outcomeNegativeLevel</code> (reference); any additional outcome
 categories are excluded rather than silently pooled. - Enable
 <strong>Firth penalized logistic regression</strong>
-(<code>useFirth = TRUE</code>) when sparse cells or separation
+(<code>usePenalized = TRUE</code>) when sparse cells or separation
 occur.</p>
 </div>
 </div>

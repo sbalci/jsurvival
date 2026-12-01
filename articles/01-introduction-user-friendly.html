@@ -19,7 +19,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">jsurvival</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.7</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.8</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -119,8 +119,9 @@ information for each patient:</p>
 This could be in days, months, or years.</li>
 <li>
 <strong>Event:</strong> Whether the event of interest occurred
-during the follow-up time. This is recorded in one column; any coding
-works, because you tell jamovi which value is the event.</li>
+during the follow-up time. Record it in one column with a verified event
+value and a right-censoring value. Select the event value and review all
+remaining levels before fitting.</li>
 </ol>
 <div class="section level4">
 <h4 id="what-is-censoring">What is “Censoring”?<a class="anchor" aria-label="anchor" href="#what-is-censoring"></a>
@@ -129,10 +130,11 @@ works, because you tell jamovi which value is the event.</li>
 patient. This can happen for several reasons:</p>
 <ul>
 <li>The study ends before the event has occurred for all patients.</li>
-<li>A patient is lost to follow-up.</li>
-<li>A patient dies from a cause other than the one being studied (this
-is a competing event, not ordinary censoring; see the competing risks
-guide).</li>
+<li>A patient is lost to follow-up. When an event prevents the endpoint
+from occurring, such as death from another cause before cancer death,
+treat it according to the competing-risk estimand. <a href="https://www.serdarbalci.com/jsurvival/articles/15-competing-survival-user-friendly.html">Cumulative
+incidence guide</a>
+</li>
 </ul>
 <p>When observation ends while a patient is known to be event-free,
 their time is censored. Kaplan-Meier inference assumes non-informative
@@ -145,9 +147,13 @@ missing death date must not automatically be recoded as alive.</p>
 <div class="section level2">
 <h2 id="performing-a-survival-analysis-in-jamovi">Performing a Survival Analysis in jamovi<a class="anchor" aria-label="anchor" href="#performing-a-survival-analysis-in-jamovi"></a>
 </h2>
-<p>Let’s walk through an example. We will use a sample dataset to
-compare the survival of patients with and without a specific gene
-mutation.</p>
+<p>Use the histopathology example to compare overall survival by
+lymphovascular invasion (LVI). It contains synthetic observations. The
+teaching workbook <strong>Survival Analysis: groups and age
+adjustment</strong> uses the same steps with <code>time</code>,
+<code>event</code> and <code>group</code> in a different synthetic
+cohort. <a href="https://www.serdarbalci.com/jsurvival/GUI_EXAMPLES.html">Saved
+jamovi examples</a></p>
 <p><strong>Step 1: Open the jSurvival Module</strong></p>
 <ol style="list-style-type: decimal">
 <li>Open your data in jamovi.</li>
@@ -160,18 +166,12 @@ Analysis</strong> under <em>ClinicoPath Survival</em>.</li>
 need to tell jamovi which columns in your data correspond to the time
 and event variables.</p>
 <ol style="list-style-type: decimal">
-<li>
-<strong>Time Elapsed:</strong> the column with follow-up time.</li>
-<li>
-<strong>Outcome:</strong> the column with the event
-information.</li>
-<li>
-<strong>Event Level:</strong> the value in that column that means
-the event happened (for example “Dead” or 1). jamovi never guesses
-this.</li>
-<li>
-<strong>Explanatory Variable:</strong> the column that defines your
-groups (e.g., “Gene Mutation Status”).</li>
+<li>Assign <code>OverallTime</code> to <strong>Time Elapsed</strong> and
+keep months as the output unit.</li>
+<li>Assign <code>Outcome</code> to <strong>Outcome</strong> and select
+<code>1</code> as the <strong>Event Level</strong>.</li>
+<li>Assign <code>LVI</code> to <strong>Explanatory
+Variable</strong>.</li>
 <li>Open <strong>Survival Plots</strong>, then tick <strong>Survival
 curves</strong>, <strong>P-values</strong> and <strong>Censored
 points</strong>.</li>
@@ -214,9 +214,9 @@ lymphovascular invasion (LVI) as the Explanatory Variable:</p>
 and 9.3 months (95% CI 8.6 to 10.1) with LVI.</li>
 <li>The log-rank p-value was below 0.001, providing evidence against
 equal survival under the test’s assumptions.</li>
-<li>This is an association in observational data. It does not show that
-LVI causes the shorter survival. Consider whether the difference is
-clinically meaningful in this disease.</li>
+<li>These results demonstrate reporting in synthetic data. For a
+clinical study, interpret the size and uncertainty of the observed
+association in the context of the study design.</li>
 </ul>
 </div>
 </div>

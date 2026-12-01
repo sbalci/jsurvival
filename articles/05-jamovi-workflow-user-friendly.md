@@ -2,37 +2,27 @@
 
 ## Introduction
 
-For a ready-to-run starting point, open **Survival Analysis: groups and
-age adjustment** in jamovi’s Data Library (under `jsurvival`), or open
-`data/survival_example.omv` from the source repository. It contains 150
-simulated patients and a saved analysis with age adjustment, plots, and
-RMST. Every analysis has a separate `*_example.omv` file in `data/`
-documented in `GUI_EXAMPLES.md`.
+Open **Survival Analysis: groups and age adjustment** from **☰ → Open →
+Data Library → jsurvival**, or download the workbook. It contains 150
+simulated patients and a saved group comparison with age adjustment,
+proportional-hazards diagnostics, and restricted mean survival time
+(RMST) at 24 months. Select the result to see the saved settings. Save a
+copy before adding analyses or changing options. [Saved jamovi
+examples](https://www.serdarbalci.com/jsurvival/GUI_EXAMPLES.html)
 
-This guide will walk you through a complete survival analysis workflow
-using the jSurvival module in jamovi. We will start with a simple
-research question and go through all the steps, from preparing the data
-to interpreting the final results. Our goal is to provide a practical,
-hands-on example of how to use jSurvival for your own research.
-
-**Our Research Question:**
-
-*Does a new drug treatment improve survival for patients with a certain
-type of cancer compared to the standard treatment?*
+Here we compare survival between the two illustrative groups and then
+fit an adjusted Cox model.
 
 ## Step 1: Data Preparation
 
-Before we can start our analysis, we need to make sure our data is in
-the correct format. For this example, our dataset contains the following
-columns:
+Each row represents one simulated patient.
 
-- `PatientID`: A unique identifier for each patient.
-- `Months_Followup`: The number of months each patient was followed.
-- `Event_Status`: Whether the patient is “Alive” or “Deceased”.
-- `Treatment_Group`: Which treatment the patient received (“New Drug” or
-  “Standard Care”).
-- `Age`: The patient’s age at the start of the study.
-- `Tumor_Grade`: The grade of the patient’s tumor (“I”, “II”, or “III”).
+- `time` is the follow-up from the time origin to the event or
+  censoring, in months.
+- `event` uses `1` for an observed event and `0` for right censoring.
+- `group` has illustrative Control and Treatment levels.
+- `age` is measured in years, `stage` has levels I–III, and `marker` is
+  a simulated score.
 
 ## Step 2: Single-Arm Survival Analysis
 
@@ -41,34 +31,34 @@ survival of all patients in our study. This is called a “single-arm”
 survival analysis.
 
 1.  Go to **Survival \> ClinicoPath Survival \> Single Arm Survival**.
-2.  In the **Time Elapsed** box, put the `Months_Followup` variable.
-3.  In the **Outcome** box, put the `Event_Status` variable.
-4.  For **Event Level**, select “Deceased”.
+2.  Move `time` into **Time Elapsed** and keep months as the output
+    unit.
+3.  Move `event` into **Outcome**.
+4.  Select `1` for **Event Level**.
 5.  Open **Plots** and tick **Survival / cumulative-incidence plot**.
 
 **Interpretation:**
 
-The output will show you a single Kaplan-Meier curve for all patients.
-You will also get the median survival time for the entire cohort. This
-gives you a baseline understanding of the survival characteristics of
-your study population.
+Read the Kaplan-Meier curve and its numbers at risk. If the curve
+reaches 50%, the median summarizes the time scale of the endpoint. You
+can also inspect the saved **Single Arm Survival: Kaplan-Meier and
+person-time** workbook.
 
 ## Step 3: Comparing the Treatment Groups
 
-Now, let’s address our main research question: does the new drug improve
-survival?
-
-1.  Go to **Survival \> ClinicoPath Survival \> Survival Analysis** and
-    add `Treatment_Group` to **Explanatory Variable**, with the same
-    Time Elapsed, Outcome and Event Level.
-2.  Open **Survival Plots**, then tick **Survival curves** and
-    **P-values**.
+1.  Select the saved **Survival Analysis** result. It assigns `group` to
+    **Explanatory Variable** and uses the same time and event settings.
+2.  Under **Survival Plots**, inspect **Survival curves**, **P-values**
+    and **Risk table**.
+3.  Review the prespecified 24-month RMST. RMST is the area under the
+    survival curve up to the horizon. The between-group difference is
+    measured in months; use a shared horizon supported by follow-up in
+    both groups.
 
 **Interpretation:**
 
-- **The Plot:** You will now see two survival curves on the Kaplan-Meier
-  plot, one for each treatment group. Is the curve for the “New Drug”
-  group above the curve for the “Standard Care” group?
+- **The plot** shows estimated survival by group. Compare curves over
+  periods with adequate numbers at risk.
 - **The p-value:** With **P-values** ticked, the log-rank p-value is
   printed on the plot. A small p-value is evidence against equal
   survival under the test assumptions. Report the estimate and its
@@ -81,58 +71,50 @@ survival?
 
 Fill in the values from your own output:
 
-- New Drug is associated with longer survival (log-rank p = \[p\]).
-  Median overall survival was \[median 1\] months with Standard Care and
-  \[median 2\] months with New Drug. Weigh this against adverse effects
-  and cost.
+- Median survival was \[median 1\] months (95% CI \[lower, upper\]) in
+  Control and \[median 2\] months (95% CI \[lower, upper\]) in
+  Treatment. The log-rank p-value was \[p\]. State when a median or
+  confidence limit is unreached.
 
 ## Step 4: Adjusting for Other Factors (Multivariable Analysis)
 
-The difference in survival between the treatment groups may reflect
-other factors, such as the age of the patients or their tumor grade, and
-not only the treatment. For example, if the patients in the “New Drug”
-group were younger on average, this could be confounding the results.
-
-To account for this, we can perform a **multivariable Cox regression
-analysis**. This allows us to look at the effect of the treatment while
-simultaneously adjusting for other variables.
+A multivariable Cox regression compares group hazards conditional on the
+covariates in the model. Clinical studies should choose adjustment
+variables based on the design and a prespecified analysis plan.
 
 1.  Go to **Survival \> ClinicoPath Survival \> Multivariable Survival
     Analysis**.
 2.  Set **Time Elapsed**, **Outcome** and **Event Level** as before.
-3.  Put `Treatment_Group` and `Tumor_Grade` in **Explanatory
-    Variables**, and `Age` in **Continuous Explanatory Variable**.
+3.  Put `group` and `stage` in **Explanatory Variables**, and `age` and
+    `marker` in **Continuous Explanatory Variable**. This is the setup
+    in **Multivariable Survival: categorical and continuous
+    predictors**.
 
 **Interpretation:**
 
 The main output of the Cox regression is the **Hazard Ratio (HR)**.
 
-- **Hazard Ratio for Treatment:** The table compares each level with the
-  reference, which is the first level of the variable (alphabetical
-  unless you reorder the levels in the data tab). Here the row reads
-  *Standard Care* against *New Drug*, so an HR above 1 favors the new
-  drug. To read it the other way, move Standard Care to the top of the
-  variable’s levels. An adjusted HR is an association after adjustment
-  for the variables in the model, not proof of a treatment effect.
-- **Other Variables:** You can also look at the hazard ratios for `Age`
-  and `Tumor_Grade` to see if they are also significantly associated
-  with survival.
+- **Group hazard ratio** compares Treatment with Control. Confirm the
+  reference in the table. The hazard ratio describes a conditional
+  association in these simulated observations.
+- **Other covariates** have separate hazard ratios. For example, the age
+  hazard ratio is per one-year increase, and each stage is compared with
+  the reference stage.
 
 #### Interpretation (Cox model)
 
-- Standard Care against New Drug: HR = \[HR\] (95% CI \[lower\] to
-  \[upper\], p = \[p\]), adjusted for age and grade. An HR of 1.25, for
-  example, means a 25% higher hazard of death at any given time.
-- Confirm proportional hazards; if violated, consider stratification or
-  RMST (or time-varying effects outside jSurvival).
+- Treatment versus Control had an HR of \[HR\] (95% CI \[lower,
+  upper\]), adjusted for age, stage and marker. An HR of 1.25 means a
+  25% higher instantaneous hazard at a given time under proportional
+  hazards.
 
 ## Step 5: Checking the Proportional Hazards Assumption
 
 The Cox regression model has an important assumption called the
-**proportional hazards assumption**. This means that the effect of the
-covariates (e.g., treatment, age) on survival is constant over time. If
-this assumption is violated, the results of the Cox regression may not
-be reliable.
+**proportional hazards assumption**. This means that the fitted hazard
+ratio for a covariate comparison is assumed to stay constant over time.
+If this assumption is violated, the results of the Cox regression may
+not be reliable.
 
 The jSurvival module provides a check of this assumption.
 
@@ -143,10 +125,12 @@ The jSurvival module provides a check of this assumption.
 
 **Interpretation:**
 
-If the proportional hazards assumption is met, you should see a random
-scatter of points around a horizontal line in the Schoenfeld residuals
-plot. If you see a clear trend or pattern, this may indicate that the
-assumption is violated.
+Inspect the smoothed Schoenfeld residual curve and its uncertainty,
+along with the test. A systematic time trend suggests a changing hazard
+ratio. For a group comparison with nonproportional hazards, report a
+supported time-specific survival or RMST contrast. Stratifying on
+another categorical covariate can account for different baseline hazards
+across its levels.
 
 ## Conclusion
 

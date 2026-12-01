@@ -19,7 +19,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">jsurvival</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.7</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.8</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -73,8 +73,8 @@
   <main id="main" class="col-md-9"><div class="page-header">
 
       <h1>Interaction terms in Multivariable Survival Analysis</h1>
-            <h3 data-toc-skip class="subtitle">Testing effect
-modification: does treatment benefit differ by biomarker?</h3>
+            <h3 data-toc-skip class="subtitle">Comparing hazard ratios
+across biomarker groups</h3>
                         <h4 data-toc-skip class="author">ClinicoPath</h4>
             
       
@@ -87,26 +87,17 @@ modification: does treatment benefit differ by biomarker?</h3>
 <div class="section level2">
 <h2 id="when-to-use-this">When to use this<a class="anchor" aria-label="anchor" href="#when-to-use-this"></a>
 </h2>
-<p>A randomized trial rarely stops at “does the treatment work?” The
-next question is <em>“who does it work for?”</em> - does the treatment
-effect differ across a biomarker, a stage, or a histologic subtype? This
-is <strong>effect modification</strong>, and the standard way to test it
-in a Cox model is a <strong>Treatment × Biomarker interaction
-term</strong>:
-<code>Surv(time, event) ~ Treatment * Biomarker</code>.</p>
-<p><code>multisurvival</code> (Multivariable Survival Analysis) now
-supports building these interaction terms directly, without leaving
-jamovi.</p>
-<p><strong>Interaction is not the same as stratification.</strong>
-<code>multisurvival</code> already supports <code><a href="https://rdrr.io/pkg/survival/man/strata.html" class="external-link">strata()</a></code> for
-stratified Cox models: stratifying by a variable gives each stratum its
-own baseline hazard, but it <em>forces the covariate effects to be
-identical across strata</em> - it cannot tell you whether a treatment
-effect differs by subgroup. An interaction term does the opposite: it
-estimates a coefficient for the crossed term and directly tests whether
-the effect is modified. If your question is “does the biomarker predict
-who benefits from treatment?”, you need an interaction term, not (only)
-stratification.</p>
+<p>Use a <strong>Treatment × Biomarker</strong> interaction when the
+question is whether the treatment hazard ratio varies across biomarker
+levels. The Cox model is
+<code>Surv(time, event) ~ Treatment * Biomarker</code>. The interaction
+measures effect modification on the log-hazard scale. Any causal
+interpretation depends on the study design and its assumptions.</p>
+<p>Stratification allows a separate baseline hazard for each stratum.
+The other coefficients are shared unless the model specifies their
+variation. When the research question concerns a treatment-by-biomarker
+contrast, use the interaction coefficient and report absolute outcome
+estimates separately.</p>
 </div>
 <div class="section level2">
 <h2 id="building-an-interaction-term-in-the-gui">Building an interaction term in the GUI<a class="anchor" aria-label="anchor" href="#building-an-interaction-term-in-the-gui"></a>
@@ -127,15 +118,11 @@ crossed, the builder enforces the <strong>marginality (hierarchy)
 principle</strong> by construction - you cannot add
 <code>Treatment:Biomarker</code> without both <code>Treatment</code> and
 <code>Biomarker</code> already present as main effects.</p>
-<blockquote>
-<p><strong>Convention:</strong> for a two-way term <code>A × B</code>,
-<strong>A (listed first) is the focal effect</strong> and <strong>B
-(listed second) is the moderator</strong>. The focal effect is the
-variable whose hazard ratio you want to see change across subgroups
-(e.g. Treatment); the moderator defines the subgroups (e.g. Biomarker
-status). To get the effect in the other direction, build
-<code>B × A</code> instead.</p>
-</blockquote>
+<p>With two categorical variables, the first term is the focal effect
+and the second is the moderator that defines the subgroups. With one
+categorical variable and one continuous variable, the categorical
+variable defines the subgroups. Read the table labels to confirm which
+comparison is reported.</p>
 </div>
 <div class="section level2">
 <h2 id="what-you-get">What you get<a class="anchor" aria-label="anchor" href="#what-you-get"></a>
@@ -154,9 +141,8 @@ dedicated table with one row per interaction coefficient: ratio of
 hazard ratios, 95% CI, and its Wald p-value. A coefficient p-value
 assesses evidence against that particular interaction coefficient being
 zero on the log-hazard scale. It does not establish clinical benefit in
-a subgroup. A multi-level or higher-order interaction can have several
-coefficients; use a joint test for a claim about the entire interaction,
-rather than selecting its smallest p-value.</p>
+a subgroup. For a term with several coefficients, read the joint Wald
+test in the table note to assess the interaction as a whole.</p>
 <p><strong>3. Within-Subgroup Hazard Ratios.</strong> For each two-way
 interaction whose moderator is <strong>categorical</strong>,
 <code>multisurvival</code> relevels the data to each moderator level in
@@ -172,11 +158,10 @@ coherent model rather than separate subgroup-only fits.</p>
 </h2>
 <ul>
 <li>
-<strong>Within-subgroup HRs need a categorical moderator.</strong>
-If the moderator is continuous, the interaction coefficient in the
-effect-modification test table is still reported, but per-subgroup HRs
-are not computed (there is no discrete “subgroup” to relevel to) - a
-note explains this in the output.</li>
+<strong>Within-subgroup HRs need a categorical moderator.</strong> A
+two-way interaction between two continuous variables has coefficient
+results in the effect-modification table. Its subgroup table has no
+discrete groups to display.</li>
 <li>
 <strong>Within-subgroup HRs are computed for two-way interactions
 only.</strong> Three-way and higher-order terms appear in the HR table
@@ -188,11 +173,9 @@ Multiple Event Levels analysis is set to “Competing risks”,
 within-subgroup refits are disabled (weighted subdistribution refits are
 fragile); the output notes this and directs you to the interaction
 coefficient instead.</li>
-<li>
-<strong>Non-converged subgroups are flagged.</strong> If a subgroup
-refit fails to converge (typically small-sample separation), its row is
-marked with an asterisk and a footnote - treat that HR with extreme
-caution.</li>
+<li>Review convergence notices. The main model must yield estimable
+coefficients before adjusted results can be interpreted. A sparse
+subgroup can make a subgroup refit unstable.</li>
 </ul>
 </div>
 <div class="section level2">

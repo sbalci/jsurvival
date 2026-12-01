@@ -19,7 +19,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">jsurvival</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.7</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.8</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -133,7 +133,9 @@ summaries alongside the tables.</p>
 <div class="section level2">
 <h2 id="read-the-results">Read the results<a class="anchor" aria-label="anchor" href="#read-the-results"></a>
 </h2>
-<p>The result is a list of the items you see in jamovi.</p>
+<p>The returned jamovi results object exposes the same result items as
+the GUI. Use <code>itemNames</code> to find an item and
+<code>asDF</code> to access a populated table.</p>
 <div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">overall_survival</span><span class="op">$</span><span class="va">itemNames</span></span>
 <span><span class="co">#&gt;  [1] "cifTable"                          "eventRecodeTable"                 </span></span>
@@ -609,9 +611,13 @@ Note: Confidence intervals for survival probabilities are calculated on the comp
 <h2 id="notes">Notes<a class="anchor" aria-label="anchor" href="#notes"></a>
 </h2>
 <ul>
-<li>Keep event coding and time units consistent with your dataset.</li>
-<li>These results describe associations in the data. They do not
-establish causes.</li>
+<li>Check the event level and use the analysis’s declared time unit for
+all typed time points. If you supply an elapsed-time column, convert its
+values separately before changing the output unit.</li>
+<li>Report the fitted associations with uncertainty and specify the
+cohort, event definition and censoring rule. <a href="https://www.serdarbalci.com/jsurvival/articles/19-methods-and-reporting.html">Methods
+and reporting</a>
+</li>
 </ul>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

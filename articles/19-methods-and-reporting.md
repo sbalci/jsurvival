@@ -1,9 +1,10 @@
 # Methods, estimands and reporting
 
-This guide describes the research methods in jsurvival 1.1.7. The small
-numerical examples execute when this article is rendered. They check
-specific arithmetic and output contracts; they do not validate every
-option or a clinical application.
+The numerical examples in this guide execute when the article is
+rendered. Use them to check the arithmetic and interpret selected
+results. For the same workflows in jamovi, open the teaching workbooks.
+[Saved jamovi
+examples](https://www.serdarbalci.com/jsurvival/GUI_EXAMPLES.html)
 
 ## Choose the quantity before choosing the analysis
 
@@ -12,16 +13,19 @@ option or a clinical application.
 | How long until death from any cause? | Overall-survival Kaplan-Meier; Single Arm or Survival Analysis | Survival probability at a stated time |
 | How often does one terminal cause occur with other terminal causes present? | Cumulative incidence in competing-risk mode | Probability of the specified cause by a stated time |
 | Which baseline covariates are associated with hazard? | Multivariable Cox | Conditional hazard ratios, under proportional hazards |
-| Which covariates are associated with cumulative incidence? | Multivariable Fine-Gray | Subdistribution hazard ratios, not probability ratios |
+| Which covariates are associated with cumulative incidence? | Multivariable Fine-Gray | Subdistribution hazard ratios |
 | How many events per observation time? | Person-time table | Crude events per person-time; no covariate adjustment |
 | Which candidate predictors survive an L1 penalty? | LASSO Cox | Exploratory penalized coefficients and apparent performance |
 | Which factors are associated with a binary endpoint? | Odds Ratio | Odds ratios; requires a defined outcome window and sampling design |
 
-Kaplan-Meier and cumulative incidence are different estimands in the
-presence of competing events. One minus cause-specific Kaplan-Meier is
-not the real-world probability of the cause. See the survival authors’
-[competing-risk
-guide](https://stat.ethz.ch/R-manual/R-devel/library/survival/doc/compete.pdf).
+Use the Aalen–Johansen cumulative incidence estimate for the probability
+that a given event occurs by a specified time in the presence of
+competing events. Censoring competing events in Kaplan–Meier instead
+answers a net survival question. The Fine–Gray model relates covariates
+to cumulative incidence through the subdistribution hazard, so report
+its hazard ratios on that scale. [Competing-risk
+guide](https://stat.ethz.ch/R-manual/R-devel/library/survival/doc/compete.pdf)
+[Fine and Gray](https://doi.org/10.1080/01621459.1999.10474144)
 
 DateTime Converter’s native parsing-count percentages use all
 observations. For four rows containing two valid dates, one missing
@@ -78,17 +82,53 @@ rate
 #> 1 Overall (0-max)      3          17 17.64706      3.639248      51.57219
 ```
 
-The Kaplan-Meier median is the first time at which estimated survival is
-50% or lower. Under censoring this is not the time by which half of the
-patients had the event, and a group whose curve stays above 50% has no
-median (“not reached”). The mean observed time (to event or censoring)
-is not follow-up either: it is shortened by early events.
+The Kaplan–Meier median is the time where the estimate crosses 50%. When
+it stays at exactly 50% before dropping below, the midpoint of that
+plateau is reported. If the curve reaches 50% and stays there through
+the end of follow-up, the table reports when it first reached 50%. If
+estimated survival stays above 50%, the median is unreached. Censored
+observations contribute to the risk sets. The mean observed time ends at
+the event or censoring and can therefore be shortened by early events.
+[Kaplan–Meier
+quantiles](https://stat.ethz.ch/R-manual/R-devel/library/survival/html/quantile.survfit.html)
+
+``` r
+
+plateau <- data.frame(time = c(2, 4, 5, 8), event = rep(1L, 4))
+fit <- survival::survfit(survival::Surv(time, event) ~ 1, data = plateau)
+stopifnot(isTRUE(all.equal(unname(summary(fit)$table["median"]), 4.5)))
+
+terminal_plateau <- transform(plateau, event = c(1L, 1L, 0L, 0L))
+fit <- survival::survfit(survival::Surv(time, event) ~ 1, data = terminal_plateau)
+stopifnot(isTRUE(all.equal(unname(summary(fit)$table["median"]), 4)))
+```
 
 Report the multiplier and time unit, the eligible cohort and censoring
 rules. Different follow-up patterns and case mixes can change crude rate
 comparisons even when the rate denominators are arithmetically correct.
 Median follow-up uses reverse Kaplan-Meier; it is distinct from median
 survival and median observed time.
+
+## Compare restricted mean survival at a common horizon
+
+Through time 4, the area under the earlier Kaplan–Meier curve is
+`1 × 1 + 1 × (5/6) + 2 × (2/3) = 19/6` time units. In a group
+comparison, choose the same horizon for all groups and check that each
+has adequate follow-up through that time. The RMST difference describes
+additional mean event-free time through the stated horizon.
+
+When a Continuous Survival group’s Kaplan–Meier curve has no observed
+event before the horizon, its restricted mean equals the horizon. The
+group table leaves the standard error and confidence interval blank. The
+difference’s confidence interval also requires estimable uncertainty in
+both groups.
+
+``` r
+
+fit <- survival::survfit(survival::Surv(time, event) ~ 1, data = cohort)
+rmst <- unname(summary(fit, rmean = 4)$table["rmean"])
+stopifnot(isTRUE(all.equal(rmst, 19/6)))
+```
 
 ## Prepare endpoints and times together
 
@@ -101,9 +141,13 @@ time to death when recurrence occurred earlier.
 
 An unknown vital status stays unknown until verified. Administrative
 censoring truncates follow-up at a fixed date and keeps qualifying
-events on or before that date. Check the origin, date convention,
-timezone, last verified event-free assessment and follow-up end. The
-interval calculator defaults to calendar months/years and also offers
+events on or before that date. A negative numeric cut-off duration
+places the cut-off before a patient’s time origin. Outcome Organizer
+reports such rows with recorded follow-up and skips the
+administrative-censoring step. Review cohort eligibility and time units
+before rerunning. Check the origin, date convention, timezone, last
+verified event-free assessment and follow-up end. The interval
+calculator defaults to calendar months/years and also offers
 standardized durations. Fixed divisions of days by 365.25 or 30.4375 use
 the latter convention. Precalculated times are never converted just by
 changing the output-unit selector, and time points you type are read in
@@ -117,6 +161,36 @@ exact ties, and subtract the landmark from retained times. They answer a
 conditional question and do not implement delayed entry. Standard
 survival analyses disclose zero-time events; LASSO Cox requires strictly
 positive follow-up. Do not add an arbitrary constant to make data fit.
+
+For competing risks, the probability of the event of interest, the
+competing event probability and the event-free probability sum to one at
+a given time. In the six-patient fixture, change the observed event at
+time 2 to a competing event. By time 4 the event of interest has
+estimated probability `1/6 + (2/3) × (1/2) = 1/2`, the competing event
+probability is `1/6`, and the event-free probability is `1/3`.
+
+``` r
+
+competing <- transform(cohort, status = factor(c("Target", "Other", "Censored",
+                                                "Censored", "Target", "Censored")))
+cr <- jsurvival::singlearm(
+  data = competing, elapsedtime = "time", outcome = "status", outcomeLevel = NULL,
+  multievent = TRUE, analysistype = "compete", dod = "Target", dooc = "Other",
+  awd = NULL, awod = "Censored", timetypeoutput = "months", cutp = "4",
+  cif_all_causes = TRUE
+)
+cif <- cr$cifTable$asDF
+stopifnot(isTRUE(all.equal(sort(cif$estimate), c(1/6, 1/3, 1/2))))
+cif
+#>     group time              cause  estimate       lower     upper n_risk
+#> 1 Overall    4         Event-free 0.3333333 0.013684878 0.7548440      2
+#> 2 Overall    4  Event of interest 0.5000000 0.046122308 0.8554131      2
+#> 3 Overall    4 Competing event(s) 0.1666667 0.007723104 0.5168018      2
+#>   n_events n_censored
+#> 1        3          2
+#> 2        2          2
+#> 3        1          2
+```
 
 ## Preserve scaling and cutoff definitions
 
@@ -152,7 +226,11 @@ diverges, and the Wald interval (0 to infinity) and p-value (near 1)
 carry no information even when the log-rank test is clearly significant.
 Survival Analysis leaves those cells blank with a footnote and keeps the
 group out of the written summaries; compare such groups with the
-log-rank or pairwise tests.
+log-rank or pairwise tests. When the principal Cox model for Continuous
+Survival or Multivariable Survival reports nonconvergence or a
+potentially infinite coefficient, the module withholds its fitted model
+outputs. Review sparse levels, coding and separation before interpreting
+a refit.
 
 ``` r
 
@@ -215,10 +293,43 @@ so; a conditional main effect or a ratio of hazard ratios is not a risk
 factor on its own.
 
 The optimism-corrected C-index refits the model in bootstrap resamples.
-A resample in which a sparse factor level is absent cannot be refitted
-and is excluded; when more than 10% are excluded, the remaining
-resamples are no longer a random sample and the table says so. Collapse
-sparse levels before relying on the corrected value.
+Missing factor levels can make a resample unusable for validation. When
+exclusions exceed 10%, the table flags possible selection bias in the
+corrected estimate. If clinically justified, prespecify a grouping of
+levels, refit the model and repeat validation. Report the exclusion
+count and the limitation if sparse levels remain.
+
+## Binary endpoints and diagnostic tests
+
+In the binary pathology workbook, nodal status at surgery is the
+reference outcome. The ordinary logistic model estimates adjusted odds
+ratios and its prediction nomogram converts model points to predicted
+probabilities. The separate diagnostic predictor uses paired
+observations and explicitly selected positive and negative levels. For
+the saved test, 79 true positive, 20 false positive, 12 false negative
+and 129 true negative observations give the following fractions.
+
+``` r
+
+sensitivity <- 79 / (79 + 12)
+specificity <- 129 / (129 + 20)
+c(sensitivity = sensitivity, specificity = specificity,
+  LR_positive = sensitivity / (1 - specificity),
+  LR_negative = (1 - sensitivity) / specificity)
+#> sensitivity specificity LR_positive LR_negative 
+#>   0.8681319   0.8657718   6.4675824   0.1523128
+```
+
+For clinical studies, report how the reference diagnosis was obtained,
+which patients had paired observations, the test threshold, and
+uncertainty. Predictive values depend on the population’s outcome
+prevalence. The apparent C-statistic orders patients by their fitted
+probability of the selected positive outcome. Evaluate discrimination
+and calibration on new data before applying the prediction nomogram.
+Case-control sampling can support odds-ratio estimation under suitable
+design assumptions, while probabilities from the fitted intercept
+reflect the sampled outcome distribution. Boundary diagnostic counts can
+leave log-method likelihood-ratio confidence intervals unavailable.
 
 ## Reporting checklist
 

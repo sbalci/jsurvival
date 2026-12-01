@@ -19,7 +19,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">jsurvival</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.7</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.8</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -368,8 +368,11 @@ Conclusion: Higher event rate in early treatment period</code></pre>
 <div class="section level3">
 <h3 id="time-stratified-analysis">Time-Stratified Analysis<a class="anchor" aria-label="anchor" href="#time-stratified-analysis"></a>
 </h3>
-<p>Person-time analysis can be stratified by time intervals to detect: -
-Changing hazards over time - Early vs. late event patterns</p>
+<p>Time-stratified rates summarize observed events per exposure in each
+interval. Later intervals describe patients who have remained under
+observation and event-free until those intervals. Differences can
+reflect changes in that risk set as well as changes in individual
+hazards.</p>
 <p><strong>Setup</strong>: Specify intervals in “Time Interval
 Stratification” option</p>
 <pre><code>Example: "6, 12, 24" creates intervals: 0-6, 6-12, 12-24 months and the remaining follow-up</code></pre>
@@ -503,7 +506,7 @@ the observation period, yielding an overall incidence rate of [rate] per
 <p>A layout example with made-up counts:</p>
 <pre><code>Group           N    Events   Person-Time   Rate/100 PT   95% CI
 Control        150    25       4,200        0.60         0.39-0.88
-Treatment      145    18       4,150        0.43         0.26-0.68
+Treatment      145    18       4,150        0.43         0.26-0.69
 Total          295    43       8,350        0.51         0.37-0.69</code></pre>
 </div>
 <div class="section level4">

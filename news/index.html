@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">jsurvival</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.7</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.8</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -53,6 +53,23 @@
       <small>Source: <a href="https://github.com/sbalci/ClinicoPathJamoviModule/blob/master/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="1.1.8" id="jsurvival-118">jsurvival 1.1.8<a class="anchor" aria-label="anchor" href="#jsurvival-118"></a></h2>
+<ul><li>
+<strong>Cox convergence safeguards.</strong> Continuous Survival and Multivariable Survival withhold fitted model outputs when the main Cox fit fails to converge or has potentially infinite coefficients. Continuous Survival retains descriptive outputs that do not depend on the failed model. The survival explanations distinguish estimated medians from observed patient counts.</li>
+<li>
+<strong>Continuous Survival RMST.</strong> If a group has no event before the horizon, the result keeps its restricted mean and leaves its standard error and confidence limits blank with a note. The summary also explains why the between-group confidence interval is unavailable when either group lacks a usable standard error.</li>
+<li>
+<strong>LASSO Cox.</strong> Fitting stops with a message identifying a selected predictor that is missing for every row with recorded follow-up and outcome. Genuine missing factor codes are treated as missing. An observed text level spelled <code>NA</code> remains a valid level. With glmnet 5.0 or later, the penalty search checks scores from each fold model across the full analysis cohort. Penalties with clipped scores are excluded before selection, including in the exported R code.</li>
+<li>
+<strong>Odds Ratio.</strong> The apparent C-statistic uses increasing fitted probability of the selected positive outcome, preserving values below 0.5 when the fitted ordering warrants them. Diagnostic output identifies boundary likelihood-ratio intervals that the log method cannot estimate.</li>
+<li>
+<strong>Outcome Organizer.</strong> Administrative censoring is skipped if a numeric cut-off precedes the time origin for a row with recorded follow-up. The analysis reports the affected row count, preserves ordinary recoded outcomes, and leaves the truncated follow-up output empty. An event exactly at the cut-off remains an observed event.</li>
+<li>
+<strong>Saved jamovi examples.</strong> The eight-row DateTime workbook now has separate analyses for ISO year-month-day text and Excel 1900-system serial dates. Single Arm Survival saves time points and person-time boundaries at 12, 24 and 36 months. The histopathology workbook opens with a refreshed survival comparison by lymphovascular invasion.</li>
+<li>
+<strong>Teaching and reporting.</strong> The README and vignettes now follow the saved jamovi assignments and clarify event coding, Kaplan–Meier medians, restricted mean survival, competing-event probabilities, Cox interactions, matched cohorts and binary diagnostic metrics. The methods guide includes executable arithmetic checks.</li>
+</ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="1.1.7" id="jsurvival-117">jsurvival 1.1.7<a class="anchor" aria-label="anchor" href="#jsurvival-117"></a></h2>
 <p>Pre-library-submission statistical review (2026-11-30). Every main table of the nine analyses was re-checked against an independent oracle (<code>survival</code>, <code>cmprsk</code>, <code>survRM2</code>, <code>maxstat</code>, <code>rms</code>, <code>glmnet</code>, <code>riskRegression</code>, <code>logistf</code>, <code>glm</code>); the numbers matched. The changes below correct what was written about them.</p>

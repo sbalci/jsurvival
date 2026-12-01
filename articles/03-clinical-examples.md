@@ -101,9 +101,10 @@ multi_result <- multisurvival(
 )
 ```
 
-**Interpretation**: - Adjusted hazard ratio for treatment effect -
-Factors associated with the outcome after adjustment - Model fit
-statistics (concordance index, an apparent value that is optimistic)
+**Interpretation**: - Adjusted hazard ratio for the treatment-group
+comparison - Factors associated with the outcome after adjustment -
+Model fit statistics (concordance index, an apparent value that is
+optimistic)
 
 ### Clinical Interpretation
 
@@ -202,8 +203,8 @@ other causes.
 
 ### Research Question
 
-What factors predict cancer-specific death, considering other-cause
-mortality as a competing risk?
+How does the cumulative incidence of cancer death differ by treatment
+group when other deaths can occur?
 
 ### Analysis Approach
 
@@ -218,11 +219,11 @@ competing_data <- data.frame(
 competing_data$Death_cancer <- as.numeric(competing_data$death_cause == "Cancer")
 competing_data$Death_other <- as.numeric(competing_data$death_cause == "Other")
 
-# For competing risks, use cause-specific outcomes
+# For separate cause-specific Cox models, define two binary outcomes.
 # Death_cancer: 1 = cancer death, 0 = alive or other death
 # Death_other: 1 = other death, 0 = alive or cancer death
 
-# Cancer-specific survival analysis
+# Cox hazard of cancer death, treating other deaths as censored
 cancer_specific <- survival(
   data = competing_data,
   elapsedtime = OS_months,
@@ -234,7 +235,7 @@ cancer_specific <- survival(
   ph_cox = TRUE
 )
 
-# Other-cause mortality analysis
+# Cox hazard of other-cause death, treating cancer deaths as censored
 other_cause <- survival(
   data = competing_data,
   elapsedtime = OS_months,
@@ -245,13 +246,26 @@ other_cause <- survival(
   analysistype = "overall",
   ph_cox = TRUE
 )
+
+# Cumulative incidence uses one outcome column and preserves both death categories.
+event_probabilities <- survival(
+  data = competing_data,
+  elapsedtime = "OS_months",
+  outcome = "death_cause",
+  outcomeLevel = NULL,
+  dod = "Cancer", dooc = "Other", awd = NULL, awod = "Alive",
+  explanatory = "Treatment",
+  multievent = TRUE, analysistype = "compete",
+  cutp = "12, 24", timetypeoutput = "months", cif_all_causes = TRUE
+)
+event_probabilities$cifTable$asDF
 ```
 
-**Interpretation**: - Separate hazard ratios for cancer-specific and
-other-cause mortality - Treatment effects may differ between competing
-outcomes - For cumulative incidence use the competing-risk mode of
-Survival Analysis (Analysis type: Competing Risks); for regression,
-Multivariable Survival fits a Fine-Gray model.
+Use the cumulative incidence table for probabilities at 12 and 24
+months. The cause-specific Cox models describe instantaneous hazards
+among patients still event-free. Multivariable Survival’s Fine–Gray
+model uses the subdistribution hazard for covariate associations with
+the cumulative incidence of the event of interest.
 
 ## Example 4: Landmark Analysis
 
@@ -268,11 +282,16 @@ Does tumor response at 3 months predict long-term survival?
 
 ``` r
 
-# Simulated data for this example
+# Simulated landmark data. Response is known at month 3 only for eligible patients.
+set.seed(28)
 original_data <- data.frame(
   OS_months = rexp(200, rate = 1 / 30),
-  Death = rbinom(200, 1, 0.6),
-  Response_3month = sample(c("Responder", "Non-responder"), 200, replace = TRUE)
+  Death = rbinom(200, 1, 0.6)
+)
+eligible <- original_data$OS_months > 3
+original_data$Response_3month <- NA_character_
+original_data$Response_3month[eligible] <- sample(
+  c("Responder", "Non-responder"), sum(eligible), replace = TRUE
 )
 
 # jsurvival applies the landmark itself: pass the ORIGINAL time column. It keeps
@@ -289,8 +308,10 @@ landmark_result <- survival(
 **Key Points**: - Only includes patients with follow-up time longer than
 the landmark; a patient whose time equals the landmark exactly is
 excluded - Do not shift the time column yourself as well, or time is
-shifted twice - Addresses guarantee-time bias for a marker known by the
-landmark time - Useful for post-treatment predictors
+shifted twice - Classify response using information available by month
+3. The comparison applies to patients who are event-free and still under
+observation beyond that date. - Report exclusions and the distribution
+of the response marker among the eligible patients.
 
 ## Example 5: Dose-Response Analysis
 
@@ -355,49 +376,17 @@ comparison) - Test for linear trend: the ordinal dose goes in
 [`survival()`](https://www.serdarbalci.com/jsurvival/reference/survival.md)
 treats a numeric explanatory variable as categorical - HR per dose level
 
-## Example 6: Propensity Score Matching
+## Example 6: Survival after propensity-score matching
 
-### Background
-
-Comparing treatments in observational data while reducing confounding by
-measured baseline variables. Unmeasured confounding remains.
-
-### Research Question
-
-What is the treatment effect after accounting for baseline differences
-between groups?
-
-### Analysis Workflow
-
-``` r
-
-# Step 1: Create matched dataset (outside jSurvival)
-# Here cancer_data stands in for a matched dataset.
-matched_data <- cancer_data
-
-# Step 2: Analyze matched cohort
-matched_result <- survival(
-  data = matched_data,
-  elapsedtime = OS_months,
-  outcome = Death,
-  outcomeLevel = "1",
-  dod = NULL, dooc = NULL, awd = NULL, awod = NULL,
-  explanatory = Treatment,
-  analysistype = "overall",
-  ph_cox = TRUE
-)
-
-# Step 3: Sensitivity analysis with additional adjustment
-sensitivity_result <- multisurvival(
-  data = matched_data,
-  elapsedtime = OS_months,
-  outcome = Death,
-  outcomeLevel = "1",
-  dod = NULL, dooc = NULL, awd = NULL, awod = NULL,
-  explanatory = "Treatment",
-  contexpl = "Age"
-)
-```
+Matching defines a new comparison cohort. A matched analysis needs to
+retain pair or set identifiers, review balance of measured baseline
+variables and account for dependence within matched sets. The ordinary
+jsurvival group comparison uses independent observations. Fit the
+matched analysis with a method that supports the study’s matching
+design, such as a Cox model with variance clustered by matched set for
+appropriate matching designs. Report the population represented by the
+matches and consider residual confounding. [Survival analysis after
+propensity-score matching](https://doi.org/10.1002/sim.5984)
 
 ## Reporting Guidelines
 
@@ -459,31 +448,61 @@ Report median follow-up and censoring patterns
 
 ### Background
 
-When a clinical endpoint is evaluated at a fixed horizon (such as 30-day
-mortality or complete pathological response) without censoring, logistic
-regression estimates odds ratios.
+For a binary endpoint observed for every patient, such as nodal
+involvement at surgery, logistic regression estimates odds ratios. If
+the outcome is defined by a fixed follow-up horizon, verify whether
+every patient was followed through that horizon or had the event
+earlier.
+
+The **Odds Ratios: postoperative pathology and diagnostic coding**
+workbook shows a fitted model and diagnostic metrics for a separate
+test. The R example below simulates its own binary data and fits the
+same type of model. [Saved jamovi
+examples](https://www.serdarbalci.com/jsurvival/GUI_EXAMPLES.html)
 
 ``` r
 
-data("histopathology", package = "jsurvival")
-
-or_result <- oddsratio(
-  data = histopathology,
-  explanatory = c("LVI", "PNI", "Age"),
-  outcome = "Outcome",
-  outcomeLevel = "1",
-  outcomeNegativeLevel = "0",
+set.seed(92)
+pathology <- data.frame(
+  age = runif(240, 40, 80),
+  tumor_size = runif(240, 5, 60),
+  grade = factor(sample(c("Low", "High"), 240, replace = TRUE))
+)
+log_odds <- with(pathology, -1.8 + .02 * (age - 60) +
+                   .04 * (tumor_size - 30) + .9 * (grade == "High"))
+pathology$nodal_status <- factor(
+  ifelse(rbinom(nrow(pathology), 1, plogis(log_odds)) == 1, "Positive", "Negative")
+)
+or_result <- jsurvival::oddsratio(
+  data = pathology,
+  explanatory = c("age", "tumor_size", "grade"),
+  outcome = "nodal_status",
+  outcomeLevel = "Positive",
+  outcomeNegativeLevel = "Negative",
   predictorLevel = NULL,
   predictorNegativeLevel = NULL
 )
+#> Registered S3 method overwritten by 'riskRegression':
+#>   method        from 
+#>   nobs.multinom broom
 or_result$fittedTable$asDF
+#>        column1   column2     column3     column4                   column5
+#> "1"        age Mean (SD) 60.6 (11.6) 61.6 (11.8) 1.01 (0.98-1.03, p=0.536)
+#> "2" tumor_size Mean (SD) 29.1 (15.9) 37.8 (16.3) 1.03 (1.02-1.05, p<0.001)
+#> "3"      grade      High   73 (64.0)   41 (36.0)                         -
+#> "4"       <NA>       Low  105 (83.3)   21 (16.7) 0.36 (0.19-0.65, p=0.001)
+#>                       column6
+#> "1" 1.01 (0.98-1.04, p=0.433)
+#> "2" 1.04 (1.02-1.06, p<0.001)
+#> "3"                         -
+#> "4" 0.30 (0.16-0.56, p<0.001)
 ```
 
 **Key Points**: - Always specify both `outcomeLevel` (positive event)
 and `outcomeNegativeLevel` (reference); any additional outcome
 categories are excluded rather than silently pooled. - Enable **Firth
-penalized logistic regression** (`useFirth = TRUE`) when sparse cells or
-separation occur.
+penalized logistic regression** (`usePenalized = TRUE`) when sparse
+cells or separation occur.
 
 ## Conclusion
 

@@ -51,7 +51,8 @@ and may die from other causes.
 For a competing risks analysis, your outcome variable needs to have at
 least three levels:
 
-1.  “No Event” (i.e., the patient is still alive).
+1.  “No Event” (the patient was event-free at the end of verified
+    follow-up).
 2.  The event of interest (e.g., “Death from Prostate Cancer”).
 3.  The competing event(s) (e.g., “Death from Other Causes”).
 
@@ -84,16 +85,26 @@ To compare groups:
     selected times** to display the group-specific cumulative incidence
     table across your **Cutpoints**.
 
-Survival Analysis gives the median time to event of interest (with
-Gray’s test as a note under the median table) and, when **All event
-types at selected times** is enabled, the group-specific Aalen-Johansen
-cumulative incidence table for both the event of interest and the
-competing event. Standard Kaplan-Meier curve plots and Cox models are
-deliberately skipped in competing-risks mode because they treat
-competing events as censored; for a cumulative incidence plot of the
-whole cohort use **Single Arm Survival**, and for multivariable
-regression on cumulative incidence use **Multivariable Survival
-Analysis** (which fits a Fine-Gray subdistribution hazard model).
+Survival Analysis reports the time when cumulative incidence of the
+event of interest reaches 50%, if reached before the final observation,
+and displays Gray’s test as a note under the median table. At your
+selected cutpoints, the optional Aalen–Johansen table gives cumulative
+incidence for the event of interest and the competing event. Standard
+Kaplan-Meier curve plots and Cox models are deliberately skipped in
+competing-risks mode because they treat competing events as censored;
+for a cumulative incidence plot of the whole cohort use **Single Arm
+Survival**, and for multivariable regression on cumulative incidence use
+**Multivariable Survival Analysis** (which fits a Fine-Gray
+subdistribution hazard model).
+
+To practice event coding, open **Outcome Organizer: overall survival and
+competing-risk coding** in the Data Library. Use its exported outcome
+for **Outcome** and `followup` for **Time Elapsed**, in months. In
+multiple-event mode, map **Event** to **Dead of Disease**, **Competing**
+to **Dead of Other Causes**, and **Censored** to one alive slot. The
+example’s overall-survival export counts both causes of death as events.
+[Saved jamovi
+examples](https://www.serdarbalci.com/jsurvival/GUI_EXAMPLES.html)
 
 ## Step 3: Interpret the Results
 

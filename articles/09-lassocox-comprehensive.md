@@ -357,9 +357,10 @@ reference](https://stat.ethz.ch/R-manual/R-devel/library/survival/html/concordan
 
 #### 2. Coefficient Path Plot (`path_plot = TRUE`)
 
-- Shows how each standardized predictor’s coefficient shrinks toward
-  zero as log(λ) increases, with vertical markers at `lambda.min` and
-  `lambda.1se`.
+- Shows coefficients in the original design-column units across log(λ),
+  with vertical markers at `lambda.min` and `lambda.1se`. Internal
+  standardization affects the fit. Reported coefficients are returned on
+  the original scale.
 
 #### 3. Coefficient Plot
 
@@ -427,6 +428,17 @@ A main-effects LASSO Cox model selects prognostic variables. It does not
 show which patients benefit from a treatment, because that requires a
 treatment-by-marker interaction, preferably in a randomized trial.
 
+### Try both penalty rules in jamovi
+
+Open **LASSO Cox: reproducible penalty selection** from **☰ → Open →
+Data Library → jsurvival**. The workbook fits both rules to the same 150
+simulated patients, with five folds, seed 123456 and internal
+standardization. Compare the two **Reproducibility details** tables to
+check the fold counts and exact lambda values. Read the encoding table
+alongside the coefficient paths to see which factor contrasts each rule
+retained. [Saved jamovi
+examples](https://www.serdarbalci.com/jsurvival/GUI_EXAMPLES.html)
+
 ## Advanced Topics
 
 ### Model Validation
@@ -464,7 +476,10 @@ coefficients to the new patients; do not refit the model there.
 
 The analysis drops rows with a missing value in any selected variable,
 and **Rows Excluded (Missing Data)** in the Model Summary reports how
-many. Multiple imputation is done with other tools before this analysis.
+many. If a selected predictor has no observed values among rows with
+recorded follow-up and outcome, the analysis asks you to review that
+predictor before fitting. Multiple imputation can be performed with
+other tools.
 
 For performance assessment, fit learned imputation and other learned
 preprocessing within each training resample. jsurvival does not pool
@@ -526,12 +541,12 @@ Avoid binning a continuous predictor, because it discards information.
 - Check for a predictor that almost perfectly separates events from
   non-events.
 
-With few events per column, the penalty search can stop early. The
-analysis then warns that it stopped after some of the lambda values,
-because smaller penalties gave a patient a linear predictor above 30,
-where `glmnet` cannot compute the cross-validation curve reliably. The
-**Lambda values used / searched** row in **Reproducibility details**
-shows how many were kept.
+With sparse events, some small penalties can produce extreme model
+scores. In glmnet 5.0 or later, jsurvival checks each fold fit on the
+full analysis cohort and excludes penalties whose scores exceed glmnet’s
+clipping threshold for the grouped cross-validation calculation. If the
+search stops early, check **Lambda values used / searched** in
+**Reproducibility details**.
 
 ## Best Practices
 
@@ -567,7 +582,8 @@ read a dropped predictor as unimportant.
     - Missing data handling
 2.  **Results Section**:
     - Number of variables considered and selected
-    - Cross-validation performance
+    - Cross-validation criterion used for tuning and validation design
+      for any generalization estimates
     - Final model coefficients and hazard ratios
     - Discrimination metrics (C-index)
     - Risk stratification results
@@ -599,8 +615,9 @@ The `lassocox` function in jsurvival fits this model from jamovi or R.
 
 ### Key Takeaways
 
-- **Choose appropriate λ**: lambda.1se for sparsity, lambda.min for
-  performance
+- **Choose the tuning rule**. `lambda.min` minimizes the estimated CV
+  loss. `lambda.1se` allows up to one standard error above that minimum
+  to favor a larger penalty.
 - **Validate externally**: Internal CV is not sufficient for clinical
   use
 - **Consider clinical context**: Statistical significance ≠ clinical

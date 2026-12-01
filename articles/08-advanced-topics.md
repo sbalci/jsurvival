@@ -143,10 +143,10 @@ all candidate cut-offs; the note under the table names the
 approximations used. It is conservative. A p-value computed afterwards
 on the low and high groups ignores the search and is not a valid test.
 
-With several cut-offs chosen from the outcome (`cutoff_method` of
-`"recursive"`, `"tree"` or `"minpval"`) no adjusted p-value exists, so
-the log-rank p-value is labeled unadjusted and is not printed on the
-plot. Any data-derived cut-off needs validation in independent data.
+For several cut-offs chosen from the outcome (`"recursive"`, `"tree"` or
+`"minpval"`), jsurvival labels the log-rank p-value as unadjusted and
+suppresses it on the plot. Validate any selected cut-off in independent
+data.
 
 The analysis also offers control over how the cut-offs themselves are
 derived, via `multiple_cutoffs`, `num_cutoffs` and `cutoff_method`:
@@ -339,11 +339,12 @@ other_death <- survival(
 
 ### Subdistribution Hazards (Fine-Gray Model)
 
-The Fine-Gray model keeps patients who had a competing event in the risk
-set, with decreasing weights. In Multivariable Survival, use **Multiple
-event levels** with **Survival Type** set to **Competing Risks**. Its
-subdistribution hazard ratios describe cumulative incidence, not the
-cause-specific rate.
+Fine–Gray regression uses a weighted risk set that includes patients
+after a competing event. In Multivariable Survival, use **Multiple event
+levels** with **Survival Type** set to **Competing Risks**. Report the
+ratio as a subdistribution hazard ratio. Use a cumulative incidence
+estimate to report event probabilities at a particular time. [Fine and
+Gray](https://doi.org/10.1080/01621459.1999.10474144)
 
 ## Sample Size and Power Calculations
 
