@@ -2565,7 +2565,7 @@ multisurvivalBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             super$initialize(
                 package = "jsurvival",
                 name = "multisurvival",
-                version = c(1,1,8),
+                version = c(1,2,0),
                 options = options,
                 results = multisurvivalResults$new(options=options),
                 data = data,

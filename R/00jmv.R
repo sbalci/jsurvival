@@ -102,12 +102,12 @@
         `doi`="10.1080/01621459.1958.10501452", 
         `url`="https://doi.org/10.1080/01621459.1958.10501452"), 
     `MASS`=list(
-        `type`="software", 
-        `author`="Ripley, B., Venables W., Bates, D. M., Hornik, K., Gebhardt, A., & Firth, D.", 
-        `year`=2018, 
-        `title`="MASS: Support Functions and Datasets for Venables and Ripley's MASS", 
-        `publisher`="[R package]. Retrieved from https://CRAN.R-project.org/package=MASS", 
-        `url`="https://CRAN.R-project.org/package=MASS"), 
+        `type`="book", 
+        `author`="Venables, W. N., & Ripley, B. D.", 
+        `year`=2002, 
+        `title`="Modern Applied Statistics with S (4th ed.)", 
+        `publisher`="Springer", 
+        `url`="https://www.stats.ox.ac.uk/pub/MASS4/"), 
     `Matrix`=list(
         `type`="software", 
         `author`="Douglas Bates, Martin Maechler, Mikael Jagan", 
@@ -212,10 +212,11 @@
         `url`="https://CRAN.R-project.org/package=epiR"), 
     `finalfit`=list(
         `type`="software", 
-        `author`="Ewen Harrison and Tom Drake and Riinu Ots", 
-        `year`=2019, 
+        `author`="Harrison, E., Drake, T., & Pius, R.", 
+        `year`=2025, 
         `title`="finalfit: Quickly Create Elegant Regression Results Tables and Plots when Modelling", 
         `publisher`="[R package]. Retrieved from https://CRAN.R-project.org/package=finalfit", 
+        `doi`="10.32614/CRAN.package.finalfit", 
         `url`="https://CRAN.R-project.org/package=finalfit"), 
     `flexsurv`=list(
         `type`="software", 
@@ -243,8 +244,8 @@
         `author`="R Core Team and contributors worldwide", 
         `year`=2026, 
         `title`="The R Graphics Package", 
-        `publisher`="[R package version 4.6.0]. Retrieved from https://CRAN.R-project.org/package=graphics", 
-        `url`="https://CRAN.R-project.org/package=graphics"), 
+        `publisher`="[R base package]. R Foundation for Statistical Computing, Vienna, Austria", 
+        `url`="https://www.R-project.org/"), 
     `htmltools`=list(
         `type`="software", 
         `author`="Joe Cheng, Carson Sievert, Barret Schloerke, Winston Chang, Yihui Xie, Jeff Allen", 
@@ -255,9 +256,10 @@
     `janitor`=list(
         `type`="software", 
         `author`="Firke, S.", 
-        `year`=2019, 
-        `title`="janitor: Simple Tools for Examining and Cleaning Dirty Data.", 
+        `year`=2024, 
+        `title`="janitor: Simple Tools for Examining and Cleaning Dirty Data", 
         `publisher`="[R package]. Retrieved from https://CRAN.R-project.org/package=janitor", 
+        `doi`="10.32614/CRAN.package.janitor", 
         `url`="https://CRAN.R-project.org/package=janitor"), 
     `knitr`=list(
         `type`="software", 
@@ -269,10 +271,11 @@
         `url`="https://CRAN.R-project.org/package=knitr"), 
     `labelled`=list(
         `type`="software", 
-        `author`="Joseph Larmarange", 
-        `year`=2025, 
-        `title`="labelled: R package", 
+        `author`="Larmarange, J.", 
+        `year`=2026, 
+        `title`="labelled: Manipulating Labelled Data", 
         `publisher`="[R package]. Retrieved from https://CRAN.R-project.org/package=labelled", 
+        `doi`="10.32614/CRAN.package.labelled", 
         `url`="https://CRAN.R-project.org/package=labelled"), 
     `logistf`=list(
         `type`="software", 
