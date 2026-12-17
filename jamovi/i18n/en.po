@@ -3750,10 +3750,13 @@ msgid ""
 "entries were ignored."
 msgstr ""
 
-#: multisurvival/options/ac_method.title
 #: multisurvival/ui[6][1].label
 #: survival/options/padjustmethod.title
 msgid "Adjustment Method"
+msgstr ""
+
+#: multisurvival/options/ac_method.title
+msgid "Adjustment method"
 msgstr ""
 
 #: R/multisurvival.b.R
@@ -3983,7 +3986,7 @@ msgid "Age Group Cutpoints"
 msgstr ""
 
 #: survival/ui[4][1][0]/age_group_cutpoints.label
-msgid "Age Group Cutpoints (comma-separated)"
+msgid "Age group cutpoints (comma-separated)"
 msgstr ""
 
 #: R/survivalcont.b.R
@@ -4829,7 +4832,7 @@ msgid "Bootstrap internal validation (C-index)"
 msgstr ""
 
 #: survival/ui[4][2][0]/bootstrapValN.label
-msgid "Bootstrap Resamples (50-1000)"
+msgid "Bootstrap resamples (50-1000)"
 msgstr ""
 
 #: multisurvival/options/ci_optimism_boot.title
@@ -5476,6 +5479,10 @@ msgstr ""
 msgid ""
 "Clarify how marker values were handled in the analyses; if relevant, "
 "describe methods used for cutpoint determination."
+msgstr ""
+
+#: multisurvival/options/sty/t1.title
+msgid "Classic hazard ratio plot"
 msgstr ""
 
 #: R/survivalcont.b.R
@@ -7082,6 +7089,10 @@ msgstr ""
 msgid "Date Range:"
 msgstr ""
 
+#: datetimeconverter/options/datetime_format.title
+msgid "Date/time format"
+msgstr ""
+
 #: R/multisurvival.b.R
 msgid "Dates could not be read"
 msgstr ""
@@ -7108,10 +7119,6 @@ msgstr ""
 
 #: package/datasets/DateTimeConverter:ISOtextandExcelserialdates.name
 msgid "DateTime Converter: ISO text and Excel serial dates"
-msgstr ""
-
-#: datetimeconverter/options/datetime_format.title
-msgid "DateTime Format"
 msgstr ""
 
 #: R/datetimeconverter.b.R
@@ -7401,6 +7408,10 @@ msgstr ""
 
 #: R/lassocox.b.R
 msgid "Detail"
+msgstr ""
+
+#: multisurvival/options/sty/t3.title
+msgid "Detailed forest plot"
 msgstr ""
 
 #: singlearm/ui[8].label
@@ -9151,10 +9162,6 @@ msgstr ""
 
 #: R/timeinterval.b.R
 msgid "Filters applied: {text}"
-msgstr ""
-
-#: multisurvival/options/sty/t1.title
-msgid "finalfit"
 msgstr ""
 
 #: survivalcont/options/findcut.title
@@ -11220,18 +11227,18 @@ msgstr ""
 msgid "Landmark exclusions"
 msgstr ""
 
-#: multisurvival/options/landmark.title
 #: multisurvival/ui[1][1].label
-#: singlearm/options/landmark.title
 #: survival/options/landmark.title
-#: survival/ui[2][1][0]/uselandmark/landmark.label
 msgid "Landmark Time"
 msgstr ""
 
+#: multisurvival/options/landmark.title
 #: multisurvival/ui[1][1][0]/uselandmark.label
+#: singlearm/options/landmark.title
 #: singlearm/ui[1][1].label
 #: singlearm/ui[1][1][0]/uselandmark.label
 #: survival/ui[2][1][0]/uselandmark.label
+#: survival/ui[2][1][0]/uselandmark/landmark.label
 #: survivalcont/options/landmark.title
 #: survivalcont/ui[2][2][0]/uselandmark.label
 msgid "Landmark time"
@@ -13789,7 +13796,7 @@ msgid "Number of Knots"
 msgstr ""
 
 #: survival/ui[4][3][0]/rcs_knots.label
-msgid "Number of Knots (3-7)"
+msgid "Number of knots (3-7)"
 msgstr ""
 
 #: survival/options/rcs_knots.description
@@ -13823,10 +13830,13 @@ msgstr ""
 msgid "Number of patients who experienced the outcome (e.g., death, recurrence)"
 msgstr ""
 
-#: multisurvival/options/numRiskGroups.title
 #: survival/options/calibration_ngroups.title
-#: survival/ui[4][2][0]/calibration_ngroups.label
 msgid "Number of Risk Groups"
+msgstr ""
+
+#: multisurvival/options/numRiskGroups.title
+#: survival/ui[4][2][0]/calibration_ngroups.label
+msgid "Number of risk groups"
 msgstr ""
 
 #: survival/options/calibration_ngroups.description
@@ -13837,7 +13847,7 @@ msgid ""
 msgstr ""
 
 #: datetimeconverter/options/preview_rows.title
-msgid "Number of Rows to Preview"
+msgid "Number of rows to preview"
 msgstr ""
 
 #: survival/options/spline_knots.title
@@ -15428,13 +15438,13 @@ msgstr ""
 msgid "Plot Customization"
 msgstr ""
 
-#: multisurvival/options/endplot.title
-#: singlearm/options/endplot.title
 #: survival/options/endplot.title
-#: survival/ui[5][2][0]/endplot.label
 msgid "Plot End Time"
 msgstr ""
 
+#: multisurvival/options/endplot.title
+#: singlearm/options/endplot.title
+#: survival/ui[5][2][0]/endplot.label
 #: survivalcont/options/endplot.title
 #: survivalcont/ui[4][1][0]/endplot.label
 msgid "Plot end time"
@@ -15465,7 +15475,7 @@ msgid "Plot Scale & Timing"
 msgstr ""
 
 #: multisurvival/options/sty.title
-msgid "Plot Style"
+msgid "Plot style"
 msgstr ""
 
 #: singlearm/options/ce.description
@@ -15797,7 +15807,7 @@ msgid "Preview Options"
 msgstr ""
 
 #: outcomeorganizer/options/eventPriority.title
-msgid "Priority Event Type"
+msgid "Priority event type"
 msgstr ""
 
 #: R/outcomeorganizer.b.R
@@ -16033,12 +16043,12 @@ msgid ""
 msgstr ""
 
 #: survival/options/seed.title
-#: survival/ui[4][2][0]/seed.label
 msgid "Random Seed"
 msgstr ""
 
 #: R/lassocox.b.R
 #: lassocox/options/random_seed.title
+#: survival/ui[4][2][0]/seed.label
 #: survivalcont/options/seed.title
 msgid "Random seed"
 msgstr ""
@@ -16095,13 +16105,13 @@ msgid ""
 "cut-off"
 msgstr ""
 
-#: multisurvival/options/rate_multiplier.title
-#: singlearm/options/rate_multiplier.title
 #: survival/options/rate_multiplier.title
-#: survival/ui[7][0][0]/rate_multiplier.label
 msgid "Rate Multiplier"
 msgstr ""
 
+#: multisurvival/options/rate_multiplier.title
+#: singlearm/options/rate_multiplier.title
+#: survival/ui[7][0][0]/rate_multiplier.label
 #: survivalcont/options/rate_multiplier.title
 #: survivalcont/ui[7][0][0]/rate_multiplier.label
 msgid "Rate multiplier"
@@ -18433,7 +18443,7 @@ msgid "Survival analysis glossary"
 msgstr ""
 
 #: outcomeorganizer/options/analysistype.title
-msgid "Survival Analysis Type"
+msgid "Survival analysis type"
 msgstr ""
 
 #: package/datasets/SurvivalAnalysis:groupsandageadjustment.name
@@ -18658,12 +18668,12 @@ msgid ""
 "calculate survival time in advanced elapsed time options."
 msgstr ""
 
-#: multisurvival/options/analysistype.title
-#: singlearm/options/analysistype.title
 #: survival/options/analysistype.title
 msgid "Survival Type"
 msgstr ""
 
+#: multisurvival/options/analysistype.title
+#: singlearm/options/analysistype.title
 #: survivalcont/options/analysistype.title
 msgid "Survival type"
 msgstr ""
@@ -18678,10 +18688,6 @@ msgid ""
 "Gehan-Wilcoxon test (weights = Kaplan-Meier S(t)). The Gehan-Breslow "
 "(weights = number at risk) and Tarone-Ware (weights = sqrt of number at "
 "risk) tests use different weights and cannot be produced by survdiff()."
-msgstr ""
-
-#: multisurvival/options/sty/t3.title
-msgid "survminer forestplot"
 msgstr ""
 
 #: R/lassocox.b.R
@@ -21175,19 +21181,19 @@ msgid ""
 "enable date calculation with diagnosis and follow-up dates."
 msgstr ""
 
-#: multisurvival/options/byplot.title
 #: multisurvival/ui[1][0].label
 #: multisurvival/results/personTimeTable.columns.title
-#: singlearm/options/byplot.title
 #: singlearm/ui[1][0].label
 #: singlearm/results/personTimeTable.columns.title
 #: survival/options/byplot.title
-#: survival/ui[5][2][0]/byplot.label
 #: survival/results/personTimeTable.columns.title
 #: survivalcont/results/personTimeTable.columns.title
 msgid "Time Interval"
 msgstr ""
 
+#: multisurvival/options/byplot.title
+#: singlearm/options/byplot.title
+#: survival/ui[5][2][0]/byplot.label
 #: survivalcont/options/byplot.title
 #: survivalcont/ui[4][1][0]/byplot.label
 msgid "Time interval"
@@ -21204,12 +21210,12 @@ msgstr ""
 msgid "Time Interval Calculation"
 msgstr ""
 
-#: multisurvival/options/time_intervals.title
-#: singlearm/options/time_intervals.title
 #: survival/options/time_intervals.title
 msgid "Time Interval Stratification"
 msgstr ""
 
+#: multisurvival/options/time_intervals.title
+#: singlearm/options/time_intervals.title
 #: survivalcont/options/time_intervals.title
 msgid "Time interval stratification"
 msgstr ""
@@ -21225,9 +21231,6 @@ msgid ""
 msgstr ""
 
 #: survival/ui[7][0][0]/time_intervals.label
-msgid "Time Intervals"
-msgstr ""
-
 #: survivalcont/ui[7][0][0]/time_intervals.label
 msgid "Time intervals"
 msgstr ""
@@ -21250,7 +21253,7 @@ msgid "Time Intervals: standardized and calendar-aware months"
 msgstr ""
 
 #: survival/ui[4][2][0]/calibration_timepoint.label
-msgid "Time Point (0 = median)"
+msgid "Time point (0 = median)"
 msgstr ""
 
 #: survival/options/calibration_timepoint.description
@@ -21295,7 +21298,7 @@ msgid "Time points beyond observed follow-up were omitted for: {omitted}."
 msgstr ""
 
 #: survival/ui[6][0][0]/cutp.label
-msgid "Time Points for Table"
+msgid "Time points for table"
 msgstr ""
 
 #: R/multisurvival.b.R
@@ -21381,19 +21384,25 @@ msgstr ""
 msgid "Time Type"
 msgstr ""
 
-#: multisurvival/options/timetypedata.title
-#: singlearm/options/timetypedata.title
 #: survival/options/timetypedata.title
 msgid "Time Type in Data (e.g., YYYY-MM-DD)"
 msgstr ""
 
+#: multisurvival/options/timetypedata.title
+#: singlearm/options/timetypedata.title
+msgid "Time type in data (e.g., YYYY-MM-DD)"
+msgstr ""
+
+#: survival/options/timetypeoutput.title
+#: survivalcont/options/timetypeoutput.title
+msgid "Time Type in Output"
+msgstr ""
+
 #: multisurvival/options/timetypeoutput.title
 #: singlearm/options/timetypeoutput.title
-#: survival/options/timetypeoutput.title
 #: survival/ui[2][0][0][1][0]/timetypeoutput.label
-#: survivalcont/options/timetypeoutput.title
 #: survivalcont/ui[2][1][0]/timetypeoutput.label
-msgid "Time Type in Output"
+msgid "Time type in output"
 msgstr ""
 
 #: survival/ui[2][0][0][1].label
@@ -21497,7 +21506,7 @@ msgid ""
 msgstr ""
 
 #: multisurvival/options/survmetrics_timepoints.title
-msgid "Timepoints for Brier / AUC"
+msgid "Timepoints for Brier score and AUC"
 msgstr ""
 
 #: R/multisurvival.b.R
@@ -23103,9 +23112,6 @@ msgid "X-axis:"
 msgstr ""
 
 #: survival/ui[5][2][0]/yend_plot.label
-msgid "Y-axis End"
-msgstr ""
-
 #: survivalcont/ui[4][1][0]/yend_plot.label
 msgid "Y-axis end"
 msgstr ""
@@ -23123,9 +23129,6 @@ msgid ""
 msgstr ""
 
 #: survival/ui[5][2][0]/ybegin_plot.label
-msgid "Y-axis Start"
-msgstr ""
-
 #: survivalcont/ui[4][1][0]/ybegin_plot.label
 msgid "Y-axis start"
 msgstr ""

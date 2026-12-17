@@ -306,5 +306,7 @@ datasets:
       - Synthetic pathology
 usesNative: true
 minApp: 2.7.27
+menuIcons:
+  Survival: icon.svg
 
 ...

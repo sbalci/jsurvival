@@ -1,3 +1,16 @@
+# jsurvival 1.2.0 (2026-12-05)
+
+## Interface and metadata improvements
+
+- **Consistent option labels.** Standardized individual control labels to sentence case across
+  `datetimeconverter`, `multisurvival`, `outcomeorganizer`, `singlearm`, `survival`, and
+  `survivalcont`, and replaced R package names in Multivariable Survival's forest plot style
+  choices with descriptive labels (`Classic hazard ratio plot` and `Detailed forest plot`).
+- **References and metadata.** Updated package references, citations, and release metadata across
+  all shipped survival analyses.
+- **Ribbon icon.** Declared the `Survival` ribbon icon in `jamovi/0000.yaml` and removed the
+  duplicate icon file.
+
 # jsurvival 1.1.8
 
 - **Cox convergence safeguards.** Continuous Survival and Multivariable Survival

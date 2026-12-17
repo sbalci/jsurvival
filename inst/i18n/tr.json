@@ -1930,6 +1930,9 @@
             "Adjustment Method": [
                 "Düzeltme Yöntemi"
             ],
+            "Adjustment method": [
+                "Düzeltme Yöntemi"
+            ],
             "Adjustment method: {method}.": [
                 "Düzeltme yöntemi: {method}."
             ],
@@ -2053,7 +2056,7 @@
             "Age Group Cutpoints": [
                 "Yaş Grubu Kesme Noktaları"
             ],
-            "Age Group Cutpoints (comma-separated)": [
+            "Age group cutpoints (comma-separated)": [
                 "Yaş Grubu Kesme Noktaları (virgülle ayrılmış)"
             ],
             "Age HR = 1.03 (95% CI: 1.01-1.05, p=0.001)": [
@@ -2542,7 +2545,7 @@
             "Bootstrap internal validation (C-index)": [
                 "Önyükleme (bootstrap) iç doğrulaması (C-indeksi)"
             ],
-            "Bootstrap Resamples (50-1000)": [
+            "Bootstrap resamples (50-1000)": [
                 "Önyükleme Yeniden Örneklemeleri (50-1000)"
             ],
             "Bootstrap resamples (optimism)": [
@@ -2928,6 +2931,9 @@
             ],
             "Clarify how marker values were handled in the analyses; if relevant, describe methods used for cutpoint determination.": [
                 "Belirteç değerlerinin analizlerde nasıl ele alındığını açıklayın; uygunsa kesim noktası belirlemede kullanılan yöntemleri tanımlayın."
+            ],
+            "Classic hazard ratio plot": [
+                "Klasik tehlike oranı grafiği"
             ],
             "Clinical Application Tips": [
                 "Klinik Uygulama İpuçları"
@@ -3907,6 +3913,9 @@
             "Date Range:": [
                 "Tarih aralığı:"
             ],
+            "Date/time format": [
+                "Tarih/saat biçimi"
+            ],
             "Dates could not be read": [
                 "Tarihler okunamadı"
             ],
@@ -3921,9 +3930,6 @@
             ],
             "DateTime Converter: ISO text and Excel serial dates": [
                 "Tarih ve Saat Dönüştürücü: ISO metni ve Excel seri tarihleri"
-            ],
-            "DateTime Format": [
-                "Tarih-Saat Biçimi"
             ],
             "DateTime Format is set to a numeric format ({fmt}) but this column does not hold numeric serial values, so nothing could be converted. • Choose a text format such as YYYY-MM-DD or DD-MM-YYYY, or select Auto-detect.": [
                 "Tarih-Saat Biçimi sayısal bir biçime ({fmt}) ayarlandı ancak bu sütun sayısal seri değerler içermiyor, bu nedenle hiçbir şey dönüştürülemedi. • YYYY-AA-GG veya GG-AA-YYYY gibi bir metin biçimi seçin veya Otomatik Algıla'yı belirleyin."
@@ -4092,6 +4098,9 @@
             ],
             "Detail": [
                 "Ayrıntı"
+            ],
+            "Detailed forest plot": [
+                "Ayrıntılı orman grafiği"
             ],
             "Detailed Output": [
                 "Ayrıntılı Çıktı"
@@ -5106,9 +5115,6 @@
             ],
             "Filters applied: {text}": [
                 "Uygulanan filtreler: {text}"
-            ],
-            "finalfit": [
-                "finalfit"
             ],
             "Find cut-off for continuous explanatory variable": [
                 "Sürekli açıklayıcı değişken için kesim noktası bul"
@@ -7837,7 +7843,7 @@
             "Number of Knots": [
                 "Düğüm (Knot) Sayısı"
             ],
-            "Number of Knots (3-7)": [
+            "Number of knots (3-7)": [
                 "Düğüm Sayısı (3-7)"
             ],
             "Number of knots for restricted cubic splines. 3 knots = 2 df (simplest), 4 knots = 3 df (recommended default), 5 knots = 4 df (more flexible). Uses natural splines with interior knots at equally spaced quantiles and boundary knots at the observed minimum and maximum, as in splines::ns(). More knots allow detection of complex non-linear patterns but may overfit with small samples.": [
@@ -7858,10 +7864,13 @@
             "Number of Risk Groups": [
                 "Risk Grubu Sayısı"
             ],
+            "Number of risk groups": [
+                "Risk Grubu Sayısı"
+            ],
             "Number of risk groups (quantiles) for calibration assessment. Default is 5 (quintiles). More groups provide finer resolution but require larger sample sizes. Each group should have at least 20-30 patients.": [
                 "Kalibrasyon değerlendirmesi için risk grubu (kantiller) sayısı. Varsayılan 5'tir (kuintiller). Daha fazla grup daha ince çözünürlük sağlar ancak daha büyük örneklem boyutları gerektirir. Her grupta en az 20-30 hasta bulunmalıdır."
             ],
-            "Number of Rows to Preview": [
+            "Number of rows to preview": [
                 "Önizlenecek Satır Sayısı"
             ],
             "Number of Spline Knots": [
@@ -8803,7 +8812,7 @@
             "Plot Scale & Timing": [
                 "Grafik Ölçeği ve Zamanlaması"
             ],
-            "Plot Style": [
+            "Plot style": [
                 "Grafik Stili"
             ],
             "Plot the cumulative probability of the event over time, 1 - S(t), estimated by Kaplan-Meier. This is a probability on a 0-1 scale, not a running count of events: a raw count ignores censoring and is not comparable between cohorts of different size or follow-up. Read it as \"the estimated proportion of the cohort that had had the event by time t\", except under Cause Specific survival, where other-cause deaths are censored and 1 - S(t) overstates that proportion.": [
@@ -8998,7 +9007,7 @@
             "Preview Options": [
                 "Önizleme Seçenekleri"
             ],
-            "Priority Event Type": [
+            "Priority event type": [
                 "Öncelikli Olay Türü"
             ],
             "Priority Event Type must be 1 or greater (it is {value}). Code 0 is the censored/baseline code, so giving it priority would make censoring outrank every event and remove them all.": [
@@ -10507,7 +10516,7 @@
             "Survival analysis glossary": [
                 "Sağkalım analizi sözlüğü"
             ],
-            "Survival Analysis Type": [
+            "Survival analysis type": [
                 "Sağkalım Analizi Türü"
             ],
             "Survival Analysis: groups and age adjustment": [
@@ -10659,9 +10668,6 @@
             ],
             "survival::survdiff(rho=1) is exactly the Peto-Peto modification of the Gehan-Wilcoxon test (weights = Kaplan-Meier S(t)). The Gehan-Breslow (weights = number at risk) and Tarone-Ware (weights = sqrt of number at risk) tests use different weights and cannot be produced by survdiff().": [
                 "survival::survdiff(rho=1) tam olarak Gehan-Wilcoxon testinin Peto-Peto modifikasyonudur (ağırlıklar = Kaplan-Meier S(t)). Gehan-Breslow (ağırlıklar = risk altındaki birey sayısı) ve Tarone-Ware (ağırlıklar = risk altındakilerin karekökü) testleri farklı ağırlıklar kullanır ve survdiff() tarafından üretilemez."
-            ],
-            "survminer forestplot": [
-                "survminer orman grafiği"
             ],
             "survminer is unavailable. Survival curves use the base-R fallback without a risk table.": [
                 "survminer mevcut değil. Sağkalım eğrileri risk tablosu olmadan temel R grafiğiyle gösterilir."
@@ -11869,9 +11875,6 @@
             "Time interval where end date occurs before start date. Usually indicates data entry error (e.g., dates swapped, wrong year entered).": [
                 "Bitiş tarihinin başlangıç tarihinden önce geldiği zaman aralığı. Genellikle veri giriş hatasına işaret eder (örn. tarihlerin yer değiştirmesi, yılın yanlış girilmesi)."
             ],
-            "Time Intervals": [
-                "Zaman Aralıkları"
-            ],
             "Time intervals": [
                 "Zaman aralıkları"
             ],
@@ -11881,7 +11884,7 @@
             "Time Intervals: standardized and calendar-aware months": [
                 "Zaman Aralıkları: standart ve takvime duyarlı aylar"
             ],
-            "Time Point (0 = median)": [
+            "Time point (0 = median)": [
                 "Zaman Noktası (0 = medyan)"
             ],
             "Time point for calibration assessment (e.g., 60 for 5-year OS in months). If 0, uses the median observed time. The calibration plot compares predicted vs observed survival probability at this time point.": [
@@ -11902,7 +11905,7 @@
             "Time points beyond observed follow-up were omitted for: {omitted}.": [
                 "Gözlenen izlemin ötesindeki zaman noktaları şunlar için çıkarıldı: {omitted}."
             ],
-            "Time Points for Table": [
+            "Time points for table": [
                 "Tablo için Zaman Noktaları"
             ],
             "Time points not used: {values}. Each must be a positive number below the longest follow-up ({max}).": [
@@ -11956,7 +11959,13 @@
             "Time Type in Data (e.g., YYYY-MM-DD)": [
                 "Verideki Zaman Türü (ör. YYYY-AA-GG)"
             ],
+            "Time type in data (e.g., YYYY-MM-DD)": [
+                "Verideki Zaman Türü (ör. YYYY-AA-GG)"
+            ],
             "Time Type in Output": [
+                "Çıktı Zaman Türü"
+            ],
+            "Time type in output": [
                 "Çıktı Zaman Türü"
             ],
             "Time Type Settings": [
@@ -12016,8 +12025,8 @@
             "Timepoint(s) {dropped} lie beyond the observed maximum follow-up ({max} {unit}) and were not used.": [
                 "{dropped} zaman noktası/noktaları gözlenen en uzun izlem süresinin ({max} {unit}) ötesinde olduğundan kullanılmadı."
             ],
-            "Timepoints for Brier / AUC": [
-                "Brier / EAA için zaman noktaları"
+            "Timepoints for Brier score and AUC": [
+                "Brier skoru ve AUC için zaman noktaları"
             ],
             "Times are measured from the landmark at {offset} {unit}, not from diagnosis; add {offset} to express a time as time from diagnosis.": [
                 "Süreler tanıdan değil, {offset} {unit} konumundaki sınır noktasından (landmark) ölçülür; bir süreyi tanıdan itibaren ifade etmek için {offset} ekleyin."
@@ -12982,9 +12991,6 @@
             "X-axis:": [
                 "X ekseni:"
             ],
-            "Y-axis End": [
-                "Y ekseni Bitişi"
-            ],
             "Y-axis end": [
                 "Y ekseni bitişi"
             ],
@@ -12993,9 +12999,6 @@
             ],
             "Y-axis range invalid: start value must be less than end value. Please adjust plot axis settings.": [
                 "Y ekseni aralığı geçersiz: başlangıç değeri bitiş değerinden küçük olmalıdır. Lütfen grafik eksen ayarlarını yapın."
-            ],
-            "Y-axis Start": [
-                "Y ekseni Başlangıcı"
             ],
             "Y-axis start": [
                 "Y ekseni başlangıcı"

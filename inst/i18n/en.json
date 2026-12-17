@@ -1930,6 +1930,9 @@
             "Adjustment Method": [
                 ""
             ],
+            "Adjustment method": [
+                ""
+            ],
             "Adjustment method: {method}.": [
                 ""
             ],
@@ -2053,7 +2056,7 @@
             "Age Group Cutpoints": [
                 ""
             ],
-            "Age Group Cutpoints (comma-separated)": [
+            "Age group cutpoints (comma-separated)": [
                 ""
             ],
             "Age HR = 1.03 (95% CI: 1.01-1.05, p=0.001)": [
@@ -2542,7 +2545,7 @@
             "Bootstrap internal validation (C-index)": [
                 ""
             ],
-            "Bootstrap Resamples (50-1000)": [
+            "Bootstrap resamples (50-1000)": [
                 ""
             ],
             "Bootstrap resamples (optimism)": [
@@ -2927,6 +2930,9 @@
                 ""
             ],
             "Clarify how marker values were handled in the analyses; if relevant, describe methods used for cutpoint determination.": [
+                ""
+            ],
+            "Classic hazard ratio plot": [
                 ""
             ],
             "Clinical Application Tips": [
@@ -3907,6 +3913,9 @@
             "Date Range:": [
                 ""
             ],
+            "Date/time format": [
+                ""
+            ],
             "Dates could not be read": [
                 ""
             ],
@@ -3920,9 +3929,6 @@
                 ""
             ],
             "DateTime Converter: ISO text and Excel serial dates": [
-                ""
-            ],
-            "DateTime Format": [
                 ""
             ],
             "DateTime Format is set to a numeric format ({fmt}) but this column does not hold numeric serial values, so nothing could be converted. • Choose a text format such as YYYY-MM-DD or DD-MM-YYYY, or select Auto-detect.": [
@@ -4091,6 +4097,9 @@
                 ""
             ],
             "Detail": [
+                ""
+            ],
+            "Detailed forest plot": [
                 ""
             ],
             "Detailed Output": [
@@ -5105,9 +5114,6 @@
                 ""
             ],
             "Filters applied: {text}": [
-                ""
-            ],
-            "finalfit": [
                 ""
             ],
             "Find cut-off for continuous explanatory variable": [
@@ -7837,7 +7843,7 @@
             "Number of Knots": [
                 ""
             ],
-            "Number of Knots (3-7)": [
+            "Number of knots (3-7)": [
                 ""
             ],
             "Number of knots for restricted cubic splines. 3 knots = 2 df (simplest), 4 knots = 3 df (recommended default), 5 knots = 4 df (more flexible). Uses natural splines with interior knots at equally spaced quantiles and boundary knots at the observed minimum and maximum, as in splines::ns(). More knots allow detection of complex non-linear patterns but may overfit with small samples.": [
@@ -7858,10 +7864,13 @@
             "Number of Risk Groups": [
                 ""
             ],
+            "Number of risk groups": [
+                ""
+            ],
             "Number of risk groups (quantiles) for calibration assessment. Default is 5 (quintiles). More groups provide finer resolution but require larger sample sizes. Each group should have at least 20-30 patients.": [
                 ""
             ],
-            "Number of Rows to Preview": [
+            "Number of rows to preview": [
                 ""
             ],
             "Number of Spline Knots": [
@@ -8803,7 +8812,7 @@
             "Plot Scale & Timing": [
                 ""
             ],
-            "Plot Style": [
+            "Plot style": [
                 ""
             ],
             "Plot the cumulative probability of the event over time, 1 - S(t), estimated by Kaplan-Meier. This is a probability on a 0-1 scale, not a running count of events: a raw count ignores censoring and is not comparable between cohorts of different size or follow-up. Read it as \"the estimated proportion of the cohort that had had the event by time t\", except under Cause Specific survival, where other-cause deaths are censored and 1 - S(t) overstates that proportion.": [
@@ -8998,7 +9007,7 @@
             "Preview Options": [
                 ""
             ],
-            "Priority Event Type": [
+            "Priority event type": [
                 ""
             ],
             "Priority Event Type must be 1 or greater (it is {value}). Code 0 is the censored/baseline code, so giving it priority would make censoring outrank every event and remove them all.": [
@@ -10507,7 +10516,7 @@
             "Survival analysis glossary": [
                 ""
             ],
-            "Survival Analysis Type": [
+            "Survival analysis type": [
                 ""
             ],
             "Survival Analysis: groups and age adjustment": [
@@ -10658,9 +10667,6 @@
                 ""
             ],
             "survival::survdiff(rho=1) is exactly the Peto-Peto modification of the Gehan-Wilcoxon test (weights = Kaplan-Meier S(t)). The Gehan-Breslow (weights = number at risk) and Tarone-Ware (weights = sqrt of number at risk) tests use different weights and cannot be produced by survdiff().": [
-                ""
-            ],
-            "survminer forestplot": [
                 ""
             ],
             "survminer is unavailable. Survival curves use the base-R fallback without a risk table.": [
@@ -11869,9 +11875,6 @@
             "Time interval where end date occurs before start date. Usually indicates data entry error (e.g., dates swapped, wrong year entered).": [
                 ""
             ],
-            "Time Intervals": [
-                ""
-            ],
             "Time intervals": [
                 ""
             ],
@@ -11881,7 +11884,7 @@
             "Time Intervals: standardized and calendar-aware months": [
                 ""
             ],
-            "Time Point (0 = median)": [
+            "Time point (0 = median)": [
                 ""
             ],
             "Time point for calibration assessment (e.g., 60 for 5-year OS in months). If 0, uses the median observed time. The calibration plot compares predicted vs observed survival probability at this time point.": [
@@ -11902,7 +11905,7 @@
             "Time points beyond observed follow-up were omitted for: {omitted}.": [
                 ""
             ],
-            "Time Points for Table": [
+            "Time points for table": [
                 ""
             ],
             "Time points not used: {values}. Each must be a positive number below the longest follow-up ({max}).": [
@@ -11956,7 +11959,13 @@
             "Time Type in Data (e.g., YYYY-MM-DD)": [
                 ""
             ],
+            "Time type in data (e.g., YYYY-MM-DD)": [
+                ""
+            ],
             "Time Type in Output": [
+                ""
+            ],
+            "Time type in output": [
                 ""
             ],
             "Time Type Settings": [
@@ -12016,7 +12025,7 @@
             "Timepoint(s) {dropped} lie beyond the observed maximum follow-up ({max} {unit}) and were not used.": [
                 ""
             ],
-            "Timepoints for Brier / AUC": [
+            "Timepoints for Brier score and AUC": [
                 ""
             ],
             "Times are measured from the landmark at {offset} {unit}, not from diagnosis; add {offset} to express a time as time from diagnosis.": [
@@ -12982,9 +12991,6 @@
             "X-axis:": [
                 ""
             ],
-            "Y-axis End": [
-                ""
-            ],
             "Y-axis end": [
                 ""
             ],
@@ -12992,9 +12998,6 @@
                 ""
             ],
             "Y-axis range invalid: start value must be less than end value. Please adjust plot axis settings.": [
-                ""
-            ],
-            "Y-axis Start": [
                 ""
             ],
             "Y-axis start": [
