@@ -145,7 +145,7 @@
             "{censored} censored, {k} competing": [
                 ""
             ],
-            "{comparison}: hazard ratio {hr} (95% CI {lower} to {upper}, {stats}) - {direction} in the compared group relative to the reference. The hazard ratio is a relative rate, not a cumulative risk difference; the absolute benefit or harm depends on the baseline risk, the endpoint and the length of follow-up.{cinote}": [
+            "{comparison}: hazard ratio {hr} (95% CI {lower} to {upper}, {stats}) - {direction} in the compared group relative to the reference. The hazard ratio is a relative rate, not a cumulative risk difference; the absolute benefit or harm depends on the baseline risk, the endpoint and the length of follow-up.": [
                 ""
             ],
             "{count} date value(s) give a month and a year but no day, for example \"{example}\". Each was set to the 1st of its month, so the day is not data and an interval between two such dates is ambiguous by up to a month either way.": [
@@ -1465,7 +1465,7 @@
             "<strong>Time Horizon (τ):</strong> Maximum follow-up time considered": [
                 ""
             ],
-            "<strong>Time interval analysis</strong> was performed on <strong>{nObs} {v1}</strong>{landmarkText}.{lmClause} The {lmFuPhrase} was <strong>{meanTime} {unit}</strong> (median: {medianTime} {unit}), contributing a total of <strong>{totalPt} {v2}person-{unit}</strong> of observation.{qualityText}": [
+            "<strong>Time interval analysis</strong> was performed on <strong>{nObs} {v1}</strong>{landmarkText}.": [
                 ""
             ],
             "<strong>Time Intervals:</strong> Analyzes rates across different follow-up periods": [
@@ -10792,6 +10792,9 @@
             "The {landmark} landmark is later than the median observed interval in these data ({median} {unit}), so more than half the cohort could not reach it and {excluded} of {total} observations were excluded. What remains is a subgroup defined by having been followed to the landmark, and the total person-time above is the denominator for that subgroup only: a rate computed from it answers \"among those still under observation at {amount}, how often did events occur\", not the same question for the cohort you enrolled. This analysis has no event indicator, so it cannot tell you whether the excluded participants had short follow-up because they died early or simply because they were enrolled recently - check that before interpreting the selection. Report the landmark, the number excluded and the reason alongside any rate taken from this analysis.": [
                 ""
             ],
+            "The {lmFuPhrase} was <strong>{meanTime} {unit}</strong> (median: {medianTime} {unit}), contributing a total of <strong>{totalPt} {v2}person-{unit}</strong> of observation.": [
+                ""
+            ],
             "The {rule} rule retained no predictor columns. The valid empty model has been preserved; choose a different lambda rule only as a prespecified modeling decision, not because the empty result is inconvenient.": [
                 ""
             ],
@@ -11239,7 +11242,7 @@
             "The outcome variable '{variable}' cannot also be selected as an explanatory variable.": [
                 ""
             ],
-            "The outcome variable '<b>%s</b>' was recoded for <b>%s</b> analysis. Code 1 represents %s. Code 0 represents %s. The recoded variable contains <b>%d %s (%.1f%%)</b> and <b>%d coded 0 (%.1f%%)</b> out of %d coded records.%s": [
+            "The outcome variable '<b>%s</b>' was recoded for <b>%s</b> analysis. Code 1 represents %s. Code 0 represents %s. The recoded variable contains <b>%d %s (%.1f%%)</b> and <b>%d coded 0 (%.1f%%)</b> out of %d coded records.": [
                 ""
             ],
             "The outcome variable must be different from both date variables.": [
@@ -11747,9 +11750,6 @@
                 ""
             ],
             "This represents the rate at which events occurred in your study population. The incidence rate is calculated as the number of events divided by the total person-time at risk.": [
-                ""
-            ],
-            "This represents the rate at which events occurred in your study population. The incidence rate is calculated as the number of events divided by the total person-time at risk.{landmarkSuffix}": [
                 ""
             ],
             "This run used the <strong>calendar-aware</strong> basis, so months and years follow actual month lengths (28-31 days). For start dates on the 29th-31st a row can differ by up to one day from the month lengths the survival analyses of this module use. Switch to the standardized basis (1 month = 30.4375 days, 1 year = 365.25 days) if you need a constant unit of risk exposure for person-time denominators.": [
@@ -12859,7 +12859,7 @@
             "When {strata_val}, {time_val} {units} survival is not estimable (exceeds maximum observed follow-up in this group).": [
                 ""
             ],
-            "When {strata}, {time} {timeUnitLabel} survival is {surv} {lb}{ciText}]. For the {strata} group, the estimated probability of surviving beyond {time} {timeUnitLabel}s was {surv} {lb}{ciText}]. At this time point, {nRisk} subjects were still at risk; {nEvent} events occurred since the previous time point, {cumEvent} in total by this time.{landmarkSuffix}": [
+            "When {strata}, {time} {timeUnitLabel} survival is {surv} {lb}{ciText}]. For the {strata} group, the estimated probability of surviving beyond {time} {timeUnitLabel}s was {surv} {lb}{ciText}]. At this time point, {nRisk} subjects were still at risk; {nEvent} events occurred since the previous time point, {cumEvent} in total by this time.": [
                 ""
             ],
             "When {variable} increases by 1 unit, the instantaneous hazard rate of the event is multiplied by {hr} (a hazard ratio, not a risk ratio).": [

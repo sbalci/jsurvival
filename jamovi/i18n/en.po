@@ -237,7 +237,7 @@ msgid ""
 "{direction} in the compared group relative to the reference. The hazard "
 "ratio is a relative rate, not a cumulative risk difference; the absolute "
 "benefit or harm depends on the baseline risk, the endpoint and the length of "
-"follow-up.{cinote}"
+"follow-up."
 msgstr ""
 
 #: R/timeinterval.b.R
@@ -2898,10 +2898,7 @@ msgstr ""
 #: R/timeinterval.b.R
 msgid ""
 "<strong>Time interval analysis</strong> was performed on <strong>{nObs} "
-"{v1}</strong>{landmarkText}.{lmClause} The {lmFuPhrase} was "
-"<strong>{meanTime} {unit}</strong> (median: {medianTime} {unit}), "
-"contributing a total of <strong>{totalPt} {v2}person-{unit}</strong> of "
-"observation.{qualityText}"
+"{v1}</strong>{landmarkText}."
 msgstr ""
 
 #: R/survivalcont.b.R
@@ -18948,6 +18945,13 @@ msgid ""
 "taken from this analysis."
 msgstr ""
 
+#: R/timeinterval.b.R
+msgid ""
+"The {lmFuPhrase} was <strong>{meanTime} {unit}</strong> (median: "
+"{medianTime} {unit}), contributing a total of <strong>{totalPt} "
+"{v2}person-{unit}</strong> of observation."
+msgstr ""
+
 #: R/lassocox.b.R
 msgid ""
 "The {rule} rule retained no predictor columns. The valid empty model has "
@@ -19907,7 +19911,7 @@ msgstr ""
 msgid ""
 "The outcome variable '<b>%s</b>' was recoded for <b>%s</b> analysis. Code 1 "
 "represents %s. Code 0 represents %s. The recoded variable contains <b>%d %s "
-"(%.1f%%)</b> and <b>%d coded 0 (%.1f%%)</b> out of %d coded records.%s"
+"(%.1f%%)</b> and <b>%d coded 0 (%.1f%%)</b> out of %d coded records."
 msgstr ""
 
 #: R/singlearm.b.R
@@ -20977,17 +20981,11 @@ msgid ""
 msgstr ""
 
 #: R/multisurvival.b.R
-msgid ""
-"This represents the rate at which events occurred in your study population. "
-"The incidence rate is calculated as the number of events divided by the "
-"total person-time at risk."
-msgstr ""
-
 #: R/survival.b.R
 msgid ""
 "This represents the rate at which events occurred in your study population. "
 "The incidence rate is calculated as the number of events divided by the "
-"total person-time at risk.{landmarkSuffix}"
+"total person-time at risk."
 msgstr ""
 
 #: R/timeinterval.b.R
@@ -22879,7 +22877,7 @@ msgid ""
 "the {strata} group, the estimated probability of surviving beyond {time} "
 "{timeUnitLabel}s was {surv} {lb}{ciText}]. At this time point, {nRisk} "
 "subjects were still at risk; {nEvent} events occurred since the previous "
-"time point, {cumEvent} in total by this time.{landmarkSuffix}"
+"time point, {cumEvent} in total by this time."
 msgstr ""
 
 #: R/survivalcont.b.R

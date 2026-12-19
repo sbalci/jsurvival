@@ -145,8 +145,8 @@
             "{censored} censored, {k} competing": [
                 "{censored} sansürlenmiş, {k} yarışan"
             ],
-            "{comparison}: hazard ratio {hr} (95% CI {lower} to {upper}, {stats}) - {direction} in the compared group relative to the reference. The hazard ratio is a relative rate, not a cumulative risk difference; the absolute benefit or harm depends on the baseline risk, the endpoint and the length of follow-up.{cinote}": [
-                "{comparison}: hazard oranı {hr} (%95 GA {lower} ila {upper}, {stats}) - referansa kıyasla karşılaştırılan grupta {direction}. Hazard oranı bir kümülatif risk farkı değil, göreceli bir hızdır; mutlak fayda veya zarar başlangıç riskine, sonlanım noktasına ve takip süresine bağlıdır.{cinote}"
+            "{comparison}: hazard ratio {hr} (95% CI {lower} to {upper}, {stats}) - {direction} in the compared group relative to the reference. The hazard ratio is a relative rate, not a cumulative risk difference; the absolute benefit or harm depends on the baseline risk, the endpoint and the length of follow-up.": [
+                "{comparison}: hazard oranı {hr} (%95 GA {lower} ila {upper}, {stats}) - referansa kıyasla karşılaştırılan grupta {direction}. Hazard oranı bir kümülatif risk farkı değil, göreceli bir hızdır; mutlak fayda veya zarar başlangıç riskine, sonlanım noktasına ve takip süresine bağlıdır."
             ],
             "{count} date value(s) give a month and a year but no day, for example \"{example}\". Each was set to the 1st of its month, so the day is not data and an interval between two such dates is ambiguous by up to a month either way.": [
                 "{count} tarih değeri ay ve yıl içeriyor ancak gün içermiyor, örneğin \"{example}\". Her biri ilgili ayın 1. gününe ayarlandı; bu nedenle gün bilgisi gerçek veri değildir ve bu tür iki tarih arasındaki aralık her iki yönde de bir aya kadar belirsizdir."
@@ -1465,8 +1465,8 @@
             "<strong>Time Horizon (τ):</strong> Maximum follow-up time considered": [
                 "<strong>Zaman Ufku (τ):</strong> Dikkate alınan en uzun izlem süresi"
             ],
-            "<strong>Time interval analysis</strong> was performed on <strong>{nObs} {v1}</strong>{landmarkText}.{lmClause} The {lmFuPhrase} was <strong>{meanTime} {unit}</strong> (median: {medianTime} {unit}), contributing a total of <strong>{totalPt} {v2}person-{unit}</strong> of observation.{qualityText}": [
-                "<strong>Zaman aralığı analizi</strong>, <strong>{nObs} {v1}</strong> üzerinde yapıldı{landmarkText}.{lmClause} {lmFuPhrase}: <strong>{meanTime} {unit}</strong> (medyan: {medianTime} {unit}); toplam <strong>{totalPt} {v2}kişi-{unit}</strong> gözlem sağlandı.{qualityText}"
+            "<strong>Time interval analysis</strong> was performed on <strong>{nObs} {v1}</strong>{landmarkText}.": [
+                "<strong>Zaman aralığı analizi</strong>, <strong>{nObs} {v1}</strong> üzerinde yapıldı{landmarkText}."
             ],
             "<strong>Time Intervals:</strong> Analyzes rates across different follow-up periods": [
                 "<strong>Zaman Aralıkları:</strong> Farklı izlem dönemlerindeki hızları inceler"
@@ -10792,6 +10792,9 @@
             "The {landmark} landmark is later than the median observed interval in these data ({median} {unit}), so more than half the cohort could not reach it and {excluded} of {total} observations were excluded. What remains is a subgroup defined by having been followed to the landmark, and the total person-time above is the denominator for that subgroup only: a rate computed from it answers \"among those still under observation at {amount}, how often did events occur\", not the same question for the cohort you enrolled. This analysis has no event indicator, so it cannot tell you whether the excluded participants had short follow-up because they died early or simply because they were enrolled recently - check that before interpreting the selection. Report the landmark, the number excluded and the reason alongside any rate taken from this analysis.": [
                 "{landmark} landmark zamanı bu verilerdeki medyan gözlenen aralıktan ({median} {unit}) daha geçtir; bu nedenle kohortun yarısından fazlası bu zamana ulaşamadı ve {total} gözlemin {excluded} tanesi hariç tutuldu. Geriye kalan, landmark zamanına kadar takip edilmiş olmakla tanımlanan bir alt gruptur ve yukarıdaki toplam kişi-zaman yalnızca bu alt grubun paydasıdır: buradan hesaplanan bir hız, kaydettiğiniz kohort için aynı soruyu değil, \"{amount} zamanında hâlâ gözlem altında olanlar arasında olaylar ne sıklıkta gerçekleşti\" sorusunu yanıtlar. Bu analizde olay göstergesi yoktur; bu nedenle hariç tutulan katılımcıların takibinin erken öldükleri için mi yoksa yeni kaydedildikleri için mi kısa olduğunu söyleyemez - seçimi yorumlamadan önce bunu kontrol edin. Bu analizden alınan her hızla birlikte landmark zamanını, hariç tutulan sayıyı ve nedenini bildirin."
             ],
+            "The {lmFuPhrase} was <strong>{meanTime} {unit}</strong> (median: {medianTime} {unit}), contributing a total of <strong>{totalPt} {v2}person-{unit}</strong> of observation.": [
+                "{lmFuPhrase}: <strong>{meanTime} {unit}</strong> (medyan: {medianTime} {unit}); toplam <strong>{totalPt} {v2}kişi-{unit}</strong> gözlem sağlandı."
+            ],
             "The {rule} rule retained no predictor columns. The valid empty model has been preserved; choose a different lambda rule only as a prespecified modeling decision, not because the empty result is inconvenient.": [
                 "{rule} kuralı hiçbir yordayıcı sütununu korumadı. Geçerli boş model korundu; farklı bir lambda kuralını boş sonucu beğenmediğiniz için değil yalnızca önceden belirlenmiş bir modelleme kararı olarak seçiniz."
             ],
@@ -11239,8 +11242,8 @@
             "The outcome variable '{variable}' cannot also be selected as an explanatory variable.": [
                 "Sonuç değişkeni '{variable}' aynı zamanda açıklayıcı değişken olarak seçilemez."
             ],
-            "The outcome variable '<b>%s</b>' was recoded for <b>%s</b> analysis. Code 1 represents %s. Code 0 represents %s. The recoded variable contains <b>%d %s (%.1f%%)</b> and <b>%d coded 0 (%.1f%%)</b> out of %d coded records.%s": [
-                "'<b>%s</b>' sonuç değişkeni <b>%s</b> analizi için yeniden kodlandı. Kod 1 şunu temsil eder: %s. Kod 0 şunu temsil eder: %s. Yeniden kodlanan değişken <b>%d %s (%.1f%%)</b> ve <b>%d adet 0 kodlu (%.1f%%)</b> olmak üzere toplam %d kodlanmış kayıttan oluşmaktadır.%s"
+            "The outcome variable '<b>%s</b>' was recoded for <b>%s</b> analysis. Code 1 represents %s. Code 0 represents %s. The recoded variable contains <b>%d %s (%.1f%%)</b> and <b>%d coded 0 (%.1f%%)</b> out of %d coded records.": [
+                "'<b>%s</b>' sonuç değişkeni <b>%s</b> analizi için yeniden kodlandı. Kod 1 şunu temsil eder: %s. Kod 0 şunu temsil eder: %s. Yeniden kodlanan değişken <b>%d %s (%.1f%%)</b> ve <b>%d adet 0 kodlu (%.1f%%)</b> olmak üzere toplam %d kodlanmış kayıttan oluşmaktadır."
             ],
             "The outcome variable must be different from both date variables.": [
                 "Sonuç değişkeni her iki tarih değişkeninden de farklı olmalıdır."
@@ -11747,10 +11750,7 @@
                 "Bu çıktı yalnızca model geliştirme içindir. Klinik kullanımı düşünmeden önce ön işleme ve ayarlamayı tekrarlayan bootstrap iyimserlik düzeltmesi veya iç içe çapraz doğrulama, ardından dış doğrulama kullanınız."
             ],
             "This represents the rate at which events occurred in your study population. The incidence rate is calculated as the number of events divided by the total person-time at risk.": [
-                "Bu, çalışma popülasyonunuzda olayların gerçekleşme hızını temsil eder. İnsidans hızı, olay sayısının risk altındaki toplam kişi-zamana bölünmesiyle hesaplanır."
-            ],
-            "This represents the rate at which events occurred in your study population. The incidence rate is calculated as the number of events divided by the total person-time at risk.{landmarkSuffix}": [
-                "Bu, çalışma popülasyonunuzda olayların gerçekleşme hızını gösterir. İnsidans hızı, olay sayısının risk altındaki toplam kişi-zamana bölünmesiyle hesaplanır.{landmarkSuffix}"
+                "Bu, çalışma popülasyonunuzda olayların gerçekleşme hızını gösterir. İnsidans hızı, olay sayısının risk altındaki toplam kişi-zamana bölünmesiyle hesaplanır."
             ],
             "This run used the <strong>calendar-aware</strong> basis, so months and years follow actual month lengths (28-31 days). For start dates on the 29th-31st a row can differ by up to one day from the month lengths the survival analyses of this module use. Switch to the standardized basis (1 month = 30.4375 days, 1 year = 365.25 days) if you need a constant unit of risk exposure for person-time denominators.": [
                 "Bu çalıştırmada <strong>takvime duyarlı</strong> temel kullanıldı; dolayısıyla aylar ve yıllar gerçek ay uzunluklarını (28-31 gün) izler. Ayın 29-31'inde başlayan tarihlerde bir satır, bu modülün sağkalım analizlerinin kullandığı ay uzunluklarından en fazla bir gün farklı olabilir. Kişi-zaman paydaları için sabit bir risk maruziyeti birimine ihtiyacınız varsa standart temele (1 ay = 30.4375 gün, 1 yıl = 365.25 gün) geçin."
@@ -12859,8 +12859,8 @@
             "When {strata_val}, {time_val} {units} survival is not estimable (exceeds maximum observed follow-up in this group).": [
                 "{strata_val} için {time_val} {units} sağkalımı tahmin edilemiyor (bu grupta gözlenen en uzun izlemi aşıyor)."
             ],
-            "When {strata}, {time} {timeUnitLabel} survival is {surv} {lb}{ciText}]. For the {strata} group, the estimated probability of surviving beyond {time} {timeUnitLabel}s was {surv} {lb}{ciText}]. At this time point, {nRisk} subjects were still at risk; {nEvent} events occurred since the previous time point, {cumEvent} in total by this time.{landmarkSuffix}": [
-                "{strata} olduğunda {time} {timeUnitLabel} sağkalım {surv} {lb}{ciText}]. {strata} grubu için {time} {timeUnitLabel} süresinden daha uzun yaşamanın tahmini olasılığı {surv} {lb}{ciText}] idi. Bu zaman noktasında {nRisk} kişi hâlâ risk altındaydı; önceki zaman noktasından bu yana {nEvent} olay gerçekleşti, bu zamana kadar toplam {cumEvent}.{landmarkSuffix}"
+            "When {strata}, {time} {timeUnitLabel} survival is {surv} {lb}{ciText}]. For the {strata} group, the estimated probability of surviving beyond {time} {timeUnitLabel}s was {surv} {lb}{ciText}]. At this time point, {nRisk} subjects were still at risk; {nEvent} events occurred since the previous time point, {cumEvent} in total by this time.": [
+                "{strata} olduğunda {time} {timeUnitLabel} sağkalım {surv} {lb}{ciText}]. {strata} grubu için {time} {timeUnitLabel} süresinden daha uzun yaşamanın tahmini olasılığı {surv} {lb}{ciText}] idi. Bu zaman noktasında {nRisk} kişi hâlâ risk altındaydı; önceki zaman noktasından bu yana {nEvent} olay gerçekleşti, bu zamana kadar toplam {cumEvent}."
             ],
             "When {variable} increases by 1 unit, the instantaneous hazard rate of the event is multiplied by {hr} (a hazard ratio, not a risk ratio).": [
                 "{variable} 1 birim arttığında olayın anlık hazard hızı {hr} ile çarpılır (bu bir hazard oranıdır, risk oranı değildir)."
