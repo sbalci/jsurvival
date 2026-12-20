@@ -53,9 +53,8 @@ build_pages <- function() {
   stashed <- paste0(".", hidden, ".pkgdown-hide")
   file.rename(hidden, stashed)
   on.exit(file.rename(stashed, hidden), add = TRUE)
-  # lazy = TRUE: skip articles whose source is older than the built HTML (the
-  # stagemigration vignette alone takes many minutes). To force a full rebuild of
-  # one article, delete its docs/articles/<name>.html first.
+  # lazy = TRUE: skip articles whose source is older than the built HTML.
+  # To force a full rebuild of one article, delete its docs/articles/<name>.html first.
   pkgdown::build_site(lazy = TRUE)
 }
 

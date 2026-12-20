@@ -62,8 +62,12 @@ $`-\ell(\beta) + \lambda \sum_{j=1}^p |\beta_j|`$):
 \ell(\beta) - \lambda \sum_{j=1}^p |\beta_j|
 ```
 
-Where: - $`\ell(\beta)`$ is the Cox partial log-likelihood - $`\lambda`$
-is the regularization parameter (tuning parameter) -
+Where: - $`\ell(\beta)`$ is the Cox partial log-likelihood (`glmnet`
+minimizes the deviance-scaled objective
+$`-\frac{2}{n}\ell(\beta) + \lambda \sum_{j=1}^p |\beta_j|`$ and applies
+the penalty to standardized predictors when `standardize = TRUE`,
+returning reported coefficients on the original scale) - $`\lambda`$ is
+the regularization parameter (tuning parameter) -
 $`\sum_{j=1}^p |\beta_j|`$ is the L1 penalty (Lasso)
 
 #### Key Parameters

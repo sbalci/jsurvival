@@ -20,7 +20,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">jsurvival</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.8</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -167,7 +167,7 @@ Your time variable - <strong>Outcome</strong>: Your event indicator -
 <strong>Event Level</strong>: Select the level that indicates an event
 (for example “1”) 3. Configure options: - <strong>Cutpoints</strong>
 (under Survival Tables): Time points for survival estimates (e.g., “12,
-36, 60” for 1, 3, 5 years) - <strong>Time Type in Output</strong> (under
+36, 60” for 1, 3, 5 years) - <strong>Time type in output</strong> (under
 Advanced Elapsed Time Options): The unit of your time variable, or the
 unit for time calculated from dates - <strong>Survival /
 cumulative-incidence plot</strong> (under Plots) - <strong>95 percent
@@ -199,7 +199,7 @@ the Cox model always runs 4. Plotting options (under Survival Plots): -
 <strong>P-values</strong>: Print the log-rank p-value on the plot -
 <strong>Risk table</strong>: Show numbers at risk - <strong>Censored
 points</strong>: Mark censored observations - <strong>95% confidence
-intervals</strong>: Display CI bands - <strong>Plot End Time</strong>:
+intervals</strong>: Display CI bands - <strong>Plot end time</strong>:
 Set maximum time for plot</p>
 <p><strong>Output includes</strong>: - Median survival table - Cox
 regression hazard ratios - Survival tables by group - Kaplan-Meier
@@ -261,14 +261,14 @@ are apparent and therefore optimistic - Adjusted survival curves, if
 modeling when there are many candidate predictors relative to events</p>
 <p><strong>Steps</strong>: 1. Navigate to <strong>Survival</strong> →
 <strong>Penalized Cox Regression</strong> → <strong>LASSO Cox</strong>
-2. Assign variables: - <strong>Time Elapsed</strong>: Your strictly
+2. Assign variables: - <strong>Follow-up Time</strong>: Your strictly
 positive time variable - <strong>Outcome</strong>: Your event indicator,
-plus <strong>Event Level</strong> and <strong>Censored Level</strong> -
-<strong>Explanatory Variables</strong>: Candidate clinical or biomarker
+plus <strong>Event level</strong> and <strong>Censored level</strong> -
+<strong>Candidate Predictors</strong>: Candidate clinical or biomarker
 predictors 3. Configure penalty options: - <strong>Lambda selection
 rule</strong>: <strong>1-SE rule</strong> (more parsimonious) or
-<strong>Minimum CV error</strong> - <strong>CV folds</strong> and
-<strong>Random seed</strong> for reproducible tuning</p>
+<strong>Minimum CV error</strong> - <strong>Number of CV folds</strong>
+and <strong>Random seed</strong> for reproducible tuning</p>
 <p><strong>Output includes</strong>: - Model summary and selected
 penalized coefficients / hazard ratios (without post-selection CIs) -
 Cross-validation error plot, coefficient path plot, and coefficient plot
@@ -285,8 +285,8 @@ window)</p>
 <strong>General Statistics</strong> → <strong>Odds Ratio Table and
 Plot</strong> 2. Assign variables: - <strong>Explanatory
 Variables</strong>: risk factors - <strong>Outcome Variable</strong>:
-the binary outcome - <strong>Positive Level</strong> and
-<strong>Negative Level</strong>: name both outcome levels. Any other
+the binary outcome - <strong>Positive level</strong> and
+<strong>Negative level</strong>: name both outcome levels. Any other
 outcome levels are excluded, not pooled. 3. Consider <strong>Firth
 penalized logistic regression</strong> with sparse events or separation.
 4. Enable <strong>Prediction nomogram and diagnostic metrics</strong> to
@@ -467,8 +467,9 @@ follow-up time</li>
 <strong>“Convergence failed”</strong>: May indicate separation or
 small sample size</li>
 <li>
-<strong>“Proportional hazards violated”</strong>: Consider
-stratified Cox model</li>
+<strong>“Proportional hazards violated”</strong>: Stratify on a
+categorical adjustment covariate (not the focal predictor whose HR you
+need), or report RMST / time-specific survival probabilities</li>
 <li>
 <strong>Missing survival curves</strong>: Check variable assignments
 and data types</li>

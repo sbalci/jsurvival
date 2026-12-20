@@ -92,7 +92,7 @@ jobs:
       # these are developer notes, not documentation. Same list as _build_site.R.
       # The runner's checkout is disposable, so deleting them is safe.
       - name: Drop developer notes
-        run: rm -f CLAUDE.md AGENTS.md GEMINI.md TODO*.md sonograph_log.md
+        run: rm -f CLAUDE.md AGENTS.md GEMINI.md TODO*.md RELEASE_CHECKLIST.md sonograph_log.md
 
       - name: Build site
         run: pkgdown::build_site_github_pages(new_process = FALSE, install = FALSE)

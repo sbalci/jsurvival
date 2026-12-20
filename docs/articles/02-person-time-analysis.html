@@ -20,7 +20,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">jsurvival</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.8</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -281,7 +281,9 @@ throughout</li>
 <strong>Person-Time</strong>: Total observation time in the
 interval</li>
 <li>
-<strong>Incidence Rate</strong>: Events per person-time unit</li>
+<strong>Incidence Rate</strong> (<code>Crude Event Rate</code> in
+Single Arm Survival, <code>Incidence Rate</code> in Survival Analysis):
+Events per person-time unit</li>
 <li>
 <strong>Lower</strong> and <strong>Upper</strong>: 95% confidence
 interval for the rate (Poisson exact)</li>
@@ -374,8 +376,9 @@ interval. Later intervals describe patients who have remained under
 observation and event-free until those intervals. Differences can
 reflect changes in that risk set as well as changes in individual
 hazards.</p>
-<p><strong>Setup</strong>: Specify intervals in “Time Interval
-Stratification” option</p>
+<p><strong>Setup</strong>: Specify intervals in “Time interval
+stratification” (Single Arm / Multivariable Survival) or “Time
+intervals” (Survival Analysis / Continuous Survival)</p>
 <pre><code>Example: "6, 12, 24" creates intervals: 0-6, 6-12, 12-24 months and the remaining follow-up</code></pre>
 </div>
 <div class="section level3">
@@ -511,10 +514,12 @@ Treatment      145    18       4,150        0.43         0.26-0.69
 Total          295    43       8,350        0.51         0.37-0.69</code></pre>
 </div>
 <div class="section level4">
-<h4 id="figure-incidence-rates-by-time-period">Figure: Incidence Rates by Time Period<a class="anchor" aria-label="anchor" href="#figure-incidence-rates-by-time-period"></a>
+<h4 id="figure-incidence-rates-by-time-period-suggested-manuscript-figure">Figure: Incidence Rates by Time Period (suggested manuscript
+figure)<a class="anchor" aria-label="anchor" href="#figure-incidence-rates-by-time-period-suggested-manuscript-figure"></a>
 </h4>
 <ul>
-<li>Forest plot showing rates and confidence intervals</li>
+<li>Forest plot showing rates and confidence intervals (created outside
+jsurvival)</li>
 <li>Time-stratified analysis results</li>
 <li>Group comparisons over time</li>
 </ul>

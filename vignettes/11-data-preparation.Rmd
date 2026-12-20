@@ -192,7 +192,7 @@ the survival analyses are used as supplied: selecting an output unit does not co
 
 ### Landmark Analysis
 
-Use **Landmark time** in the analysis instead of shifting by hand; do not do both, or time is shifted twice. The analysis keeps patients whose time is greater than the landmark, so a patient whose time equals the landmark exactly is excluded, and a negative landmark is refused. Left truncation, or delayed entry, is a different problem, and Multivariable Survival does not handle it.
+Use **Landmark time** in the analysis instead of shifting by hand; do not do both, or time is shifted twice. All analyses (including Time Interval Calculator) keep patients whose time is strictly greater than the landmark (`T > L`), so a patient whose time equals the landmark exactly is excluded, and a negative landmark is refused. General left truncation, or delayed entry using `(start, stop, event)` columns, is a different problem and is not supported here (only Survival Analysis offers a specialized **Age as time scale** option on chronological age).
 
 If you do need a landmark dataset outside jamovi:
 

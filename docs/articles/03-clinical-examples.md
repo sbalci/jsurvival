@@ -103,7 +103,8 @@ optimistic)
 **If HR = 0.75 (95% CI: 0.60-0.95), p = 0.02**: - Treatment B is
 associated with a 25% lower hazard of death compared to Treatment A -
 This result is statistically significant - The confidence interval
-excludes 1.0, supporting the treatment benefit
+excludes 1.0, consistent with a lower hazard under the new treatment
+(assuming a randomized or otherwise unconfounded design)
 
 ## Example 2: Biomarker Cut-point Analysis
 
@@ -416,8 +417,12 @@ Use appropriate p-value correction methods
 
 ### Pitfall 3: Proportional Hazards Violation
 
-**Problem**: HR changes over time **Solution**: Use stratified Cox
-models, or time-dependent effects (outside jSurvival)
+**Problem**: HR changes over time **Solution**: For a categorical
+adjustment covariate whose effect is not of primary interest, stratify
+the Cox model on it. Stratifying on the focal exposure removes its
+hazard ratio from the model; for a focal exposure, report restricted
+mean survival time (RMST), time-specific survival probabilities, or fit
+time-varying effects outside jsurvival.
 
 ### Pitfall 4: Insufficient Follow-up
 

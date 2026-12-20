@@ -166,7 +166,8 @@ covariate level, alongside the Cox model
 - **Time Interval**: Period analyzed (e.g., 0-12 months, 12-36 months)
 - **Events**: Number of events in the interval
 - **Person-Time**: Total observation time in the interval
-- **Incidence Rate**: Events per person-time unit
+- **Incidence Rate** (`Crude Event Rate` in Single Arm Survival,
+  `Incidence Rate` in Survival Analysis): Events per person-time unit
 - **Lower** and **Upper**: 95% confidence interval for the rate (Poisson
   exact)
 
@@ -247,7 +248,9 @@ observation and event-free until those intervals. Differences can
 reflect changes in that risk set as well as changes in individual
 hazards.
 
-**Setup**: Specify intervals in “Time Interval Stratification” option
+**Setup**: Specify intervals in “Time interval stratification” (Single
+Arm / Multivariable Survival) or “Time intervals” (Survival Analysis /
+Continuous Survival)
 
     Example: "6, 12, 24" creates intervals: 0-6, 6-12, 12-24 months and the remaining follow-up
 
@@ -346,9 +349,10 @@ A layout example with made-up counts:
     Treatment      145    18       4,150        0.43         0.26-0.69
     Total          295    43       8,350        0.51         0.37-0.69
 
-#### Figure: Incidence Rates by Time Period
+#### Figure: Incidence Rates by Time Period (suggested manuscript figure)
 
-- Forest plot showing rates and confidence intervals
+- Forest plot showing rates and confidence intervals (created outside
+  jsurvival)
 - Time-stratified analysis results
 - Group comparisons over time
 

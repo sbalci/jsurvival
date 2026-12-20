@@ -97,7 +97,7 @@
             "\"In this cohort, about 8 out of 10 patients were event-free at 3 years\"": [
                 ""
             ],
-            "\"Not Reached\" means fewer than half had the event during observed follow-up; check the follow-up duration and censoring before treating it as favorable survival": [
+            "\"Not Reached\" means estimated survival remained above 50% during observed follow-up; check the follow-up duration and censoring before treating it as favorable survival": [
                 ""
             ],
             "\"The median time-to-event is 36 months (95% CI: 28-45 months)\"": [
@@ -1534,7 +1534,7 @@
             "<strong>What is Cox Regression?</strong> This analysis compares the rate at which the event occurs between groups, using every patient for as long as they were actually followed.": [
                 ""
             ],
-            "<strong>What is Median Survival?</strong> The median survival time tells you when half of your study population experienced the event you are studying.": [
+            "<strong>What is Median Survival?</strong> Under censoring, the Kaplan-Meier median is the earliest time at which the estimated survival probability reaches 50%. It need not equal the time at which half of the observed patients experienced the event.": [
                 ""
             ],
             "<strong>X-axis:</strong> Time since study start": [
@@ -2212,6 +2212,9 @@
             "All observations were removed by the data quality filters ({n} rows). Switch the filters off to inspect the raw intervals; if every interval was negative, the start and end date columns are probably swapped.": [
                 ""
             ],
+            "all observed times are zero": [
+                ""
+            ],
             "all other patients (recurrence/progression level(s) {levels}), including those who died without progression": [
                 ""
             ],
@@ -2524,6 +2527,9 @@
             "Biomarker X data-derived cut-off = 25.3 ng/mL": [
                 ""
             ],
+            "Blank rows are aliased (redundant or empty combinations of levels) and are not estimable.": [
+                ""
+            ],
             "Blue: lambda.min, Green: lambda.1se": [
                 ""
             ],
@@ -2744,6 +2750,9 @@
                 ""
             ],
             "Calibration time point ({calTime}) exceeds maximum observed time. Choose a smaller value.": [
+                ""
+            ],
+            "Calibration time point ({calTime}) exceeds the maximum follow-up in at least one stratum ({maxTime}). Choose a smaller value to avoid extrapolating beyond observed stratum support.": [
                 ""
             ],
             "Calibration unavailable": [
@@ -3532,6 +3541,9 @@
             "Cox model did not converge": [
                 ""
             ],
+            "Cox model did not converge cleanly or showed monotone likelihood / complete separation. Divergent hazard ratios, confidence intervals, and p-values are withheld; compare groups with the log-rank or pairwise tests.": [
+                ""
+            ],
             "Cox model residual calculation failed: {msg}": [
                 ""
             ],
@@ -3539,9 +3551,6 @@
                 ""
             ],
             "Cox Model Residuals": [
-                ""
-            ],
-            "Cox model used %d iterations (maximum reached). Model may not have converged; results should be interpreted with caution.": [
                 ""
             ],
             "Cox Model with Age as Time Scale": [
@@ -4111,7 +4120,13 @@
             "Detected Excel serial numbers (1900 system); converted using origin 1899-12-30 (UTC).": [
                 ""
             ],
+            "Detected mixed pre-1970 and post-1970 Unix epoch seconds; negative values were preserved as dates before 1970-01-01.": [
+                ""
+            ],
             "Detected numeric serial values stored as text; automatically converted before parsing.": [
+                ""
+            ],
+            "Detected numeric Unix epoch seconds (seconds since 1970-01-01 UTC).": [
                 ""
             ],
             "Detected POSIXct/POSIXt input; using supplied datetimes directly.": [
@@ -4228,7 +4243,7 @@
             "Direct Age Standardization": [
                 ""
             ],
-            "Direct method: the 'SMR' column holds the DIRECTLY STANDARDIZED RATE (events per unit person-time, using the cohort's person-time age distribution as the standard), with a log-scale 95% interval. Compare groups by the ratio of these rates. 'Expected' is the events this group's standardized rate implies over its own person-time. Switch to the indirect method if you want an observed/expected SMR.": [
+            "Direct method: the 'SMR / Standardized Rate' column holds the directly standardized rate per {m} person-{unit} (using the cohort's person-time age distribution as the standard), with a log-scale 95% confidence interval. Compare groups by the ratio of these rates. 'Expected Events' is the events this group's standardized rate implies over its own person-time. Switch to the indirect method for an observed/expected SMR.": [
                 ""
             ],
             "Direct standardization is not estimable for {group}: no person-time in required age band(s) {bands}. Use groups with overlapping age support or combine age bands before comparing standardized rates.": [
@@ -4357,6 +4372,9 @@
             "dym": [
                 ""
             ],
+            "Each analysis role must use a different variable. Duplicate assignment(s) found for: {details}.": [
+                ""
+            ],
             "Each coefficient row tests an interaction contrast. For a term spanning several coefficients, read the joint test to assess overall effect modification. HR = 1 means no modification on that contrast.": [
                 ""
             ],
@@ -4382,6 +4400,9 @@
                 ""
             ],
             "Each row tests whether the focal effect differs across the moderator (effect modification). A significant p indicates the effect is modified.": [
+                ""
+            ],
+            "Earliest time at which the estimated Kaplan-Meier survival probability reaches 50%": [
                 ""
             ],
             "Educational Content": [
@@ -4634,6 +4655,12 @@
                 ""
             ],
             "Estimate exploratory interval event rates as events divided by exact person-time in equal-width intervals. The number of intervals is limited according to the total event count to reduce sparsity. These are piecewise occurrence/exposure rates, not exact instantaneous hazards or Cox-model coefficients, and should not be used alone to choose treatment or surveillance timing. The rate output is not estimated when an event occurs at time zero, because such an event is a probability mass at the origin rather than a finite continuous hazard.": [
+                ""
+            ],
+            "Estimated Kaplan-Meier survival probability remained above 50% throughout observed follow-up. This may mean long survival, but short follow-up or heavy censoring gives the same result.": [
+                ""
+            ],
+            "Estimated survival probability reached 50% at 24 months": [
                 ""
             ],
             "Event ({levels}): coded as 1": [
@@ -4891,10 +4918,10 @@
             "Excluding this share of the cohort can introduce selection bias; the landmark should be prespecified.": [
                 ""
             ],
-            "Expected Deaths": [
+            "Expected deaths derived from the overall study cohort (internal reference). CIs assume fixed external reference rates and may be anti-conservative for internal comparisons.": [
                 ""
             ],
-            "Expected deaths derived from the overall study cohort (internal reference). CIs assume fixed external reference rates and may be anti-conservative for internal comparisons.": [
+            "Expected Events": [
                 ""
             ],
             "Explanatory": [
@@ -5102,9 +5129,6 @@
                 ""
             ],
             "Fewer patients = wider confidence intervals": [
-                ""
-            ],
-            "Fewer than half the patients had the event during the observed follow-up. This may mean long survival, but short follow-up or heavy censoring gives the same result.": [
                 ""
             ],
             "Fewer than two groups had positive expected events, so the weighted log-rank test is not estimable.": [
@@ -5470,9 +5494,6 @@
             "Half the hazard": [
                 ""
             ],
-            "Half your patients survived longer than 24 months": [
-                ""
-            ],
             "Harrell's bootstrap optimism correction; corrected C = apparent C minus mean bootstrap optimism.": [
                 ""
             ],
@@ -5521,7 +5542,7 @@
             "Hazard Ratio Curve: {varName} ({nKnots} knots)": [
                 ""
             ],
-            "Hazard ratio not estimable for {levels}: a group with zero events makes the Cox estimate diverge, so its confidence interval and p-value carry no information. Compare the groups with the log-rank test or the pairwise comparisons.": [
+            "Hazard ratio not estimable for {levels}: zero events or complete separation makes the Cox estimate diverge, so its confidence interval and p-value carry no information. Compare the groups with the log-rank test or the pairwise comparisons.": [
                 ""
             ],
             "Hazard ratio plot requires at least one explanatory variable and a fitted Cox model.": [
@@ -5830,6 +5851,9 @@
             "Important: Please Verify These Interpretations": [
                 ""
             ],
+            "In competing-risks mode, Kaplan-Meier survival probabilities are replaced by Aalen-Johansen cumulative incidence estimates. The cumulative incidence shows the absolute probability of experiencing the event of interest by each time point while accounting for competing events that preclude it.": [
+                ""
+            ],
             "In competing-risks mode, the median time is the earliest time at which the cause-specific Aalen-Johansen cumulative incidence of the event of interest reaches 50%. Competing events prevent the event of interest from occurring, so cumulative incidence frequently remains below 50% even with complete follow-up.": [
                 ""
             ],
@@ -5848,13 +5872,13 @@
             "In the {group} group the cumulative incidence of the event of interest reached 50% at {median} {unit}.": [
                 ""
             ],
-            "In the {group} group the median was not reached: fewer than half of the patients had the event during the observed follow-up. This may reflect genuinely long survival, but short follow-up or heavy censoring produces the same result, so it should be read together with the number at risk over time.": [
+            "In the {group} group the median was not reached: estimated Kaplan-Meier survival probability remained above 50% during the observed follow-up. This may reflect genuinely long survival, but short follow-up or heavy censoring produces the same result, so it should be read together with the number at risk over time.": [
                 ""
             ],
-            "In the {group} group, half of the patients had the event by {median} {unit} (95% CI {lower} to {upper}).": [
+            "In the {group} group, estimated Kaplan-Meier survival probability reached 50% at {median} {unit} (95% CI {lower} to {upper}).": [
                 ""
             ],
-            "In the {group} group, half of the patients had the event by {median} {unit}.": [
+            "In the {group} group, estimated Kaplan-Meier survival probability reached 50% at {median} {unit}.": [
                 ""
             ],
             "In the observed group, {atrisk} patients were still at risk at that time and {events} events had occurred by that time.": [
@@ -6220,6 +6244,9 @@
             "Kaplan-Meier survival for the selected event": [
                 ""
             ],
+            "Kaplan-Meier survival, cumulative-event, cumulative-hazard, and log-log plots are withheld in competing-risks mode because treating competing events as censored overestimates absolute risk. Use the cumulative incidence plot and table instead.": [
+                ""
+            ],
             "Key Concepts:": [
                 ""
             ],
@@ -6427,6 +6454,9 @@
             "Linear predictor units per point: {value}": [
                 ""
             ],
+            "Linear predictor values exceeded 30 at the start of the lambda grid, so the glmnet 5.0+ clipping guard could not retain a clean prefix. Results from this fit may be numerically unstable; check predictor scaling or separation.": [
+                ""
+            ],
             "Linear Predictors": [
                 ""
             ],
@@ -6533,6 +6563,9 @@
                 ""
             ],
             "Lower the landmark time, or switch it off, and re-read the interval range in the summary": [
+                ""
+            ],
+            "Lower-order interaction terms added": [
                 ""
             ],
             "Lower-value group (≤25.3): 75% 5-year survival in the development sample": [
@@ -6745,7 +6778,7 @@
             "Median survival time for {group} could not be determined.": [
                 ""
             ],
-            "Median survival was not reached for the {group} group: fewer than half of the patients had the event during the observed follow-up.": [
+            "Median survival was not reached for the {group} group: estimated Kaplan-Meier survival probability remained above 50% during the observed follow-up.": [
                 ""
             ],
             "Median time to event": [
@@ -6916,7 +6949,7 @@
             "Model": [
                 ""
             ],
-            "Model assessed: {terms}. Switching on splines or age adjustment adds that variable to this model as a linear term.": [
+            "Model assessed: {terms}. Switching on splines or age adjustment adds that variable to this model.": [
                 ""
             ],
             "Model assumptions": [
@@ -7375,6 +7408,9 @@
             "No events observed": [
                 ""
             ],
+            "No events occurred in the analyzed cohort, so a Cox hazard ratio cannot be estimated.": [
+                ""
+            ],
             "No events of interest (outcome code 1) were observed. The cumulative incidence point estimate is 0 at every time point; only competing events and/or censoring were observed. Check the selected event level before interpreting this as low risk.": [
                 ""
             ],
@@ -7451,6 +7487,12 @@
                 ""
             ],
             "No Positive Follow-up": [
+                ""
+            ],
+            "No positive person-time was accrued in group(s): {groups}. Their events are included in the Overall row, and their rates are left blank.": [
+                ""
+            ],
+            "No positive person-time was accrued, so incidence rates cannot be calculated.": [
                 ""
             ],
             "No progression ({levels}), including deaths: coded as 0": [
@@ -7918,6 +7960,9 @@
             "Observations are censored at a specified administrative date.": [
                 ""
             ],
+            "Observations with follow-up time 0 were shifted by a negligible positive offset only inside the survival-tree split search; all reported Kaplan-Meier, Cox, and RMST calculations use the original unmodified times.": [
+                ""
+            ],
             "Observations: {n}": [
                 ""
             ],
@@ -7931,9 +7976,6 @@
                 ""
             ],
             "Observed at risk and observed events are counts in the data, not properties of the adjusted curve.": [
-                ""
-            ],
-            "Observed Deaths": [
                 ""
             ],
             "Observed event counts between requested time points": [
@@ -8008,7 +8050,13 @@
             "One or more Firth profile penalized-likelihood confidence limits did not converge within the iteration limit. Rescale predictors with very small or very large numerical ranges before interpreting those intervals.": [
                 ""
             ],
+            "One or more hazard ratios were not estimable (zero events, complete separation, or non-convergence) and are left blank; change-in-estimate percentages are withheld for divergent coefficients.": [
+                ""
+            ],
             "One or more notices above question how these values were read; resolve them before reporting this conversion.": [
+                ""
+            ],
+            "One or more univariable Firth fits did not fully converge for: {variables}. Check predictor scaling or separation before interpreting those estimates.": [
                 ""
             ],
             "one outcome level counted as death": [
@@ -8389,6 +8437,9 @@
             "P-values": [
                 ""
             ],
+            "Pairs where both groups have zero events are not estimable and are excluded from the multiple-testing adjustment.": [
+                ""
+            ],
             "Pairwise Comparisons": [
                 ""
             ],
@@ -8582,6 +8633,9 @@
                 ""
             ],
             "per unit (%s)": [
+                ""
+            ],
+            "per unit (not estimable)": [
                 ""
             ],
             "Percent": [
@@ -8899,6 +8953,9 @@
             "Pre-calculated elapsed time is used exactly as supplied; no unit conversion is performed. The analysis assumes \"%s\" is the unit \"%s\" is already recorded in, and scales cutpoints, thresholds and axis labels accordingly. If that is not the unit of your data, change \"Time Type in Output\".": [
                 ""
             ],
+            "Pre-calculated elapsed time is used exactly as supplied; no unit conversion is performed. The analysis assumes \"%s\" is the unit \"%s\" is already recorded in. Typed time points (cut-off times, intervals) are read in that same unit and are not rescaled automatically. If that is not the unit of your data, change \"Time type in output\".": [
+                ""
+            ],
             "Pre-calculated follow-up time (numeric, continuous)": [
                 ""
             ],
@@ -9095,6 +9152,9 @@
                 ""
             ],
             "Proportional Hazards Test Could Not Be Performed": [
+                ""
+            ],
+            "Proportional hazards test was withheld because the Cox model had zero-event groups, complete separation, or non-convergent coefficients; Schoenfeld test p-values from a divergent fit are uninformative.": [
                 ""
             ],
             "Proportional hazards violation": [
@@ -9371,6 +9431,9 @@
                 ""
             ],
             "Remove the interaction first if you want to test the main effect.": [
+                ""
+            ],
+            "Remove the interaction term with empty cross-cells, collapse sparse categories, or choose 'At reference covariate profile' if the reference cell is observed.": [
                 ""
             ],
             "Removed constant candidate predictors: {vars}.": [
@@ -9901,6 +9964,9 @@
             "Selected Event Level '{outcomeLevel}' is not a level of '{outcomeName}'. Levels available: {declared}.": [
                 ""
             ],
+            "Selected Event Level '{outcomeLevel}' is not numeric for '{outcomeName}'. Values found: {v1}.": [
+                ""
+            ],
             "Selected event level ('{level}') is not present in observed outcome data.": [
                 ""
             ],
@@ -10075,12 +10141,6 @@
             "SMR / Standardized Rate": [
                 ""
             ],
-            "SMR 95% CI Lower": [
-                ""
-            ],
-            "SMR 95% CI Upper": [
-                ""
-            ],
             "Solid = fitted parametric model; dashed = Kaplan-Meier": [
                 ""
             ],
@@ -10240,6 +10300,9 @@
             "Standardized (30.4375-day months, 365.25-day years)": [
                 ""
             ],
+            "Standardized adjusted curves (g-computation) are withheld because the model contains an aliased (unobserved) interaction cell. Evaluating counterfactuals for that cell would silently substitute zero effect modification.": [
+                ""
+            ],
             "Standardized curves end at {end} {unit}, the shortest follow-up among the strata they average over; a stratum has no estimate after its own follow-up ends.": [
                 ""
             ],
@@ -10357,6 +10420,9 @@
             "Stratified by {var}": [
                 ""
             ],
+            "Stratified by {var}.": [
+                ""
+            ],
             "Stratified Cox convergence warning": [
                 ""
             ],
@@ -10370,6 +10436,9 @@
                 ""
             ],
             "Stratified Cox model did not converge": [
+                ""
+            ],
+            "Stratified Cox model did not converge cleanly or showed monotone likelihood / complete separation. Divergent hazard ratios, confidence intervals, and p-values are withheld; compare groups with the log-rank or pairwise tests.": [
                 ""
             ],
             "Stratified Cox regression": [
@@ -10828,6 +10897,9 @@
             "The apparent Harrell's C-index is {cindex}. It measures rank discrimination in these same data and may be optimistic; 0.5 indicates chance ordering and 1.0 perfect ordering.": [
                 ""
             ],
+            "The bootstrap calibration slope was unstable or unavailable (typically because the predictor effect is near null or a subgroup is sparse), so it is left blank.": [
+                ""
+            ],
             "The bootstrap model is tested on the ORIGINAL data (test performance)": [
                 ""
             ],
@@ -10865,6 +10937,9 @@
                 ""
             ],
             "The continuous explanatory variable contains %d infinite or non-numeric value(s). Analysis was halted.": [
+                ""
+            ],
+            "The continuous explanatory variable is constant (zero variance), so a Cox hazard ratio cannot be estimated.": [
                 ""
             ],
             "The continuous explanatory variable to be used in the analysis.": [
@@ -10972,6 +11047,9 @@
             "The day of the year divided into 7-day blocks counting from 1 January, i.e. lubridate::week(). It is NOT the ISO-8601 week and NOT the MMWR/epidemiological week; those start on a fixed weekday and can place late-December dates in week 1 of the following year. Use ISO or epi weeks if your reporting standard requires them.": [
                 ""
             ],
+            "The default time points (12, 36, 60) are read as {unit}, not months. For 1, 3, and 5 years in days enter 365, 1095, 1825; in weeks 52, 156, 260; in years 1, 3, 5.": [
+                ""
+            ],
             "The diagnostic predictor '{variable}' is the same as the outcome variable, so sensitivity and specificity trivially equal 100%. Select an independent diagnostic test variable.": [
                 ""
             ],
@@ -11027,6 +11105,9 @@
                 ""
             ],
             "The first observed level in the supplied factor order is the reference; character levels are sorted. Global and custom contrasts are overridden. Indicators are penalized and selected separately, not as whole factors.": [
+                ""
+            ],
+            "The Firth odds ratio for {variables} could not be printed: its value or a confidence limit is too extreme, or a confidence limit could not be computed. Check convergence and rescale extreme predictors before interpreting.": [
                 ""
             ],
             "the fitted model is Fine-Gray, so the quantity plotted is cumulative incidence of the event of interest, which accounts for competing events. It is not 1 minus Kaplan-Meier.": [
@@ -11257,7 +11338,7 @@
             "The path legend uses a compact layout and abbreviates long names. Predictor encoding lists the complete design-column names.": [
                 ""
             ],
-            "The penalized (Firth) forest plot could not be produced, so the forest plot shows unpenalized maximum-likelihood odds ratios. These will not match the penalized estimates in the table above.": [
+            "The penalized (Firth) forest plot has no finite, printable odds ratios to display and is withheld. Check the odds ratio table and convergence warnings above.": [
                 ""
             ],
             "The penalty search stopped after {kept} of {searched} lambda values. Smaller penalties gave a patient a linear predictor above 30 (relative hazard above 1e13), where glmnet cannot compute the cross-validation curve correctly, so they were not used.": [
@@ -11479,9 +11560,6 @@
             "The time variable should represent time from study entry to event or last follow-up": [
                 ""
             ],
-            "The time when 50% of patients had the event": [
-                ""
-            ],
             "The time-to-event or follow-up duration for each patient. Should be numeric and continuous, measured in consistent units (e.g., months or years). Can be calculated automatically from dates if using the date options below.": [
                 ""
             ],
@@ -11677,7 +11755,7 @@
             "This hazard plot": [
                 ""
             ],
-            "This helps predict typical patient outcomes for treatment planning": [
+            "This helps summarize typical event timing while accounting for right-censoring": [
                 ""
             ],
             "This is a cohort-level summary, not an individual prediction": [
@@ -12067,6 +12145,9 @@
             "To fix: select the level that represents the event with the Event Level option, or recode the outcome as numeric (0 = censored, 1 = event) or logical (FALSE/TRUE). For competing risks, use a factor with the levels 'Censored', 'Event' and 'Competing'.": [
                 ""
             ],
+            "To preserve standard reference-level coding and valid conditioning labels, lower-order interaction term(s) were included automatically: {terms}.": [
+                ""
+            ],
             "too extreme to print": [
                 ""
             ],
@@ -12184,6 +12265,9 @@
             "Two-digit-year Correction Not Applied": [
                 ""
             ],
+            "Two-value numeric predictor(s) {variables} were converted to two-level factors; odds ratios compare the higher value with the lower value rather than a one-unit increase.": [
+                ""
+            ],
             "Types of Plots Available:": [
                 ""
             ],
@@ -12257,6 +12341,9 @@
                 ""
             ],
             "Understanding Competing-Risk Cumulative Incidence Medians": [
+                ""
+            ],
+            "Understanding Competing-Risk Plots": [
                 ""
             ],
             "Understanding Cox Model Residual Diagnostics": [
@@ -12389,6 +12476,9 @@
                 ""
             ],
             "Understanding Your Cox Regression Results": [
+                ""
+            ],
+            "Understanding Your Cumulative Incidence Tables": [
                 ""
             ],
             "Understanding Your Median Survival Results": [
@@ -12688,6 +12778,9 @@
             "warning": [
                 ""
             ],
+            "Warning: {excl} of {total} bootstrap resamples ({pct}%) were excluded due to missing factor levels, non-convergence, or monotone likelihood. The remaining resamples are not a random sample, so optimism-corrected metrics may be biased.": [
+                ""
+            ],
             "Warning: Cross-stratification creates sparse strata (< 5 events per stratum). Consider using fewer age groups or removing one stratification variable.": [
                 ""
             ],
@@ -12898,7 +12991,7 @@
             "When using dates to calculate survival time, both diagnosis date and follow-up date are required.": [
                 ""
             ],
-            "When using multiple event levels, at least one event type (Dead of Disease or Dead of Other) must be specified.": [
+            "When using multiple event levels, at least one outcome level (Dead of Disease, Dead of Other, Alive with Disease, or Alive without Disease) must be specified.": [
                 ""
             ],
             "Whole-cohort expected survival": [
@@ -13076,6 +13169,9 @@
                 ""
             ],
             "Zero survival times detected: {zeroTimes} observations. Verify the time origin and same-time event convention; do not add an arbitrary constant solely to change these observations.": [
+                ""
+            ],
+            "Zero-time adjustment for survival tree": [
                 ""
             ]
         }

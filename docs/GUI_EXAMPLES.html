@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="index.html">jsurvival</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.8</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -56,7 +56,7 @@
 <div id="saved-jamovi-examples" class="section level1">
 
 <p>Eleven simulated workbooks contain fifteen saved analyses covering all nine jsurvival functions. Open a file below in jamovi, read its introductory teaching note, then select an analysis in the results pane to inspect its variables and settings. The native notes explain the scenario, coding, saved setup, results and suggested next steps. Save experiments under a new filename.</p>
-<p>The analyses were configured and saved through the jamovi GUI on macOS using jamovi 28.17.0.0. They can be opened directly. After rebuilding and installing this source, they are also registered under Open → Data Library → jsurvival. The examples are synthetic teaching material, not clinical evidence.</p>
+<p>The analyses were configured and saved through the jamovi GUI on macOS using jamovi 28.17.0.0. They can be opened directly. When jsurvival is installed in jamovi, they are also available under Open → Data Library → jsurvival. The examples are synthetic teaching material, not clinical evidence.</p>
 <div class="section level2">
 <h2 id="workbooks-and-saved-features">Workbooks and saved features<a class="anchor" aria-label="anchor" href="#workbooks-and-saved-features"></a></h2>
 <p>The standard simulated survival cohort contains 150 independent patients: 106 observed events and 44 right-censored observations. <code>time</code> and <code>followup</code> are months; <code>event = 1</code> is the observed endpoint and <code>event = 0</code> is censoring. <code>age</code> is in years and <code>marker</code> is a standardized score in arbitrary units. Control and Treatment are illustrative labels, not evidence of a treatment effect.</p>
@@ -70,7 +70,7 @@
 </tr><tr><td><a href="https://github.com/sbalci/jsurvival/raw/master/data/survivalcont_example.omv" class="external-link"><code>survivalcont_example.omv</code></a></td>
 <td>One continuous-marker Cox analysis with an exploratory optimal cut-off, grouped Kaplan–Meier curve, confidence intervals, risk table, exported cut-off group, explanations and summaries. The selected cut-off requires independent validation.</td>
 </tr><tr><td><a href="https://github.com/sbalci/jsurvival/raw/master/data/multisurvival_example.omv" class="external-link"><code>multisurvival_example.omv</code></a></td>
-<td>One Cox model with categorical <code>group</code> and <code>stage</code>, continuous <code>age</code> and <code>marker</code>, finalfit forest, proportional-hazards diagnostics and a summary. No interaction is fitted.</td>
+<td>One Cox model with categorical <code>group</code> and <code>stage</code>, continuous <code>age</code> and <code>marker</code>, Classic hazard ratio plot, proportional-hazards diagnostics and a summary. No interaction is fitted.</td>
 </tr><tr><td><a href="https://github.com/sbalci/jsurvival/raw/master/data/lassocox_example.omv" class="external-link"><code>lassocox_example.omv</code></a></td>
 <td>Two analyses compare <code>lambda.min</code> with <code>lambda.1se</code>, each using five CV folds, seed 123456 and standardization. Both contain CV, coefficient, coefficient-path and apparent risk-group plots, exported development risk scores, encoding/reproducibility details, reproducible R code and teaching explanations.</td>
 </tr><tr><td><a href="https://github.com/sbalci/jsurvival/raw/master/data/oddsratio_example.omv" class="external-link"><code>oddsratio_example.omv</code></a></td>
@@ -97,7 +97,7 @@
 </div>
 <div class="section level2">
 <h2 id="verification">Verification<a class="anchor" aria-label="anchor" href="#verification"></a></h2>
-<p>The 1.1.8 workbook validation passed <strong>287 checks</strong> across eleven archives, fifteen saved analyses and <strong>22 cached figures</strong>. Run <code>Rscript --vanilla data-raw/validate-gui-examples.R</code> from the module root to repeat the archive and numerical checks. The validator checks analysis identities, result errors, workbook options, figure resources and teaching notes. It also checks cohort counts, date conversion, both month definitions, endpoint codes, Cox hazard ratios, logistic odds ratios and diagnostic counts, LASSO settings and coefficient arithmetic, and the Firth safeguard.</p>
+<p>The 1.2.0 workbook validation passed <strong>287 checks</strong> across eleven archives, fifteen saved analyses and <strong>22 cached figures</strong>. Run <code>Rscript --vanilla data-raw/validate-gui-examples.R</code> from the module root to repeat the archive and numerical checks. The validator checks analysis identities, result errors, workbook options, figure resources and teaching notes. It also checks cohort counts, date conversion, both month definitions, endpoint codes, Cox hazard ratios, logistic odds ratios and diagnostic counts, LASSO settings and coefficient arithmetic, and the Firth safeguard.</p>
 <p>The three updated files were reopened directly in jamovi 28.17.0.0 to verify their saved results and settings. These were Single Arm Survival, DateTime Converter and the histopathology LVI comparison.</p>
 </div>
 <div class="section level2">

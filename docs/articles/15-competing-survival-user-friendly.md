@@ -66,7 +66,7 @@ To see the whole cohort, with the cumulative incidence plot:
     levels**.
 4.  Assign each outcome value to **Dead of Disease**, **Dead of Other
     Causes**, **Alive with Disease**, or **Alive without Disease**.
-5.  Set **Survival Type** to **Competing Risks**.
+5.  Set **Survival type** to **Competing Risks**.
 6.  Open **Plots** and tick **Survival / cumulative-incidence plot**. A
     table of event-free, event-of-interest and competing-event estimates
     at your **Cutpoints** appears at the top of the results.
@@ -81,9 +81,9 @@ To compare groups:
 4.  Assign each outcome value to **Dead of Disease**, **Dead of Other
     Causes**, **Alive with Disease**, or **Alive without Disease**.
 5.  Set **Analysis type** to **Competing Risks**.
-6.  Open **Observed-Time Competing Risks** and tick **All event types at
-    selected times** to display the group-specific cumulative incidence
-    table across your **Cutpoints**.
+6.  Open **Observed-Time Competing Risks** and verify **All event types
+    at selected times** is ticked (on by default) to display the
+    group-specific cumulative incidence table across your **Cutpoints**.
 
 Survival Analysis reports the time when cumulative incidence of the
 event of interest reaches 50%, if reached before the final observation,

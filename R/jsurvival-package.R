@@ -1,19 +1,21 @@
 #' \code{jsurvival}
 #'
-#' @title jsurvival: Analysis for survival in ClinicoPathological Research
+#' @title jsurvival: Survival Module of 'ClinicoPath' for 'jamovi'
 #'
-#' @description `jsurvival` jsurvival help researchers to generate natural
-#' language summaries of their dataset, generate cross tables with statistical
-#' tests, and survival analysis with survival tables, survival plots,
-#' and natural language summaries.
+#' @description Time-to-event analysis for clinicopathological research in
+#' 'jamovi' and R: Kaplan-Meier estimates, log-rank tests, Cox regression,
+#' competing-risk cumulative incidence, cut-off analysis of continuous markers,
+#' multivariable and LASSO Cox models, odds ratios, and preparation of dates
+#' and outcomes for survival analysis. Part of the ClinicoPath suite.
 #'
-# @details The main functions are-
-# \itemize{
-#   \item \code{\link[tableone]{tableone}} function to produce Table One.
-#  }
+#' @details The nine analyses included in \code{jsurvival} are
+#' \code{\link{singlearm}}, \code{\link{survival}}, \code{\link{survivalcont}},
+#' \code{\link{multisurvival}}, \code{\link{lassocox}}, \code{\link{oddsratio}},
+#' \code{\link{outcomeorganizer}}, \code{\link{datetimeconverter}}, and
+#' \code{\link{timeinterval}}.
 #'
 #' For more documentation, see the
-#' \href{https://www.serdarbalci.com/ClinicoPathJamoviModule/}{Website}.
+#' \href{https://www.serdarbalci.com/jsurvival/}{jsurvival website}.
 #'
 #' @docType package
 #' @aliases jsurvival jsurvival-package

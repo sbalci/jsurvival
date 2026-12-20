@@ -327,7 +327,7 @@ other_death <- survival(
 
 Fine–Gray regression uses a weighted risk set that includes patients after a
 competing event. In Multivariable Survival, use **Multiple event levels** with
-**Survival Type** set to **Competing Risks**. Report the ratio as a subdistribution
+**Survival type** set to **Competing Risks**. Report the ratio as a subdistribution
 hazard ratio. Use a cumulative incidence estimate to report event probabilities
 at a particular time.
 [Fine and Gray](https://doi.org/10.1080/01621459.1999.10474144)
@@ -543,7 +543,7 @@ different questions and can be combined with the above:
 | `age_stratified_cox = TRUE` | Adjust for age without assuming proportional hazards across age |
 | `age_group_cutpoints` | Age bands for stratification (default `"50, 65, 75"`) |
 | `age_time_scale = TRUE` | Use age, not time-on-study, as the time scale |
-| `age_standardization = TRUE` | Standardized mortality ratio; `age_standardization_method` is `"indirect"` or `"direct"` |
+| `age_standardization = TRUE` | Age-standardized rates: `"indirect"` computes SMRs; `"direct"` computes direct age-standardized rates (per `rate_multiplier` person-time units) |
 | `age_stratified_km = TRUE` | Kaplan-Meier curves per age band |
 
 ## Parametric Survival Models

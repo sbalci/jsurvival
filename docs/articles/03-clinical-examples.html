@@ -20,7 +20,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">jsurvival</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.8</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -196,7 +196,8 @@ that is optimistic)</p>
 <p><strong>If HR = 0.75 (95% CI: 0.60-0.95), p = 0.02</strong>: -
 Treatment B is associated with a 25% lower hazard of death compared to
 Treatment A - This result is statistically significant - The confidence
-interval excludes 1.0, supporting the treatment benefit</p>
+interval excludes 1.0, consistent with a lower hazard under the new
+treatment (assuming a randomized or otherwise unconfounded design)</p>
 </div>
 </div>
 <div class="section level2">
@@ -560,8 +561,12 @@ methods</p>
 <h3 id="pitfall-3-proportional-hazards-violation">Pitfall 3: Proportional Hazards Violation<a class="anchor" aria-label="anchor" href="#pitfall-3-proportional-hazards-violation"></a>
 </h3>
 <p><strong>Problem</strong>: HR changes over time
-<strong>Solution</strong>: Use stratified Cox models, or time-dependent
-effects (outside jSurvival)</p>
+<strong>Solution</strong>: For a categorical adjustment covariate whose
+effect is not of primary interest, stratify the Cox model on it.
+Stratifying on the focal exposure removes its hazard ratio from the
+model; for a focal exposure, report restricted mean survival time
+(RMST), time-specific survival probabilities, or fit time-varying
+effects outside jsurvival.</p>
 </div>
 <div class="section level3">
 <h3 id="pitfall-4-insufficient-follow-up">Pitfall 4: Insufficient Follow-up<a class="anchor" aria-label="anchor" href="#pitfall-4-insufficient-follow-up"></a>

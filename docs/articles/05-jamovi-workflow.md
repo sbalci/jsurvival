@@ -58,8 +58,8 @@ population
 time variable - **Outcome**: Your event indicator - **Event Level**:
 Select the level that indicates an event (for example “1”) 3. Configure
 options: - **Cutpoints** (under Survival Tables): Time points for
-survival estimates (e.g., “12, 36, 60” for 1, 3, 5 years) - **Time Type
-in Output** (under Advanced Elapsed Time Options): The unit of your time
+survival estimates (e.g., “12, 36, 60” for 1, 3, 5 years) - **Time type
+in output** (under Advanced Elapsed Time Options): The unit of your time
 variable, or the unit for time calculated from dates - **Survival /
 cumulative-incidence plot** (under Plots) - **95 percent CI**: Enable
 the confidence band - **Risk table**: Show numbers at risk
@@ -85,7 +85,7 @@ Analysis): - **Pairwise comparisons**: Tick for all pairs of groups -
 Kaplan-Meier plot - **P-values**: Print the log-rank p-value on the
 plot - **Risk table**: Show numbers at risk - **Censored points**: Mark
 censored observations - **95% confidence intervals**: Display CI bands -
-**Plot End Time**: Set maximum time for plot
+**Plot end time**: Set maximum time for plot
 
 **Output includes**: - Median survival table - Cox regression hazard
 ratios - Survival tables by group - Kaplan-Meier curves by group and the
@@ -142,13 +142,13 @@ probability curve** is ticked
 there are many candidate predictors relative to events
 
 **Steps**: 1. Navigate to **Survival** → **Penalized Cox Regression** →
-**LASSO Cox** 2. Assign variables: - **Time Elapsed**: Your strictly
+**LASSO Cox** 2. Assign variables: - **Follow-up Time**: Your strictly
 positive time variable - **Outcome**: Your event indicator, plus **Event
-Level** and **Censored Level** - **Explanatory Variables**: Candidate
+level** and **Censored level** - **Candidate Predictors**: Candidate
 clinical or biomarker predictors 3. Configure penalty options: -
 **Lambda selection rule**: **1-SE rule** (more parsimonious) or
-**Minimum CV error** - **CV folds** and **Random seed** for reproducible
-tuning
+**Minimum CV error** - **Number of CV folds** and **Random seed** for
+reproducible tuning
 
 **Output includes**: - Model summary and selected penalized coefficients
 / hazard ratios (without post-selection CIs) - Cross-validation error
@@ -164,7 +164,7 @@ case-control studies with a defined outcome window)
 **Steps**: 1. Navigate to **Survival** → **General Statistics** → **Odds
 Ratio Table and Plot** 2. Assign variables: - **Explanatory Variables**:
 risk factors - **Outcome Variable**: the binary outcome - **Positive
-Level** and **Negative Level**: name both outcome levels. Any other
+level** and **Negative level**: name both outcome levels. Any other
 outcome levels are excluded, not pooled. 3. Consider **Firth penalized
 logistic regression** with sparse events or separation. 4. Enable
 **Prediction nomogram and diagnostic metrics** to request the ordinary
@@ -276,7 +276,9 @@ appropriate calibration.
 
 - **“No events observed”**: Check event coding and follow-up time
 - **“Convergence failed”**: May indicate separation or small sample size
-- **“Proportional hazards violated”**: Consider stratified Cox model
+- **“Proportional hazards violated”**: Stratify on a categorical
+  adjustment covariate (not the focal predictor whose HR you need), or
+  report RMST / time-specific survival probabilities
 - **Missing survival curves**: Check variable assignments and data types
 
 ### Getting Help

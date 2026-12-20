@@ -46,6 +46,71 @@ the maintainer's `docs/audit/` review directory.
    Update website sources and confirm a normal online site build on the release checkout.
    Do not describe numerical agreement as external clinical validation.
 
+## Candidate 1.2.0 · 2026-12-20
+
+The pre-submission audit covered all nine analyses registered in `jamovi/0000.yaml`
+on the working tree based on `a8aa0b9` (version `1.2.0`, released date updated to
+`2026-12-20`). See [NEWS](NEWS.md) for the complete list of statistical, logical,
+clinical, localization, and documentation updates.
+
+| Analysis | Main 1.2.0 audit repairs & verification |
+| --- | --- |
+| Single Arm Survival | Discrete-visit competing-risk medians retained when multiple subjects remain at risk with multiple events at the final scheduled visit; explicit numeric `0`/`1` `outcomeLevel` accepted for zero-event 0/1 columns; reverse-KM fallback uses filtered usable times only. |
+| Survival Analysis | Complete-separation / monotone-likelihood detection on unstratified, stratified, and age-adjusted Cox fits (blanking divergent HRs and withholding `cox.zph()` PH testing); bootstrap internal validation excludes dropped levels/divergent fits and unstable near-null slope ratios; age-stratified KM origin ordering and step-edged CI ribbons; stratified calibration per-stratum horizon check and age-band stratification matching; DFS `multievent` support without `dod`/`dooc`; role-distinctness validation (keeping `explanatory == strata_variable` graceful note); accurate KM median prose; competing-risk explanations; KMunicate and cumhaz median-line plot wiring; pairwise 0-vs-0 exclusion from `p.adjust`; zero-PT group retention; RMST exhausted-curve support; direct age-standardization scaling and endpoint-accurate column titles; age-as-time-scale stratification. |
+| Continuous Survival | `calculatedcutoff` declared `measureType: nominal` with `factor` levels `c("low", "high")`; integer-rowname guard on exported `Output` columns; zero-time rows handled cleanly inside `rpart(method = "exp")` tree search; balanced quantile fallback `min_group_size` enforcement; zero-event and constant-marker guards before Cox fitting. |
+| Multivariable Survival | `survival::strata` bound cleanly for both `finegray()` call sites (runs without `survival` attached); automatic marginality expansion for higher-order interactions; standardized g-computation withheld when aliased interaction cells occur; Fine-Gray `fittedTable` blanks aliased rows and shows conditioning suffixes; landmark exclusions added to `text2`; stratification variables excluded from opening predictor count; `.plotKM` display names, `varTitle` placeholders, `outcomeredefined` UI enablement, and unit-default notes fixed. |
+| LASSO Cox | Non-integer rowname guard for `riskScore`; logical predictors encoded as two-level factors; `path_plot` keyed by unique internal column identifiers; `glmnet 5.0+` clipping guard checks training-fold-centered linear predictors, resets discarded-pass warnings, and flags unresolved clipping (`stop_at <= 2L`). |
+| Odds Ratio | Firth forest plot fits on cleaned syntactic column names (preventing original-name collisions), preserves literal backticks inside factor level names, never falls back to unpenalized MLE plots, drops reference-only extreme blocks, checks univariable Firth convergence, and qualifies extreme-OR notices; character/logical predictors coerced to factors before validation/EPV/separation/colon checks; `NA`/`NaN` bounds matched in `.markNonEstimableOR()`; non-unit 2-value numeric conversion disclosed. |
+| Outcome Organizer | Competing-risk hand-off summaries stay consistent when zero competing events remain after administrative censoring; competing-risk hierarchy retains at most one terminal death per patient; administrative censoring uses the `keep` denominator and permits plausible early cutoffs on indolent/mature cohorts; `rfs` + `multievent` emits disease-conflict warnings matching `dfs`. |
+| DateTime Converter | Preserves year-boundary ISO-8601 `Z` and basic ISO `Z` timestamps; ignores military `HHMM` (`1800`–`2159`) tokens during year checks; preserves mixed pre-1970/post-1973 Unix epoch seconds under `auto`; honors manual text formats on 5–8 digit packed numbers; fixes `two_digit_year = "past"` with 4-digit clock/offset tokens; checks `ranking$tied` and packed `YYYYMMDD` in ambiguity detection. |
+| Time Interval Calculator | Landmark boundary aligned strictly to `T > L` (including `L = 0`), matching all survival analyses; numeric Unix epoch seconds supported from `datetimeconverter`; timezone-matched day/month ambiguity check; fractional Excel serial detection; `.restoreLeadingZeros()` requires at least one full-width value. |
+
+### Qualification evidence
+
+- **Full shipped R source suite** (`Rscript --vanilla`, `ClinicoPath` refused):
+  **1,880 passing assertions across 40 test files** (including 49+ new regression
+  assertions in `tests/testthat/test-jsurvival-audit-fixes-20261220.R`), `0` failures,
+  `0` errors, `0` skips (`ClinicoPath loaded at the end: FALSE`).
+- **Installed-namespace smoke** (`tools/submodule_smoke.R`): **`RESULT jsurvival PASS (0 findings, 1284 functions scanned)`**.
+- **Static release gate** (`tools/release_gate.py --root ../jsurvival`): **`0 blocking, 0 advisory`**,
+  `4,389` i18n msgids (`0` unused, `0` missing, `0` `po`/`json` drift), `msgfmt -c` clean.
+- **Additional guards:** `check_state_guards.py` `0` unguarded reads; `theme_safe_html.py` `0` hits;
+  `check_uyaml_duplicate_names.py` `OK` across all 9 `.u.yaml` files; `check_test_namespaces.R`
+  `40 R test files; 0 foreign umbrella resolutions`.
+- **`R CMD build` + `R CMD check --no-manual --no-vignettes`:** **`Status: OK`**
+  (`0` errors, `0` warnings, `0` notes; installed size `5.1 MB`; R `4.6.0`, macOS `27.3` arm64).
+- **Candidate archive:** **`jsurvival_1.2.0.jmo`**, `51,618,088` bytes, macOS arm64,
+  jamovi `28.19.0.0`, R `4.6.0`. SHA-256
+  `bc26ca4c541687151d62021d8a26756f187edcb9f5c9b9fff74297612d1feadf`.
+  Archive CRC passed (`No errors detected in compressed data`), installed into jamovi `28.19.0.0`
+  (`Module installed successfully`). Extracted `.jmo` bundled engine passed all 4 targeted
+  verification checks (complete-separation Cox + PH withheld, stratified Fine-Gray + nomogram
+  without `survival` attached, Firth colliding names + literal backtick level, `timeinterval`
+  strict `T > L` landmark; `ClinicoPath loaded: FALSE`).
+- **Headless UI panel harness** (jamovi `28.19.0.0` `analysisui.html` client): **8 of 8**
+  non-events panels rendered with `placeholder present = false; errors = undefined`
+  (`datetimeconverter`, `lassocox`, `oddsratio`, `outcomeorganizer`, `singlearm`, `survival`,
+  `survivalcont`, `timeinterval`). `multisurvival` carries `multisurvival.events.js` (CommonJS
+  `require`), which cannot be executed by the CommonJS-less harness.
+- **Saved GUI examples** (`data-raw/validate-gui-examples.R`): **`PASS: 287 saved-example checks`**
+  across 11 workbooks, 15 analyses, and 22 cached figures.
+- **Documentation & pkgdown site:** Fixed `R/jsurvival-package.R` scope/URL; updated `NEWS.md`,
+  `README.Rmd` → `README.md`, `GUI_EXAMPLES.md`, and 7 vignettes; removed 12 stray local HTMLs
+  and `.quarto/`; excluded `RELEASE_CHECKLIST.md` in `.github/workflows/pkgdown.yaml`.
+  All **15** `README.Rmd` + vignette `.Rmd` files executed cleanly (`0` failures).
+  Clean `docs/` rebuild succeeded for `1.2.0` with `docs/CLAUDE.md`, `docs/RELEASE_CHECKLIST.html`,
+  `docs/articles/legacy/`, and stale unshipped reference/article pages removed.
+
+### Remaining qualification scope
+
+- No `1.2.0` git commit/tag, push, or jamovi library submission has been made yet.
+- Desktop interactive acceptance (opening/saving/reopening `.omv` workbooks in jamovi `28.19.0.0`,
+  dark/light themes, plot resizing, clipboard/PNG/PDF exports, and `multisurvival.events.js`
+  live interaction), non-macOS platforms, and independent clinical validation remain open.
+- The adjacent umbrella working tree continues to route `oddsratio` to `SurvivalT`, while this
+  standalone `jsurvival` module ships `oddsratio` in `Survival`. Confirm intended module membership
+  before running umbrella-driven full regeneration.
+
 ## Candidate 1.1.8 · 2026-12-01
 
 The audit covered all nine analyses registered in `jamovi/0000.yaml`. The

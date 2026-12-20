@@ -196,11 +196,13 @@ selecting an output unit does not convert them.
 #### Landmark Analysis
 
 Use **Landmark time** in the analysis instead of shifting by hand; do
-not do both, or time is shifted twice. The analysis keeps patients whose
-time is greater than the landmark, so a patient whose time equals the
-landmark exactly is excluded, and a negative landmark is refused. Left
-truncation, or delayed entry, is a different problem, and Multivariable
-Survival does not handle it.
+not do both, or time is shifted twice. All analyses (including Time
+Interval Calculator) keep patients whose time is strictly greater than
+the landmark (`T > L`), so a patient whose time equals the landmark
+exactly is excluded, and a negative landmark is refused. General left
+truncation, or delayed entry using `(start, stop, event)` columns, is a
+different problem and is not supported here (only Survival Analysis
+offers a specialized **Age as time scale** option on chronological age).
 
 If you do need a landmark dataset outside jamovi:
 
@@ -397,8 +399,8 @@ with the Comprehensive Time Interval Calculator.
 \
 `# Missing data summary (avoid shadowing column names inside summarize())`\
 `missing_summary`` ``<-`` ``clinical_data`` `[`%>%`](https://www.serdarbalci.com/jsurvival/reference/pipe.md)\
-`  `[`summarize`](https://rdrr.io/pkg/dplyr/man/summarise.html)`(`\
-`    n_total ``=`` `[`n`](https://rdrr.io/pkg/dplyr/man/context.html)`(``)``,`\
+`  `[`summarize`](https://dplyr.tidyverse.org/reference/summarise.html)`(`\
+`    n_total ``=`` `[`n`](https://dplyr.tidyverse.org/reference/context.html)`(``)``,`\
 `    n_time_missing ``=`` `[`sum`](https://rdrr.io/r/base/sum.html)`(``time_missing``)``,`\
 `    n_event_missing ``=`` `[`sum`](https://rdrr.io/r/base/sum.html)`(``event_missing``)``,`\
 `    n_both_missing ``=`` `[`sum`](https://rdrr.io/r/base/sum.html)`(``time_missing`` ``&`` ``event_missing``)``,`\
@@ -537,13 +539,13 @@ is assigned a censored outcome.
 `# Create final analysis dataset`\
 `analysis_data`` ``<-`` ``clinical_data`` `[`%>%`](https://www.serdarbalci.com/jsurvival/reference/pipe.md)\
 `  ``# Include only complete cases for primary analysis`\
-`  `[`filter`](https://rdrr.io/pkg/dplyr/man/filter.html)`(``!`[`is.na`](https://rdrr.io/r/base/NA.html)`(``time_months``)``, ``!`[`is.na`](https://rdrr.io/r/base/NA.html)`(``death_binary``)``)`` `[`%>%`](https://www.serdarbalci.com/jsurvival/reference/pipe.md)\
+`  `[`filter`](https://dplyr.tidyverse.org/reference/filter.html)`(``!`[`is.na`](https://rdrr.io/r/base/NA.html)`(``time_months``)``, ``!`[`is.na`](https://rdrr.io/r/base/NA.html)`(``death_binary``)``)`` `[`%>%`](https://www.serdarbalci.com/jsurvival/reference/pipe.md)\
 `  ``# Remove patients with negative or zero follow-up time`\
-`  `[`filter`](https://rdrr.io/pkg/dplyr/man/filter.html)`(``time_months`` ``>`` ``0``)`` `[`%>%`](https://www.serdarbalci.com/jsurvival/reference/pipe.md)\
+`  `[`filter`](https://dplyr.tidyverse.org/reference/filter.html)`(``time_months`` ``>`` ``0``)`` `[`%>%`](https://www.serdarbalci.com/jsurvival/reference/pipe.md)\
 `  ``# Remove patients with missing key covariates`\
-`  `[`filter`](https://rdrr.io/pkg/dplyr/man/filter.html)`(``!`[`is.na`](https://rdrr.io/r/base/NA.html)`(``age_at_diagnosis``)``, ``!`[`is.na`](https://rdrr.io/r/base/NA.html)`(``stage``)``)`` `[`%>%`](https://www.serdarbalci.com/jsurvival/reference/pipe.md)\
+`  `[`filter`](https://dplyr.tidyverse.org/reference/filter.html)`(``!`[`is.na`](https://rdrr.io/r/base/NA.html)`(``age_at_diagnosis``)``, ``!`[`is.na`](https://rdrr.io/r/base/NA.html)`(``stage``)``)`` `[`%>%`](https://www.serdarbalci.com/jsurvival/reference/pipe.md)\
 `  ``# Select relevant variables`\
-`  `[`select`](https://rdrr.io/pkg/dplyr/man/select.html)`(`\
+`  `[`select`](https://dplyr.tidyverse.org/reference/select.html)`(`\
 `    ``patient_id``,`\
 `    ``time_months``,`\
 `    ``death_binary``,`\

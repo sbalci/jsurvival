@@ -1,15 +1,50 @@
-# jsurvival 1.2.0 (2026-12-05)
+# jsurvival 1.2.0 (2026-12-20)
 
-## Interface and metadata improvements
+## Statistical, logical, and clinical safeguards
 
-- **Consistent option labels.** Standardized individual control labels to sentence case across
-  `datetimeconverter`, `multisurvival`, `outcomeorganizer`, `singlearm`, `survival`, and
-  `survivalcont`, and replaced R package names in Multivariable Survival's forest plot style
-  choices with descriptive labels (`Classic hazard ratio plot` and `Detailed forest plot`).
-- **References and metadata.** Updated package references, citations, and release metadata across
-  all shipped survival analyses.
-- **Ribbon icon.** Declared the `Survival` ribbon icon in `jamovi/0000.yaml` and removed the
-  duplicate icon file.
+- **Survival Analysis (`survival`):**
+  - *Complete separation and monotone likelihood:* detects divergent Cox fits on both unstratified and stratified models (`iter`, convergence warnings, extreme coefficients/SEs) and withholds divergent hazard ratios, CIs, p-values, and narrative claims; withholds `cox.zph()` Schoenfeld testing when the model has zero-event groups, separation, or non-convergence.
+  - *Age-adjusted and age-as-time-scale models:* applies the same divergence guards to unadjusted and age-adjusted Cox fits (withholding change-in-estimate percentages for divergent coefficients), reports per-level counts instead of total cohort N, aligns age-stratified calibration with age-band strata, honors `stratified_cox` in age-as-time-scale models, and validates `age_group_cutpoints` against non-numeric or infinite values.
+  - *Stratified calibration:* enforces per-stratum maximum follow-up before predicting calibration survival, preventing silent extrapolation past a shorter stratum.
+  - *Bootstrap internal validation:* excludes resamples with dropped factor levels or non-convergent/monotone-likelihood fits, warns when more than 10% of resamples are excluded, and withholds unstable near-null calibration slope ratios.
+  - *Age-stratified Kaplan-Meier plot:* anchors `(t = 0, S = 1)` before time-zero events so early events step downward, and draws piecewise-constant step-edged 95% CI ribbons matching `geom_step`.
+  - *Competing risks and DFS:* allows `multievent = TRUE` with `awd`/`awod` assignments (supporting recurrence-only DFS cohorts without deaths), rejects duplicate column assignments across analysis roles, updates `survivalTablesExplanation` and `survivalPlotsExplanation` for competing-risks mode, and retains discrete-visit competing-risk medians when multiple subjects remain at risk with multiple events at the final scheduled visit.
+  - *Pairwise, RMST, person-time, and plot wiring:* excludes 0-vs-0 event pairs from multiple-testing adjustment (leaving them blank with a note), permits RMST horizons past a group whose KM curve has already reached 0, retains zero-person-time groups in `personTimeTable` with blank rates and an `"Overall (from landmark)"` label under landmarking, scales directly standardized rates by `rate_multiplier` with endpoint-accurate column titles (`Observed Events`, `Expected Events`), wires `ci95`, `risktable`, and `ggtheme` in the KMunicate plot, draws cumulative-hazard median reference lines at `log(2)`, validates plot y-axis bounds, resets the `HR (Univariable)` column title when stratification is turned off, and deduplicates `cutp` values in copy-ready sentences.
+  - *Kaplan-Meier median wording:* updated median survival explanations, clinical interpretation, and copy-ready sentences to describe estimated survival probability reaching 50% rather than half of observed patients experiencing the event.
+
+- **Single Arm Survival (`singlearm`) and shared survival helpers:**
+  - *Competing-risk median:* retains valid competing-risk medians in discrete-visit cohorts with multiple subjects at risk and multiple events at the final observed time.
+  - *Zero-event numeric 0/1 outcomes:* accepts explicit `outcomeLevel` `"0"` or `"1"` on all-zero or all-one 0/1 numeric columns, matching `outcomeLevel = NULL` and factor outcomes.
+  - *Reverse-KM fallback:* computes the observed-median fallback on usable (finite, non-negative, valid-censoring) follow-up times rather than raw unfiltered times.
+
+- **Multivariable Survival (`multisurvival`):**
+  - *Stratified Fine-Gray:* binds `survival::strata` in the formula evaluation environment passed to `survival::finegray()` so stratified competing-risk fits and nomograms run cleanly without `survival` attached.
+  - *Interactions and adjusted curves:* automatically expands higher-order interactions to satisfy statistical marginality (with an informational notice) so reference-level conditioning labels are exact; withholds standardized g-computation curves when an aliased (unobserved) interaction cell would otherwise substitute zero effect modification; gates the stratification error diagnosis on `use_stratify = TRUE`.
+  - *Tables, summaries, and unit disclosures:* blanks aliased Fine-Gray rows with conditioning labels and a footnote; reports landmark exclusions in `text2`; excludes stratification variables from the opening predictor count in `multivariableCoxSummary`; formats fallback nomogram timepoints cleanly; fixes the unit-scaling notice and adds a default-timepoint unit note on `adjustedSurvTable`; fixes `.plotKM` display names, YAML `varTitle` placeholders, and `outcomeredefined` UI enablement.
+
+- **Continuous Survival (`survivalcont`):**
+  - *Exported outputs:* adds `measureType: nominal` and factor levels `c("low", "high")` to `calculatedcutoff`, and guards all exported `Output` columns against non-integer rownames.
+  - *Cut-offs and Cox guards:* allows `cutoff_method = "tree"` when `time == 0` rows exist (shifting only the internal `rpart` fit copy), applies balanced quantile `min_group_size` recomputation to `"quantile (... fallback)"` labels, and guards zero-event or constant-marker cohorts before Cox fitting.
+
+- **Odds Ratio (`oddsratio`):**
+  - *Firth forest plot and table:* fits `.firthOrPlot()` on cleaned syntactic column names to eliminate predictor/level name collisions, preserves literal backticks inside factor level names, never falls back to unpenalized MLE plots when Firth is selected, drops reference-only factor blocks when all non-reference levels are extreme, checks convergence on univariable Firth fits, and qualifies extreme-OR notices in Firth mode.
+  - *Predictors and diagnostics:* coerces character and logical explanatory variables to factors before validation/EPV/separation/colon checks, detects `NA`/`NaN` bounds in `.markNonEstimableOR()`, and notifies when two-value numeric predictors with non-unit spacing are converted to factors.
+
+- **LASSO Cox (`lassocox`):**
+  - *Exports and plots:* guards `riskScore` exports against non-integer rownames, coerces logical predictors to two-level factors (`FALSE` reference, `TRUE` level), and keys `path_plot` trajectories by unique internal column identifiers to prevent label collisions from merging paths.
+  - *`glmnet 5.0+` clipping guard:* checks training-fold-centered linear predictors alongside full-cohort scores, clears warnings from discarded unclipped passes, and flags unresolved clipping when `stop_at <= 2L`.
+
+- **Data preparation (`datetimeconverter`, `timeinterval`, `outcomeorganizer`):**
+  - *Date-shape parsing (`utils-dateshape.R`):* preserves year-boundary ISO-8601 `Z` timestamps and basic ISO `Z` times, ignores military `HHMM` (`1800`–`2159`) clock tokens when checking parsed years, requires at least one full-width value before restoring leading zeros, and blocks packed 7–8 digit strings under `ydm`/`myd`/`dym`.
+  - *DateTime Converter:* preserves pre-1970 negative Unix epoch timestamps under `auto`, honors manual text formats on 5–8 digit packed numbers even when >20% fail, fixes `two_digit_year = "past"` when 4-digit clock/offset tokens are present, and fixes ambiguity detection to check `ranking$tied` and packed `YYYYMMDD`.
+  - *Time Interval Calculator:* aligns landmark filtering strictly to `T > L` (consistent with all survival analyses, including `L = 0`), supports numeric Unix epoch seconds from `datetimeconverter`, compares day/month ambiguity in the matching timezone, and detects fractional Excel serial datetimes.
+  - *Outcome Organizer:* aligns zero-competing-event hand-off summaries with the exported competing-risk factor, ensures at most one terminal death survives per patient in competing-risk hierarchy mode, aligns administrative-censoring denominator checks to `keep` while allowing plausible early cutoffs on indolent/mature cohorts, and warns on `Alive with Disease` vs no-recurrence conflicts under `rfs` as well as `dfs`.
+
+## Interface, localization, and metadata improvements
+
+- **Consistent option labels.** Standardized individual control labels to sentence case across `datetimeconverter`, `multisurvival`, `outcomeorganizer`, `singlearm`, `survival`, and `survivalcont`, and replaced R package names in Multivariable Survival's forest plot style choices with descriptive labels (`Classic hazard ratio plot` and `Detailed forest plot`).
+- **Localization.** Refined English and Turkish localization strings and hazard-ratio / time-interval summary text, and added Turkish translations for all new diagnostic and explanatory messages (4,389 msgids, 100% translated, zero `po`/`json` drift).
+- **Documentation, references, and site hygiene.** Fixed `jsurvival-package` documentation scope and URL, updated references/citations/release metadata, declared the `Survival` ribbon icon in `jamovi/0000.yaml`, removed the duplicate icon file, aligned GUI labels and clinical caveats across README and vignettes, and excluded `RELEASE_CHECKLIST.md` from CI pkgdown builds.
 
 # jsurvival 1.1.8
 

@@ -8,10 +8,10 @@ scenario, coding, saved setup, results and suggested next steps. Save
 experiments under a new filename.
 
 The analyses were configured and saved through the jamovi GUI on macOS
-using jamovi 28.17.0.0. They can be opened directly. After rebuilding
-and installing this source, they are also registered under Open → Data
-Library → jsurvival. The examples are synthetic teaching material, not
-clinical evidence.
+using jamovi 28.17.0.0. They can be opened directly. When jsurvival is
+installed in jamovi, they are also available under Open → Data Library →
+jsurvival. The examples are synthetic teaching material, not clinical
+evidence.
 
 ## Workbooks and saved features
 
@@ -27,7 +27,7 @@ illustrative labels, not evidence of a treatment effect.
 | [`singlearm_example.omv`](https://github.com/sbalci/jsurvival/raw/master/data/singlearm_example.omv) | One whole-cohort Kaplan–Meier analysis with confidence intervals, risk table, censor marks, diagnostics and natural-language summaries. The same 12-, 24- and 36-month boundaries illustrate survival estimates and rates per 100 person-months. |
 | [`survival_example.omv`](https://github.com/sbalci/jsurvival/raw/master/data/survival_example.omv) | One group comparison with age adjustment, adjusted curves, proportional-hazards diagnostics, Kaplan–Meier displays, summaries, explanations and REMARK guidance. RMST uses an explicit **24-month** horizon. |
 | [`survivalcont_example.omv`](https://github.com/sbalci/jsurvival/raw/master/data/survivalcont_example.omv) | One continuous-marker Cox analysis with an exploratory optimal cut-off, grouped Kaplan–Meier curve, confidence intervals, risk table, exported cut-off group, explanations and summaries. The selected cut-off requires independent validation. |
-| [`multisurvival_example.omv`](https://github.com/sbalci/jsurvival/raw/master/data/multisurvival_example.omv) | One Cox model with categorical `group` and `stage`, continuous `age` and `marker`, finalfit forest, proportional-hazards diagnostics and a summary. No interaction is fitted. |
+| [`multisurvival_example.omv`](https://github.com/sbalci/jsurvival/raw/master/data/multisurvival_example.omv) | One Cox model with categorical `group` and `stage`, continuous `age` and `marker`, Classic hazard ratio plot, proportional-hazards diagnostics and a summary. No interaction is fitted. |
 | [`lassocox_example.omv`](https://github.com/sbalci/jsurvival/raw/master/data/lassocox_example.omv) | Two analyses compare `lambda.min` with `lambda.1se`, each using five CV folds, seed 123456 and standardization. Both contain CV, coefficient, coefficient-path and apparent risk-group plots, exported development risk scores, encoding/reproducibility details, reproducible R code and teaching explanations. |
 | [`oddsratio_example.omv`](https://github.com/sbalci/jsurvival/raw/master/data/oddsratio_example.omv) | One Firth logistic model of `event` on `group`, `age` and `marker`, with explanations and the intentional nomogram safeguard described below. |
 | [`oddsratio_binary_example.omv`](https://github.com/sbalci/jsurvival/raw/master/data/oddsratio_binary_example.omv) | One ordinary logistic model for 240 invented patients: nodal involvement at surgery is Positive versus Negative; regression predictors are `age`, `tumor_size` in millimetres and categorical `grade`. The separate `diagnostic_test` has explicit Positive/Negative coding for diagnostic metrics. Includes forest, prediction nomogram and explanations. |
@@ -79,7 +79,7 @@ this suite.
 
 ## Verification
 
-The 1.1.8 workbook validation passed **287 checks** across eleven
+The 1.2.0 workbook validation passed **287 checks** across eleven
 archives, fifteen saved analyses and **22 cached figures**. Run
 `Rscript --vanilla data-raw/validate-gui-examples.R` from the module
 root to repeat the archive and numerical checks. The validator checks

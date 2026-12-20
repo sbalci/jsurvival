@@ -51,4 +51,4 @@ workflows.
 
 - [`jsurvival-package`](https://www.serdarbalci.com/jsurvival/reference/jsurvival-package.md)
   [`jsurvival`](https://www.serdarbalci.com/jsurvival/reference/jsurvival-package.md)
-  : jsurvival: Analysis for survival in ClinicoPathological Research
+  : jsurvival: Survival Module of 'ClinicoPath' for 'jamovi'

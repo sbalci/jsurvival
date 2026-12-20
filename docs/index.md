@@ -121,12 +121,14 @@ examples](https://www.serdarbalci.com/jsurvival/GUI_EXAMPLES.html)
   Composite endpoints need time to the **first** qualifying event;
   Outcome Organizer produces the status, not that time.
 - Precalculated follow-up is used in its supplied unit. Changing **Time
-  Type in Output** does not convert it, and typed time points are read
+  type in output** does not convert it, and typed time points are read
   in the selected unit (the default `12, 36, 60` is in months; use
   `365, 1095, 1825` for 1, 3 and 5 years in days). Landmark analyses
-  retain only times strictly greater than the landmark.
-- A group with no events has no estimable Cox hazard ratio. Survival
-  Analysis leaves it blank with a note; compare that group with the
+  (including Time Interval Calculator) retain only times strictly
+  greater than the landmark.
+- A group with no events or complete separation has no estimable Cox
+  hazard ratio. Survival Analysis leaves it blank with a note and
+  withholds its proportional-hazards test; compare that group with the
   log-rank or pairwise tests.
 - Use cumulative incidence for absolute event risk with competing
   events. Report a Cox hazard ratio for a cause-specific hazard, a
