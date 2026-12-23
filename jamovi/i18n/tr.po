@@ -553,10 +553,6 @@ msgid "{format} (auto-detected)"
 msgstr "{format} (otomatik algılandı)"
 
 #: R/multisurvival.b.R
-msgid "{ipa} vs Kaplan-Meier ({reference})"
-msgstr "Kaplan-Meier'e göre {ipa} ({reference})"
-
-#: R/multisurvival.b.R
 msgid ""
 "{k} of {total} bootstrap resamples were excluded because the Cox refit "
 "failed or gave a non-estimable coefficient or concordance (for example, a "
@@ -808,7 +804,7 @@ msgstr ""
 
 #: R/oddsratio.b.R
 msgid "{outcome}: OR (95% CI, p-value)"
-msgstr ""
+msgstr "{outcome}: OR (%95 GA, p-değeri)"
 
 #: R/timeinterval.b.R
 msgid ""
@@ -882,7 +878,7 @@ msgstr "{probability}: Doğal Dil Özeti"
 
 #: R/oddsratio.b.R
 msgid "{reason} (Use: {code})"
-msgstr ""
+msgstr "{reason} (Kullanın: {code})"
 
 #: R/timeinterval.b.R
 msgid "{removedExtreme} extreme interval(s) removed (> {thresholdTxt} {outputUnit})"
@@ -964,6 +960,10 @@ msgid "{v1} p-value adjustment method: {padjustmethod}"
 msgstr "{v1} p-değeri düzeltme yöntemi: {padjustmethod}"
 
 #: R/multisurvival.b.R
+msgid "{value} (SE = {se})"
+msgstr "{value} (SH = {se})"
+
+#: R/multisurvival.b.R
 msgid ""
 "{var} = 0 is outside the observed range ({low} to {high}), so that row "
 "describes no actual patient. To read the effect at a clinical value, "
@@ -1011,6 +1011,10 @@ msgid "{variable} ({contrast} contrast)"
 msgstr "{variable} ({contrast} karşıtlığı)"
 
 #: R/multisurvival.b.R
+msgid "{variable} (interaction)"
+msgstr "{variable} (etkileşim)"
+
+#: R/multisurvival.b.R
 msgid "{variable} (per 1-unit increase)"
 msgstr "{variable} (1 birim artış başına)"
 
@@ -1038,6 +1042,10 @@ msgid ""
 "{or} ({method} 95% CI {lower} to {upper}). To show this in the table, "
 "rescale the variable."
 msgstr ""
+"{variable}: bir birim başına odds oranı, ölçüm ölçeği nedeniyle iki "
+"ondalıkla okunamıyor. 1 SS ({unit} birim) başına odds oranı {or} ({method} "
+"%95 GA {lower} - {upper}). Bunu tabloda göstermek için değişkeni yeniden "
+"ölçeklendirin."
 
 #: R/multisurvival.b.R
 msgid ""
@@ -1330,6 +1338,15 @@ msgstr ""
 "sonsuz bir süre toplam kişi-zamanını, insidans hızlarını ve kısıtlı "
 "ortalamayı tanımsız yapar. Değeri gözlemlenen takip süresiyle değiştirin "
 "veya deneğin kayıp olarak hariç tutulması için hücreyi boş bırakın."
+
+#: R/datetimeconverter.b.R
+msgid ""
+"%d value(s) carry a UTC marker (Z) or a UTC offset; they were read as exact "
+"instants and are shown in %s, so their clock time can differ from the text."
+msgstr ""
+"%d değer bir UTC işareti (Z) veya UTC farkı taşıyor; bunlar kesin anlar "
+"olarak okundu ve %s saat diliminde gösteriliyor, bu nedenle saatleri "
+"metindekinden farklı olabilir."
 
 #: R/multisurvival.b.R
 msgid "%s (%d distinct values)"
@@ -1663,6 +1680,14 @@ msgid ""
 msgstr ""
 "<b>Kalibrasyon eğimi:</b> {calSlope} (ideal = 1.0; &lt; 1 değerleri aşırı "
 "uyuma işaret eder)"
+
+#: R/survival.b.R
+msgid ""
+"<b>Calibration slope:</b> not estimable; it could not be estimated across "
+"the bootstrap resamples, so it is withheld."
+msgstr ""
+"<b>Kalibrasyon eğimi:</b> tahmin edilemez; bootstrap yeniden örneklemlerinde "
+"tahmin edilemediği için gösterilmiyor."
 
 #: R/outcomeorganizer.b.R
 msgid "<b>Cause-Specific Survival:</b> Only disease-related deaths are events"
@@ -2114,12 +2139,18 @@ msgid ""
 "multivariable model display and does not convert likelihood ratios into "
 "post-test probabilities."
 msgstr ""
+"<em>Klinik uygulama:</em> Bu düzeltilmemiş ölçütler, ikili bir testin veya "
+"biyobelirtecin değerlendirilmesine yardımcı olur. Tahmin nomogramı ayrı bir "
+"çok değişkenli model gösterimidir ve olabilirlik oranlarını test sonrası "
+"olasılıklara dönüştürmez."
 
 #: R/oddsratio.b.R
 msgid ""
 "<em>Clinical interpretation:</em> An OR of 2.0 means the odds of the outcome "
 "are twice as high in the exposed group."
 msgstr ""
+"<em>Klinik yorum:</em> 2.0'lık bir OR, maruz kalan grupta sonlanım odds'unun "
+"iki kat yüksek olduğu anlamına gelir."
 
 #: R/survivalcont.b.R
 msgid ""
@@ -2152,6 +2183,8 @@ msgid ""
 "<em>Clinical note:</em> This analysis provides Odds Ratios from logistic "
 "regression. For Risk Ratios, use cohort analysis tools."
 msgstr ""
+"<em>Klinik not:</em> Bu analiz, lojistik regresyondan Odds Oranlarını verir. "
+"Risk Oranları için kohort analizi araçlarını kullanın."
 
 #: R/survivalcont.b.R
 msgid ""
@@ -2300,6 +2333,10 @@ msgid ""
 "sensitivity, specificity, and likelihood ratios. The prediction nomogram can "
 "still be generated from the regression variables."
 msgstr ""
+"<strong> Klinik İpucu:</strong> İlk değişkeniniz sürekliyse (örn. Yaş), "
+"duyarlılık, özgüllük ve olabilirlik oranlarını elde etmek için ikili bir "
+"tanısal öngördürücüyü elle seçmelisiniz. Tahmin nomogramı yine de regresyon "
+"değişkenlerinden oluşturulabilir."
 
 #: R/survivalcont.b.R
 msgid ""
@@ -2458,6 +2495,8 @@ msgid ""
 "<strong>Case-Control Studies:</strong> Primary measure for retrospective "
 "study designs"
 msgstr ""
+"<strong>Olgu-Kontrol Çalışmaları:</strong> Retrospektif çalışma tasarımları "
+"için temel ölçüt"
 
 #: R/singlearm.b.R
 msgid ""
@@ -2626,6 +2665,8 @@ msgid ""
 "<strong>Confidence Intervals:</strong> Quantify uncertainty around each "
 "estimated odds ratio"
 msgstr ""
+"<strong>Güven Aralıkları:</strong> Tahmin edilen her odds oranının "
+"etrafındaki belirsizliği nicelendirir"
 
 #: R/singlearm.b.R
 msgid "<strong>Confidence intervals:</strong> Wider intervals = more uncertainty"
@@ -2722,12 +2763,16 @@ msgid ""
 "<strong>Definition:</strong> Ratio of risks (proportions) between exposed "
 "and unexposed groups"
 msgstr ""
+"<strong>Tanım:</strong> Maruz kalan ve kalmayan gruplar arasındaki risklerin "
+"(oranların) oranı"
 
 #: R/oddsratio.b.R
 msgid ""
 "<strong>Definition:</strong> Ratio of the odds of outcome in exposed vs "
 "unexposed groups"
 msgstr ""
+"<strong>Tanım:</strong> Maruz kalan ve kalmayan gruplardaki sonlanım "
+"odds'larının oranı"
 
 #: R/datetimeconverter.b.R
 msgid ""
@@ -2776,6 +2821,9 @@ msgid ""
 "<strong>Diagnostic Metrics Calculated:</strong> This analysis evaluates how "
 "well a binary predictor distinguishes between outcome states."
 msgstr ""
+"<strong>Hesaplanan Tanısal Ölçütler:</strong> Bu analiz, ikili bir "
+"öngördürücünün sonlanım durumlarını ne kadar iyi ayırt ettiğini "
+"değerlendirir."
 
 #: R/timeinterval.b.R
 msgid ""
@@ -2800,6 +2848,10 @@ msgid ""
 "Absent/Present) as the diagnostic predictor, the diagnostic table answers: "
 "<em>\"How well does LVI alone distinguish the selected outcome states?\"</em>"
 msgstr ""
+"<strong>Örnek:</strong> Tanısal öngördürücü olarak \"LVI\" (Lenfovasküler "
+"İnvazyon: Absent/Present) seçerseniz, tanısal tablo şu soruyu yanıtlar: "
+"<em>\"LVI tek başına seçilen sonlanım durumlarını ne kadar iyi ayırt "
+"ediyor?\"</em>"
 
 #: R/datetimeconverter.b.R
 msgid "<strong>Excel serial dates:</strong> Different epochs exist:"
@@ -2846,6 +2898,10 @@ msgid ""
 "follow-up, use the survival analyses: the odds ratio would otherwise reflect "
 "follow-up length as well as risk."
 msgstr ""
+"<strong>İzlem:</strong> Lojistik regresyon her hasta için aynı sonlanım "
+"penceresini gerektirir. Sansürlü veya eşit olmayan izlemden alınan bir durum "
+"için sağkalım analizlerini kullanın: aksi halde odds oranı riskin yanı sıra "
+"izlem süresini de yansıtır."
 
 #: R/survivalcont.b.R
 msgid ""
@@ -2873,6 +2929,8 @@ msgid ""
 "<strong>Formula:</strong> OR = (a/b) / (c/d) where a,b,c,d are from 2×2 "
 "contingency table"
 msgstr ""
+"<strong>Formül:</strong> OR = (a/b) / (c/d); burada a, b, c, d 2×2 çapraz "
+"tablodan alınır"
 
 #: R/timeinterval.b.R
 msgid ""
@@ -2928,12 +2986,21 @@ msgid ""
 "cohort sample with the real event rate: in a case-control sample the odds "
 "ratios hold but the predicted probabilities do not."
 msgstr ""
+"<strong>Önemli:</strong> Grafik, uydurulan modelin görsel bir gösterimidir; "
+"kalibrasyonun, ayrım gücünün, aktarılabilirliğin veya klinik yararın kanıtı "
+"değildir. Klinik kullanımdan önce iç ve dış doğrulama gereklidir. Firth "
+"regresyonu seçildiğinde oluşturulmaz, çünkü bu farklı tahmin yöntemlerini "
+"karıştırırdı. Tahmin edilen olasılıklar, gerçek olay oranına sahip bir "
+"kohort örneklemi gerektirir: olgu-kontrol örnekleminde odds oranları "
+"geçerlidir, ancak tahmin edilen olasılıklar geçerli değildir."
 
 #: R/oddsratio.b.R
 msgid ""
 "<strong>In your regression model:</strong> Diagnostic metrics are still "
 "unadjusted and use only its paired 2×2 table"
 msgstr ""
+"<strong>Regresyon modelinizde:</strong> Tanısal ölçütler yine "
+"düzeltilmemiştir ve yalnızca kendi eşleştirilmiş 2×2 tablosunu kullanır"
 
 #: R/survivalcont.b.R
 msgid ""
@@ -2992,12 +3059,14 @@ msgid ""
 "<strong>Interpretation:</strong> OR = 2.0 means the odds of outcome are "
 "twice as high in exposed group"
 msgstr ""
+"<strong>Yorum:</strong> OR = 2.0, maruz kalan grupta sonlanım odds'unun iki "
+"kat yüksek olduğu anlamına gelir"
 
 #: R/oddsratio.b.R
 msgid ""
 "<strong>Interpretation:</strong> OR > 1 indicates increased odds, OR < 1 "
 "indicates decreased odds"
-msgstr ""
+msgstr "<strong>Yorum:</strong> OR > 1 artmış odds'u, OR < 1 azalmış odds'u gösterir"
 
 #: R/survival.b.R
 msgid ""
@@ -3080,7 +3149,7 @@ msgstr "<strong>Log-Normal:</strong> Tehlike önce artar, sonra azalır"
 msgid ""
 "<strong>Magnitude:</strong> Distance from 1.0 indicates strength of "
 "association"
-msgstr ""
+msgstr "<strong>Büyüklük:</strong> 1.0'dan uzaklık ilişkinin gücünü gösterir"
 
 #: R/survivalcont.b.R
 msgid ""
@@ -3226,6 +3295,8 @@ msgid ""
 "<strong>Negative Likelihood Ratio (LR-):</strong> How much a negative test "
 "decreases the odds"
 msgstr ""
+"<strong>Negatif Olabilirlik Oranı (LR-):</strong> Negatif bir testin odds'u "
+"ne kadar azalttığı"
 
 #: R/survivalcont.b.R
 msgid ""
@@ -3240,6 +3311,8 @@ msgid ""
 "<strong>Not in your model:</strong> Evaluates it independently using paired "
 "complete outcome/test observations"
 msgstr ""
+"<strong>Modelinizde değil:</strong> Eşleştirilmiş tam sonlanım/test "
+"gözlemlerini kullanarak bağımsız olarak değerlendirir"
 
 #: R/oddsratio.b.R
 msgid ""
@@ -3248,18 +3321,26 @@ msgid ""
 "Predictor box to enable the Predictor Positive Level and Predictor Negative "
 "Level dropdowns)"
 msgstr ""
+"<strong>Belirtilmedi:</strong> İlk açıklayıcı değişkeni otomatik olarak "
+"kullanır (jamovi arayüzünde, Öngördürücü Pozitif Düzeyi ve Öngördürücü "
+"Negatif Düzeyi açılır listelerini etkinleştirmek için değişkeni Tanısal "
+"Öngördürücü kutusunda seçin)"
 
 #: R/oddsratio.b.R
 msgid ""
 "<strong>Note:</strong> OR approaches RR as outcome risk becomes low; the "
 "degree of approximation also depends on baseline risk and effect size"
 msgstr ""
+"<strong>Not:</strong> Sonlanım riski düştükçe OR, RR'ye yaklaşır; "
+"yaklaşıklığın derecesi başlangıç riskine ve etki büyüklüğüne de bağlıdır"
 
 #: R/oddsratio.b.R
 msgid ""
 "<strong>Note:</strong> PPV and NPV are NOT calculated by this function as "
 "they depend on disease prevalence in your specific population."
 msgstr ""
+"<strong>Not:</strong> PPV ve NPV, kendi popülasyonunuzdaki hastalık "
+"prevalansına bağlı olduğundan bu fonksiyon tarafından HESAPLANMAZ."
 
 #: R/survival.b.R
 msgid ""
@@ -3284,10 +3365,12 @@ msgid ""
 "<strong>Odds Ratio (OR):</strong> Measures the strength of association "
 "between risk factors and binary outcomes."
 msgstr ""
+"<strong>Odds Oranı (OR):</strong> Risk faktörleri ile ikili sonlanımlar "
+"arasındaki ilişkinin gücünü ölçer."
 
 #: R/oddsratio.b.R
 msgid "<strong>Odds Ratio (OR):</strong> The measure calculated by this analysis."
-msgstr ""
+msgstr "<strong>Odds Oranı (OR):</strong> Bu analizin hesapladığı ölçüt."
 
 #: R/survivalcont.b.R
 msgid ""
@@ -3379,11 +3462,13 @@ msgstr ""
 
 #: R/oddsratio.b.R
 msgid "<strong>Points:</strong> Contribution assigned to each predictor value"
-msgstr ""
+msgstr "<strong>Puanlar:</strong> Her öngördürücü değerine atanan katkı"
 
 #: R/oddsratio.b.R
 msgid "<strong>Points:</strong> Top scale showing point values for each predictor"
 msgstr ""
+"<strong>Puanlar:</strong> Her öngördürücünün puan değerlerini gösteren üst "
+"ölçek"
 
 #: R/survivalcont.b.R
 msgid "<strong>Population-specific:</strong> May not apply to different populations"
@@ -3394,18 +3479,24 @@ msgid ""
 "<strong>Positive Likelihood Ratio (LR+):</strong> How much a positive test "
 "increases the odds"
 msgstr ""
+"<strong>Pozitif Olabilirlik Oranı (LR+):</strong> Pozitif bir testin odds'u "
+"ne kadar artırdığı"
 
 #: R/oddsratio.b.R
 msgid ""
 "<strong>Predicted Probability:</strong> Bottom scale showing the predicted "
 "outcome probability"
 msgstr ""
+"<strong>Tahmin Edilen Olasılık:</strong> Tahmin edilen sonlanım olasılığını "
+"gösteren alt ölçek"
 
 #: R/oddsratio.b.R
 msgid ""
 "<strong>Predicted Probability:</strong> Model-based probability "
 "corresponding to total points"
 msgstr ""
+"<strong>Tahmin Edilen Olasılık:</strong> Toplam puana karşılık gelen, modele "
+"dayalı olasılık"
 
 #: R/oddsratio.b.R
 msgid ""
@@ -3415,12 +3506,18 @@ msgid ""
 "Fagan nomogram and does not display pre-test-to-post-test probability "
 "conversion."
 msgstr ""
+"<strong>Tahmin nomogramı:</strong> Çizilen nomogram, en çok olabilirlik "
+"lojistik regresyon modelindeki tüm açıklayıcı değişkenlere puan atar ve "
+"toplam puanı tahmin edilen sonlanım olasılığına eşler. Bir Fagan nomogramı "
+"değildir ve test öncesinden test sonrasına olasılık dönüşümünü göstermez."
 
 #: R/oddsratio.b.R
 msgid ""
 "<strong>Predictor Scales:</strong> Individual scales for each variable in "
 "the model"
 msgstr ""
+"<strong>Öngördürücü Ölçekleri:</strong> Modeldeki her değişken için ayrı "
+"ölçekler"
 
 #: R/datetimeconverter.b.R
 msgid ""
@@ -3583,6 +3680,9 @@ msgid ""
 "with the real event rate. In a case-control sample the odds ratios hold but "
 "the predicted probabilities do not."
 msgstr ""
+"<strong>Örnekleme notu:</strong> Tahmin edilen olasılıklar, gerçek olay "
+"oranına sahip bir kohort örneklemi gerektirir. Olgu-kontrol örnekleminde "
+"odds oranları geçerlidir, ancak tahmin edilen olasılıklar geçerli değildir."
 
 #: R/survivalcont.b.R
 msgid ""
@@ -3639,6 +3739,8 @@ msgid ""
 "<strong>Sensitivity (True Positive Rate):</strong> Proportion of actual "
 "positives correctly identified"
 msgstr ""
+"<strong>Duyarlılık (Gerçek Pozitif Oranı):</strong> Gerçek pozitiflerin "
+"doğru saptanan oranı"
 
 #: R/survivalcont.b.R
 msgid ""
@@ -3674,6 +3776,8 @@ msgid ""
 "<strong>Specificity (True Negative Rate):</strong> Proportion of actual "
 "negatives correctly identified"
 msgstr ""
+"<strong>Özgüllük (Gerçek Negatif Oranı):</strong> Gerçek negatiflerin doğru "
+"saptanan oranı"
 
 #: R/survival.b.R
 msgid "<strong>Splines:</strong> Flexible non-parametric hazard estimation"
@@ -3829,11 +3933,11 @@ msgstr ""
 
 #: R/oddsratio.b.R
 msgid "<strong>Total Points:</strong> Sum of all individual predictor points"
-msgstr ""
+msgstr "<strong>Toplam Puan:</strong> Tüm öngördürücü puanlarının toplamı"
 
 #: R/oddsratio.b.R
 msgid "<strong>Total Points:</strong> Sum of predictor contributions"
-msgstr ""
+msgstr "<strong>Toplam Puan:</strong> Öngördürücü katkılarının toplamı"
 
 #: R/survivalcont.b.R
 msgid ""
@@ -3872,12 +3976,16 @@ msgid ""
 "<strong>Use case:</strong> Cohort studies, randomized trials with follow-up "
 "data"
 msgstr ""
+"<strong>Kullanım alanı:</strong> Kohort çalışmaları, izlem verisi olan "
+"randomize çalışmalar"
 
 #: R/oddsratio.b.R
 msgid ""
 "<strong>Use case:</strong> Logistic regression, case-control studies, "
 "cross-sectional studies"
 msgstr ""
+"<strong>Kullanım alanı:</strong> Lojistik regresyon, olgu-kontrol "
+"çalışmaları, kesitsel çalışmalar"
 
 #: R/survivalcont.b.R
 msgid ""
@@ -3893,6 +4001,9 @@ msgid ""
 "calibration, discrimination, or external validity. Validate the fitted model "
 "before clinical use."
 msgstr ""
+"<strong>Doğrulama notu:</strong> Bu gösterim kalibrasyonu, ayrım gücünü veya "
+"dış geçerliliği ortaya koymaz. Klinik kullanımdan önce kurulan modeli "
+"doğrulayın."
 
 #: R/survivalcont.b.R
 msgid ""
@@ -4868,11 +4979,6 @@ msgstr ""
 "başlangıcından önce. Girdi birimlerini kontrol edin ve analizi yeniden "
 "çalıştırmadan önce izlemi kesimden sonra başlayan hastaları dışlayın."
 
-#: outcomeorganizer/options/adminDate.title
-#: outcomeorganizer/ui[0][6].label
-msgid "Administrative Censoring Date"
-msgstr "İdari Sansürleme Tarihi"
-
 #: R/outcomeorganizer.b.R
 msgid "Administrative censoring had no effect"
 msgstr "İdari sansürlemenin hiçbir etkisi olmadı"
@@ -4894,6 +5000,11 @@ msgstr "İdari sansürleme uygulanmadı"
 #: R/outcomeorganizer.b.R
 msgid "Administrative censoring NOT applied: no cut-off date variable was selected."
 msgstr "İdari sansürleme UYGULANMADI: hiçbir kesme tarihi değişkeni seçilmedi."
+
+#: outcomeorganizer/options/adminDate.title
+#: outcomeorganizer/ui[0][6].label
+msgid "Administrative Censoring Time"
+msgstr "İdari Sansürleme Süresi"
 
 #: R/outcomeorganizer.b.R
 msgid "Administrative Censoring:"
@@ -5050,6 +5161,8 @@ msgid ""
 "retain exactly two observed levels including the selected positive level "
 "'{level}'."
 msgstr ""
+"Seçilen model için eksik olgular çıkarıldıktan sonra sonlanımda, seçilen "
+"pozitif düzey '{level}' dahil tam olarak iki gözlenen düzey kalmalıdır."
 
 #: survival/ui[4][1][0]/age_interaction.label
 msgid "Age × group interaction"
@@ -5934,6 +6047,9 @@ msgid ""
 "the regression model above uses {nmodel} rows. The two sets need not be the "
 "same patients."
 msgstr ""
+"Hem sonlanımı hem de bu öngördürücüsü kayıtlı {n} gözleme dayanır; "
+"yukarıdaki regresyon modeli {nmodel} satır kullanır. İki kümenin aynı "
+"hastalardan oluşması gerekmez."
 
 #: R/survival.b.R
 msgid "Based on {n} successful bootstrap resamples."
@@ -6045,7 +6161,7 @@ msgstr "BIC"
 
 #: oddsratio/options/outcome.title
 msgid "Binary Outcome"
-msgstr ""
+msgstr "İkili Sonlanım"
 
 #: R/outcomeorganizer.b.R
 msgid "Binary Outcome Coding"
@@ -6138,6 +6254,8 @@ msgid ""
 "Borderline events-per-variable (EPV ≈ {epv}). Interpret odds ratios with "
 "caution."
 msgstr ""
+"Değişken başına olay sayısı sınırda (EPV ≈ {epv}). Odds oranlarını dikkatle "
+"yorumlayın."
 
 #: multisurvival/options/medianline/hv.title
 #: singlearm/options/medianline/hv.title
@@ -6145,6 +6263,14 @@ msgstr ""
 #: survivalcont/options/medianline/hv.title
 msgid "both"
 msgstr "her ikisi"
+
+#: R/timeinterval.b.R
+msgid ""
+"Both date columns were read as Unix epoch seconds (seconds since 1970-01-01 "
+"UTC)."
+msgstr ""
+"Her iki tarih sütunu da Unix epoch saniyesi (1970-01-01 UTC'den itibaren "
+"saniye) olarak okundu."
 
 #: R/survival.b.R
 msgid ""
@@ -6317,13 +6443,13 @@ msgstr "Hesaplanan Süre ({unit})"
 
 #: R/singlearm.b.R
 msgid ""
-"Calculated time from dates contains %d missing value%s. These observations "
+"Calculated time from dates contains {n} missing value(s). These observations "
 "will be excluded from the analysis. Please verify date format matches "
 "selected type and check for missing or invalid dates."
 msgstr ""
-"Tarihlerden hesaplanan süre %d kayıp değer%s içeriyor. Bu gözlemler "
-"analizden hariç tutulacaktır. Lütfen tarih biçiminin seçilen türle "
-"eşleştiğini doğrulayın ve eksik veya geçersiz tarihleri kontrol edin."
+"Tarihlerden hesaplanan süre {n} eksik değer içeriyor. Bu gözlemler analizden "
+"hariç tutulacaktır. Lütfen tarih biçiminin seçilen türle eşleştiğini "
+"doğrulayın ve eksik veya geçersiz tarihleri kontrol edin."
 
 #: timeinterval/results/calculated_time.title
 msgid "Calculated Time Intervals"
@@ -6523,6 +6649,8 @@ msgstr ""
 #: R/oddsratio.b.R
 msgid "Cannot use continuous variables: Age, Tumor Size (infinite possible values)"
 msgstr ""
+"Sürekli değişkenler kullanılamaz: Yaş, Tümör Boyutu (sonsuz sayıda olası "
+"değer)"
 
 #: R/timeinterval.b.R
 msgid ""
@@ -6653,6 +6781,16 @@ msgstr "Sansürlü ({levels}): 0 olarak kodlandı"
 msgid "Censored (0)"
 msgstr "Sansürlü (0)"
 
+#: R/utils-eventindicator.R
+msgid ""
+"Censored includes %d record(s) whose event was reset by the event hierarchy "
+"or the administrative cut-off; their outcome levels are listed in the other "
+"rows."
+msgstr ""
+"Sansürlü satırı, olayı olay hiyerarşisi veya idari kesme noktası tarafından "
+"sıfırlanan %d kaydı içerir; bu kayıtların sonuç düzeyleri diğer satırlarda "
+"listelenmiştir."
+
 #: lassocox/options/censorLevel.title
 msgid "Censored level"
 msgstr "Sansür düzeyi"
@@ -6709,7 +6847,7 @@ msgstr "Kontrol"
 
 #: R/oddsratio.b.R
 msgid "Check for multicollinearity or try simpler model"
-msgstr ""
+msgstr "Çoklu doğrusallığı kontrol edin veya daha basit bir model deneyin"
 
 #: R/timeinterval.b.R
 msgid "Check for negative intervals - these indicate date column errors"
@@ -6721,7 +6859,7 @@ msgstr "Sütun adlarında özel karakter veya boşluk olup olmadığını kontro
 
 #: R/oddsratio.b.R
 msgid "Check model summary for convergence warnings"
-msgstr ""
+msgstr "Yakınsama uyarıları için model özetini kontrol edin"
 
 #: R/survival.b.R
 msgid "Check proportional hazards"
@@ -6750,6 +6888,8 @@ msgid ""
 "Check that the positive and negative outcome and predictor levels are "
 "correct for your study"
 msgstr ""
+"Pozitif ve negatif sonlanım ve öngördürücü düzeylerinin çalışmanız için "
+"doğru olduğunu kontrol edin"
 
 #: R/multisurvival.b.R
 msgid "Check that the variable name is correct in your dataset"
@@ -6770,6 +6910,10 @@ msgid ""
 msgstr ""
 "Değişkenliği, grup büyüklüğü kısıtlamalarını ve olay sayılarını kontrol edin "
 "veya sürekli Cox modelini kullanın."
+
+#: R/oddsratio.b.R
+msgid "Chi-sq({df}) {chisq} ({p})"
+msgstr "Ki-kare({df}) {chisq} ({p})"
 
 #: multisurvival/results/cox_phTable.columns.title
 #: multisurvival/results/adjustedCoxPHTable.columns.title
@@ -6813,6 +6957,11 @@ msgid ""
 "'Predictor Negative Level' selectors below can list its levels; in R, if "
 "left empty, the first explanatory variable is used."
 msgstr ""
+"Ayrı ve düzeltilmemiş duyarlılık, özgüllük ve olabilirlik oranı "
+"hesaplamaları için hangi kategorik öngördürücünün kullanılacağını seçin. "
+"jamovi arayüzünde, aşağıdaki 'Öngördürücü Pozitif Düzeyi' ve 'Öngördürücü "
+"Negatif Düzeyi' seçicilerinin düzeyleri listeleyebilmesi için bu değişkeni "
+"burada seçin; R'de boş bırakılırsa ilk açıklayıcı değişken kullanılır."
 
 #: oddsratio/options/predictorNegativeLevel.description.main
 msgid ""
@@ -6824,6 +6973,12 @@ msgid ""
 "list the observed levels, and the logistic model, odds ratios, forest plot "
 "and nomogram still run."
 msgstr ""
+"Tanısal öngördürücünün hangi düzeyinin negatif test sonucu olduğunu seçin "
+"(örn. \"Absent\", \"Test-\", \"No\"). Tanısal ölçütler için hem Öngördürücü "
+"Pozitif Düzeyi hem de Öngördürücü Negatif Düzeyi seçilmelidir; bunlar hiçbir "
+"zaman düzey adlarından veya sıralarından alınmaz ve diğer düzeyler dışlanır. "
+"Biri boşken tanısal ölçütler bunları bekler ve gözlenen düzeyleri listeler; "
+"lojistik model, odds oranları, forest grafiği ve nomogram yine de çalışır."
 
 #: oddsratio/options/predictorLevel.description.main
 msgid ""
@@ -6835,6 +6990,13 @@ msgid ""
 "list the observed levels, and the logistic model, odds ratios, forest plot "
 "and nomogram still run."
 msgstr ""
+"Tanısal öngördürücünün hangi düzeyinin pozitif test sonucu olduğunu seçin "
+"(örn. \"Present\", \"Test+\", \"Yes\"). Tanısal ölçütler için hem "
+"Öngördürücü Pozitif Düzeyi hem de Öngördürücü Negatif Düzeyi seçilmelidir; "
+"bunlar hiçbir zaman düzey adlarından veya sıralarından alınmaz ve diğer "
+"düzeyler dışlanır. Biri boşken tanısal ölçütler bunları bekler ve gözlenen "
+"düzeyleri listeler; lojistik model, odds oranları, forest grafiği ve "
+"nomogram yine de çalışır."
 
 #: R/survival.b.R
 msgid ""
@@ -7082,7 +7244,7 @@ msgstr ""
 
 #: R/oddsratio.b.R
 msgid "Common causes and solutions:"
-msgstr ""
+msgstr "Yaygın nedenler ve çözümler:"
 
 #: R/survival.b.R
 msgid "Common Medical Benchmarks:"
@@ -7134,6 +7296,9 @@ msgid ""
 "Level</strong> vs <strong>Predictor Negative Level</strong>): e.g., Yes/No, "
 "Present/Absent, Positive/Negative"
 msgstr ""
+"Açıkça seçilen iki düzeyi karşılaştırır (<strong>Öngördürücü Pozitif "
+"Düzeyi</strong> ile <strong>Öngördürücü Negatif Düzeyi</strong>): örn. "
+"Yes/No, Present/Absent, Positive/Negative"
 
 #: lassocox/results/encoding.columns.title
 msgid "Comparison Level"
@@ -7331,7 +7496,7 @@ msgstr "Bileşenler UTC olarak okundu."
 
 #: R/oddsratio.b.R
 msgid "Components:"
-msgstr ""
+msgstr "Bileşenler:"
 
 #: package/analyses/outcomeorganizer.menuSubtitle
 #: outcomeorganizer/options.menuSubtitle
@@ -7379,6 +7544,10 @@ msgstr "Kaygı Eşiği"
 #: survival/results/rcsTestTable.columns.title
 msgid "Conclusion"
 msgstr "Sonuç"
+
+#: R/survival.b.R
+msgid "Concordance = {value} (SE = {se})"
+msgstr "Uyum = {value} (SH = {se})"
 
 #: R/multisurvival.b.R
 msgid "Concordance index (Harrell's C)"
@@ -7490,19 +7659,23 @@ msgstr ""
 
 #: R/oddsratio.b.R
 msgid "Confidence intervals: profile likelihood. P-values: Wald test."
-msgstr ""
+msgstr "Güven aralıkları: profil olabilirlik. P-değerleri: Wald testi."
 
 #: R/oddsratio.b.R
 msgid ""
 "Confidence intervals: profile penalized likelihood. P-values: penalized "
 "likelihood-ratio test."
 msgstr ""
+"Güven aralıkları: profil cezalı olabilirlik. P-değerleri: cezalı olabilirlik "
+"oranı testi."
 
 #: R/oddsratio.b.R
 msgid ""
 "Confidence intervals: Wald (profile-likelihood intervals could not be "
 "computed for this model). P-values: Wald test."
 msgstr ""
+"Güven aralıkları: Wald (bu model için profil olabilirlik aralıkları "
+"hesaplanamadı). P-değerleri: Wald testi."
 
 #: timeinterval/options/confidence_level.title
 msgid "Confidence level (%)"
@@ -7514,6 +7687,7 @@ msgstr "Güven düzeyi 90 ile 99 arasında olmalıdır."
 
 #: R/singlearm.b.R
 #: R/survival.b.R
+#: R/survivalcont.b.R
 msgid ""
 "Confidence limits are left blank where the Kaplan-Meier event-free estimate "
 "is exactly 0% or 100%. The Greenwood-based complementary log-log interval "
@@ -7576,7 +7750,7 @@ msgstr ""
 
 #: R/oddsratio.b.R
 msgid "Consider using fewer explanatory variables"
-msgstr ""
+msgstr "Daha az açıklayıcı değişken kullanmayı değerlendirin"
 
 #: R/survivalcont.b.R
 msgid "Consistent proportional hazards"
@@ -7594,7 +7768,7 @@ msgstr ""
 
 #: R/oddsratio.b.R
 msgid "Contingency Table:"
-msgstr ""
+msgstr "Çapraz Tablo:"
 
 #: multisurvival/options/contexpl.title
 #: multisurvival/ui[0][3].label
@@ -7669,7 +7843,7 @@ msgstr "Katkı"
 
 #: R/oddsratio.b.R
 msgid "Convergence issues: Model failed to converge"
-msgstr ""
+msgstr "Yakınsama sorunları: Model yakınsamadı"
 
 #: R/datetimeconverter.b.R
 msgid "Conversion Completed"
@@ -7682,14 +7856,6 @@ msgstr "Dönüştürme Önizlemesi"
 #: datetimeconverter/results/conversionRows.title
 msgid "Conversion Values"
 msgstr "Dönüştürülen değerler"
-
-#: R/datetimeconverter.b.R
-msgid ""
-"Conversions from numeric formats (Excel/Unix) always use UTC regardless of "
-"the timezone option."
-msgstr ""
-"Sayısal biçimlerden (Excel/Unix) dönüştürmeler, saat dilimi seçeneğinden "
-"bağımsız olarak her zaman UTC kullanır."
 
 #: package/analyses/datetimeconverter.menuSubtitle
 #: datetimeconverter/options.menuSubtitle
@@ -7860,7 +8026,7 @@ msgstr "Sonlanım değişkeni bulunamadı."
 
 #: R/oddsratio.b.R
 msgid "Could not map some explanatory variables after cleaning: {variables}."
-msgstr ""
+msgstr "Temizleme sonrasında bazı açıklayıcı değişkenler eşlenemedi: {variables}."
 
 #: R/datetimeconverter.b.R
 msgid ""
@@ -8193,6 +8359,10 @@ msgid ""
 "negative outcome levels are selected, explanatory variables have sufficient "
 "variation, and consider removing rows with missing data."
 msgstr ""
+"Kritik doğrulama hataları saptandı: {errors}. Birbirinden farklı pozitif ve "
+"negatif sonlanım düzeylerinin seçildiğinden ve açıklayıcı değişkenlerin "
+"yeterli değişkenliğe sahip olduğundan emin olun; eksik verisi olan satırları "
+"çıkarmayı değerlendirin."
 
 #: R/timeinterval.b.R
 msgid ""
@@ -8475,6 +8645,21 @@ msgstr "Asgari grup büyüklüğüne uymak için kesme noktaları azaltıldı"
 msgid "Cutpoint Plot"
 msgstr "Kesim Noktası Grafiği"
 
+#: R/survival.b.R
+msgid ""
+"Cutpoint(s) {cutpoints} exceed the observed follow-up in at least one group "
+"(longest follow-up per group: {followup} {unit}) and were omitted for each "
+"group whose follow-up ended earlier, unless its curve had already reached "
+"0%; groups still under follow-up keep them. Kaplan-Meier estimates beyond "
+"the last observation are extrapolation, not estimates, and would be shown "
+"with no patients still at risk."
+msgstr ""
+"{cutpoints} kesim noktası en az bir grupta gözlenen izlemi aşıyor (grup "
+"başına en uzun izlem: {followup} {unit}) ve izlemi daha önce biten her grup "
+"için, eğrisi zaten %0'a ulaşmadıysa, çıkarıldı; izlemi devam eden gruplarda "
+"korunur. Son gözlemin ötesindeki Kaplan-Meier tahminleri tahmin değil, "
+"dışdeğerlemedir ve risk altında hasta kalmadan gösterilirdi."
+
 #: R/multisurvival.b.R
 msgid ""
 "Cutpoint(s) {dropped} lie at or beyond the observed maximum follow-up ({max} "
@@ -8482,18 +8667,6 @@ msgid ""
 msgstr ""
 "{dropped} kesim noktası/noktaları gözlenen en uzun izlem süresinde ({max} "
 "{unit}) veya ötesinde olduğundan kullanılmadı."
-
-#: R/survival.b.R
-msgid ""
-"Cutpoint(s) %s exceed the observed follow-up in at least one group (longest "
-"follow-up per group: %s %s) and were omitted. Kaplan-Meier estimates beyond "
-"the last observation are extrapolation, not estimates, and would be shown "
-"with no patients still at risk."
-msgstr ""
-"%s kesim noktası en az bir grupta gözlenen izlemi aşıyor (grup başına en "
-"uzun izlem: %s %s) ve çıkarıldı. Son gözlemin ötesindeki Kaplan-Meier "
-"tahminleri tahmin değil, dışdeğerlemedir ve risk altında hasta kalmadan "
-"gösterilirdi."
 
 #: multisurvival/options/cutp.title
 #: singlearm/options/cutp.title
@@ -8823,6 +8996,7 @@ msgstr ""
 "olabilir ve burada doğrulanamaz{v1}."
 
 #: R/outcomeorganizer.b.R
+#: R/utils-survivaldata.R
 #: multisurvival/options/timetypeoutput/days.title
 #: singlearm/options/timetypeoutput/days.title
 #: survival/options/timetypeoutput/days.title
@@ -9069,10 +9243,10 @@ msgstr "Date girdisi algılandı; gece yarısında POSIXct'ye dönüştürüldü
 #: R/datetimeconverter.b.R
 msgid ""
 "Detected Excel serial numbers (1900 system); converted using origin "
-"1899-12-30 (UTC)."
+"1899-12-30, read in the selected timezone."
 msgstr ""
-"Excel seri numaraları (1900 sistemi) algılandı; 1899-12-30 (UTC) başlangıcı "
-"kullanılarak dönüştürüldü."
+"Excel seri numaraları (1900 sistemi) algılandı; 1899-12-30 başlangıcı "
+"kullanılarak dönüştürüldü ve seçilen saat diliminde okundu."
 
 #: R/datetimeconverter.b.R
 msgid ""
@@ -9089,10 +9263,6 @@ msgid ""
 msgstr ""
 "Metin olarak saklanan sayısal seri değerleri algılandı; ayrıştırmadan önce "
 "otomatik olarak dönüştürüldü."
-
-#: R/timeinterval.b.R
-msgid "Detected numeric Unix epoch seconds (seconds since 1970-01-01 UTC)."
-msgstr "Sayısal Unix epoch saniyeleri algılandı (1970-01-01 UTC'den itibaren saniye)."
 
 #: R/datetimeconverter.b.R
 msgid "Detected POSIXct/POSIXt input; using supplied datetimes directly."
@@ -9211,7 +9381,7 @@ msgstr "Tanı/başlangıç tarihi ve takip/bitiş tarihi farklı değişkenler o
 
 #: oddsratio/results/diagnosticContingency.title
 msgid "Diagnostic Contingency Table"
-msgstr ""
+msgstr "Tanısal Çapraz Tablo"
 
 #: outcomeorganizer/results/diagnosticsTable.title
 msgid "Diagnostic Information"
@@ -9228,6 +9398,11 @@ msgid ""
 "positive and negative test results. Observed levels: {levels}. The logistic "
 "model, odds ratios, forest plot and nomogram are not affected."
 msgstr ""
+"Tanısal ölçütler Öngördürücü Pozitif Düzeyi ve Öngördürücü Negatif Düzeyi "
+"seçimlerini bekliyor. '{variable}' değişkeninin hangi düzeylerinin pozitif "
+"ve negatif test sonuçlarını temsil ettiğini seçin. Gözlenen düzeyler: "
+"{levels}. Lojistik model, odds oranları, forest grafiği ve nomogram "
+"etkilenmez."
 
 #: R/oddsratio.b.R
 msgid ""
@@ -9235,6 +9410,9 @@ msgid ""
 "present among the selected positive and negative predictor levels. The "
 "prediction nomogram is unaffected."
 msgstr ""
+"'{variable}' için tanısal ölçütler, seçilen pozitif ve negatif öngördürücü "
+"düzeyleri arasında her iki sonlanım düzeyinin de bulunmasını gerektirir. "
+"Tahmin nomogramı etkilenmez."
 
 #: R/oddsratio.b.R
 msgid ""
@@ -9242,22 +9420,29 @@ msgid ""
 "with at least two observed categorical predictor levels and two observed "
 "outcome levels. The prediction nomogram is unaffected."
 msgstr ""
+"'{variable}' için tanısal ölçütler, en az iki gözlenen kategorik öngördürücü "
+"düzeyi ve iki gözlenen sonlanım düzeyi içeren eşleştirilmiş tam gözlemler "
+"gerektirir. Tahmin nomogramı etkilenmez."
 
 #: R/oddsratio.b.R
 msgid ""
 "Diagnostic metrics were not calculated because a valid paired 2×2 table "
 "could not be formed."
 msgstr ""
+"Geçerli bir eşleştirilmiş 2×2 tablo oluşturulamadığı için tanısal ölçütler "
+"hesaplanmadı."
 
 #: R/oddsratio.b.R
 msgid ""
 "Diagnostic metrics were not calculated because no diagnostic predictor was "
 "available."
 msgstr ""
+"Kullanılabilir bir tanısal öngördürücü olmadığı için tanısal ölçütler "
+"hesaplanmadı."
 
 #: R/oddsratio.b.R
 msgid "Diagnostic Metrics:"
-msgstr ""
+msgstr "Tanısal Ölçütler:"
 
 #: R/oddsratio.b.R
 msgid ""
@@ -9266,29 +9451,37 @@ msgid ""
 "({excluded}) from the 2x2 diagnostic table so only '{pos}' (+) vs '{neg}' "
 "(-) are compared."
 msgstr ""
+"Tanısal öngördürücü '{variable}' {n} gözlenen düzeye sahip ({allLevels}). "
+"Seçilmemiş öngördürücü düzeylerine ({excluded}) sahip {nExcl} gözlem 2x2 "
+"tanısal tablodan dışlandı; böylece yalnızca '{pos}' (+) ile '{neg}' (-) "
+"karşılaştırılır."
 
 #: oddsratio/options/diagnosticPredictor.title
 #: oddsratio/ui[0][2].label
 msgid "Diagnostic Predictor (binary)"
-msgstr ""
+msgstr "Tanısal Öngördürücü (ikili)"
 
 #: R/oddsratio.b.R
 msgid "Diagnostic predictor label matches multiple variables; using '{variable}'."
 msgstr ""
+"Tanısal öngördürücü etiketi birden fazla değişkenle eşleşiyor; '{variable}' "
+"kullanılıyor."
 
 #: oddsratio/results/diagnosticMetrics.title
 msgid "Diagnostic Test Performance"
-msgstr ""
+msgstr "Tanısal Test Performansı"
 
 #: R/oddsratio.b.R
 msgid "Diagnostic test performance metrics"
-msgstr ""
+msgstr "Tanısal test performansı ölçütleri"
 
 #: R/oddsratio.b.R
 msgid ""
 "Diagnostic test performance metrics (sensitivity, specificity, likelihood "
 "ratios) are calculated from a 2×2 contingency table:"
 msgstr ""
+"Tanısal test performansı ölçütleri (duyarlılık, özgüllük, olabilirlik "
+"oranları) bir 2×2 çapraz tablodan hesaplanır:"
 
 #: R/singlearm.b.R
 msgid "Different follow-up durations contribute appropriately to the denominator"
@@ -9296,7 +9489,7 @@ msgstr "Farklı izlem süreleri paydaya uygun biçimde katkıda bulunur"
 
 #: R/oddsratio.b.R
 msgid "Different languages/coding may require manual specification"
-msgstr ""
+msgstr "Farklı diller/kodlamalar elle belirtmeyi gerektirebilir"
 
 #: survival/options/age_standardization_method/direct.title
 msgid "Direct"
@@ -9716,7 +9909,7 @@ msgstr "Eğitici İçerik"
 
 #: oddsratio/options/showExplanations.title
 msgid "Educational explanations"
-msgstr ""
+msgstr "Eğitsel açıklamalar"
 
 #: R/lassocox.b.R
 msgid "Effect"
@@ -10082,6 +10275,11 @@ msgid ""
 "instead, change the variable's measure type to Nominal or Ordinal in the "
 "data setup."
 msgstr ""
+"Sürekli olarak girildi: {variables}. Her biri bir birimlik artış başına tek "
+"bir odds oranı olarak modellenir; bu, ardışık değerler arasında log odds'ta "
+"sabit bir adım varsayar. Bunun yerine her düzey için ayrı bir odds oranı "
+"tahmin etmek üzere veri kurulumunda değişkenin ölçüm türünü Nominal veya "
+"Ordinal olarak değiştirin."
 
 #: R/multisurvival.b.R
 msgid "EPV (Events Per Variable)"
@@ -10140,7 +10338,7 @@ msgstr "Artıklar grafiği oluşturulurken hata: {message}"
 
 #: R/oddsratio.b.R
 msgid "Error fitting Firth model: {message}"
-msgstr ""
+msgstr "Firth modeli uydurulurken hata: {message}"
 
 #: R/multisurvival.b.R
 msgid "Error generating Cox regression table:"
@@ -10186,7 +10384,7 @@ msgstr "Hata: Veriler analiz için temizlenemedi."
 
 #: R/oddsratio.b.R
 msgid "Error: Non-binary variables detected"
-msgstr ""
+msgstr "Hata: İkili olmayan değişkenler saptandı"
 
 #: singlearm/results/errors.title
 msgid "Errors"
@@ -10668,13 +10866,15 @@ msgstr "Örnek:"
 
 #: R/oddsratio.b.R
 msgid "Example: If sensitivity = 80%, the test detects 80% of cases with the outcome"
-msgstr ""
+msgstr "Örnek: Duyarlılık = %80 ise test, sonlanımı olan olguların %80'ini saptar"
 
 #: R/oddsratio.b.R
 msgid ""
 "Example: If specificity = 90%, the test correctly identifies 90% of cases "
 "without the outcome"
 msgstr ""
+"Örnek: Özgüllük = %90 ise test, sonlanımı olmayan olguların %90'ını doğru "
+"tanımlar"
 
 #: R/timeinterval.b.R
 msgid "Examples:"
@@ -10685,6 +10885,8 @@ msgid ""
 "Examples: LVI (Absent/Present), an immunostain (Negative/Positive), a "
 "frozen-section call (Benign/Malignant)"
 msgstr ""
+"Örnekler: LVI (Absent/Present), bir immün boyama (Negative/Positive), bir "
+"frozen kesit kararı (Benign/Malignant)"
 
 #: R/datetimeconverter.b.R
 msgid "Excel serial"
@@ -10713,6 +10915,14 @@ msgstr "Excel Seri Tarihi"
 #: R/datetimeconverter.b.R
 msgid "Excel serial date"
 msgstr "Excel seri tarihi"
+
+#: R/datetimeconverter.b.R
+msgid ""
+"Excel serial dates carry no timezone; they are read as dates and times in "
+"the selected timezone, as text dates are."
+msgstr ""
+"Excel seri tarihleri saat dilimi taşımaz; metin tarihleri gibi seçilen saat "
+"diliminde tarih ve saat olarak okunur."
 
 #: R/datetimeconverter.b.R
 msgid ""
@@ -10751,6 +10961,14 @@ msgstr "Mükemmel (≥%95 başarı)"
 msgid "Excluded (missing outcome)"
 msgstr "Hariç tutulan (eksik sonlanım)"
 
+#: R/singlearm.b.R
+msgid ""
+"Excluded {n} observation(s) with missing time or outcome values. Analysis "
+"based on {complete} complete cases."
+msgstr ""
+"Eksik zaman veya sonuç değerleri olan {n} gözlem hariç tutuldu. Analiz "
+"{complete} eksiksiz olguya dayanmaktadır."
+
 #: R/lassocox.b.R
 msgid ""
 "Excluded {n} row(s) with missing values in time/outcome/predictors "
@@ -10759,13 +10977,9 @@ msgstr ""
 "Zaman, sonlanım veya yordayıcılarda eksik değer bulunan {n} satır dışlandı "
 "(tam olgu analizi)."
 
-#: R/singlearm.b.R
-msgid ""
-"Excluded %d observation%s with missing time or outcome values. Analysis "
-"based on %d complete cases."
-msgstr ""
-"Kayıp zaman veya sonuç değerleri olan %d gözlem%s hariç tutuldu. Analiz %d "
-"eksiksiz olguya dayanmaktadır."
+#: R/survivalcont.b.R
+msgid "Excluded by landmark"
+msgstr "Landmark nedeniyle dışlanan"
 
 #: R/survivalcont.b.R
 msgid ""
@@ -10809,29 +11023,35 @@ msgstr "Açıklayıcı Değişken"
 
 #: R/oddsratio.b.R
 msgid "Explanatory variable '{variable}' contains infinite values."
-msgstr ""
+msgstr "Açıklayıcı değişken '{variable}' sonsuz değerler içeriyor."
 
 #: R/oddsratio.b.R
 msgid "Explanatory variable '{variable}' contains no non-missing values."
-msgstr ""
+msgstr "Açıklayıcı değişken '{variable}' eksik olmayan değer içermiyor."
 
 #: R/oddsratio.b.R
 msgid ""
 "Explanatory variable '{variable}' has {n} categories with fewer than 5 "
 "observations. Consider combining categories."
 msgstr ""
+"Açıklayıcı değişken '{variable}', 5'ten az gözlemi olan {n} kategoriye "
+"sahip. Kategorileri birleştirmeyi değerlendirin."
 
 #: R/oddsratio.b.R
 msgid ""
 "Explanatory variable '{variable}' has {n} levels. Consider grouping "
 "categories or using as continuous if ordinal."
 msgstr ""
+"Açıklayıcı değişken '{variable}' {n} düzeye sahip. Kategorileri gruplamayı "
+"veya sıralıysa sürekli olarak kullanmayı değerlendirin."
 
 #: R/oddsratio.b.R
 msgid ""
 "Explanatory variable '{variable}' has no variation (all values are the "
 "same). It will not contribute to the model."
 msgstr ""
+"Açıklayıcı değişken '{variable}' değişkenlik göstermiyor (tüm değerler "
+"aynı). Modele katkıda bulunmayacaktır."
 
 #: R/oddsratio.b.R
 msgid ""
@@ -10839,12 +11059,17 @@ msgid ""
 "value(s) carried by fewer than 5 observations; those rows have high leverage "
 "on the fitted trend."
 msgstr ""
+"Açıklayıcı değişken '{variable}' sürekli olarak girildi ve 5'ten az gözlemin "
+"taşıdığı {n} değere sahip; bu satırların uydurulan eğilim üzerindeki "
+"kaldıraç etkisi yüksektir."
 
 #: R/oddsratio.b.R
 msgid ""
 "Explanatory variable '{variable}' may contain extreme outliers ({n} "
 "potential outliers)."
 msgstr ""
+"Açıklayıcı değişken '{variable}' aşırı uç değerler içeriyor olabilir ({n} "
+"olası uç değer)."
 
 #: R/survival.b.R
 msgid ""
@@ -11118,11 +11343,11 @@ msgstr "Orta (%70 ile <%85 başarı)"
 
 #: R/oddsratio.b.R
 msgid "False Negative"
-msgstr ""
+msgstr "Yanlış Negatif"
 
 #: R/oddsratio.b.R
 msgid "False Positive"
-msgstr ""
+msgstr "Yanlış Pozitif"
 
 #: survival/options/padjustmethod/fdr.title
 msgid "fdr (same method as BH)"
@@ -11165,6 +11390,20 @@ msgstr "Uygulanan filtreler:"
 #: R/timeinterval.b.R
 msgid "Filters applied: {text}"
 msgstr "Uygulanan filtreler: {text}"
+
+#: R/outcomeorganizer.b.R
+msgid ""
+"Final counts after all recoding steps: %d event(s), %d censored, %d "
+"competing, %d missing."
+msgstr ""
+"Tüm yeniden kodlama adımlarından sonraki son sayılar: %d olay, %d sansürlü, "
+"%d yarışan, %d eksik."
+
+#: R/outcomeorganizer.b.R
+msgid "Final counts after all recoding steps: %d event(s), %d censored, %d missing."
+msgstr ""
+"Tüm yeniden kodlama adımlarından sonraki son sayılar: %d olay, %d sansürlü, "
+"%d eksik."
 
 #: survivalcont/options/findcut.title
 msgid "Find cut-off for continuous explanatory variable"
@@ -11225,25 +11464,29 @@ msgid ""
 "Firth penalized likelihood logistic regression used to reduce bias and "
 "handle potential separation."
 msgstr ""
+"Yanlılığı azaltmak ve olası ayrışmayı ele almak için Firth cezalı "
+"olabilirlik lojistik regresyonu kullanıldı."
 
 #: R/oddsratio.b.R
 msgid ""
 "Firth penalized likelihood; profile-likelihood CIs. Extreme/non-plottable "
 "terms omitted: {vars}."
 msgstr ""
+"Firth cezalı olabilirlik; profil-olabilirlik güven aralıkları. "
+"Aşırı/çizilemeyen terimler çıkarıldı: {vars}."
 
 #: R/oddsratio.b.R
 msgid "Firth penalized likelihood; profile-likelihood confidence intervals."
-msgstr ""
+msgstr "Firth cezalı olabilirlik; profil olabilirlik güven aralıkları."
 
 #: R/oddsratio.b.R
 msgid "Firth penalized log-likelihood: {val}"
-msgstr ""
+msgstr "Firth cezalı log-olabilirlik: {val}"
 
 #: oddsratio/options/usePenalized.title
 #: oddsratio/ui[1]/usePenalized.label
 msgid "Firth penalized logistic regression"
-msgstr ""
+msgstr "Firth cezalı lojistik regresyon"
 
 #: R/oddsratio.b.R
 msgid ""
@@ -11252,10 +11495,14 @@ msgid ""
 "predictor scaling (for example, rescale very small or very large continuous "
 "predictors) or extreme collinearity."
 msgstr ""
+"Firth cezalı lojistik regresyon yineleme sınırı içinde tam yakınsamadı. "
+"Bildirilen olasılık oranları ve p-değerleri hatalı olabilir; öngörücü "
+"ölçeklemesini (örneğin çok küçük veya çok büyük sürekli öngörücüleri yeniden "
+"ölçeklendirin) veya aşırı eşdoğrusallığı kontrol edin."
 
 #: R/oddsratio.b.R
 msgid "Fisher's exact test / Firth regression"
-msgstr ""
+msgstr "Fisher kesin testi / Firth regresyonu"
 
 #: survival/options/compare_distributions.description
 msgid ""
@@ -11459,6 +11706,12 @@ msgid "For {variable} = {level}, {quantity} is {median}{ci} {unit}."
 msgstr "{variable} = {level} için {quantity} {median}{ci} {unit}."
 
 #: R/multisurvival.b.R
+msgid "For {variable} = {level}, {quantity} is not reached{ci}; times are in {unit}."
+msgstr ""
+"{variable} = {level} için {quantity} ulaşılmadı{ci}; süreler {unit} "
+"cinsindendir."
+
+#: R/multisurvival.b.R
 msgid "For {variable}, the adjusted {effect} is {estimate} at {conditions}."
 msgstr "{variable} için düzeltilmiş {effect}, {conditions} noktasında {estimate}."
 
@@ -11633,18 +11886,18 @@ msgstr ""
 #: R/datetimeconverter.b.R
 msgid ""
 "Forced Excel serial interpretation (1900 system); converted using origin "
-"1899-12-30 (UTC)."
+"1899-12-30, read in the selected timezone."
 msgstr ""
-"Zorunlu Excel seri yorumu (1900 sistemi); 1899-12-30 (UTC) başlangıcı "
-"kullanılarak dönüştürüldü."
+"Zorunlu Excel seri yorumu (1900 sistemi); 1899-12-30 başlangıcı kullanılarak "
+"dönüştürüldü ve seçilen saat diliminde okundu."
 
 #: R/datetimeconverter.b.R
 msgid ""
 "Forced Excel serial interpretation (1904 system); converted using origin "
-"1904-01-01 (UTC)."
+"1904-01-01, read in the selected timezone."
 msgstr ""
-"Zorunlu Excel seri yorumu (1904 sistemi); 1904-01-01 (UTC) başlangıcı "
-"kullanılarak dönüştürüldü."
+"Zorunlu Excel seri yorumu (1904 sistemi); 1904-01-01 başlangıcı kullanılarak "
+"dönüştürüldü ve seçilen saat diliminde okundu."
 
 #: R/datetimeconverter.b.R
 msgid "Forced Unix epoch interpretation; converted using origin 1970-01-01 (UTC)."
@@ -11695,23 +11948,27 @@ msgstr ""
 
 #: R/oddsratio.b.R
 msgid "Formula: (1 - Sensitivity) / Specificity"
-msgstr ""
+msgstr "Formül: (1 - Duyarlılık) / Özgüllük"
 
 #: R/oddsratio.b.R
 msgid "Formula: Sensitivity / (1 - Specificity)"
-msgstr ""
+msgstr "Formül: Duyarlılık / (1 - Özgüllük)"
 
 #: R/oddsratio.b.R
 msgid "Formula: TN / (TN + FP)"
-msgstr ""
+msgstr "Formül: TN / (TN + FP)"
 
 #: R/oddsratio.b.R
 msgid "Formula: TP / (TP + FN)"
-msgstr ""
+msgstr "Formül: TP / (TP + FN)"
 
 #: multisurvival/options/numRiskGroups/four.title
 msgid "Four Groups"
 msgstr "Dört Grup"
+
+#: R/survivalcont.b.R
+msgid "Frequency"
+msgstr "Frekans"
 
 #: R/outcomeorganizer.b.R
 msgid "Full state breakdown (of {total} coded records): {states}."
@@ -11740,7 +11997,7 @@ msgstr ""
 #: package/analyses/oddsratio.menuSubgroup
 #: oddsratio/options.menuSubgroup
 msgid "General Statistics"
-msgstr ""
+msgstr "Genel İstatistikler"
 
 #: R/survival.b.R
 msgid "General use; optimal under proportional hazards"
@@ -11794,6 +12051,18 @@ msgstr ""
 #: R/lassocox.b.R
 msgid "glmnet version"
 msgstr "glmnet sürümü"
+
+#: R/survival.b.R
+msgid "Global test p-value {p}; a value below 0.05 suggests a violation."
+msgstr "Genel test p değeri {p}; 0.05'in altındaki bir değer bir ihlale işaret eder."
+
+#: R/survival.b.R
+msgid ""
+"Global test p-value {p}; this is not below 0.05, so the test gives no "
+"evidence of a violation."
+msgstr ""
+"Genel test p değeri {p}; bu değer 0.05'in altında olmadığından test bir "
+"ihlale ilişkin kanıt sunmuyor."
 
 #: R/survival.b.R
 msgid "Global test p-value is not available for this model."
@@ -12462,6 +12731,9 @@ msgid ""
 "Positive Level', and 'Predictor Negative Level' dropdowns to specify the "
 "correct levels"
 msgstr ""
+"Yanlışsa, doğru düzeyleri belirtmek için 'Pozitif Düzey', 'Negatif Düzey', "
+"'Öngördürücü Pozitif Düzeyi' ve 'Öngördürücü Negatif Düzeyi' açılır "
+"listelerini kullanın"
 
 #: R/survival.b.R
 msgid "If median survival = 24 months with 95% CI (18-30):"
@@ -12620,7 +12892,7 @@ msgstr "Önemli Notlar:"
 
 #: R/oddsratio.b.R
 msgid "Important: Please Verify These Interpretations"
-msgstr ""
+msgstr "Önemli: Lütfen Bu Yorumları Doğrulayın"
 
 #: R/survival.b.R
 msgid ""
@@ -12800,7 +13072,7 @@ msgstr "Yanlış tarih değişkeni seçimi (tarihler ters)"
 
 #: R/oddsratio.b.R
 msgid "Increase sample size or reduce number of variables"
-msgstr ""
+msgstr "Örneklem büyüklüğünü artırın veya değişken sayısını azaltın"
 
 #: R/multisurvival.b.R
 msgid "increased hazard"
@@ -12842,6 +13114,14 @@ msgid ""
 msgstr "Bağımsız/bilgi verici olmayan sansürleme bu özetlerden doğrulanamaz."
 
 #: R/multisurvival.b.R
+msgid ""
+"Index of prediction accuracy {ipa}: relative reduction in Brier score from "
+"the Kaplan-Meier reference ({reference}); higher is better"
+msgstr ""
+"Tahmin doğruluğu indeksi {ipa}: Kaplan-Meier referansına ({reference}) göre "
+"Brier skorundaki göreli azalma; yüksek değer daha iyidir"
+
+#: R/multisurvival.b.R
 msgid "indicate a higher fitted hazard relative to the centering reference"
 msgstr "merkezleme referansına göre daha yüksek bir model tehlikesini gösterir"
 
@@ -12871,11 +13151,11 @@ msgstr ""
 
 #: R/oddsratio.b.R
 msgid "infinite (no false positives)"
-msgstr ""
+msgstr "sonsuz (yanlış pozitif yok)"
 
 #: R/oddsratio.b.R
 msgid "infinite (no true negatives)"
-msgstr ""
+msgstr "sonsuz (gerçek negatif yok)"
 
 #: R/timeinterval.b.R
 msgid "Info"
@@ -12928,7 +13208,7 @@ msgstr "RMST İçin Yetersiz Veri"
 
 #: R/oddsratio.b.R
 msgid "Insufficient data: Too few observations per variable"
-msgstr ""
+msgstr "Yetersiz veri: Değişken başına çok az gözlem"
 
 #: R/survival.b.R
 msgid ""
@@ -13104,6 +13384,16 @@ msgstr "Tehlike Oranlarını (HR) Yorumlama"
 #: R/singlearm.b.R
 msgid "Interpretive limitations:"
 msgstr "Yorum sınırlılıkları:"
+
+#: R/survivalcont.b.R
+msgid ""
+"Interval boundaries 12, 36, 60 are read in {unit}, the selected time unit. "
+"This is also the built-in default, which is written in months; for 1, 3 and "
+"5 years enter {points}."
+msgstr ""
+"12, 36, 60 aralık sınırları seçilen zaman birimi olan {unit} cinsinden "
+"okunur. Bu aynı zamanda ay cinsinden yazılmış yerleşik varsayılandır; 1, 3 "
+"ve 5 yıl için {points} girin."
 
 #: R/survival.b.R
 msgid ""
@@ -13700,6 +13990,8 @@ msgid ""
 "Large amount of missing data: {percent}% of rows will be removed ({removed} "
 "out of {total} rows)."
 msgstr ""
+"Yüksek miktarda eksik veri: satırların %{percent} kadarı çıkarılacak "
+"({total} satırdan {removed})."
 
 #: R/outcomeorganizer.b.R
 msgid ""
@@ -13795,6 +14087,10 @@ msgstr "Düzeyler"
 msgid "Likelihood Ratio Test"
 msgstr "Olabilirlik Oranı Testi"
 
+#: R/survival.b.R
+msgid "Likelihood ratio test = {stat} (df = {df}, {p})"
+msgstr "Olabilirlik oranı testi = {stat} (sd = {df}, {p})"
+
 #: R/multisurvival.b.R
 msgid "Likelihood ratio test = {stat}, df = {df}, p = {p}"
 msgstr "Olabilirlik oranı testi = {stat}, sd = {df}, p = {p}"
@@ -13805,7 +14101,7 @@ msgstr "Olabilirlik oranı testi tahmin edilemiyor (eşdoğrusal spline tabanı)
 
 #: R/oddsratio.b.R
 msgid "Likelihood ratios"
-msgstr ""
+msgstr "Olabilirlik oranları"
 
 #: R/multisurvival.b.R
 msgid ""
@@ -13834,14 +14130,6 @@ msgstr "Sınırlı Olay Sayısı"
 #: R/survivalcont.b.R
 msgid "Limited Variability"
 msgstr "Sınırlı Değişkenlik"
-
-#: R/survivalcont.b.R
-msgid ""
-"Limited variability in continuous explanatory variable. Consider treating as "
-"categorical."
-msgstr ""
-"Sürekli açıklayıcı değişkende değişkenlik sınırlı. Kategorik olarak ele "
-"almayı değerlendirin."
 
 #: R/survival.b.R
 msgid "Linear ({variable})"
@@ -13947,6 +14235,9 @@ msgid ""
 "status taken from censored or unequal follow-up, use the survival analyses "
 "instead."
 msgstr ""
+"Lojistik regresyon her hasta için aynı sonlanım penceresini gerektirir. "
+"Sansürlü veya eşit olmayan izlemden alınan bir durum için bunun yerine "
+"sağkalım analizlerini kullanın."
 
 #: package/analyses/oddsratio.description
 #: oddsratio/options.description.main
@@ -13954,6 +14245,8 @@ msgid ""
 "Logistic regression odds-ratio table, forest plot, prediction nomogram, and "
 "optional binary diagnostic metrics."
 msgstr ""
+"Lojistik regresyon odds oranı tablosu, forest grafiği, tahmin nomogramı ve "
+"isteğe bağlı ikili tanısal ölçütler."
 
 #: R/singlearm.b.R
 msgid ""
@@ -14024,12 +14317,16 @@ msgid ""
 "Low events-per-variable (EPV ≈ {epv}). Odds ratios may be unstable even with "
 "Firth penalization; interpret them with caution."
 msgstr ""
+"Değişken başına olay sayısı düşük (EPV ≈ {epv}). Odds oranları Firth "
+"cezalandırmasıyla bile kararsız olabilir; dikkatle yorumlayın."
 
 #: R/oddsratio.b.R
 msgid ""
 "Low events-per-variable (EPV ≈ {epv}). Odds ratios may be unstable; consider "
 "penalized/Firth logistic regression."
 msgstr ""
+"Değişken başına olay sayısı düşük (EPV ≈ {epv}). Odds oranları kararsız "
+"olabilir; cezalı/Firth lojistik regresyonu değerlendirin."
 
 #: R/datetimeconverter.b.R
 msgid "Low Parsing Success Rate"
@@ -14118,27 +14415,27 @@ msgstr "LR sd"
 
 #: R/oddsratio.b.R
 msgid "LR- < 0.1: Strong evidence against diagnosis"
-msgstr ""
+msgstr "LR- < 0.1: Tanı aleyhine güçlü kanıt"
 
 #: R/oddsratio.b.R
 msgid "LR- = 0.1-0.2: Moderate evidence"
-msgstr ""
+msgstr "LR- = 0.1-0.2: Orta düzeyde kanıt"
 
 #: R/oddsratio.b.R
 msgid "LR- = 0.2-0.5: Weak evidence"
-msgstr ""
+msgstr "LR- = 0.2-0.5: Zayıf kanıt"
 
 #: R/oddsratio.b.R
 msgid "LR+ = 2-5: Weak evidence"
-msgstr ""
+msgstr "LR+ = 2-5: Zayıf kanıt"
 
 #: R/oddsratio.b.R
 msgid "LR+ = 5-10: Moderate evidence"
-msgstr ""
+msgstr "LR+ = 5-10: Orta düzeyde kanıt"
 
 #: R/oddsratio.b.R
 msgid "LR+ > 10: Strong evidence for diagnosis"
-msgstr ""
+msgstr "LR+ > 10: Tanı lehine güçlü kanıt"
 
 #: multisurvival/results/modelContributionTable.columns.title
 msgid "LRT statistic"
@@ -14236,6 +14533,9 @@ msgid ""
 "{variables}. Enable Firth penalized regression or combine sparse categories "
 "before interpreting model-based predictions."
 msgstr ""
+"Şu değişkenler için ayrışma nedeniyle en çok olabilirlik odds oranları "
+"tahmin edilemedi: {variables}. Modele dayalı tahminleri yorumlamadan önce "
+"Firth cezalı regresyonu etkinleştirin veya seyrek kategorileri birleştirin."
 
 #: singlearm/options/timetypedata/mdy.title
 #: survival/options/timetypedata/mdy.title
@@ -14689,6 +14989,8 @@ msgid ""
 "Missing data: {percent}% of rows will be removed ({removed} out of {total} "
 "rows)."
 msgstr ""
+"Eksik veri: satırların %{percent} kadarı çıkarılacak ({total} satırdan "
+"{removed})."
 
 #: R/lassocox.b.R
 msgid "Missing Dependencies"
@@ -14702,6 +15004,11 @@ msgid ""
 "observations for diagnostic metrics). Variable names with spaces or special "
 "characters are handled automatically and restored in the output."
 msgstr ""
+"Eksik gözlemler yalnızca her analiz yolunda kullanılan değişkenler için "
+"çıkarılır (regresyon tablosu için seçilen sonlanım ve açıklayıcı "
+"değişkenlerde tam olgular; tanısal ölçütler için eşleştirilmiş tam sonlanım "
+"ve tanısal öngördürücü gözlemleri). Boşluk veya özel karakter içeren "
+"değişken adları otomatik olarak işlenir ve çıktıda geri yüklenir."
 
 #: R/outcomeorganizer.b.R
 msgid "Missing outcome data: {pct}% ({missing} out of {total} rows)."
@@ -14739,11 +15046,11 @@ msgstr "Eksik değerler: {text}"
 
 #: R/oddsratio.b.R
 msgid "Missing values: Incomplete data after cleaning"
-msgstr ""
+msgstr "Eksik değerler: Temizleme sonrasında eksik veri"
 
 #: R/oddsratio.b.R
 msgid "Missing: {n}"
-msgstr ""
+msgstr "Eksik: {n}"
 
 #: R/multisurvival.b.R
 msgid "Mixing cause-specific and subdistribution hazards in competing risks"
@@ -15013,6 +15320,7 @@ msgstr "Ay-Gün-Yıl"
 msgid "Month-Year-Day"
 msgstr "Ay-Yıl-Gün"
 
+#: R/utils-survivaldata.R
 #: multisurvival/options/timetypeoutput/months.title
 #: survival/options/timetypeoutput/months.title
 #: survivalcont/options/timetypeoutput/months.title
@@ -15052,6 +15360,9 @@ msgid ""
 "selected positive and negative levels are included in the 2×2 diagnostic "
 "table; unselected levels are excluded with a warning"
 msgstr ""
+"Çok kategorili değişkenler (örn. Grade 1/2/3): 2×2 tanısal tabloya yalnızca "
+"seçilen pozitif ve negatif düzeylere sahip gözlemler dahil edilir; "
+"seçilmeyen düzeyler bir uyarıyla dışlanır"
 
 #: R/outcomeorganizer.b.R
 msgid "Multi-State Outcome Coding:"
@@ -15217,7 +15528,7 @@ msgstr "Çok Değişkenli Cox Regresyonu, Düzeltilmiş Sağkalım"
 
 #: R/oddsratio.b.R
 msgid "multivariable OR (95% CI, p-value)"
-msgstr ""
+msgstr "çok değişkenli OR (%95 GA, p değeri)"
 
 #: multisurvival/results/text.title
 msgid "Multivariable Survival"
@@ -15338,23 +15649,23 @@ msgstr "Negatif aralıklar"
 
 #: oddsratio/options/outcomeNegativeLevel.title
 msgid "Negative Level"
-msgstr ""
+msgstr "Negatif Düzey"
 
 #: oddsratio/ui[0][1]/outcomeNegativeLevel.label
 msgid "Negative level"
-msgstr ""
+msgstr "Negatif düzey"
 
 #: R/oddsratio.b.R
 msgid "Negative LR: {value}"
-msgstr ""
+msgstr "Negatif LR: {value}"
 
 #: R/oddsratio.b.R
 msgid "Negative outcome level:"
-msgstr ""
+msgstr "Negatif sonlanım düzeyi:"
 
 #: R/oddsratio.b.R
 msgid "Negative predictor level:"
-msgstr ""
+msgstr "Negatif öngördürücü düzeyi:"
 
 #: R/survivalcont.b.R
 msgid "Negative survival time"
@@ -15461,7 +15772,7 @@ msgstr ""
 msgid ""
 "No complete observations remain for the selected outcome and explanatory "
 "variables."
-msgstr ""
+msgstr "Seçilen sonlanım ve açıklayıcı değişkenler için tam gözlem kalmadı."
 
 #: R/survivalcont.b.R
 msgid "No complete records"
@@ -15551,6 +15862,9 @@ msgid ""
 "have been filtered out. Check your data import, verify variable selections, "
 "and review missing-value patterns."
 msgstr ""
+"Analiz için veri yok. Veri setinde satır yok veya tüm gözlemler "
+"filtrelenmiş. Veri içe aktarımınızı kontrol edin, değişken seçimlerini "
+"doğrulayın ve eksik değer örüntülerini gözden geçirin."
 
 #: R/datetimeconverter.b.R
 msgid "No data to preview."
@@ -15569,6 +15883,8 @@ msgid ""
 "No diagnostic predictor is available. Diagnostic metrics were skipped; the "
 "prediction nomogram can still be generated from the regression model."
 msgstr ""
+"Kullanılabilir bir tanısal öngördürücü yok. Tanısal ölçütler atlandı; tahmin "
+"nomogramı regresyon modelinden yine de oluşturulabilir."
 
 #: R/survival.b.R
 msgid "No difference"
@@ -15929,6 +16245,10 @@ msgid ""
 "potential study follow-up is not identifiable from event times alone; the "
 "value shown is the median observed time to event"
 msgstr ""
+"hiçbir denek sansürlenmediğinden ters Kaplan-Meier eğrisinde olay yoktur ve "
+"%%50'ye ulaşmaz. Her denek sonlanım noktasına ulaştığı için olası çalışma "
+"izlem süresi tek başına olay zamanlarından belirlenemez; gösterilen değer "
+"ortanca gözlenen olaya kadar geçen süredir"
 
 #: R/singlearm.b.R
 msgid ""
@@ -16095,7 +16415,7 @@ msgstr "Nomogram hesaplama hatası: {message}"
 
 #: R/oddsratio.b.R
 msgid "Nomogram Information"
-msgstr ""
+msgstr "Nomogram Bilgisi"
 
 #: multisurvival/results/nomogramSummary.title
 msgid "Nomogram Natural Language Summary"
@@ -16107,7 +16427,7 @@ msgstr "Tabakalı model için nomogram yok"
 
 #: R/oddsratio.b.R
 msgid "Nomogram Preparation Error:"
-msgstr ""
+msgstr "Nomogram Hazırlama Hatası:"
 
 #: R/multisurvival.b.R
 #: multisurvival/results/nomogram_display.title
@@ -16212,7 +16532,11 @@ msgstr "Normal Ölçek"
 
 #: R/oddsratio.b.R
 msgid "not applicable (saturated / <3 risk groups)"
-msgstr ""
+msgstr "uygulanamaz (doymuş model / 3'ten az risk grubu)"
+
+#: R/oddsratio.b.R
+msgid "not applicable (separation)"
+msgstr "uygulanamaz (ayrışma)"
 
 #: R/lassocox.b.R
 msgid "Not assessable (empty model)"
@@ -16224,6 +16548,7 @@ msgstr "Mevcut değil"
 
 #: R/lassocox.b.R
 #: R/multisurvival.b.R
+#: R/oddsratio.b.R
 msgid "not available"
 msgstr "mevcut değil"
 
@@ -16265,6 +16590,7 @@ msgstr "Tahmin edilemiyor (sıfır varyans veya zaman ufkundan önce olay yok)."
 
 #: R/singlearm.b.R
 #: R/survival.b.R
+#: R/survivalcont.b.R
 msgid "Not estimable at this time point; see the table note."
 msgstr "Bu zaman noktasında tahmin edilemez; tablo notuna bakın."
 
@@ -16295,6 +16621,8 @@ msgstr ""
 #: R/oddsratio.b.R
 msgid "Not estimable: the data separate the outcome, so no finite odds ratio exists."
 msgstr ""
+"Tahmin edilemez: veriler sonlanımı ayırıyor, bu nedenle sonlu bir odds oranı "
+"yok."
 
 #: R/multisurvival.b.R
 msgid ""
@@ -16335,7 +16663,6 @@ msgstr "derecelendirilmemiş"
 msgid "not identified by the fitter"
 msgstr "model uydurucu tarafından tanımlanamadı"
 
-#: R/multisurvival.b.R
 #: R/singlearm.b.R
 #: R/survivalcont.b.R
 msgid "not reached"
@@ -16373,11 +16700,11 @@ msgstr "ayarlanmadı"
 
 #: R/oddsratio.b.R
 msgid "Not shown (odds ratio not estimable): {terms}"
-msgstr ""
+msgstr "Gösterilmedi (odds oranı tahmin edilemez): {terms}"
 
 #: R/oddsratio.b.R
 msgid "Not shown (odds ratio too extreme to print): {terms}"
-msgstr ""
+msgstr "Gösterilmedi (odds oranı yazdırılamayacak kadar uç): {terms}"
 
 #: R/survival.b.R
 msgid "Not shown here: {missing}."
@@ -16542,6 +16869,46 @@ msgstr "Risk altındaki sayı"
 #: survivalcont/ui[4][1][0]/risktable.label
 msgid "Number at risk table"
 msgstr "Risk altındaki sayı tablosu"
+
+#: R/multisurvival.b.R
+msgid ""
+"Number in dataframe = {ndata}, Number in model = {nmodel}, Missing = "
+"{nmissing}, Excluded by landmark = {nlandmark}, Number of events = "
+"{nevents}, Concordance = {concordance}, R-squared = {rsq} (max possible = "
+"{rsqmax}), Likelihood ratio test = {lrt} (df = {df}, {p})"
+msgstr ""
+"Veri çerçevesindeki sayı = {ndata}, Modeldeki sayı = {nmodel}, Eksik = "
+"{nmissing}, Landmark nedeniyle hariç tutulan = {nlandmark}, Olay sayısı = "
+"{nevents}, Uyum = {concordance}, R-kare = {rsq} (olası en yüksek = "
+"{rsqmax}), Olabilirlik oranı testi = {lrt} (sd = {df}, {p})"
+
+#: R/survival.b.R
+msgid ""
+"Number in dataframe = {nData}, Number in model = {nModel}, Missing = "
+"{nMissing}, Number of events = {nEvents}"
+msgstr ""
+"Veri çerçevesindeki sayı = {nData}, Modeldeki sayı = {nModel}, Eksik = "
+"{nMissing}, Olay sayısı = {nEvents}"
+
+#: R/multisurvival.b.R
+msgid ""
+"Number in dataframe = {ndata}, Number in model = {nmodel}, Missing = "
+"{nmissing}, Number of events = {nevents}, Concordance = {concordance}, "
+"R-squared = {rsq} (max possible = {rsqmax}), Likelihood ratio test = {lrt} "
+"(df = {df}, {p})"
+msgstr ""
+"Veri çerçevesindeki sayı = {ndata}, Modeldeki sayı = {nmodel}, Eksik = "
+"{nmissing}, Olay sayısı = {nevents}, Uyum = {concordance}, R-kare = {rsq} "
+"(olası en yüksek = {rsqmax}), Olabilirlik oranı testi = {lrt} (sd = {df}, "
+"{p})"
+
+#: R/oddsratio.b.R
+msgid ""
+"Number in dataframe = {ndf}, Number in model = {nmodel}, Missing = "
+"{nmissing}, AIC = {aic}, C-statistic (in-sample) = {cstat}, H&L = {hl}"
+msgstr ""
+"Veri çerçevesindeki sayı = {ndf}, Modeldeki sayı = {nmodel}, Eksik = "
+"{nmissing}, AIC = {aic}, C-istatistiği (örneklem içi) = {cstat}, H&L = {hl}"
 
 #: survival/options/bootstrapValN.title
 msgid "Number of Bootstrap Resamples"
@@ -16790,7 +17157,7 @@ msgstr ""
 
 #: R/oddsratio.b.R
 msgid "Observations: {n}"
-msgstr ""
+msgstr "Gözlem sayısı: {n}"
 
 #: survival/results/calibrationGroupTable.columns.title
 msgid "Observed (KM)"
@@ -16836,7 +17203,7 @@ msgstr "Gözlenen Olaylar"
 
 #: R/oddsratio.b.R
 msgid "Observed outcome levels:"
-msgstr ""
+msgstr "Gözlenen sonlanım düzeyleri:"
 
 #: R/singlearm.b.R
 msgid ""
@@ -16870,16 +17237,16 @@ msgstr "Olaylar gerçekleştiğinde oluşur"
 
 #: R/oddsratio.b.R
 msgid "Odds ratio analysis completed; read it together with any warnings above."
-msgstr ""
+msgstr "Odds oranı analizi tamamlandı; yukarıdaki uyarılarla birlikte okuyun."
 
 #: package/analyses/oddsratio.menuSubtitle
 #: oddsratio/options.menuSubtitle
 msgid "Odds Ratio for Binary Outcomes"
-msgstr ""
+msgstr "İkili Sonlanımlar için Odds Oranı"
 
 #: oddsratio/results/text.title
 msgid "Odds Ratio Table"
-msgstr ""
+msgstr "Odds Oranı Tablosu"
 
 #: package/analyses/oddsratio.title
 #: package/analyses/oddsratio.menuTitle
@@ -16887,15 +17254,15 @@ msgstr ""
 #: oddsratio/ui.title
 #: oddsratio/results.title
 msgid "Odds Ratio Table and Plot"
-msgstr ""
+msgstr "Odds Oranı Tablosu ve Grafiği"
 
 #: oddsratio/results/fittedTable.title
 msgid "Odds Ratios"
-msgstr ""
+msgstr "Odds Oranları"
 
 #: R/oddsratio.b.R
 msgid "Odds ratios interpretation (Positive vs Negative)"
-msgstr ""
+msgstr "Odds oranlarının yorumu (Pozitife karşı Negatif)"
 
 #: package/datasets/OddsRatios:Firthfitandnomogramsafeguard.name
 msgid "Odds Ratios: Firth fit and nomogram safeguard"
@@ -16939,6 +17306,9 @@ msgid ""
 "converge within the iteration limit. Rescale predictors with very small or "
 "very large numerical ranges before interpreting those intervals."
 msgstr ""
+"Bir veya daha fazla Firth profil cezalı olabilirlik güven sınırı yineleme "
+"sınırı içinde yakınsamadı. Bu aralıkları yorumlamadan önce çok küçük veya "
+"çok büyük sayısal aralıklı öngörücüleri yeniden ölçeklendirin."
 
 #: R/survival.b.R
 msgid ""
@@ -16963,6 +17333,9 @@ msgid ""
 "One or more univariable Firth fits did not fully converge for: {variables}. "
 "Check predictor scaling or separation before interpreting those estimates."
 msgstr ""
+"Bir veya daha fazla tek değişkenli Firth modeli şu değişkenler için tam "
+"olarak yakınsamadı: {variables}. Bu tahminleri yorumlamadan önce "
+"belirteçlerin ölçeğini veya ayrışmayı kontrol edin."
 
 #: R/outcomeorganizer.b.R
 msgid "one outcome level counted as death"
@@ -17218,17 +17591,19 @@ msgstr ""
 
 #: R/oddsratio.b.R
 msgid "OR (95% CI, p-value)"
-msgstr ""
+msgstr "OR (%95 GA, p-değeri)"
 
 #: R/oddsratio.b.R
 msgid "OR, 95% CI (Firth penalized)"
-msgstr ""
+msgstr "OR, %95 GA (Firth cezalı)"
 
 #: R/oddsratio.b.R
 msgid ""
 "Ordered factor '{variable}' will be treated as nominal (unordered) for "
 "modeling and output."
 msgstr ""
+"Sıralı faktör '{variable}', modelleme ve çıktı için nominal (sırasız) olarak "
+"ele alınacaktır."
 
 #: R/lassocox.b.R
 msgid "Ordered factor: treatment indicators"
@@ -17295,11 +17670,11 @@ msgstr "Sonlanım"
 
 #: R/oddsratio.b.R
 msgid "Outcome -"
-msgstr ""
+msgstr "Sonlanım -"
 
 #: R/oddsratio.b.R
 msgid "Outcome +"
-msgstr ""
+msgstr "Sonlanım +"
 
 #: R/outcomeorganizer.b.R
 msgid "Outcome Category"
@@ -17350,6 +17725,8 @@ msgid ""
 "Outcome label matches multiple variables after cleaning; using '{variable}'. "
 "Please verify selection."
 msgstr ""
+"Sonlanım etiketi temizleme sonrasında birden fazla değişkenle eşleşiyor; "
+"'{variable}' kullanılıyor. Lütfen seçimi doğrulayın."
 
 #: R/outcomeorganizer.b.R
 msgid "outcome level {levels}"
@@ -17364,6 +17741,8 @@ msgid ""
 "Outcome level modeled as the event: '{level}' (negative/reference level: "
 "'{neg}')."
 msgstr ""
+"Olay olarak modellenen sonlanım düzeyi: '{level}' (negatif/referans düzey: "
+"'{neg}')."
 
 #: R/survival.b.R
 msgid ""
@@ -17417,12 +17796,16 @@ msgid ""
 "Outcome positive and negative levels must be different (both set to "
 "'{level}')."
 msgstr ""
+"Sonlanımın pozitif ve negatif düzeyleri farklı olmalıdır (ikisi de '{level}' "
+"olarak ayarlı)."
 
 #: R/oddsratio.b.R
 msgid ""
 "Outcome positive and negative levels must be different. Please select "
 "distinct positive and negative outcome levels."
 msgstr ""
+"Sonlanımın pozitif ve negatif düzeyleri farklı olmalıdır. Lütfen birbirinden "
+"farklı pozitif ve negatif sonlanım düzeyleri seçin."
 
 #: multisurvival/results/eventRecodeTable.title
 #: outcomeorganizer/results/eventRecodeTable.title
@@ -17519,10 +17902,10 @@ msgstr "Sonuç Değişkeni Tamlığı (hariç tutmalardan önce)"
 
 #: R/singlearm.b.R
 msgid ""
-"Outcome variable contains %d missing value%s. These observations will be "
+"Outcome variable contains {n} missing value(s). These observations will be "
 "excluded from the analysis."
 msgstr ""
-"Sonuç değişkeni %d eksik değer%s içeriyor. Bu gözlemler analizden hariç "
+"Sonuç değişkeni {n} eksik değer içeriyor. Bu gözlemler analizden hariç "
 "tutulacaktır."
 
 #: R/oddsratio.b.R
@@ -17544,6 +17927,9 @@ msgid ""
 "observation(s) with unselected outcome level(s) ({excluded}) so only '{pos}' "
 "(positive) vs '{neg}' (negative) are analyzed."
 msgstr ""
+"Sonlanım değişkeni {n} gözlenen düzeye sahip ({allLevels}). Seçilmemiş "
+"sonlanım düzeylerine ({excluded}) sahip {nExcl} gözlem dışlandı; böylece "
+"yalnızca '{pos}' (pozitif) ile '{neg}' (negatif) analiz edilir."
 
 #: R/lassocox.b.R
 msgid ""
@@ -17562,6 +17948,8 @@ msgid ""
 "Outcome variable has very few observations in one category ({minCount} out "
 "of {totalCount}). Results may be unreliable."
 msgstr ""
+"Sonlanım değişkeninin bir kategorisinde çok az gözlem var ({totalCount} "
+"içinde {minCount}). Sonuçlar güvenilir olmayabilir."
 
 #: R/outcomeorganizer.b.R
 msgid ""
@@ -17584,12 +17972,16 @@ msgid ""
 "Outcome variable is severely imbalanced ({percent} in minority class). "
 "Consider using specialized methods for imbalanced data."
 msgstr ""
+"Sonlanım değişkeni ciddi biçimde dengesiz (azınlık sınıfında {percent}). "
+"Dengesiz veriler için özel yöntemler kullanmayı değerlendirin."
 
 #: R/oddsratio.b.R
 msgid ""
 "Outcome variable must have at least 2 different values for logistic "
 "regression."
 msgstr ""
+"Lojistik regresyon için sonlanım değişkeninin en az 2 farklı değeri "
+"olmalıdır."
 
 #: R/outcomeorganizer.b.R
 msgid "Outcome variable must have at least 2 different values."
@@ -17613,7 +18005,7 @@ msgstr "Sonuç değişkeni sorunu"
 
 #: R/oddsratio.b.R
 msgid "Outcome variable summary: {counts}"
-msgstr ""
+msgstr "Sonlanım değişkeni özeti: {counts}"
 
 #: R/multisurvival.b.R
 msgid ""
@@ -17669,6 +18061,7 @@ msgstr "Genel (0-maks)"
 
 #: R/singlearm.b.R
 #: R/survival.b.R
+#: R/survivalcont.b.R
 msgid "Overall (from landmark)"
 msgstr "Genel (landmark zamanından itibaren)"
 
@@ -18032,7 +18425,7 @@ msgstr "Örüntü"
 
 #: R/oddsratio.b.R
 msgid "Penalized AIC: {aic} (-2 x penalized log-likelihood + 2 x {nPar} parameters)."
-msgstr ""
+msgstr "Cezalı AIC: {aic} (-2 x cezalı log-olabilirlik + 2 x {nPar} parametre)."
 
 #: R/lassocox.b.R
 msgid "Penalized coefficient"
@@ -18076,6 +18469,8 @@ msgid ""
 "Penalized likelihood-ratio test vs null model: chi-square = {stat} on {df} "
 "df, {p}."
 msgstr ""
+"Sıfır modele karşı cezalı olabilirlik oranı testi: ki-kare = {stat}, {df} "
+"sd, {p}."
 
 #: R/lassocox.b.R
 msgid ""
@@ -18125,6 +18520,9 @@ msgid ""
 "explanatory variables, so its odds ratio cannot be estimated. Remove it, or "
 "the variable it duplicates."
 msgstr ""
+"Tam çoklu doğrusallık: {variables} diğer açıklayıcı değişkenler tarafından "
+"tümüyle belirleniyor; bu nedenle odds oranı tahmin edilemez. Onu veya "
+"yinelediği değişkeni çıkarın."
 
 #: R/datetimeconverter.b.R
 msgid ""
@@ -18136,7 +18534,7 @@ msgstr ""
 
 #: R/oddsratio.b.R
 msgid "Perfect separation: Some variable levels perfectly predict the outcome"
-msgstr ""
+msgstr "Tam ayrışma: Bazı değişken düzeyleri sonlanımı kusursuz biçimde öngörüyor"
 
 #: survival/options/stratified_cox.description
 msgid ""
@@ -18530,12 +18928,17 @@ msgid ""
 "'Yes') and the 'Negative Level' (reference/non-event, e.g., 'Alive', 'No "
 "Event', 'No') of your outcome variable."
 msgstr ""
+"Lütfen sonlanım değişkeninizin hem 'Pozitif Düzey' (olay; örn. 'Dead', "
+"'Event', 'Yes') hem de 'Negatif Düzey' (referans/olay olmayan; örn. 'Alive', "
+"'No Event', 'No') seçimini yapın."
 
 #: R/oddsratio.b.R
 msgid ""
 "Please select both the positive and negative outcome levels from the "
 "dropdown menus below the outcome variable."
 msgstr ""
+"Lütfen sonlanım değişkeninin altındaki açılır menülerden hem pozitif hem de "
+"negatif sonlanım düzeylerini seçin."
 
 #: R/multisurvival.b.R
 msgid ""
@@ -18547,7 +18950,7 @@ msgstr ""
 
 #: R/oddsratio.b.R
 msgid "Please select the positive outcome level. Available levels: {levels}"
-msgstr ""
+msgstr "Lütfen pozitif sonlanım düzeyini seçin. Kullanılabilir düzeyler: {levels}"
 
 #: survival/ui[5][1].label
 msgid "Plot Appearance"
@@ -18689,23 +19092,23 @@ msgstr "Zayıf (<%70 başarı)"
 
 #: R/oddsratio.b.R
 msgid "Positive and Negative Outcome Levels Required"
-msgstr ""
+msgstr "Pozitif ve Negatif Sonlanım Düzeyleri Gerekli"
 
 #: oddsratio/options/outcomeLevel.title
 msgid "Positive Level"
-msgstr ""
+msgstr "Pozitif Düzey"
 
 #: oddsratio/ui[0][1]/outcomeLevel.label
 msgid "Positive level"
-msgstr ""
+msgstr "Pozitif düzey"
 
 #: R/oddsratio.b.R
 msgid "Positive LR: {value}"
-msgstr ""
+msgstr "Pozitif LR: {value}"
 
 #: R/oddsratio.b.R
 msgid "Positive outcome level:"
-msgstr ""
+msgstr "Pozitif sonlanım düzeyi:"
 
 #: R/oddsratio.b.R
 msgid ""
@@ -18717,10 +19120,17 @@ msgid ""
 "True Positives: {tp}, False Positives: {fp}, False Negatives: {fn}, True "
 "Negatives: {tn}"
 msgstr ""
+"Pozitif sonlanım düzeyi: '{posOutcome}' ({outcomeMethod})\n"
+"Pozitif öngördürücü düzeyi: '{posPred}' ({predMethod})\n"
+"Çapraz tablo:\n"
+"  {pred1} → {out1}: {c11} | {out2}: {c12}\n"
+"  {pred2} → {out1}: {c21} | {out2}: {c22}\n"
+"Gerçek Pozitifler: {tp}, Yanlış Pozitifler: {fp}, Yanlış Negatifler: {fn}, "
+"Gerçek Negatifler: {tn}"
 
 #: R/oddsratio.b.R
 msgid "Positive predictor level:"
-msgstr ""
+msgstr "Pozitif öngördürücü düzeyi:"
 
 #: R/datetimeconverter.b.R
 msgid "POSIXct"
@@ -18731,6 +19141,8 @@ msgid ""
 "Possible separation detected for '{variable}' (a zero cell in its "
 "cross-table with the outcome). Consider penalized/Firth logistic regression."
 msgstr ""
+"'{variable}' için olası ayrışma saptandı (sonlanımla çapraz tablosunda sıfır "
+"hücre). Cezalı/Firth lojistik regresyonu değerlendirin."
 
 #: R/oddsratio.b.R
 msgid ""
@@ -18738,6 +19150,8 @@ msgid ""
 "cross-table with the outcome). Firth penalization is in use, which keeps the "
 "estimate finite."
 msgstr ""
+"'{variable}' için olası ayrışma saptandı (sonlanımla çapraz tablosunda sıfır "
+"hücre). Tahmini sonlu tutan Firth cezalandırması kullanılıyor."
 
 #: R/multisurvival.b.R
 msgid "Possible solutions:"
@@ -18837,7 +19251,7 @@ msgstr "Tahmin edilen {predTimes} {v1} riski"
 
 #: R/oddsratio.b.R
 msgid "Predicted probability of the positive outcome level"
-msgstr ""
+msgstr "Pozitif sonlanım düzeyinin öngörülen olasılığı"
 
 #: multisurvival/results/nomogramRisk.columns.title
 msgid "Predicted Risk"
@@ -18853,16 +19267,16 @@ msgstr "Öngörülen Sağkalım Olasılığı"
 
 #: oddsratio/results/plot_nomogram.title
 msgid "Prediction Nomogram"
-msgstr ""
+msgstr "Tahmin Nomogramı"
 
 #: oddsratio/options/showNomogram.title
 #: oddsratio/ui[1]/showNomogram.label
 msgid "Prediction nomogram and diagnostic metrics"
-msgstr ""
+msgstr "Tahmin nomogramı ve tanısal ölçütler"
 
 #: R/oddsratio.b.R
 msgid "Prediction Nomogram Components:"
-msgstr ""
+msgstr "Tahmin Nomogramı Bileşenleri:"
 
 #: R/oddsratio.b.R
 msgid ""
@@ -18871,20 +19285,26 @@ msgid ""
 "successfully, and the nomogram is an unvalidated visualization whose failure "
 "does not alter the fitted odds-ratio table."
 msgstr ""
+"Model uydurma sorunları nedeniyle tahmin nomogramı oluşturulamadı; "
+"ayrıntılar için Nomogram paneline bakın. Odds oranı analizi başarıyla "
+"tamamlandı; nomogram doğrulanmamış bir görselleştirmedir ve "
+"oluşturulamaması, uydurulan odds oranı tablosunu değiştirmez."
 
 #: oddsratio/results/nomogram.title
 msgid "Prediction Nomogram Details"
-msgstr ""
+msgstr "Tahmin Nomogramı Ayrıntıları"
 
 #: R/oddsratio.b.R
 msgid "Prediction nomogram not generated."
-msgstr ""
+msgstr "Tahmin nomogramı oluşturulmadı."
 
 #: R/oddsratio.b.R
 msgid ""
 "Prediction nomogram was not generated because maximum-likelihood estimates "
 "could not be identified for separated predictor(s): {variables}."
 msgstr ""
+"Ayrışmış öngördürücü(ler) için en çok olabilirlik tahminleri "
+"belirlenemediğinden tahmin nomogramı oluşturulmadı: {variables}."
 
 #: lassocox/options/showEncoding.title
 msgid "Predictor encoding"
@@ -18896,39 +19316,43 @@ msgstr "Yordayıcı kodlaması"
 
 #: R/oddsratio.b.R
 msgid "Predictor level"
-msgstr ""
+msgstr "Öngördürücü düzeyi"
 
 #: R/oddsratio.b.R
 msgid "Predictor Level Modeling:"
-msgstr ""
+msgstr "Öngördürücü Düzeyi Modellemesi:"
 
 #: oddsratio/options/predictorNegativeLevel.title
 msgid "Predictor Negative Level"
-msgstr ""
+msgstr "Öngördürücü Negatif Düzeyi"
 
 #: oddsratio/ui[0][2]/predictorNegativeLevel.label
 msgid "Predictor negative level"
-msgstr ""
+msgstr "Öngördürücü negatif düzeyi"
 
 #: R/oddsratio.b.R
 msgid ""
 "Predictor positive and negative levels for '{variable}' must be different "
 "(both set to '{level}')."
 msgstr ""
+"'{variable}' için öngördürücünün pozitif ve negatif düzeyleri farklı "
+"olmalıdır (ikisi de '{level}' olarak ayarlı)."
 
 #: R/oddsratio.b.R
 msgid ""
 "Predictor positive and negative levels must be different (both set to "
 "'{level}')."
 msgstr ""
+"Öngördürücünün pozitif ve negatif düzeyleri farklı olmalıdır (ikisi de "
+"'{level}' olarak ayarlı)."
 
 #: oddsratio/options/predictorLevel.title
 msgid "Predictor Positive Level"
-msgstr ""
+msgstr "Öngördürücü Pozitif Düzeyi"
 
 #: oddsratio/ui[0][2]/predictorLevel.label
 msgid "Predictor positive level"
-msgstr ""
+msgstr "Öngördürücü pozitif düzeyi"
 
 #: R/lassocox.b.R
 msgid ""
@@ -19031,7 +19455,7 @@ msgstr "Süreç"
 
 #: R/oddsratio.b.R
 msgid "profile penalized likelihood"
-msgstr ""
+msgstr "profil cezalı olabilirlik"
 
 #: R/outcomeorganizer.b.R
 msgid "Progression ({levels}): coded as 1"
@@ -19189,6 +19613,8 @@ msgstr "Hız hesaplamaları için doğru paydalar sağlama"
 #: R/oddsratio.b.R
 msgid "Provides exact 2x2 p-values and finite penalized odds ratios in small samples"
 msgstr ""
+"Küçük örneklemlerde kesin 2x2 p-değerleri ve sonlu cezalı odds oranları "
+"sağlar"
 
 #: R/singlearm.b.R
 msgid "Published literature for similar populations"
@@ -19825,7 +20251,7 @@ msgstr ""
 
 #: R/oddsratio.b.R
 msgid "Requirements:"
-msgstr ""
+msgstr "Gereksinimler:"
 
 #: survival/ui[4][0][0]/residual_diagnostics.label
 #: survivalcont/options/residual_diagnostics.title
@@ -20026,7 +20452,7 @@ msgstr "Sonuç özeti"
 
 #: R/oddsratio.b.R
 msgid "Review data preprocessing steps"
-msgstr ""
+msgstr "Veri ön işleme adımlarını gözden geçirin"
 
 #: R/multisurvival.b.R
 msgid "Review date formats and ensure consistency"
@@ -20068,7 +20494,7 @@ msgstr ""
 
 #: R/oddsratio.b.R
 msgid "Review variable distributions for separation issues"
-msgstr ""
+msgstr "Ayrışma sorunları için değişken dağılımlarını gözden geçirin"
 
 #: survival/results/weightedLogRankTable.columns.title
 msgid "rho"
@@ -20101,6 +20527,17 @@ msgstr "Risk grubu sağkalım grafiği"
 msgid "Risk groups"
 msgstr "Risk grupları"
 
+#: R/survival.b.R
+msgid ""
+"Risk groups are quantiles of predicted survival at {time} {unit}: Q1 has the "
+"lowest predicted survival (highest risk). Events counts the events at or "
+"before {time} {unit}, the period the observed Kaplan-Meier estimate covers."
+msgstr ""
+"Risk grupları, {time} {unit} zamanındaki öngörülen sağkalımın kantilleridir: "
+"Q1 en düşük öngörülen sağkalıma (en yüksek riske) sahiptir. Olaylar sütunu, "
+"gözlenen Kaplan-Meier tahmininin kapsadığı dönem olan {time} {unit} zamanına "
+"kadar (dahil) gerçekleşen olayları sayar."
+
 #: R/multisurvival.b.R
 msgid "Risk groups could not be formed"
 msgstr "Risk grupları oluşturulamadı"
@@ -20117,7 +20554,7 @@ msgstr "Risk öngörüleri tahmindir ve klinik yargıyla birlikte kullanılmalı
 
 #: R/oddsratio.b.R
 msgid "Risk Ratio (RR) - NOT calculated by this function:"
-msgstr ""
+msgstr "Risk Oranı (RR) - bu fonksiyon tarafından HESAPLANMAZ:"
 
 #: multisurvival/ui[5][0][0]/calculateRiskScore.label
 msgid "Risk score"
@@ -20384,6 +20821,8 @@ msgid ""
 "Sample size is small relative to number of explanatory variables. Risk of "
 "overfitting or convergence issues."
 msgstr ""
+"Örneklem büyüklüğü açıklayıcı değişken sayısına göre küçük. Aşırı uyum veya "
+"yakınsama sorunu riski var."
 
 #: R/lassocox.b.R
 msgid ""
@@ -20626,6 +21065,10 @@ msgid ""
 "explanatory variables. The analysis reports logistic-regression odds ratios "
 "with confidence intervals and a matching forest plot."
 msgstr ""
+"Bir sonlanım değişkeni seçin, pozitif (olay) ve negatif (referans) "
+"düzeylerini belirleyin ve bir veya daha fazla kategorik ya da sürekli "
+"açıklayıcı değişken ekleyin. Analiz, güven aralıklarıyla lojistik regresyon "
+"odds oranlarını ve bunlara karşılık gelen bir forest grafiğini bildirir."
 
 #: R/survival.b.R
 msgid "Select outcome level from Outcome variable."
@@ -20650,6 +21093,8 @@ msgid ""
 "Select the Diagnostic Predictor and its positive and negative levels to fill "
 "this table."
 msgstr ""
+"Bu tabloyu doldurmak için Tanısal Öngördürücüyü ve pozitif ile negatif "
+"düzeylerini seçin."
 
 #: R/multisurvival.b.R
 msgid ""
@@ -20866,7 +21311,7 @@ msgstr "Seçilen değişken verilerde bulunamadı."
 
 #: R/oddsratio.b.R
 msgid "Selected variable(s) not found in the data: {variables}."
-msgstr ""
+msgstr "Seçilen değişken(ler) verilerde bulunamadı: {variables}."
 
 #: R/lassocox.b.R
 msgid "Selected Variables and Coefficients"
@@ -20890,7 +21335,7 @@ msgstr ""
 
 #: R/oddsratio.b.R
 msgid "Selection Guidelines:"
-msgstr ""
+msgstr "Seçim Yönergeleri:"
 
 #: R/survivalcont.b.R
 msgid "Selects the cut-off with the largest statistic (biggest difference)"
@@ -20900,11 +21345,11 @@ msgstr "En büyük istatistiğe (en büyük farka) sahip kesim noktasını seçe
 msgid ""
 "Sensitivity = TP/(TP+FN), Specificity = TN/(TN+FP), LR+ = "
 "Sensitivity/(1-Specificity)"
-msgstr ""
+msgstr "Duyarlılık = TP/(TP+FN), Özgüllük = TN/(TN+FP), LR+ = Duyarlılık/(1-Özgüllük)"
 
 #: R/oddsratio.b.R
 msgid "Sensitivity and specificity"
-msgstr ""
+msgstr "Duyarlılık ve özgüllük"
 
 #: R/oddsratio.b.R
 msgid ""
@@ -20912,10 +21357,13 @@ msgid ""
 "intervals; for 2x2 association testing or sparse-cell odds ratios, use exact "
 "or penalized methods"
 msgstr ""
+"Yukarıdaki duyarlılık ve özgüllük zaten kesin Clopper-Pearson aralıklarını "
+"kullanır; 2x2 ilişki testi veya seyrek hücreli odds oranları için kesin veya "
+"cezalı yöntemler kullanın"
 
 #: R/oddsratio.b.R
 msgid "Sensitivity: {value}"
-msgstr ""
+msgstr "Duyarlılık: {value}"
 
 #: R/timeinterval.b.R
 msgid ""
@@ -21088,6 +21536,9 @@ msgid ""
 "Small expected cell counts detected (minimum = {min}). Asymptotic 2x2 "
 "approximations and log-method likelihood-ratio intervals may be imprecise."
 msgstr ""
+"Küçük beklenen hücre sayıları saptandı (en küçük = {min}). Asimptotik 2x2 "
+"yaklaşımları ve log yöntemiyle hesaplanan olabilirlik oranı aralıkları kesin "
+"olmayabilir."
 
 #: R/survivalcont.b.R
 msgid "Small Group After Cut-off"
@@ -21107,14 +21558,6 @@ msgstr ""
 msgid "Small Sample Size"
 msgstr "Küçük Örneklem Büyüklüğü"
 
-#: R/survivalcont.b.R
-msgid ""
-"Small sample size (n = {n}). Consider larger sample for more reliable "
-"cut-off analysis."
-msgstr ""
-"Örneklem küçük (n = {n}). Daha güvenilir kesim noktası analizi için daha "
-"büyük bir örneklem değerlendirin."
-
 #: R/timeinterval.b.R
 msgid ""
 "Small sample size (n={n}). Confidence intervals may be very wide and "
@@ -21130,6 +21573,8 @@ msgid ""
 "Small sample size after removing missing data: {n} observations. Results may "
 "be unreliable."
 msgstr ""
+"Eksik veriler çıkarıldıktan sonra örneklem küçük: {n} gözlem. Sonuçlar "
+"güvenilir olmayabilir."
 
 #: R/outcomeorganizer.b.R
 msgid ""
@@ -21276,19 +21721,23 @@ msgstr "Tabakalı Cox modelinde seyrek tabakalar"
 
 #: R/oddsratio.b.R
 msgid "Specificity: {value}"
-msgstr ""
+msgstr "Özgüllük: {value}"
 
 #: R/oddsratio.b.R
 msgid ""
 "Specified negative outcome level '{level}' not found in outcome variable. "
 "Available levels: {levels}"
 msgstr ""
+"Belirtilen negatif sonlanım düzeyi '{level}' sonlanım değişkeninde "
+"bulunamadı. Kullanılabilir düzeyler: {levels}"
 
 #: R/oddsratio.b.R
 msgid ""
 "Specified positive outcome level '{level}' not found in outcome variable. "
 "Available levels: {levels}"
 msgstr ""
+"Belirtilen pozitif sonlanım düzeyi '{level}' sonlanım değişkeninde "
+"bulunamadı. Kullanılabilir düzeyler: {levels}"
 
 #: R/survival.b.R
 msgid ""
@@ -21425,7 +21874,6 @@ msgstr ""
 
 #: multisurvival/options/time_intervals.description
 #: survival/options/time_intervals.description
-#: survivalcont/options/time_intervals.description
 msgid ""
 "Specify time intervals for stratified person-time analysis. Enter a  "
 "comma-separated list of time points to create intervals. For example,  \"12, "
@@ -21435,26 +21883,15 @@ msgstr ""
 "oluşturmak için virgülle ayrılmış zaman noktaları girin. Örneğin \\\"12, 36, "
 "60\\\" girdisi 0-12, 12-36, 36-60 ve 60+ aralıklarını oluşturur."
 
-#: survivalcont/options/cutp.description
-msgid ""
-"Specify time points for survival-probability estimates. The historical "
-"factory value \"12, 36, 60\" and the word \"default\" both select unit-aware "
-"1-, 3-, and 5-year points (for example 365, 1095, and 1825 for days, or 1, "
-"3, and 5 for years). Enter any other comma- or space-separated positive "
-"values to request custom points in the selected output time scale."
-msgstr ""
-"Sağkalım olasılığı tahminleri için zaman noktalarını belirtin. Geçmiş "
-"fabrika değeri \"12, 36, 60\" ve \"varsayılan\" sözcüğü birime duyarlı 1, 3 "
-"ve 5 yıllık noktaları seçer (örneğin günler için 365, 1095 ve 1825 veya "
-"yıllar için 1, 3 ve 5). Seçilen çıktı zaman ölçeğinde özel noktalar istemek "
-"için virgülle veya boşlukla ayrılmış başka pozitif değerler girin."
-
 #: oddsratio/options/outcomeNegativeLevel.description.main
 msgid ""
 "Specify which outcome level represents the negative/reference case (e.g., "
 "\"Alive\", \"No Event\", \"No\"). Both Positive and Negative outcome levels "
 "must be selected; any other outcome levels are excluded."
 msgstr ""
+"Hangi sonlanım düzeyinin negatif/referans durumu temsil ettiğini belirtin "
+"(örn. \"Alive\", \"No Event\", \"No\"). Hem Pozitif hem de Negatif sonlanım "
+"düzeyi seçilmelidir; diğer sonlanım düzeyleri dışlanır."
 
 #: oddsratio/options/outcomeLevel.description.main
 msgid ""
@@ -21462,6 +21899,9 @@ msgid ""
 "\"Event\", \"Yes\"). Both Positive and Negative outcome levels must be "
 "selected; any other outcome levels are excluded."
 msgstr ""
+"Hangi sonlanım düzeyinin pozitif durumu temsil ettiğini belirtin (örn. "
+"\"Dead\", \"Event\", \"Yes\"). Hem Pozitif hem de Negatif sonlanım düzeyi "
+"seçilmelidir; diğer sonlanım düzeyleri dışlanır."
 
 #: R/survival.b.R
 msgid "Specimen characteristics"
@@ -21543,6 +21983,9 @@ msgid ""
 "coding, predictor variation, sparse categories, and separation; consider "
 "Firth penalized regression when appropriate."
 msgstr ""
+"Standart lojistik regresyon uydurulamadı: {message}. Sonlanım kodlamasını, "
+"öngördürücü değişkenliğini, seyrek kategorileri ve ayrışmayı gözden geçirin; "
+"uygun olduğunda Firth cezalı regresyonu değerlendirin."
 
 #: R/oddsratio.b.R
 msgid ""
@@ -21551,6 +21994,10 @@ msgid ""
 "and edit the level names), or tick 'Firth penalized logistic regression', "
 "which accepts them."
 msgstr ""
+"Buradaki standart lojistik regresyon, iki nokta üst üste içeren faktör "
+"düzeylerini ({levels}) kullanamaz. Bu düzeyleri veride yeniden adlandırın "
+"(sütuna çift tıklayıp düzey adlarını düzenleyin) ya da bunları kabul eden "
+"'Firth cezalı lojistik regresyon' seçeneğini işaretleyin."
 
 #: R/survival.b.R
 msgid "Standard population: overall study cohort. Age groups: {ageGroups}"
@@ -21679,7 +22126,7 @@ msgstr "İstatistiksel analiz uyarısı"
 
 #: R/oddsratio.b.R
 msgid "Statistical Assumptions Check:"
-msgstr ""
+msgstr "İstatistiksel Varsayım Kontrolü:"
 
 #: multisurvival/results/glossaryPanel.title
 msgid "Statistical Glossary"
@@ -21687,7 +22134,7 @@ msgstr "İstatistik Sözlüğü"
 
 #: R/oddsratio.b.R
 msgid "Statistical Recommendations:"
-msgstr ""
+msgstr "İstatistiksel Öneriler:"
 
 #: R/survival.b.R
 msgid "Statistical significance does not always mean clinical importance"
@@ -21791,6 +22238,10 @@ msgstr ""
 "varsayımı ihlal edildiğinde bunları kullanın. Model, tabakalandırma "
 "değişkenlerinin her düzeyi için ayrı bir temel tehlike oluşturur ancak "
 "doğrudan etkilerini tahmin etmez."
+
+#: R/survival.b.R
+msgid "Stratified by {strata}: {metrics}"
+msgstr "{strata} değişkenine göre tabakalı: {metrics}"
 
 #: R/survival.b.R
 msgid "Stratified by {var}"
@@ -21995,7 +22446,7 @@ msgstr "Başarıyla ayrıştırılan:"
 
 #: R/oddsratio.b.R
 msgid "Suggested next steps:"
-msgstr ""
+msgstr "Önerilen sonraki adımlar:"
 
 #: R/survival.b.R
 msgid "suggests no statistically significant difference"
@@ -22629,7 +23080,7 @@ msgstr "Teknik değerlendirme"
 
 #: R/oddsratio.b.R
 msgid "Technical error:"
-msgstr ""
+msgstr "Teknik hata:"
 
 #: multisurvival/results/cox_phTable.columns.title
 #: multisurvival/results/adjustedCoxPHTable.columns.title
@@ -22646,11 +23097,11 @@ msgstr "Test"
 
 #: R/oddsratio.b.R
 msgid "Test -"
-msgstr ""
+msgstr "Test -"
 
 #: R/oddsratio.b.R
 msgid "Test +"
-msgstr ""
+msgstr "Test +"
 
 #: survival/options/age_interaction.title
 msgid "Test age interaction"
@@ -22714,6 +23165,8 @@ msgid ""
 "The 'logistf' package is required for Firth penalized regression but is not "
 "installed. Falling back to standard logistic regression."
 msgstr ""
+"Firth cezalı regresyon için 'logistf' paketi gereklidir, ancak kurulu değil. "
+"Standart lojistik regresyona dönülüyor."
 
 #: R/multisurvival.b.R
 msgid "The 'rms' package is required for nomogram generation but is not available."
@@ -23184,6 +23637,16 @@ msgstr ""
 
 #: R/survivalcont.b.R
 msgid ""
+"The cut-offs are quantiles of the marker, set without reference to the "
+"survival outcomes, so this log-rank test needs no adjustment for cut-off "
+"selection."
+msgstr ""
+"Kesim noktaları belirtecin kantilleridir ve sağkalım sonuçlarına bakılmadan "
+"belirlenmiştir; bu nedenle bu log-rank testi kesim noktası seçimi için "
+"düzeltme gerektirmez."
+
+#: R/survivalcont.b.R
+msgid ""
 "The data-derived cut-off point for {variable} is {cutoff}; values at or "
 "below it form the low group and values above it the high group in this "
 "dataset."
@@ -23309,12 +23772,17 @@ msgid ""
 "so sensitivity and specificity trivially equal 100%. Select an independent "
 "diagnostic test variable."
 msgstr ""
+"Tanısal öngörücü '{variable}' sonuç değişkeniyle aynıdır; bu nedenle "
+"duyarlılık ve özgüllük zorunlu olarak %100 çıkar. Bağımsız bir tanısal test "
+"değişkeni seçin."
 
 #: R/oddsratio.b.R
 msgid ""
 "The diagnostic predictor is the single binary variable you want to evaluate "
 "as a diagnostic test."
 msgstr ""
+"Tanısal öngördürücü, tanısal test olarak değerlendirmek istediğiniz tek "
+"ikili değişkendir."
 
 #: R/survival.b.R
 msgid "The difference of {group} between {first} and {second} has a p-value of {p}."
@@ -23432,7 +23900,7 @@ msgstr ""
 
 #: oddsratio/options/explanatory.description.main
 msgid "The explanatory variables to be used in the analysis."
-msgstr ""
+msgstr "Analizde kullanılacak açıklayıcı değişkenler."
 
 #: R/lassocox.b.R
 msgid ""
@@ -23462,6 +23930,9 @@ msgid ""
 "computed. Check convergence and rescale extreme predictors before "
 "interpreting."
 msgstr ""
+"{variables} için Firth odds oranı gösterilemedi: değeri veya bir güven "
+"sınırı çok uç, ya da bir güven sınırı hesaplanamadı. Yorumlamadan önce "
+"yakınsamayı kontrol edin ve uç belirteçleri yeniden ölçeklendirin."
 
 #: R/multisurvival.b.R
 msgid ""
@@ -23511,12 +23982,16 @@ msgid ""
 "The following explanatory variable(s) have no variation after complete-case "
 "filtering: {variables}."
 msgstr ""
+"Şu açıklayıcı değişken(ler) tam olgu filtrelemesinden sonra değişkenlik "
+"göstermiyor: {variables}."
 
 #: R/oddsratio.b.R
 msgid ""
 "The following numeric explanatory variable(s) contain infinite values: "
 "{variables}. Replace infinite values before fitting the model."
 msgstr ""
+"Şu sayısal açıklayıcı değişken(ler) sonsuz değerler içeriyor: {variables}. "
+"Modeli uydurmadan önce sonsuz değerleri değiştirin."
 
 #: R/survival.b.R
 msgid ""
@@ -23548,6 +24023,16 @@ msgstr ""
 "bir HR eğrisi öngördürücü etkisinin olmadığına işaret eder. Dikey eksen "
 "logaritmik ölçektedir; bu nedenle düz bir çizgi log-doğrusal bir etkiyi, "
 "eğrilik ise doğrusallıktan sapmayı gösterir."
+
+#: R/survival.b.R
+msgid ""
+"The hazard ratio for {levels} could not be estimated. The likelihood ratio "
+"test and concordance remain valid; Wald confidence intervals and p-values "
+"for that level do not."
+msgstr ""
+"{levels} için tehlike oranı tahmin edilemedi. Olabilirlik oranı testi ve "
+"uyum indeksi geçerliliğini korur; bu düzeyin Wald güven aralıkları ve p "
+"değerleri ise geçerli değildir."
 
 #: R/multisurvival.b.R
 msgid ""
@@ -23676,6 +24161,8 @@ msgid ""
 "The level '{level}' is treated as a positive test result as specified "
 "(negative test result: '{neg}')."
 msgstr ""
+"'{level}' düzeyi, belirtildiği gibi pozitif test sonucu olarak ele alınır "
+"(negatif test sonucu: '{neg}')."
 
 #: survivalcont/options/outcomeLevel.description
 msgid ""
@@ -23695,21 +24182,6 @@ msgstr "Log-log sağkalım grafiği"
 
 #: R/survivalcont.b.R
 msgid ""
-"The log-rank p above is unadjusted. When survival outcomes guided the "
-"cut-point search, this comparison is optimistic and exploratory. No "
-"selection-adjusted p-value is reported; a single-split maximally "
-"selected-rank adjustment does not cover a multiple-cutoff procedure. "
-"Validate data-derived cut-points independently before clinical use."
-msgstr ""
-"Yukarıdaki log-rank p değeri düzeltilmemiştir. Kesim noktası aramasına "
-"sağkalım sonuçları rehberlik ettiyse bu karşılaştırma iyimser ve "
-"keşifseldir. Seçime göre düzeltilmiş p değeri bildirilmez; tek bölünmeli "
-"maksimum seçilmiş sıra düzeltmesi çoklu kesim noktası prosedürünü kapsamaz. "
-"Veriden türetilen kesim noktalarını klinik kullanımdan önce bağımsız olarak "
-"doğrulayın."
-
-#: R/survivalcont.b.R
-msgid ""
 "The longest time in {var} is {longest} {unit}, which is more than 50 years. "
 "Check that {unit} is the unit this column is recorded in."
 msgstr ""
@@ -23721,6 +24193,8 @@ msgid ""
 "The LR magnitude bands above are rough interpretive guides, not universal "
 "clinical decision thresholds."
 msgstr ""
+"Yukarıdaki LR büyüklük bantları kaba yorum kılavuzlarıdır; evrensel klinik "
+"karar eşikleri değildir."
 
 #: R/survival.b.R
 msgid ""
@@ -23963,7 +24437,7 @@ msgstr "Nomogram çizilemedi:"
 
 #: R/oddsratio.b.R
 msgid "The nomogram could not be drawn: {reason}"
-msgstr ""
+msgstr "Nomogram çizilemedi: {reason}"
 
 #: R/multisurvival.b.R
 msgid ""
@@ -23997,6 +24471,8 @@ msgid ""
 "The nomogram plot above provides a visual tool for prediction based on the "
 "maximum-likelihood logistic regression model."
 msgstr ""
+"Yukarıdaki nomogram grafiği, en çok olabilirlik lojistik regresyon modeline "
+"dayalı tahmin için görsel bir araç sunar."
 
 #: R/multisurvival.b.R
 msgid ""
@@ -24016,6 +24492,13 @@ msgid ""
 "obtain a finite estimate, or combine sparse categories. Terms whose "
 "multivariable odds ratio is not estimable are omitted from the forest plot."
 msgstr ""
+"Şunlar için odds oranı tahmin edilemedi: {variables}. Veriler bu terimlerde, "
+"tek başına veya birlikte, sonlanımı ayırıyor; bu nedenle en çok olabilirlik "
+"tahmini yoktur ve uyum yalnızca keyfi bir değerde durur. Hücre 'tahmin "
+"edilemez' olarak gösterilir: bu ne büyük bir odds oranıdır ne de ilişki "
+"olmadığının kanıtıdır. Sonlu bir tahmin elde etmek için Firth cezalı "
+"lojistik regresyonu etkinleştirin veya seyrek kategorileri birleştirin. Çok "
+"değişkenli odds oranı tahmin edilemeyen terimler forest grafiğine alınmaz."
 
 #: R/oddsratio.b.R
 msgid ""
@@ -24024,12 +24507,17 @@ msgid ""
 "computed. This is not separation. Rescale the variable to read it in the "
 "table."
 msgstr ""
+"{variables} için odds oranı vardır, ancak yazdırılamıyor: değeri veya bir "
+"güven sınırı çok uçtadır ya da bir güven sınırı hesaplanamamıştır. Bu "
+"ayrışma değildir. Tabloda okuyabilmek için değişkeni yeniden ölçeklendirin."
 
 #: R/oddsratio.b.R
 msgid ""
 "The odds-ratio model uses Firth penalized likelihood, whereas the available "
 "nomogram implementation uses ordinary maximum-likelihood logistic regression."
 msgstr ""
+"Odds oranı modeli Firth cezalı olabilirliği kullanırken, mevcut nomogram "
+"uygulaması olağan en çok olabilirlik lojistik regresyonunu kullanır."
 
 #: R/singlearm.b.R
 msgid ""
@@ -24103,6 +24591,8 @@ msgid ""
 "The outcome variable '{variable}' cannot also be selected as an explanatory "
 "variable."
 msgstr ""
+"Sonuç değişkeni '{variable}' aynı zamanda açıklayıcı değişken olarak "
+"seçilemez."
 
 #: R/outcomeorganizer.b.R
 msgid ""
@@ -24137,11 +24627,18 @@ msgstr ""
 "Yordayıcı kodlaması tablosu tasarım sütunlarının tam adlarını listeler."
 
 #: R/oddsratio.b.R
+msgid "The penalized (Firth) forest plot could not be drawn: {message}"
+msgstr "Cezalandırılmış (Firth) orman grafiği çizilemedi: {message}"
+
+#: R/oddsratio.b.R
 msgid ""
 "The penalized (Firth) forest plot has no finite, printable odds ratios to "
 "display and is withheld. Check the odds ratio table and convergence warnings "
 "above."
 msgstr ""
+"Cezalandırılmış (Firth) orman grafiğinde gösterilecek sonlu, yazdırılabilir "
+"odds oranı yok; grafik gösterilmiyor. Yukarıdaki odds oranı tablosunu ve "
+"yakınsama uyarılarını kontrol edin."
 
 #: R/lassocox.b.R
 msgid ""
@@ -24198,6 +24695,8 @@ msgid ""
 "is selected. Diagnostic metrics, when available, remain unadjusted 2x2 "
 "estimates."
 msgstr ""
+"Firth cezalı regresyon seçildiği için tahmin nomogramı oluşturulmadı. "
+"Tanısal ölçütler, varsa, düzeltilmemiş 2x2 tahminleri olarak kalır."
 
 #: R/outcomeorganizer.b.R
 msgid ""
@@ -24446,22 +24945,28 @@ msgid ""
 "The selected negative outcome level '{level}' is not present among paired "
 "complete observations. Available levels: {levels}."
 msgstr ""
+"Seçilen negatif sonlanım düzeyi '{level}' eşleştirilmiş tam gözlemler "
+"arasında yok. Kullanılabilir düzeyler: {levels}."
 
 #: R/oddsratio.b.R
 msgid ""
 "The selected negative predictor level '{level}' is not present among paired "
 "complete observations. Available levels: {levels}."
 msgstr ""
+"Seçilen negatif öngördürücü düzeyi '{level}' eşleştirilmiş tam gözlemler "
+"arasında yok. Kullanılabilir düzeyler: {levels}."
 
 #: R/oddsratio.b.R
 msgid "The selected outcome could not be mapped after variable-name normalization."
-msgstr ""
+msgstr "Seçilen sonlanım, değişken adı normalleştirmesinden sonra eşlenemedi."
 
 #: R/oddsratio.b.R
 msgid ""
 "The selected positive predictor level '{level}' is not present among paired "
 "complete observations. Available levels: {levels}."
 msgstr ""
+"Seçilen pozitif öngördürücü düzeyi '{level}' eşleştirilmiş tam gözlemler "
+"arasında yok. Kullanılabilir düzeyler: {levels}."
 
 #: R/lassocox.b.R
 msgid ""
@@ -24643,6 +25148,14 @@ msgstr ""
 
 #: R/survival.b.R
 msgid ""
+"The survival difference between {first} and {second} could not be tested "
+"because neither group has any events."
+msgstr ""
+"{first} ile {second} arasındaki sağkalım farkı test edilemedi, çünkü iki "
+"grupta da hiç olay yok."
+
+#: R/survival.b.R
+msgid ""
 "The survival difference between {first} and {second} groups was tested using "
 "a {test} test. The p-value of {p} {verdict} in survival between these groups "
 "(using {adjustment} adjustment for multiple comparisons)."
@@ -24788,6 +25301,8 @@ msgid ""
 "The univariable Firth model could not be fitted for: {variables}. Their "
 "univariable cells show '-'."
 msgstr ""
+"Tek değişkenli Firth modeli şunlar için uydurulamadı: {variables}. Tek "
+"değişkenli hücrelerinde '-' gösterilir."
 
 #: R/timeinterval.b.R
 msgid ""
@@ -24943,6 +25458,9 @@ msgid ""
 "These explanatory variables produce the same model term name, so their odds "
 "ratios cannot be told apart: {variables}. Rename one of them."
 msgstr ""
+"Bu açıklayıcı değişkenler aynı model terimi adını üretiyor; bu nedenle odds "
+"oranları birbirinden ayırt edilemiyor: {variables}. Birini yeniden "
+"adlandırın."
 
 #: R/multisurvival.b.R
 msgid ""
@@ -25000,7 +25518,7 @@ msgstr ""
 msgid ""
 "These unadjusted diagnostic metrics depend on these interpretations being "
 "correct"
-msgstr ""
+msgstr "Bu düzeltilmemiş tanısal ölçütler, bu yorumların doğru olmasına bağlıdır"
 
 #: R/datetimeconverter.b.R
 msgid ""
@@ -25069,11 +25587,21 @@ msgstr ""
 
 #: R/multisurvival.b.R
 msgid ""
-"This apparent concordance is optimistic; see the C-index validation table "
-"for an optimism-corrected estimate."
+"This apparent concordance is optimistic; see the Optimism-Corrected "
+"Discrimination (Harrell's C-index) table for an optimism-corrected estimate."
 msgstr ""
-"Bu görünür uyum iyimserdir; iyimserlik düzeltmeli tahmin için C-indeksi "
-"doğrulama tablosuna bakın."
+"Bu görünür uyum iyimserdir; iyimserlik düzeltmeli tahmin için İyimserlik "
+"Düzeltmeli Ayırt Etme (Harrell C-indeksi) tablosuna bakın."
+
+#: R/multisurvival.b.R
+msgid ""
+"This apparent concordance is optimistic. For an optimism-corrected estimate, "
+"turn on 'Optimism-corrected C-index (bootstrap)' under Risk Score Grouping > "
+"Model Discrimination."
+msgstr ""
+"Bu görünür uyum iyimserdir. İyimserlik düzeltmeli tahmin için Risk Skoru "
+"Gruplama > Model Ayırt Etme Gücü altında 'İyimserlik düzeltmeli C-indeksi "
+"(bootstrap)' seçeneğini açın."
 
 #: R/lassocox.b.R
 msgid ""
@@ -25369,6 +25897,11 @@ msgid ""
 "AIC. For nested models, use a documented common-penalty likelihood-ratio "
 "comparison instead."
 msgstr ""
+"Bu, öngördürücü birimlerine ve parametrizasyona bağlı, modele özgü bir "
+"cezalı olabilirlik büyüklüğüdür. Ayrı ayrı uydurulmuş Firth modellerini "
+"karşılaştırmak veya en çok olabilirlik AIC değeriyle karşılaştırmak için "
+"uygun değildir. İç içe modeller için bunun yerine belgelenmiş, ortak cezalı "
+"bir olabilirlik oranı karşılaştırması kullanın."
 
 #: R/survival.b.R
 msgid ""
@@ -25400,7 +25933,7 @@ msgstr ""
 
 #: R/oddsratio.b.R
 msgid "This is required for correct calculation of:"
-msgstr ""
+msgstr "Bu, şunların doğru hesaplanması için gereklidir:"
 
 #: R/outcomeorganizer.b.R
 msgid "This is standard coding for Cox regression and Kaplan-Meier analysis."
@@ -25849,6 +26382,21 @@ msgstr ""
 msgid "Time intervals"
 msgstr "Zaman aralıkları"
 
+#: survivalcont/options/time_intervals.description
+msgid ""
+"Time intervals for stratified person-time analysis, as a comma-separated "
+"list in the selected output time unit. For example, \"12, 36, 60\" creates "
+"the intervals 0-12, 12-36, 36-60 and 60+. Values are used exactly as "
+"entered; under a unit other than months a table note gives the 1-, 3- and "
+"5-year boundaries. The word \"default\" selects 1, 3 and 5 years in the "
+"selected unit."
+msgstr ""
+"Tabakalı kişi-zaman analizi için zaman aralıkları; seçilen çıktı zaman "
+"biriminde virgülle ayrılmış bir liste olarak. Örneğin \"12, 36, 60\", 0-12, "
+"12-36, 36-60 ve 60+ aralıklarını oluşturur. Değerler tam olarak girildiği "
+"gibi kullanılır; ay dışındaki bir birimde bir tablo notu 1, 3 ve 5 yıllık "
+"sınırları verir. \"default\" sözcüğü seçilen birimde 1, 3 ve 5 yılı seçer."
+
 #: singlearm/options/time_intervals.description
 msgid ""
 "Time intervals for stratified person-time analysis, as a comma-separated "
@@ -25903,6 +26451,7 @@ msgstr ""
 "({max} {unit}) aşmaktadırlar. Verilerin ötesinde sağkalım tahmin edilemez."
 
 #: R/survival.b.R
+#: R/survivalcont.b.R
 msgid ""
 "Time points 12, 36, 60 are read in {unit}, the selected time unit. This is "
 "also the built-in default, which is written in months; for 1, 3 and 5 years "
@@ -25938,6 +26487,24 @@ msgstr ""
 #: R/utils-observed-cif.R
 msgid "Time points beyond observed follow-up were omitted for: {omitted}."
 msgstr "Gözlenen izlemin ötesindeki zaman noktaları şunlar için çıkarıldı: {omitted}."
+
+#: survivalcont/options/cutp.description
+msgid ""
+"Time points for survival-probability estimates, as comma- or space-separated "
+"positive values in the selected output time unit. Values are used exactly as "
+"entered. The built-in text \"12, 36, 60\" is written in months, so under "
+"another unit it means 12, 36 and 60 of that unit, and a table note gives the "
+"1-, 3- and 5-year values to enter instead. The word \"default\" (or an empty "
+"box) selects 1, 3 and 5 years in the selected unit (for example 365, 1095 "
+"and 1825 for days)."
+msgstr ""
+"Sağkalım olasılığı tahminleri için zaman noktaları; seçilen çıktı zaman "
+"biriminde, virgül veya boşlukla ayrılmış pozitif değerler olarak. Değerler "
+"tam olarak girildiği gibi kullanılır. Yerleşik \"12, 36, 60\" metni ay "
+"cinsinden yazılmıştır; bu nedenle başka bir birimde o birimin 12, 36 ve 60'ı "
+"anlamına gelir ve bir tablo notu bunun yerine girilecek 1, 3 ve 5 yıllık "
+"değerleri verir. \"default\" sözcüğü (veya boş kutu) seçilen birimde 1, 3 ve "
+"5 yılı seçer (örneğin gün için 365, 1095 ve 1825)."
 
 #: survival/ui[6][0][0]/cutp.label
 msgid "Time points for table"
@@ -26098,10 +26665,10 @@ msgstr "Zaman Değişkeni Eksiksizliği (hariç tutmalardan önce)"
 
 #: R/singlearm.b.R
 msgid ""
-"Time variable contains %d missing value%s. These observations will be "
+"Time variable contains {n} missing value(s). These observations will be "
 "excluded from the analysis."
 msgstr ""
-"Zaman değişkeni %d kayıp değer%s içeriyor. Bu gözlemler analizden hariç "
+"Zaman değişkeni {n} eksik değer içeriyor. Bu gözlemler analizden hariç "
 "tutulacaktır."
 
 #: R/lassocox.b.R
@@ -26248,6 +26815,8 @@ msgstr ""
 #: R/oddsratio.b.R
 msgid "To choose a level, first put '{variable}' in the Diagnostic Predictor box."
 msgstr ""
+"Bir düzey seçmek için önce '{variable}' değişkenini Tanısal Öngördürücü "
+"kutusuna koyun."
 
 #: lassocox/results/todo.title
 #: multisurvival/results/todo.title
@@ -26307,7 +26876,7 @@ msgstr ""
 
 #: R/oddsratio.b.R
 msgid "too extreme to print"
-msgstr ""
+msgstr "yazdırılamayacak kadar uç"
 
 #: R/lassocox.b.R
 msgid ""
@@ -26396,7 +26965,7 @@ msgstr ""
 
 #: R/oddsratio.b.R
 msgid "TP: {tp}, FP: {fp}, FN: {fn}, TN: {tn}"
-msgstr ""
+msgstr "TP: {tp}, FP: {fp}, FN: {fn}, TN: {tn}"
 
 #: R/outcomeorganizer.b.R
 msgid ""
@@ -26441,15 +27010,15 @@ msgstr "Sorun Giderme"
 
 #: R/oddsratio.b.R
 msgid "True Negative"
-msgstr ""
+msgstr "Gerçek Negatif"
 
 #: R/oddsratio.b.R
 msgid "True Positive"
-msgstr ""
+msgstr "Gerçek Pozitif"
 
 #: R/oddsratio.b.R
 msgid "Try combining categories or removing problematic variables"
-msgstr ""
+msgstr "Kategorileri birleştirmeyi veya sorunlu değişkenleri çıkarmayı deneyin"
 
 #: R/survivalcont.b.R
 msgid "Try multiple cut-offs"
@@ -26522,6 +27091,9 @@ msgid ""
 "factors; odds ratios compare the higher value with the lower value rather "
 "than a one-unit increase."
 msgstr ""
+"İki değerli sayısal belirteç(ler) {variables} iki düzeyli faktörlere "
+"dönüştürüldü; odds oranları bir birimlik artış yerine yüksek değeri düşük "
+"değerle karşılaştırır."
 
 #: R/survival.b.R
 msgid "Types of Plots Available:"
@@ -26602,6 +27174,10 @@ msgid ""
 "and specificity; log method (Simel et al. 1991) for the likelihood ratios. "
 "Computed as in epiR::epi.tests() with its default settings."
 msgstr ""
+"Düzeltilmemiş 2×2 tahminleri. Duyarlılık ve özgüllük için Clopper-Pearson "
+"kesin aralıkları; olabilirlik oranları için log yöntemi (Simel ve ark. "
+"1991). epiR::epi.tests() fonksiyonunun varsayılan ayarlarıyla olduğu gibi "
+"hesaplanır."
 
 #: R/singlearm.b.R
 msgid "Uncertainty range"
@@ -26609,15 +27185,15 @@ msgstr "Belirsizlik aralığı"
 
 #: R/oddsratio.b.R
 msgid "undefined (no informative cells)"
-msgstr ""
+msgstr "tanımsız (bilgi verici hücre yok)"
 
 #: R/oddsratio.b.R
 msgid "undefined (no negative cases)"
-msgstr ""
+msgstr "tanımsız (negatif olgu yok)"
 
 #: R/oddsratio.b.R
 msgid "undefined (no positive cases)"
-msgstr ""
+msgstr "tanımsız (pozitif olgu yok)"
 
 #: R/singlearm.b.R
 msgid "Understanding {median}"
@@ -26687,7 +27263,7 @@ msgstr "Kesim Noktası Analizini Anlama"
 #: R/oddsratio.b.R
 #: oddsratio/results/diagnosticTestExplanation.title
 msgid "Understanding Diagnostic Test Performance"
-msgstr ""
+msgstr "Tanısal Test Performansını Anlama"
 
 #: R/singlearm.b.R
 msgid "Understanding Each Column"
@@ -26735,11 +27311,11 @@ msgstr "Nomogramları Anlamak"
 #: R/oddsratio.b.R
 #: oddsratio/results/oddsRatioExplanation.title
 msgid "Understanding Odds Ratio Analysis"
-msgstr ""
+msgstr "Odds Oranı Analizini Anlama"
 
 #: R/oddsratio.b.R
 msgid "Understanding Odds Ratio vs Risk Ratio"
-msgstr ""
+msgstr "Odds Oranı ile Risk Oranı Arasındaki Farkı Anlama"
 
 #: R/survival.b.R
 #: survival/results/parametricModelsExplanation.title
@@ -26768,7 +27344,7 @@ msgstr "Parçalı Tehlike Hızı Tahminlerini Anlama"
 
 #: R/oddsratio.b.R
 msgid "Understanding Prediction and Diagnostic Outputs"
-msgstr ""
+msgstr "Tahmin ve Tanı Çıktılarını Anlama"
 
 #: R/survival.b.R
 #: R/survivalcont.b.R
@@ -26778,7 +27354,7 @@ msgstr "Kısıtlı Ortalama Sağkalım Süresini (RMST) Anlama"
 
 #: oddsratio/results/riskMeasuresExplanation.title
 msgid "Understanding Risk Measures"
-msgstr ""
+msgstr "Risk Ölçütlerini Anlama"
 
 #: R/multisurvival.b.R
 #: multisurvival/results/riskScoreExplanation.title
@@ -26885,7 +27461,7 @@ msgstr "surv_plot beklenmeyen türde bir grafik sonucu döndürdü"
 
 #: R/oddsratio.b.R
 msgid "Univariable and multivariable columns use the same {n} complete cases."
-msgstr ""
+msgstr "Tek değişkenli ve çok değişkenli sütunlar aynı {n} tam olguyu kullanır."
 
 #: package/analyses/survival.menuSubtitle
 #: survival/options.menuSubtitle
@@ -26915,6 +27491,14 @@ msgstr "Unix Epoch Milisaniye (1970-01-01'den bu yana)"
 #: R/datetimeconverter.b.R
 msgid "Unix Epoch Seconds (since 1970-01-01)"
 msgstr "Unix Epoch Saniye (1970-01-01'den bu yana)"
+
+#: R/datetimeconverter.b.R
+msgid ""
+"Unix epoch values are instants counted from 1970-01-01 UTC; the timezone "
+"option does not shift them."
+msgstr ""
+"Unix epoch değerleri 1970-01-01 UTC'den itibaren sayılan anlardır; saat "
+"dilimi seçeneği bunları kaydırmaz."
 
 #: R/outcomeorganizer.b.R
 msgid "Unknown ({value})"
@@ -27051,6 +27635,9 @@ msgid ""
 "outcome variable to make your selections. Any other levels in a multi-level "
 "outcome variable will be excluded."
 msgstr ""
+"Seçimlerinizi yapmak için sonlanım değişkeninin altındaki 'Pozitif Düzey' ve "
+"'Negatif Düzey' açılır menülerini kullanın. Çok düzeyli bir sonlanım "
+"değişkenindeki diğer düzeyler dışlanır."
 
 #: R/multisurvival.b.R
 msgid ""
@@ -27096,25 +27683,31 @@ msgstr ""
 
 #: R/oddsratio.b.R
 msgid "User-specified"
-msgstr ""
+msgstr "Kullanıcı tarafından belirtildi"
 
 #: R/oddsratio.b.R
 msgid ""
 "Using '{variable}' (first explanatory variable) for diagnostic metrics. To "
 "use a different variable, specify it in the 'Diagnostic Predictor' box."
 msgstr ""
+"Tanısal ölçütler için '{variable}' (ilk açıklayıcı değişken) kullanılıyor. "
+"Farklı bir değişken kullanmak için 'Tanısal Öngördürücü' kutusunda belirtin."
 
 #: R/oddsratio.b.R
 msgid ""
 "Using '{variable}' (from model) for diagnostic metrics (sensitivity, "
 "specificity, likelihood ratios)."
 msgstr ""
+"Tanısal ölçütler (duyarlılık, özgüllük, olabilirlik oranları) için "
+"'{variable}' (modelden) kullanılıyor."
 
 #: R/oddsratio.b.R
 msgid ""
 "Using '{variable}' for diagnostic metrics (sensitivity, specificity, "
 "likelihood ratios)."
 msgstr ""
+"Tanısal ölçütler (duyarlılık, özgüllük, olabilirlik oranları) için "
+"'{variable}' kullanılıyor."
 
 #: R/oddsratio.b.R
 msgid ""
@@ -27122,6 +27715,9 @@ msgid ""
 "logistic regression model. Diagnostic metrics are calculated independently "
 "of the odds ratio model."
 msgstr ""
+"Tanısal ölçütler için '{variable}' kullanılıyor. Not: Bu değişken lojistik "
+"regresyon modelinde DEĞİLDİR. Tanısal ölçütler odds oranı modelinden "
+"bağımsız olarak hesaplanır."
 
 #: R/survivalcont.b.R
 msgid ""
@@ -27289,7 +27885,7 @@ msgstr ""
 
 #: R/oddsratio.b.R
 msgid "Verify data quality and completeness"
-msgstr ""
+msgstr "Veri kalitesini ve eksiksizliğini doğrulayın"
 
 #: R/multisurvival.b.R
 msgid "Verify that 'Diagnosis Date' and 'Follow-up Date' are correctly assigned"
@@ -27334,11 +27930,11 @@ msgstr ""
 
 #: R/survivalcont.b.R
 msgid ""
-"Very high event rate ({rate}%). Consider competing risks or cause-specific "
-"analysis."
+"Very high event rate ({rate}%): few patients are censored. Check that "
+"censored patients were not coded as events."
 msgstr ""
-"Olay hızı çok yüksek (%{rate}). Yarışan riskleri veya nedene özgü analizi "
-"değerlendirin."
+"Olay hızı çok yüksek (%{rate}): sansürlenen hasta sayısı az. Sansürlenen "
+"hastaların olay olarak kodlanmadığını kontrol edin."
 
 #: R/datetimeconverter.b.R
 msgid "Very large numbers (billions) - use scientific notation if needed"
@@ -27379,19 +27975,11 @@ msgstr ""
 msgid "Very Small Sample"
 msgstr "Çok Küçük Örneklem"
 
-#: R/survivalcont.b.R
-msgid ""
-"Very small sample size (n = {n}). Results may be unreliable. Recommend n ≥ "
-"50 for stable cut-off analysis."
-msgstr ""
-"Örneklem çok küçük (n = {n}). Sonuçlar güvenilir olmayabilir. Kararlı kesim "
-"noktası analizi için n ≥ 50 önerilir."
-
 #: R/oddsratio.b.R
 msgid ""
 "Very small sample size (n = {n}). Results should be interpreted with extreme "
 "caution."
-msgstr ""
+msgstr "Çok küçük örneklem (n = {n}). Sonuçlar son derece dikkatli yorumlanmalıdır."
 
 #: R/outcomeorganizer.b.R
 msgid ""
@@ -27411,7 +27999,7 @@ msgstr "Yaşam durumu ile nüks uyuşmuyor - lütfen bu hastaları kontrol edin"
 
 #: R/oddsratio.b.R
 msgid "Wald"
-msgstr ""
+msgstr "Wald"
 
 #: R/multisurvival.b.R
 msgid "Wald test = {stat}, df = {df}, p = {p}"
@@ -27523,6 +28111,7 @@ msgstr "Hafta numarası (burada kullanıldığı şekliyle)"
 msgid "Week number (Jan-1 blocks, not ISO)"
 msgstr "Hafta numarası (ISO değil, 1 Ocak blokları)"
 
+#: R/utils-survivaldata.R
 #: multisurvival/options/timetypeoutput/weeks.title
 #: singlearm/options/timetypeoutput/weeks.title
 #: survival/options/timetypeoutput/weeks.title
@@ -27626,7 +28215,7 @@ msgstr "Bu analiz ne yapar?"
 
 #: R/oddsratio.b.R
 msgid "What is a Diagnostic Predictor?"
-msgstr ""
+msgstr "Tanısal Öngördürücü Nedir?"
 
 #: multisurvival/results/adjustedEstimandPanel.title
 msgid "What is being computed"
@@ -27851,7 +28440,7 @@ msgstr "Neden önemli:"
 
 #: R/oddsratio.b.R
 msgid "Why Two Selected Levels?"
-msgstr ""
+msgstr "Neden Seçilmiş İki Düzey?"
 
 #: R/singlearm.b.R
 msgid ""
@@ -28102,6 +28691,7 @@ msgstr "Yıl-Ay-Gün"
 msgid "Year-Month-Day Hour-Minute-Second"
 msgstr "Yıl-Ay-Gün Saat-Dakika-Saniye"
 
+#: R/utils-survivaldata.R
 #: multisurvival/options/timetypeoutput/years.title
 #: singlearm/options/timetypeoutput/years.title
 #: survival/options/timetypeoutput/years.title
@@ -28178,6 +28768,9 @@ msgid ""
 "exactly 0 or 1, a likelihood ratio may be undefined, and confidence "
 "intervals are less reliable."
 msgstr ""
+"2x2 tabloda sıfır hücreler saptandı. Duyarlılık veya özgüllük tam 0 ya da 1 "
+"olabilir, bir olabilirlik oranı tanımsız olabilir ve güven aralıkları daha "
+"az güvenilirdir."
 
 #: R/timeinterval.b.R
 msgid "Zero Intervals"

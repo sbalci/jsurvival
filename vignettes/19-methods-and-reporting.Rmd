@@ -102,7 +102,11 @@ stopifnot(isTRUE(all.equal(unname(summary(fit)$table["median"]), 4)))
 Report the multiplier and time unit, the eligible cohort and censoring rules. Different
 follow-up patterns and case mixes can change crude rate comparisons even when the rate
 denominators are arithmetically correct. Median follow-up uses reverse Kaplan-Meier;
-it is distinct from median survival and median observed time.
+it is distinct from median survival and median observed time. Reverse Kaplan-Meier treats every
+patient without the event of interest as followed until their last contact, so its value depends
+on the event coding: when deaths from other causes are recoded as censored, those deaths end
+follow-up and the median follow-up is shorter than under competing-risk coding of the same
+cohort. Report which coding was used.
 
 ## Compare restricted mean survival at a common horizon
 
@@ -143,7 +147,7 @@ durations. Fixed divisions of days by 365.25 or 30.4375 use the latter conventio
 Precalculated times are never converted just by
 changing the output-unit selector, and time points you type are read in the selected unit
 as typed. The built-in default `12, 36, 60` is written in months; with days selected it
-means 12, 36 and 60 days, and Survival Analysis says so in a table note (enter
+means 12, 36 and 60 days, and each survival analysis says so in a note (enter
 `365, 1095, 1825` for 1, 3 and 5 years).
 
 Landmark analyses condition on observation beyond the landmark, exclude exact ties, and

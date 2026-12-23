@@ -81,7 +81,10 @@ because a date that fails to parse becomes a dropped case in every downstream su
 `ymd`, `dmy`, `mdy`, `dmyhms`, `mdyhms`, `dmyhm`, `mdyhm`, `ymdhm`, `ydm`, `myd` and `dym`. Prefer naming the format explicitly over `auto` when your data mixes
 conventions: `03/04/2024` is a different date under `dmy` than under `mdy`, and nothing in the
 value itself says which was intended. `timezone` defaults to the system zone. The analysis states
-which zone it used, so check that line if your times matter to the hour.
+which zone it used, so check that line if your times matter to the hour. Text dates and Excel
+serials are both read in that zone, so a start date stored as an Excel serial and an end date
+typed as text give a whole number of days. Unix epoch values are already instants and are not
+shifted. To get numbers that agree across computers, set `timezone` to `UTC`.
 
 When daylight saving time ends, a local clock time can occur twice. For
 example, `2024-11-03 01:30:00` in New York can describe two instants an hour
