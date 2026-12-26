@@ -144,11 +144,15 @@ outcomeorganizer(
 
 - adminCensoring:
 
-  If true, applies administrative censoring at a specified date.
+  If true, applies administrative censoring at a specified follow-up
+  time. Use the same units and time origin as Follow-up Time.
 
 - adminDate:
 
-  Variable containing the administrative censoring date.
+  Variable holding each patient's administrative cut-off on the
+  follow-up time scale, in the same units and from the same origin as
+  Follow-up Time (for example, months from diagnosis to the study
+  closing date). A calendar date column is not accepted.
 
 - outputTable:
 

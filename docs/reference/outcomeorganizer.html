@@ -207,11 +207,15 @@ event might have occurred.</p></dd>
 
 <dt id="arg-admincensoring">adminCensoring<a class="anchor" aria-label="anchor" href="#arg-admincensoring"></a></dt>
 <dd><p>If true, applies administrative censoring at a
-specified date.</p></dd>
+specified follow-up time. Use the same units and time origin as Follow-up
+Time.</p></dd>
 
 
 <dt id="arg-admindate">adminDate<a class="anchor" aria-label="anchor" href="#arg-admindate"></a></dt>
-<dd><p>Variable containing the administrative censoring date.</p></dd>
+<dd><p>Variable holding each patient's administrative cut-off on
+the follow-up time scale, in the same units and from the same origin as
+Follow-up Time (for example, months from diagnosis to the study closing
+date). A calendar date column is not accepted.</p></dd>
 
 
 <dt id="arg-outputtable">outputTable<a class="anchor" aria-label="anchor" href="#arg-outputtable"></a></dt>

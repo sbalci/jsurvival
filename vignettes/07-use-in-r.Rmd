@@ -48,12 +48,19 @@ overall_survival <- jsurvival::survival(
     awd = NULL,
     awod = NULL,
     timetypedata = "ymdhms",
+    timetypeoutput = "months",
     showSummaries = TRUE,
     sc = TRUE,
     ce = TRUE,
     ch = TRUE
     )
 ```
+
+For a direct comparison with the saved LVI workbook, use
+`elapsedtime = "OverallTime"` with `tint = FALSE` and omit both date
+arguments. Check the complete records used in each analysis. When calculating
+a separate follow-up column with `timeinterval()`, specify `time_basis`
+and avoid applying a landmark twice.
 
 # Read the results
 

@@ -4,122 +4,118 @@ author: "ClinicoPath Development Team"
 output: html_document
 ---
 
-```{r setup, include = FALSE}
-knitr::opts_chunk$set(
-  collapse = TRUE,
-  comment = "#>",
-  fig.width = 8,
-  fig.height = 6,
-  warning = FALSE,
-  message = FALSE,
-  eval = FALSE
-)
-```
+Open `survival_example.omv` in the [saved jamovi examples](https://www.serdarbalci.com/jsurvival/GUI_EXAMPLES.html).
+The labels *Control* and *Treatment* identify two groups of simulated
+patients. Use their results to answer three questions.
 
-# Introduction
+- How many patients remain event-free at a specified time?
+- How much event-free time does each group accumulate in the first two years?
+- How does the instantaneous event hazard compare between groups?
 
-In clinical practice, we often want to compare the outcomes of different groups of patients. For example, does a new treatment improve survival compared to the standard treatment? Does the presence of a specific biomarker affect patient prognosis? **Survival Analysis** in the jSurvival module is designed to help you answer these types of questions.
+## Check the comparison
 
-**Learning Objectives:**
+Select the saved **Survival Analysis**. The **Time Elapsed** variable is
+`time` in months, **Outcome** is `event` with `1` selected, and **Explanatory
+Variable** is `group`. A zero marks right-censoring. Verify that **Age
+Variable** is `age` in years. Leave age adjustment enabled so you can
+compare both Cox estimates.
 
-By the end of this guide, you will be able to:
+| Group | Patients | Events | Censored | Median event-free time (months) |
+|:------|---------:|-------:|---------:|--------------------------------:|
+| Control | 83 | 54 | 29 | 19.01 |
+| Treatment | 67 | 52 | 15 | 9.74 |
 
-*   Compare survival outcomes between two or more groups using the jSurvival module.
-*   Interpret the results of a multi-group survival analysis.
-*   Understand the concept of "clinical significance" and how it differs from "statistical significance."
-*   Create publication-ready survival plots from jamovi.
+The event counts are close, yet the groups differ in size and time under
+observation. Read the Kaplan–Meier curves together with their confidence
+bands, censor marks and risk table. A censor mark indicates the end of
+observation without a recorded endpoint. Interpretation requires that those
+censored are representative of those still at risk with respect to subsequent
+event times, within the groups or covariates used in the analysis.
 
-# Comparing Two Groups
+## Read the curves at a common time
 
-Let's start with a simple example: comparing the survival of patients who received a new treatment to those who received a placebo.
+On a copy, enter `12, 24, 36` as the survival table time points. Check the
+estimates against the number at risk just before each month.
 
-**Step 1: Set up Your Analysis**
+| Month | Control event-free | Control at risk | Treatment event-free | Treatment at risk |
+|------:|-------------------:|----------------:|---------------------:|------------------:|
+| 12 | 67.0% | 49 | 40.1% | 24 |
+| 24 | 39.1% | 21 | 20.5% | 10 |
+| 36 | 27.8% | 10 | 17.6% | 5 |
 
-1.  Open your data in jamovi.
-2.  Navigate to **Survival > ClinicoPath Survival > Survival Analysis**.
-3.  Assign your **Time Elapsed**, **Outcome**, **Event Level** and **Explanatory Variable** (e.g., "Treatment Group").
-4.  Open **Survival Plots**, then tick **Survival curves** and **P-values**.
+At month 12, the unadjusted difference is about **27 percentage points**
+in favour of Control. By month 36 just five Treatment patients remain at
+risk. A visually flat tail may reflect few opportunities to observe another
+event. Choose the reporting time in advance and include uncertainty.
 
-**Step 2: Examine the Output**
+## Compare average event-free months
 
-The output will look familiar to what you saw in the introductory guide. You will see a Kaplan-Meier plot with two survival curves (one for the treatment group and one for the placebo group) and the log-rank p-value printed on the plot. To see the log-rank test in a table, tick **Weighted log-rank tests** under **Statistical Analysis**; its first row is the standard log-rank test.
+Find **Restricted Mean Survival Time** and confirm that **RMST Time
+Horizon** is `24`. The area under each Kaplan–Meier curve through month 24
+estimates the mean time spent event-free in those two years.
 
-**Interpreting the Results:**
+| Group | RMST (months) | 95% confidence interval (months) |
+|:------|--------------:|---------------------------------:|
+| Control | 16.08 | 14.14–18.02 |
+| Treatment | 11.47 | 9.49–13.46 |
 
-*   **The Plot:** Visually inspect the Kaplan-Meier plot. Is there a clear separation between the two curves? If the curve for the treatment group is consistently above the curve for the placebo group, this suggests that the treatment is associated with better survival.
-*   **The p-value:** Look at the p-value from the log-rank test. A small p-value provides evidence against equal survival under the test assumptions. It does not identify the size of a difference or establish a treatment benefit.
+Subtracting Treatment from Control gives **4.61 months**. The two intervals
+refer to the separate means. Quantifying uncertainty in their difference
+requires a confidence interval for the contrast itself.
 
-### Interpretation (two groups)
+The **Restricted mean** column beside the medians uses the longest observed
+follow-up in either group. It carries forward the last estimate for a group
+whose observations end earlier. For this comparison, use the separate RMST
+table with the shared 24-month horizon. Changing the horizon to 12 on a
+copy changes the areas, while the original medians stay the same.
+[Restricted means in survival summaries](https://stat.ethz.ch/R-manual/R-devel/library/survival/html/print.survfit.html)
 
-From the `histopathology` example data, comparing lymphovascular invasion (LVI) absent and present:
+## Compare hazards and check the assumption
 
-- Patients with LVI had lower survival over time (log-rank p < 0.001). These simulated observations demonstrate how to report an association.
-- Median survival was 26.0 months without LVI and 9.3 months with LVI, an absolute difference of 16.7 months. Assess its clinical importance in context.
+The unadjusted Cox hazard ratio for Treatment relative to Control is
+**1.58** (95% CI 1.07–2.32). Under proportional hazards, this corresponds to
+an estimated 58% higher instantaneous event hazard among patients still
+event-free. To describe absolute probabilities at 12 months, use the
+survival table above.
 
-# Comparing Multiple Groups
+1. Inspect the saved **Log-log plot**. Roughly parallel traces over times
+   with adequate observations are consistent with proportional hazards.
+   Look for systematic changes in separation and compare them with the
+   risk table.
+2. Read **Proportional hazards assumption** alongside the plot. A test for
+   a time trend in the scaled Schoenfeld residuals can miss departures,
+   particularly in small risk sets. If hazards vary materially, report
+   time-specific estimates and a prespecified RMST contrast.
+   [Proportional hazards diagnostics](https://stat.ethz.ch/R-manual/R-devel/library/survival/html/cox.zph.html)
+3. In **Age-Adjusted Cox Regression**, the Treatment hazard ratio is **1.57**
+   (95% CI 1.07–2.31) at the same baseline age. The adjusted curves average
+   predictions over a common patient population. Similar crude and adjusted
+   estimates cannot establish that all important confounders are accounted for.
 
-What if you have more than two groups to compare? For example, you might want to compare the survival of patients with different tumor grades (e.g., Grade 1, Grade 2, and Grade 3).
+These invented data demonstrate associations. To judge clinical importance
+in a study, specify the endpoint, time horizon and difference patients would
+consider meaningful, then compare that difference with the estimate and
+its uncertainty. A p-value alone cannot establish a treatment benefit.
 
-The process in jamovi is the same. Simply use your multi-level grouping variable (e.g., "Tumor Grade") as the **Explanatory Variable**.
+## Try a three-group comparison
 
-**Interpreting the Results with Multiple Groups:**
+On a copy, replace `group` with `stage` and inspect the unadjusted results.
+Select **Weighted log-rank tests**. The first row gives the standard global
+log-rank test, with p about 0.27 for stages I, II and III. Other weights
+change the emphasis across event times. Choose the test before examining
+the results.
 
-With more than two groups, the overall log-rank test gives one p-value for the
-hypothesis of equal survival across all groups. For example, a p-value of 0.02
-provides evidence against equal survival under the test assumptions. Use planned
-contrasts or multiplicity-adjusted pairwise tests to investigate specific differences.
+Select **Pairwise comparisons** and retain the Holm adjustment. There are
+three comparisons, with adjusted p-values of about 0.66 for I versus II,
+0.47 for I versus III and 0.40 for II versus III. These data leave
+uncertainty about the stage differences. Demonstrating equivalence would
+require a prespecified margin and suitable analysis.
 
-**Pairwise Comparisons**
+## Check a second workbook
 
-To find out which specific groups are different, you can perform **pairwise comparisons**. In the jSurvival module, tick **Pairwise comparisons** under **Statistical Analysis** to get a p-value for each pair of groups. **P-value adjustment method** sets the correction for testing several pairs (Holm by default).
-
-### Interpretation (multiple groups)
-
-From the `histopathology` example data, comparing T stages 1 to 4:
-
-- The overall log-rank p-value was 0.52, so these data give no evidence that survival differs across T stage.
-- The Holm-adjusted pairwise p-values ranged from 0.76 to 1.00, which agrees with the overall test. A large p-value does not prove that the groups have the same survival.
-- Report adjusted p-values when multiple comparisons are performed.
-
-# Clinical Significance vs. Statistical Significance
-
-It's important to understand the difference between clinical significance and statistical significance.
-
-*   **Statistical Significance:** A small p-value provides evidence against equal survival under the test assumptions. It does not measure the probability that a result arose by chance, the size of the effect or the probability that a treatment works.
-*   **Clinical Significance:** This refers to the practical importance of the result. Is the difference in survival large enough to be meaningful to patients and clinicians? Will it change clinical practice?
-
-A result can be statistically significant but not clinically significant. For example, a new treatment might result in a statistically significant increase in survival, but the actual increase might only be a few days. Whether this is clinically meaningful is a matter of clinical judgment.
-
-**How to Assess Clinical Significance:**
-
-*   **Look at the Median Survival:** The jSurvival module will report the median survival time for each group. The median is the time at which estimated survival crosses 50%, with the midpoint used for a plateau at exactly 50% before the next drop. If a group's median is unreached, compare estimates at a prespecified time with adequate follow-up in both groups.
-*   **Consider the Context:** The clinical context is crucial. A small improvement in survival might be very important for a disease with a very poor prognosis, while the same improvement might be less meaningful for a disease that is already highly curable.
-
-# Creating Publication-Ready Plots
-
-The jSurvival module allows you to customize your survival plots for publication.
-
-You can:
-
-*   Add a **Risk table** to show the number of patients at risk at different time points.
-*   Display **95% confidence intervals** for the survival curves.
-*   Add the log-rank p-value to the plot with **P-values**.
-
-# Conclusion
-
-Comparing survival outcomes is a core task in clinical research. The jSurvival module in jamovi performs these comparisons without code.
-
-**Key Takeaways:**
-
-*   You can compare survival between two or more groups using the same simple interface.
-*   For multi-group comparisons, use pairwise comparisons to identify which specific groups are different.
-*   Always consider both the statistical and clinical significance of your results.
-
-Now that you know how to compare survival between groups, you are ready to explore more advanced features of the jSurvival module, such as Cox regression for multivariable analysis.
-
-## Common Pitfalls
-
-- Multiple testing: Use adjusted p‑values when doing many pairwise comparisons.
-- Follow-up imbalance: Check censoring mechanisms and support at reported times. Different lengths of non-informative follow-up alone do not invalidate KM or Cox. RMST and adjusted models also require suitable censoring assumptions.
-- Sparse strata: Very small subgroups produce unstable estimates and misleading curves/tables.
-- Clinical vs statistical significance: A small p‑value does not guarantee a meaningful effect size for patients.
+Open `histopathologySurvival.omv` and identify the reference level for
+lymphovascular invasion (LVI). Complete data for the selected variables are
+available for 246 records. The median is 26.0 months with LVI absent and
+9.3 months with LVI present. The unadjusted hazard ratio for present versus
+absent is 2.55 (95% CI 1.85–3.51). Report the reference level alongside the
+estimate so readers can tell which direction the comparison takes.

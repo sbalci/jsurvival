@@ -2,7 +2,7 @@ Type: Package
 Package: jsurvival
 Title: Survival Module of 'ClinicoPath' for 'jamovi'
 Version: 1.2.0
-Date: 2026-12-23
+Date: 2026-12-25
 Authors@R: person(given = "Serdar", family = "Balci", role = c("aut",
  "cre", "cph"), email = "serdarbalci@serdarbalci.com", comment =
  c(ORCID = "0000-0002-7852-3851"))
@@ -54,7 +54,6 @@ Imports:
     survival,
     survminer,
     tibble,
-    tidyr,
     tools,
     utils,
     withr,
@@ -62,6 +61,7 @@ Imports:
 Suggests: 
     knitr,
     rmarkdown,
+    RProtoBuf,
     testthat,
     yaml
 Encoding: UTF-8

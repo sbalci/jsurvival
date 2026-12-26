@@ -7,11 +7,10 @@ to inspect its variables and settings. The native notes explain the
 scenario, coding, saved setup, results and suggested next steps. Save
 experiments under a new filename.
 
-The analyses were configured and saved through the jamovi GUI on macOS
-using jamovi 28.17.0.0. They can be opened directly. When jsurvival is
-installed in jamovi, they are also available under Open → Data Library →
-jsurvival. The examples are synthetic teaching material, not clinical
-evidence.
+All eleven workbooks were checked and saved in jamovi 28.19 on macOS.
+They can be opened directly. When jsurvival is installed in jamovi, they
+are also available under Open → Data Library → jsurvival. The examples
+are synthetic teaching material, not clinical evidence.
 
 ## Workbooks and saved features
 
@@ -24,9 +23,9 @@ illustrative labels, not evidence of a treatment effect.
 
 | Workbook in `data/` | Saved analysis and selected features |
 |----|----|
-| [`singlearm_example.omv`](https://github.com/sbalci/jsurvival/raw/master/data/singlearm_example.omv) | One whole-cohort Kaplan–Meier analysis with confidence intervals, risk table, censor marks, diagnostics and natural-language summaries. The same 12-, 24- and 36-month boundaries illustrate survival estimates and rates per 100 person-months. |
-| [`survival_example.omv`](https://github.com/sbalci/jsurvival/raw/master/data/survival_example.omv) | One group comparison with age adjustment, adjusted curves, proportional-hazards diagnostics, Kaplan–Meier displays, summaries, explanations and REMARK guidance. RMST uses an explicit **24-month** horizon. |
-| [`survivalcont_example.omv`](https://github.com/sbalci/jsurvival/raw/master/data/survivalcont_example.omv) | One continuous-marker Cox analysis with an exploratory optimal cut-off, grouped Kaplan–Meier curve, confidence intervals, risk table, exported cut-off group, explanations and summaries. The selected cut-off requires independent validation. |
+| [`singlearm_example.omv`](https://github.com/sbalci/jsurvival/raw/master/data/singlearm_example.omv) | One whole-cohort Kaplan–Meier analysis with survival and cumulative event probability plots, confidence intervals, risk table, censor marks, diagnostics and natural-language summaries. The same 12-, 24- and 36-month boundaries illustrate survival estimates and rates per 100 person-months. |
+| [`survival_example.omv`](https://github.com/sbalci/jsurvival/raw/master/data/survival_example.omv) | One group comparison with age adjustment, adjusted curves, a log-log plot, proportional-hazards diagnostics, Kaplan–Meier displays, summaries, explanations and REMARK guidance. RMST uses an explicit **24-month** horizon. |
+| [`survivalcont_example.omv`](https://github.com/sbalci/jsurvival/raw/master/data/survivalcont_example.omv) | One continuous-marker Cox analysis with an exploratory optimal cut-off, grouped Kaplan–Meier curve, confidence intervals, risk table, exported cut-off group, grouped-model residual diagnostics, explanations and summaries. The selected cut-off requires independent validation. |
 | [`multisurvival_example.omv`](https://github.com/sbalci/jsurvival/raw/master/data/multisurvival_example.omv) | One Cox model with categorical `group` and `stage`, continuous `age` and `marker`, Classic hazard ratio plot, proportional-hazards diagnostics and a summary. No interaction is fitted. |
 | [`lassocox_example.omv`](https://github.com/sbalci/jsurvival/raw/master/data/lassocox_example.omv) | Two analyses compare `lambda.min` with `lambda.1se`, each using five CV folds, seed 123456 and standardization. Both contain CV, coefficient, coefficient-path and apparent risk-group plots, exported development risk scores, encoding/reproducibility details, reproducible R code and teaching explanations. |
 | [`oddsratio_example.omv`](https://github.com/sbalci/jsurvival/raw/master/data/oddsratio_example.omv) | One Firth logistic model of `event` on `group`, `age` and `marker`, with explanations and the intentional nomogram safeguard described below. |
@@ -35,6 +34,27 @@ illustrative labels, not evidence of a treatment effect.
 | [`outcomeorganizer_example.omv`](https://github.com/sbalci/jsurvival/raw/master/data/outcomeorganizer_example.omv) | Two analyses compare overall-survival and competing-risk recoding, each with an exported outcome, diagnostics, visualization, summary and glossary. AWOD/AWD are alive statuses; DOD/DOOC are disease/other-cause deaths. |
 | [`histopathologySurvival.omv`](https://github.com/sbalci/jsurvival/raw/master/data/histopathologySurvival.omv) | Refreshed LVI comparison using `OverallTime` (months), `Outcome` (1 = death, 0 = right-censored) and `LVI` (Absent/Present) in a separate 250-record simulated cohort. Includes Kaplan–Meier curves and unadjusted Cox results. |
 | [`timeinterval_example.omv`](https://github.com/sbalci/jsurvival/raw/master/data/timeinterval_example.omv) | Two analyses compare standardized with calendar-aware months, both with quality assessment, summary, glossary and exported calculated time. Standardized months are elapsed days / 30.4375; calendar months use whole monthly anniversaries plus the fraction of the actual span to the next anniversary. |
+
+## Three checks you can repeat
+
+1.  In Single Arm Survival, read the 12-month survival estimate of
+    55.1%. Its complement is 44.9% in this one-event example. The rate
+    in months 0–12 uses 66 events and 1,301.99 person-months, or 5.07
+    events per 100 person-months. A rate and a probability have
+    different denominators. A 12-month landmark leaves 73 people and 40
+    subsequent events.
+2.  In Survival Analysis, compare the areas under the two unadjusted
+    curves through month 24. Control averages 16.08 months and Treatment
+    11.47 months. The difference is 4.61 months. The age-adjusted Cox
+    table answers a different question about relative hazards.
+3.  In Continuous Marker Survival, the continuous hazard ratio is 1.86
+    per unit. The saved split assigns marker values at or below −0.93 to
+    low. The residual tables show up to 100 cases and 100 event times
+    from the grouped Cox fit. Turn off the cut-off on a copy to examine
+    the continuous fit. The candidate cut-off histogram counts
+    thresholds tested in this sample.
+
+## Interpreting the other workbooks
 
 The outcome workbook retains 82 disease deaths, 24 other-cause deaths
 and 44 censored records. Its overall-survival export counts both death
@@ -79,19 +99,21 @@ this suite.
 
 ## Verification
 
-The 1.2.0 workbook validation passed **287 checks** across eleven
-archives, fifteen saved analyses and **22 cached figures**. Run
+The 1.2.0 workbook validation passed **348 checks** across eleven
+archives, fifteen saved analyses and **25 cached figures**. Run
 `Rscript --vanilla data-raw/validate-gui-examples.R` from the module
 root to repeat the archive and numerical checks. The validator checks
 analysis identities, result errors, workbook options, figure resources
 and teaching notes. It also checks cohort counts, date conversion, both
 month definitions, endpoint codes, Cox hazard ratios, logistic odds
-ratios and diagnostic counts, LASSO settings and coefficient arithmetic,
-and the Firth safeguard.
+ratios and diagnostic counts, both sets of 150 exported LASSO scores,
+Firth estimates and profile intervals, and the Firth safeguard.
 
-The three updated files were reopened directly in jamovi 28.17.0.0 to
-verify their saved results and settings. These were Single Arm Survival,
-DateTime Converter and the histopathology LVI comparison.
+The validator reconstructs the person-time intervals from individual
+records, integrates the group survival curves to 24 months and checks
+the exported marker groups and residuals against their respective Cox
+models. It also checks the saved PNG headers and the exercises in the
+cached HTML.
 
 ## Local module bundle
 
@@ -124,8 +146,8 @@ log](https://github.com/sbalci/jsurvival/blob/master/data-raw/gui-examples-bundl
   native jamovi notes while preserving data, model results and figures;
   `--check` verifies them without writing. Open and save in jamovi to
   refresh the cached HTML export as well.
-- The validator reads nominal Integer/Output columns in the outcome
-  workbook directly from the archive because
+- The validator reads nominal Integer/Output columns in the outcome and
+  marker workbooks directly from the archive because
   [`jmvReadWrite::read_omv()`](https://sjentsch.github.io/jmvReadWrite/reference/read_omv.html)
   currently rejects that combination. It verifies competing-risk labels
   separately from physical factor storage codes; validation does not

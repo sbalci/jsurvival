@@ -4,80 +4,69 @@
 
 ### What is Lasso-Cox Regression?
 
-Lasso-Cox regression combines the Cox proportional hazards model with
-**L1 regularization** (Lasso penalty) to perform automatic variable
-selection in survival analysis. This technique is particularly valuable
-when:
+Lasso-Cox regression adds an L1 penalty to a Cox proportional hazards
+model. It shrinks coefficients toward zero and can set some to exactly
+zero. This is useful when many candidate predictors are available,
+including settings with more columns than patients. A selected predictor
+may be a proxy for another correlated measurement or a chance
+association. Selection alone cannot establish biological importance or
+clinical benefit.
 
-- You have many potential predictors (high-dimensional data)
-- The number of variables approaches or exceeds the sample size
-- You want to identify the most important prognostic factors
-- You need to reduce overfitting in survival models
+### Preparing the inputs
 
-#### Key Advantages
+- Use a binary event indicator and strictly positive observed follow-up
+  times. Verify the event and censoring levels before interpreting the
+  fit.
+- Choose predictors available at the intended prediction time. Exclude
+  the observed outcome, follow-up duration and anything derived from
+  them.
+- Check **Predictor Encoding**. This engine needs at least two
+  nonconstant encoded predictor columns. A three-level factor can supply
+  two indicator columns. Each is penalized separately, so only one may
+  remain.
+- The implementation requires at least 10 complete observations,
+  including at least three events and three censored observations for
+  its stratified folds. These are computational limits. [Plan a
+  prediction study’s sample size](https://doi.org/10.1136/bmj.m441)
+  using the candidate parameters, expected outcomes and anticipated
+  performance.
 
-1.  **Automatic Variable Selection**: Shrinks coefficients of less
-    important variables to exactly zero
-2.  **Handles High-Dimensional Data**: Works even when p \>= n (more
-    variables than observations)
-3.  **Reduces Overfitting**: Regularization shrinks coefficients, which
-    can improve performance in new patients
-4.  **Clinical Interpretability**: Produces sparse models with selected
-    key variables
-5.  **Cross-Validation**: Optimal tuning parameter selection through CV
-
-### When to Use Lasso-Cox Regression
-
-#### Ideal Scenarios
-
-- **Genomic/Biomarker Studies**: Gene expression, proteomics,
-  metabolomics data
-- **Large Clinical Datasets**: Many potential prognostic factors to
-  screen
-- **Predictive Modeling**: Building parsimonious prognostic models
-- **Exploratory Analysis**: Identifying key variables from large
-  candidate sets
-
-#### Prerequisites
-
-- **Survival Outcome**: Time-to-event data with censoring
-- **Multiple Predictors**: At least 2 variables (typically many more)
-- **Adequate Events**: Enough events to estimate the model; for planning
-  a prediction model use a formal sample size calculation (Riley et al.,
-  [Stat Med 2019](https://doi.org/10.1002/sim.7992); [BMJ
-  2020](https://doi.org/10.1136/bmj.m441)) rather than an
-  events-per-variable rule
-- **No Perfect Separation**: Variables shouldn’t perfectly predict
-  outcomes
+Report the increment for each continuous predictor. The coefficient is
+on the log hazard scale. If exponentiation gives zero or infinity, the
+module leaves the ratio empty and keeps the coefficient. Check units and
+refit using a meaningful increment. With standardization disabled,
+rescaling a predictor can change the penalized fit and the selected
+variables.
 
 ## Statistical Background
 
 ### The Lasso-Cox Model
 
-The Lasso-Cox regression maximizes the penalized partial log-likelihood
-(equivalently, it minimizes
-$`-\ell(\beta) + \lambda \sum_{j=1}^p |\beta_j|`$):
+Write the optimization problem as minimizing
 
 ``` math
-\ell(\beta) - \lambda \sum_{j=1}^p |\beta_j|
+-\ell(\beta) + \lambda^\star \sum_{j=1}^p |\beta_j|.
 ```
 
-Where: - $`\ell(\beta)`$ is the Cox partial log-likelihood (`glmnet`
-minimizes the deviance-scaled objective
-$`-\frac{2}{n}\ell(\beta) + \lambda \sum_{j=1}^p |\beta_j|`$ and applies
-the penalty to standardized predictors when `standardize = TRUE`,
-returning reported coefficients on the original scale) - $`\lambda`$ is
-the regularization parameter (tuning parameter) -
-$`\sum_{j=1}^p |\beta_j|`$ is the L1 penalty (Lasso)
+Here $`\ell`$ denotes the Cox partial log-likelihood. The penalty weight
+$`\lambda^\star`$ absorbs any scaling of the loss. Use the exact lambda
+reported for the same software and preprocessing when reproducing a fit.
+jsurvival uses
+[glmnet](https://glmnet.stanford.edu/reference/glmnet.html) with the
+Breslow approximation for tied event times. With **Internal
+standardization** enabled, the penalty acts on standardized columns and
+the reported coefficients are on the original column scales.
 
-#### Key Parameters
+#### How the penalty is chosen
 
-1.  **Lambda (λ)**: Controls the strength of regularization
-    - **lambda.min**: Minimizes cross-validation error
-    - **lambda.1se**: Uses 1-standard-error rule (more parsimonious)
-2.  **Cross-Validation**: Selects optimal λ through k-fold CV
-    - Typically 5-10 folds
-    - Balances model fit vs. complexity
+Compare cross-validated partial-likelihood deviance across the candidate
+values of $`\lambda`$. Lower deviance is better for this tuning
+criterion.
+
+- `lambda.min` minimizes the estimated cross-validation loss.
+- `lambda.1se` chooses the largest penalty with loss within one
+  estimated standard error of the minimum. The two rules can select the
+  same penalty. A larger penalty often yields fewer nonzero columns.
 
 ### Performance Metrics
 
@@ -104,8 +93,8 @@ or group hazard ratio for this reason.
 
 ### Example 1: Lung Cancer Prognostic Model
 
-We’ll analyze a lung cancer dataset to identify key prognostic factors
-from clinical variables.
+This simulation uses clinical variable names but generates no prognostic
+signal. Use it to see how variable selection behaves with noise.
 
 \
 `# For this example, we simulate lung cancer data`\
@@ -114,7 +103,7 @@ from clinical variables.
 `n`` ``<-`` ``180`\
 `lung_data`` ``<-`` `[`data.frame`](https://rdrr.io/r/base/data.frame.html)`(`\
 `  ``# Survival outcome`\
-`  follow_up_months ``=`` `[`round`](https://rdrr.io/r/base/Round.html)`(`[`rexp`](https://rdrr.io/r/stats/Exponential.html)`(``n``, rate ``=`` ``0.05``)`` ``+`` `[`runif`](https://rdrr.io/r/stats/Uniform.html)`(``n``, ``0``, ``12``)``, ``1``)``,`\
+`  follow_up_months ``=`` `[`rexp`](https://rdrr.io/r/stats/Exponential.html)`(``n``, rate ``=`` ``0.05``)`` ``+`` `[`runif`](https://rdrr.io/r/stats/Uniform.html)`(``n``, ``0``, ``12``)``,`\
 `  progression ``=`` `[`factor`](https://rdrr.io/r/base/factor.html)`(`[`rbinom`](https://rdrr.io/r/stats/Binomial.html)`(``n``, ``1``, ``0.6``)``, levels ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``0``, ``1``)``, labels ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"No"``, ``"Yes"``)``)``,`\
 `  `\
 `  ``# Clinical variables`\
@@ -126,13 +115,13 @@ from clinical variables.
 `                            prob ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``0.5``, ``0.3``, ``0.2``)``)``)``,`\
 `  smoking_status ``=`` `[`factor`](https://rdrr.io/r/base/factor.html)`(`[`sample`](https://rdrr.io/r/base/sample.html)`(`[`c`](https://rdrr.io/r/base/c.html)`(``"Never"``, ``"Former"``, ``"Current"``)``, ``n``, replace ``=`` ``TRUE``,`\
 `                                 prob ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``0.2``, ``0.5``, ``0.3``)``)``)``,`\
-`  tumor_size_cm ``=`` `[`round`](https://rdrr.io/r/base/Round.html)`(`[`rnorm`](https://rdrr.io/r/stats/Normal.html)`(``n``, ``4.5``, ``2.0``)``, ``1``)``,`\
+`  tumor_size_cm ``=`` `[`round`](https://rdrr.io/r/base/Round.html)`(`[`rlnorm`](https://rdrr.io/r/stats/Lognormal.html)`(``n``, `[`log`](https://rdrr.io/r/base/Log.html)`(``4.5``)``, ``0.4``)``, ``1``)``,`\
 `  ecog_ps ``=`` `[`factor`](https://rdrr.io/r/base/factor.html)`(`[`sample`](https://rdrr.io/r/base/sample.html)`(``0``:``2``, ``n``, replace ``=`` ``TRUE``, prob ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``0.4``, ``0.4``, ``0.2``)``)``)``,`\
 `  `\
 `  ``# Laboratory values`\
 `  hemoglobin ``=`` `[`round`](https://rdrr.io/r/base/Round.html)`(`[`rnorm`](https://rdrr.io/r/stats/Normal.html)`(``n``, ``12.5``, ``2.0``)``, ``1``)``,`\
-`  wbc_count ``=`` `[`round`](https://rdrr.io/r/base/Round.html)`(`[`rnorm`](https://rdrr.io/r/stats/Normal.html)`(``n``, ``8.5``, ``3.0``)``, ``1``)``,`\
-`  creatinine ``=`` `[`round`](https://rdrr.io/r/base/Round.html)`(`[`rnorm`](https://rdrr.io/r/stats/Normal.html)`(``n``, ``1.1``, ``0.3``)``, ``2``)`\
+`  wbc_count ``=`` `[`round`](https://rdrr.io/r/base/Round.html)`(`[`rlnorm`](https://rdrr.io/r/stats/Lognormal.html)`(``n``, `[`log`](https://rdrr.io/r/base/Log.html)`(``8.5``)``, ``0.3``)``, ``1``)``,`\
+`  creatinine ``=`` `[`round`](https://rdrr.io/r/base/Round.html)`(`[`rlnorm`](https://rdrr.io/r/stats/Lognormal.html)`(``n``, `[`log`](https://rdrr.io/r/base/Log.html)`(``1.1``)``, ``0.25``)``, ``2``)`\
 `)`\
 \
 `# Display basic characteristics`\
@@ -161,8 +150,8 @@ from clinical variables.
 
 These predictors are simulated independently of the outcome. LASSO may
 retain no predictors or select noise, depending on the generated sample
-and fold allocation. An empty model has an apparent C-index of 0.5; a
-nonempty model can look better by chance.
+and fold allocation. An empty model has an apparent C-index of 0.5 when
+there are comparable pairs. A nonempty model can look better by chance.
 
 ### Example 2: High-Dimensional Genomic Study
 
@@ -178,7 +167,7 @@ where p \>\> n.
 `# Create genomic dataset`\
 `genomic_data`` ``<-`` `[`data.frame`](https://rdrr.io/r/base/data.frame.html)`(`\
 `  ``# Survival outcome`\
-`  survival_months ``=`` `[`round`](https://rdrr.io/r/base/Round.html)`(`[`rweibull`](https://rdrr.io/r/stats/Weibull.html)`(``n_patients``, shape ``=`` ``1.5``, scale ``=`` ``24``)``, ``1``)``,`\
+`  survival_months ``=`` `[`rweibull`](https://rdrr.io/r/stats/Weibull.html)`(``n_patients``, shape ``=`` ``1.5``, scale ``=`` ``24``)``,`\
 `  death ``=`` `[`factor`](https://rdrr.io/r/base/factor.html)`(`[`rbinom`](https://rdrr.io/r/stats/Binomial.html)`(``n_patients``, ``1``, ``0.4``)``, levels ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``0``, ``1``)``, labels ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"No"``, ``"Yes"``)``)``,`\
 `  `\
 `  ``# Clinical variables`\
@@ -213,9 +202,9 @@ where p \>\> n.
 `  outcomeLevel ``=`` ``"Yes"``,`\
 `  censorLevel ``=`` ``"No"``,`\
 `  explanatory ``=`` ``genomic_predictors``,`\
-`  lambda ``=`` ``"lambda.1se"``,  ``# Prefer 1-SE rule for high-dimensional data`\
-`  nfolds ``=`` ``5``,             ``# Reduce folds for small samples`\
-`  standardize ``=`` ``TRUE``      ``# Essential for genomic data`\
+`  lambda ``=`` ``"lambda.1se"``,  ``# Use the prespecified 1-SE rule`\
+`  nfolds ``=`` ``5``,             ``# Use five stratified folds`\
+`  standardize ``=`` ``TRUE``      ``# Penalize on standardized scales`\
 `)``)`
 
 #### High-Dimensional Results
@@ -236,7 +225,7 @@ others and of the outcome.
 \
 `cvd_data`` ``<-`` `[`data.frame`](https://rdrr.io/r/base/data.frame.html)`(`\
 `  ``# Outcome`\
-`  time_to_event_years ``=`` `[`round`](https://rdrr.io/r/base/Round.html)`(`[`rexp`](https://rdrr.io/r/stats/Exponential.html)`(``n_subjects``, rate ``=`` ``0.08``)``, ``1``)``,`\
+`  time_to_event_years ``=`` `[`rexp`](https://rdrr.io/r/stats/Exponential.html)`(``n_subjects``, rate ``=`` ``0.08``)``,`\
 `  cv_event ``=`` `[`factor`](https://rdrr.io/r/base/factor.html)`(`[`rbinom`](https://rdrr.io/r/stats/Binomial.html)`(``n_subjects``, ``1``, ``0.3``)``, levels ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``0``, ``1``)``, `\
 `                    labels ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"No Event"``, ``"Event"``)``)``,`\
 `  `\
@@ -244,7 +233,7 @@ others and of the outcome.
 `  age ``=`` `[`round`](https://rdrr.io/r/base/Round.html)`(`[`rnorm`](https://rdrr.io/r/stats/Normal.html)`(``n_subjects``, ``62``, ``15``)``)``,`\
 `  gender ``=`` `[`factor`](https://rdrr.io/r/base/factor.html)`(`[`sample`](https://rdrr.io/r/base/sample.html)`(`[`c`](https://rdrr.io/r/base/c.html)`(``"Male"``, ``"Female"``)``, ``n_subjects``, replace ``=`` ``TRUE``)``)``,`\
 `  `\
-`  ``# Clinical measurements (correlated variables)`\
+`  ``# Independently simulated clinical measurements`\
 `  bmi ``=`` `[`round`](https://rdrr.io/r/base/Round.html)`(`[`rnorm`](https://rdrr.io/r/stats/Normal.html)`(``n_subjects``, ``28``, ``6``)``, ``1``)``,`\
 `  systolic_bp ``=`` `[`round`](https://rdrr.io/r/base/Round.html)`(`[`rnorm`](https://rdrr.io/r/stats/Normal.html)`(``n_subjects``, ``135``, ``25``)``)``,`\
 `  diastolic_bp ``=`` `[`round`](https://rdrr.io/r/base/Round.html)`(`[`rnorm`](https://rdrr.io/r/stats/Normal.html)`(``n_subjects``, ``82``, ``15``)``)``,`\
@@ -345,7 +334,8 @@ reference](https://stat.ethz.ch/R-manual/R-devel/library/survival/html/concordan
 - **Y-axis**: Cross-validation error
 - **Vertical Lines**:
   - Blue (lambda.min): Minimum CV error
-  - Green (lambda.1se): 1-SE rule (more parsimonious)
+  - Green (lambda.1se): largest penalty within one standard error of the
+    minimum
 
 #### 2. Coefficient Path Plot (`path_plot = TRUE`)
 
@@ -370,10 +360,9 @@ reference](https://stat.ethz.ch/R-manual/R-devel/library/survival/html/concordan
 
 #### Cardiovascular Results
 
-With `lambda.min`, a weaker penalty than `lambda.1se`, this run still
-selects no predictor and reports an apparent C-index of 0.5, as expected
-for noise. A different seed could select a few, and they would be false
-positives.
+Inspect the selected columns and apparent C-index. All predictors were
+generated independently of the event process. Any apparent signal here
+is due to chance.
 
 ## Clinical Applications
 
@@ -403,7 +392,7 @@ independent patients before it means anything clinically.
 `  censorLevel ``=`` ``"Alive"``,`\
 `  explanatory ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"age"``, ``"tumor_size_cm"``, ``"grade"``, ``"stage"``, ``"lymph_nodes_positive"``,`\
 `                  ``"er_status"``, ``"pr_status"``, ``"her2_status"``, ``"ki67_percent"``, ``"lvi"``)``,`\
-`  lambda ``=`` ``"lambda.min"``,            ``# Retain more clinical variables`\
+`  lambda ``=`` ``"lambda.min"``,            ``# Minimize cross-validated deviance`\
 `  nfolds ``=`` ``10`\
 `)`
 
@@ -422,11 +411,27 @@ treatment-by-marker interaction, preferably in a randomized trial.
 
 Open **LASSO Cox: reproducible penalty selection** from **☰ → Open →
 Data Library → jsurvival**. The workbook fits both rules to the same 150
-simulated patients, with five folds, seed 123456 and internal
-standardization. Compare the two **Reproducibility details** tables to
-check the fold counts and exact lambda values. Read the encoding table
-alongside the coefficient paths to see which factor contrasts each rule
-retained. [Saved jamovi
+simulated patients, with 106 events and 44 censored observations. The
+time unit is months and `event = 1` denotes the event. Both analyses use
+five folds, seed 123456 and internal standardization. Compare the two
+**Reproducibility Details** tables for the exact penalties and fold
+counts. Check the encoding table to see how `group`, `stage`, `age` and
+`marker` become five columns.
+
+| Saved rule   |  Lambda | Nonzero columns | Marker coefficient | Apparent C-index |
+|:-------------|--------:|----------------:|-------------------:|-----------------:|
+| `lambda.min` | 0.04445 |          5 of 5 |              0.631 |            0.754 |
+| `lambda.1se` | 0.26032 |          1 of 5 |              0.232 |            0.701 |
+
+Compare the exported linear predictors for row 1. The minimum-error fit
+gives about 1.062. The one-standard-error fit retains only `marker`.
+Multiplying the first marker value (0.88) by its rounded coefficient
+(0.232) gives approximately 0.204, close to the exported score. The
+score is on the log relative hazard scale and can exceed 1. Neither
+score gives an event probability. Choosing the model with the higher
+apparent C-index would reuse the training outcomes for model selection.
+
+[Saved jamovi
 examples](https://www.serdarbalci.com/jsurvival/GUI_EXAMPLES.html)
 
 ## Advanced Topics
@@ -464,12 +469,13 @@ coefficients to the new patients; do not refit the model there.
 4.  **Domain Knowledge**: Prespecify imputation models with clinical and
     statistical input
 
-The analysis drops rows with a missing value in any selected variable,
-and **Rows Excluded (Missing Data)** in the Model Summary reports how
-many. If a selected predictor has no observed values among rows with
-recorded follow-up and outcome, the analysis asks you to review that
-predictor before fitting. Multiple imputation can be performed with
-other tools.
+The analysis first checks for constant predictors in patients with
+recorded time and outcome. After removing constants, it drops rows with
+a missing time, outcome or remaining predictor. **Rows Excluded (Missing
+Data)** in the Model Summary reports how many. If a selected predictor
+has no observed values among rows with recorded follow-up and outcome,
+the analysis asks you to review that predictor before fitting. Multiple
+imputation can be performed with other tools.
 
 For performance assessment, fit learned imputation and other learned
 preprocessing within each training resample. jsurvival does not pool
@@ -479,32 +485,28 @@ LASSO fits across multiply imputed datasets.
 
 #### Variable Transformation
 
-Log-transform a skewed biomarker before adding it as a candidate. Add
-polynomial or interaction columns only when they are planned in advance.
-Avoid binning a continuous predictor, because it discards information.
+Choose a transformation to describe how a measurement relates to the log
+hazard. A skewed distribution alone does not require transformation.
+Prespecify nonlinear terms and interactions, and avoid arbitrary
+cutpoints that discard information.
 
 ## Troubleshooting Common Issues
 
 ### 1. No Variables Selected
 
-**Problem**: Lasso selects zero variables (λ too large)
+The prespecified rule can select a model with all coefficients zero.
+Check outcome coding, candidate columns and the cross-validation curve.
+With identical scores, no risk-group comparison is possible. Report an
+empty model if that is the result. Switching penalties to force a
+selection changes the analysis plan.
 
-**Solutions**:
+### 2. Many Variables Selected
 
-- Check whether this is the right answer: with no real signal, selecting
-  nothing is correct.
-- Set **Lambda selection rule** to **Minimum CV error** instead of
-  **1-SE rule**.
-- Review predictors that are highly correlated with each other.
-
-### 2. Too Many Variables Selected
-
-**Problem**: Model selects too many variables (overfitting)
-
-**Solutions**:
-
-- Set **Lambda selection rule** to **1-SE rule** for more
-  regularization.
+Count encoded columns and check how factor levels contribute. Assess
+stability by repeating the entire fitting procedure, including tuning,
+in resamples. If you compare a second penalty rule after seeing the
+results, label the comparison exploratory. The number of selected
+columns alone cannot diagnose overfitting.
 
 ### 3. Poor Model Performance
 
@@ -533,10 +535,11 @@ Avoid binning a continuous predictor, because it discards information.
 
 With sparse events, some small penalties can produce extreme model
 scores. In glmnet 5.0 or later, jsurvival checks each fold fit on the
-full analysis cohort and excludes penalties whose scores exceed glmnet’s
-clipping threshold for the grouped cross-validation calculation. If the
-search stops early, check **Lambda values used / searched** in
-**Reproducibility details**.
+full analysis cohort and tries to stop the search before linear
+predictors exceed 30. Check **Lambda values used / searched** in
+**Reproducibility Details**. If the warning says too few safe penalties
+remain, review scaling and separation before interpreting a potentially
+unstable fit.
 
 ## Best Practices
 
@@ -550,8 +553,9 @@ search stops early, check **Lambda values used / searched** in
     2020](https://doi.org/10.1136/bmj.m441)) rather than an
     events-per-variable rule
 2.  **Total Sample Size**: Consider expected censoring rate
-3.  **Effect Size**: Larger effects require smaller samples
-4.  **Multiple Testing**: Account for variable selection process
+3.  Allow for all candidate parameters before selection, including
+    indicators for factor levels.
+4.  Include tuning and selection in internal validation.
 
 #### Variable Selection
 
@@ -585,7 +589,8 @@ read a dropped predictor as unimportant.
 
 #### Reproducibility Checklist
 
-- Record the **Random seed**, which fixes the cross-validation folds.
+- Record the **Random seed** and preserve the input rows and their
+  order. Changing the rows or their order can change the folds.
 - Tick **Reproducibility details** for the lambda values, software
   versions and fold counts.
 - Tick **Reproducible R code** to keep the code for the fit.

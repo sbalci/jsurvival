@@ -150,19 +150,18 @@ person-time denominators.</p></dd>
 
 
 <dt id="arg-use-landmark">use_landmark<a class="anchor" aria-label="anchor" href="#arg-use-landmark"></a></dt>
-<dd><p>Enables conditional analysis from a specific time
-point. Useful for  studying outcomes conditional on having been followed to
-a landmark time (for example, only participants with at least 6 months of
-follow-up).</p></dd>
+<dd><p>Selects follow-up strictly longer than the landmark and
+subtracts the landmark once. For example, a six-month landmark excludes
+intervals of six months or less.</p></dd>
 
 
 <dt id="arg-landmark-time">landmark_time<a class="anchor" aria-label="anchor" href="#arg-landmark-time"></a></dt>
-<dd><p>Time point for landmark analysis in the specified
-output units.  Only participants whose follow-up reaches this time are
-included. This analysis has no event indicator, so it selects on LENGTH OF
-FOLLOW-UP, not on survival: a participant excluded here may have died early
-or may simply have been enrolled recently, and this analysis cannot tell
-the two apart.</p></dd>
+<dd><p>Landmark in the chosen output unit. Only observed
+intervals strictly greater than this value qualify, including when the
+landmark is zero. This analysis has no event indicator, so it selects on
+LENGTH OF FOLLOW-UP, not on survival: a participant excluded here may have
+died early or may simply have been enrolled recently, and this analysis
+cannot tell the two apart.</p></dd>
 
 
 <dt id="arg-remove-negative">remove_negative<a class="anchor" aria-label="anchor" href="#arg-remove-negative"></a></dt>

@@ -46,6 +46,163 @@ the maintainer's `docs/audit/` review directory.
    Update website sources and confirm a normal online site build on the release checkout.
    Do not describe numerical agreement as external clinical validation.
 
+## Candidate 1.2.0 · 2026-12-26 · revision 7
+
+Use **`jsurvival_1.2.0_20261226-r7.jmo`** for local macOS arm64 testing.
+The same-version build from 25 December can misidentify a Cox coefficient
+or fit the wrong interaction. Recalculate older analyses before interpreting
+or exporting the results. Check competing causes of death, group and stratum
+names, previously reported ratios near zero and any copied LASSO syntax.
+Statistical defaults and the 1.2.0 release date remain unchanged.
+
+| Local artifact | SHA-256 |
+| --- | --- |
+| JMO · 52,102,136 bytes | `d4bbbb9df4b4bef04fc03a8e56ccd42e0745c62a11f167321a8bb2d2149f011f` |
+| R source tarball · 1,365,228 bytes | `a4342eb8bbaa3c34380b066c00c479e251530e42695b869ddffdf8ab1150ac7f` |
+
+The local installation uses jamovi 28.19.0, R 4.6.0 and cached dependencies.
+The working trees include uncommitted changes on top of jsurvival `fe509e6`
+and ClinicoPathJamoviModule `375a738a3`. Retain the exact artifact hashes
+and the local record in `docs/audit/REPAIR_JSURVIVAL_20261226-0949.md`.
+
+- The installed analysis code passed 2,962 assertions with source fixtures.
+  The source archive passed `R CMD check --no-manual --no-vignettes` with
+  2,671 passes and 18 source-only skips. The separately rendered local site
+  includes 14 articles. The release gate reported no blockers or advisories. The distribution
+  planner reported 85 unchanged files. All eight analyses with output
+  columns preserved row identity through protocol buffer serialization.
+- The bundled engine passed the survival and preparation references,
+  including 34 scalar comparisons and 17,062 preparation values. The
+  collision example now reports HR 0.38 for the continuous predictor.
+  The corrected interaction HR agrees with the reference at 1.00988.
+- All 355 saved-example checks passed across 11 files, 15 analyses and
+  25 cached figures. Both copies of each workbook match the sources and
+  installation. The two LASSO examples reproduced all 300 saved scores.
+- The Turkish catalog has 4,463 translated messages. The updated
+  [workbook guide](GUI_EXAMPLES.md) explains the new pairwise and bootstrap
+  options and the separate age-adjusted model.
+
+Before distributing, record the release commit, rebuild with clean dependencies
+and repeat the platform checks above, including the minimum supported version.
+Confirm the versions in the reproducibility tables on the distribution build.
+These are local tests on synthetic data and do not establish clinical validity.
+
+## Superseded candidate 1.2.0 · 2026-12-25 · revision 5
+
+Revision 5 was the local candidate on 25 December. The revision suffix
+identifies the local artifact. The module version and statistical
+defaults remain unchanged. This build includes uncommitted edits to jsurvival
+`fe509e6` and ClinicoPathJamoviModule `375a738a3`. The build used cached
+dependencies on macOS arm64 with jamovi 28.19.0 and R 4.6.0.
+
+| Local artifact | SHA-256 |
+| --- | --- |
+| JMO · 52,086,257 bytes | `b7a28e9264a38fa9c526ed930c954612d3cab1bb6cd8aa0e23910d9ec4db2098` |
+| R source tarball · 1,353,215 bytes | `155d8ee133f0f780aea6a7669e98c34322ffb7c46022057696e5fdb8e2bae580` |
+
+### Evidence for revision 5
+
+- All 2,754 assertions passed with source fixtures and the installed package
+  from the checked tarball. Zero skips, failures, errors or warnings.
+  `R CMD check --no-manual --no-vignettes` returned OK with 2,463 passes and
+  18 source-dependent skips. These runs overlap.
+- Release gate findings were zero blocking and zero advisory. The namespace
+  check covered 56 test files and the installed smoke test scanned 1,317
+  functions. All 30 output options were wired. Regeneration proposed no
+  file changes and retained the release date.
+- In the extracted JMO, 34 survival and rate comparisons agreed within
+  8 × 10⁻¹⁵. Checks of Cox and penalized predictions, diagnostic counts,
+  17,062 endpoint and time values, and 20 conflicting-event cases passed.
+- All 3,076 archive entries passed CRC checks. Both copies of each of the 11
+  teaching workbooks matched the source and installation. All 348 saved-file
+  checks passed across 15 analyses and 25 figures. The separate validator
+  reported that RProtoBuf was built with R 4.6.1.
+- In jamovi, remove the grouped outcome, the categorical model variable for
+  adjusted curves or the negative diagnostic level on **copies**. Save, close
+  and reopen each file. All three cases showed guidance and cleared dependent
+  estimates in the application and saved preview. The main Cox estimates
+  remained available after removing only the curve grouping.
+- The README example ran in jamovi's R. The site built with all 14 articles.
+  Pandoc reported its deprecated math flag. Both catalogs passed format checks
+  and the Turkish catalog has 4,455 translated entries.
+
+Recalculate older analyses and recheck any text or counts copied from them.
+The [change notes](NEWS.md) describe the affected results and the
+[workbook guide](GUI_EXAMPLES.md) lists the saved arguments. The maintainer's
+local evidence is in `docs/audit/REPAIR_JSURVIVAL_20261225-2112.md`.
+
+**Before submission**, record the distribution commit, perform a clean
+dependency build and repeat the desktop checks above on the supported platforms
+and the declared minimum jamovi version (2.7.27). The three targeted reopen
+tests cover specific repairs. Full theme, export and cross-platform checks
+remain open. Synthetic checks do not establish external clinical validity.
+No tag, publication or library submission was made.
+
+## Superseded candidate 1.2.0 · 2026-12-25
+
+The initial local macOS candidate was **`jsurvival_1.2.0_20261225.jmo`**.
+The undated file with the same version belongs to an earlier build. The source
+was the working tree based on jsurvival `fe509e6` and ClinicoPathJamoviModule
+`375a738a3`. The version and statistical defaults were retained. The changes
+are uncommitted. The local build used cached dependencies on Apple silicon,
+jamovi 28.19.0 and R 4.6.0. No library submission has been made.
+
+| Artifact | SHA-256 |
+| --- | --- |
+| Dated JMO, 52,063,999 bytes | `c899850c5babaec883c3638a9a3d92ed3af7449fcb0acad3f82a96366abbcdd7` |
+| R source tarball, built without vignettes | `20081a13d8a0cca257bd2b1292b10750bdcf6987c97a64eca65a3696accf5f01` |
+
+### Results on the revised source and local build
+
+| Check | Result |
+| --- | --- |
+| Full suite with source fixtures | 2,267 assertions passed. Zero failures, errors, skips or warnings. |
+| R package check | Status OK with `--no-manual --no-vignettes`. 1,976 assertions passed. The installed test context skipped 18 source-dependent tests, all exercised in the full suite. |
+| Registration and installed package | Nine analyses, zero release gate findings, 1,297 functions scanned without smoke-test findings, no foreign namespace resolutions in 51 test files. |
+| Shared sources | 48 comparisons passed across the two working trees. The umbrella and sibling maintain separate package namespaces. |
+| Independent numerical checks | Repeated inside jamovi's R with the dated archive extracted. 34 survival and rate comparisons agreed within 8 × 10⁻¹⁵. Cox, penalized score, concordance, logistic and diagnostic checks passed. All 17,062 endpoint, duration and date values agreed. |
+| Workbooks | 11 GUI saves, 15 completed analyses and 25 cached figures. 348 saved-example checks passed. Input values were preserved. The standalone validator emitted a build-version warning for RProtoBuf built with R 4.6.1. |
+| Archive and installation | 3,076 unique members with valid CRCs. Both copies of each workbook matched the source and installation. The installed manifest, R code database and language catalogs matched the candidate. |
+| Documentation | README example executed. Online pkgdown build succeeded and all 14 articles were present. The Turkish catalog compiled with 4,427 translated entries. |
+
+Read [the change notes](NEWS.md) before reusing earlier results. The
+[workbook guide](GUI_EXAMPLES.md) lists saved settings and exercises. All eleven
+files were opened and saved in jamovi. The installed Data Library listed all
+eleven. Single-arm, grouped and marker examples were reopened there before the
+last marker explanation change. The revised marker file was saved again and
+reopened from the final installation with all three figures. The other ten
+archives were unchanged in that last rebuild.
+
+### Repeating the checks
+
+Run from the jsurvival root. For numerical checks, install the candidate into an
+isolated library first or use jamovi's R with the extracted module and app
+libraries. Confirm the path printed on the first line of the numerical run.
+The workbook validator reads the files in `data/`.
+
+```sh
+python3 ../ClinicoPathJamoviModule/tools/release_gate.py --root .
+Rscript --vanilla data-raw/validate-release-numerics.R
+python3 data-raw/annotate-gui-examples.py --check
+Rscript --vanilla data-raw/validate-gui-examples.R
+shasum -a 256 -c data-raw/gui-examples-sha256.txt
+shasum -a 256 jsurvival_1.2.0_20261225-r5.jmo
+R CMD build --no-build-vignettes .
+R CMD check --no-manual --no-vignettes jsurvival_1.2.0.tar.gz
+Rscript --vanilla _build_site.R
+```
+
+### Remaining release checks
+
+Record the committed source revision used for distribution and verify a clean
+dependency build. Repeat installation and the desktop workflows above on the
+declared minimum jamovi version (2.7.27) and other target platforms. On the final
+artifact explicitly exercise adjusted curves and interaction forests, theme and
+size changes, copy/export and invalid-to-valid transitions. Check the remaining
+translated labels in context. Numerical agreement on simulated inputs does
+not establish clinical performance. The local review is recorded in
+`docs/audit/MODULE_AUDIT_REPORT_20261225-2012.md`.
+
 ## Candidate 1.2.0 · 2026-12-20
 
 The pre-submission audit covered all nine analyses registered in `jamovi/0000.yaml`

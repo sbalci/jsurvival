@@ -83,66 +83,68 @@
     
     
 <div class="section level2">
-<h2 id="overview">Overview<a class="anchor" aria-label="anchor" href="#overview"></a>
+<h2 id="begin-with-one-patient">Begin with one patient<a class="anchor" aria-label="anchor" href="#begin-with-one-patient"></a>
 </h2>
-<p>Proper data preparation is crucial for reliable survival analysis.
-This vignette provides guidance on preparing data for use with
-jSurvival, covering common data issues and their solutions.</p>
-<p>Use one row per independent patient for the survival analyses in this
-module. Define the endpoint, time origin, ascertainment rules and
-censoring date before recoding. Repeated visits, recurrent events and
-delayed entry need methods designed for those data. The examples below
-are instructional code; most chunks are not executed during site
-builds.</p>
-</div>
-<div class="section level2">
-<h2 id="essential-data-components">Essential Data Components<a class="anchor" aria-label="anchor" href="#essential-data-components"></a>
-</h2>
-<div class="section level3">
-<h3 id="required-variables">Required Variables<a class="anchor" aria-label="anchor" href="#required-variables"></a>
-</h3>
-<p>Every survival analysis requires at minimum:</p>
-<ol style="list-style-type: decimal">
-<li>
-<strong>Time variable</strong>: Time from study entry to event or
-censoring</li>
-<li>
-<strong>Event indicator</strong>: A column recording whether the
-event occurred; you select the value that means the event as the Event
-Level</li>
-</ol>
-</div>
-<div class="section level3">
-<h3 id="optional-variables">Optional Variables<a class="anchor" aria-label="anchor" href="#optional-variables"></a>
-</h3>
-<ul>
-<li>
-<strong>Grouping factors</strong>: For comparing survival between
-groups</li>
-<li>
-<strong>Continuous predictors</strong>: For cut-point analysis or
-multivariable models</li>
-<li>
-<strong>Date variables</strong>: For calculating time intervals</li>
-<li>
-<strong>Stratification variables</strong>: For adjusted
-analyses</li>
-</ul>
-</div>
+<p>Start with the study question. Define when follow-up starts, what
+counts as an event and when a participant was last known to be free of
+that event. Keep time and status on the same patient record. For the
+standard survival analyses, use one row per independent participant.
+Repeated visits, recurrent events and delayed entry call for a design
+that accounts for those observations.</p>
+<p>In jamovi, open <strong>Data Library → jsurvival</strong> and use a
+copy of each <a href="https://www.serdarbalci.com/jsurvival/GUI_EXAMPLES.html">synthetic
+workbook</a>. Select a result to inspect the saved settings.</p>
+<table class="table">
+<colgroup>
+<col width="50%">
+<col width="50%">
+</colgroup>
+<thead><tr class="header">
+<th>Workbook</th>
+<th>What to verify</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td><code>datetimeconverter_example.omv</code></td>
+<td>Seven supplied dates parse. One row was empty at the start.</td>
+</tr>
+<tr class="even">
+<td><code>timeinterval_example.omv</code></td>
+<td>The same 117 days yield two slightly different month values in row
+1.</td>
+</tr>
+<tr class="odd">
+<td><code>outcomeorganizer_example.omv</code></td>
+<td>SIM001 died of another cause. Compare the two exported
+outcomes.</td>
+</tr>
+</tbody>
+</table>
+<p>Each survival model needs an elapsed time and an event indicator. For
+a numeric 0/1 indicator, 1 denotes the event. For a binary factor,
+explicitly select the event level. Keep separate event types for
+cumulative incidence. Add grouping factors or predictors as required by
+the model. Run the R examples below in order in a fresh session. They
+are displayed without execution during the site build.</p>
 </div>
 <div class="section level2">
 <h2 id="time-variable-preparation">Time Variable Preparation<a class="anchor" aria-label="anchor" href="#time-variable-preparation"></a>
 </h2>
 <div class="section level3">
-<h3 id="cleaning-date-columns-first-the-datetime-converter">Cleaning Date Columns First: the DateTime Converter<a class="anchor" aria-label="anchor" href="#cleaning-date-columns-first-the-datetime-converter"></a>
+<h3 id="check-the-date-column">Check the date column<a class="anchor" aria-label="anchor" href="#check-the-date-column"></a>
 </h3>
-<p>Before any interval can be calculated the dates have to parse, and in
-real clinical exports they often do not: Excel serial numbers,
-<code>dd/mm/yyyy</code> mixed with <code>mm/dd/yyyy</code>, free-text
-entries, and stray blanks. <code>datetimeconverter</code>
-(<strong>Survival → Data Preparation → DateTime Converter</strong>)
-exists for this step and reports what it could and could not parse
-rather than silently dropping rows.</p>
+<p>In <strong>Survival → Data Preparation → DateTime Converter</strong>,
+compare the two saved analyses in
+<code>datetimeconverter_example.omv</code>. Both use UTC. The first
+reads <code>iso_date</code> as year-month-day and adds a year column.
+Inspect the leap day in the preview. In the second, Excel serial 43832
+means 2 January 2020 under the 1900 system. Confirm the origin before
+selecting the legacy 1904 system.</p>
+<p>All seven supplied dates parsed, or 100% of nonmissing inputs. They
+account for 7/8 rows (87.5%). Switch to <code>mixed_date</code> on a
+copy and locate the malformed value. The row numbers in both previews
+identify source rows even with a filter active. A failed conversion and
+a missing source date require different checks.</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/sbalci/ClinicoPathJamoviModule/" class="external-link">jsurvival</a></span><span class="op">)</span></span>
 <span></span>
@@ -155,56 +157,77 @@ rather than silently dropping rows.</p>
 <span><span class="va">converted</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/datetimeconverter.html">datetimeconverter</a></span><span class="op">(</span></span>
 <span>  data            <span class="op">=</span> <span class="va">visits</span>,</span>
 <span>  datetime_var    <span class="op">=</span> <span class="st">"visit"</span>,</span>
-<span>  datetime_format <span class="op">=</span> <span class="st">"ymdhms"</span>,   <span class="co"># or "auto" to let it detect</span></span>
+<span>  datetime_format <span class="op">=</span> <span class="st">"ymdhms"</span>,</span>
+<span>  timezone        <span class="op">=</span> <span class="st">"UTC"</span>,</span>
 <span>  extract_year    <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  extract_month   <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  extract_quarter <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  extract_dayname <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  show_quality_metrics <span class="op">=</span> <span class="cn">TRUE</span></span>
-<span><span class="op">)</span></span></code></pre></div>
-<p>The Quality Assessment panel on that example reports <strong>6
-observations, 5 successfully parsed (83.33%), 1 failed</strong>, with
-the range 2024-01-15 to 2025-02-28 (410.1 days). The failing row is
-listed by row number in the preview table rather than quietly becoming
-<code>NA</code>. This matters, because a date that fails to parse
-becomes a dropped case in every downstream survival model.</p>
+<span><span class="op">)</span></span>
+<span><span class="va">converted</span><span class="op">$</span><span class="va">conversionRows</span><span class="op">$</span><span class="va">asDF</span></span></code></pre></div>
+<p>In this R example all six rows contain text. Five parse (83.3%). The
+preview identifies the sixth row, <code>not a date</code>, as a failed
+conversion. Resolve failed values at source before calculating
+follow-up.</p>
 <div class="section level4">
 <h4 id="formats">Formats<a class="anchor" aria-label="anchor" href="#formats"></a>
 </h4>
-<p><code>datetime_format</code> accepts <code>auto</code>,
-<code>excel_serial</code>, <code>excel_serial_1904</code>,
-<code>unix_epoch</code>, <code>ymdhms</code>, <code>ymd</code>,
-<code>dmy</code>, <code>mdy</code>, <code>dmyhms</code>,
-<code>mdyhms</code>, <code>dmyhm</code>, <code>mdyhm</code>,
-<code>ymdhm</code>, <code>ydm</code>, <code>myd</code> and
-<code>dym</code>. Prefer naming the format explicitly over
-<code>auto</code> when your data mixes conventions:
-<code>03/04/2024</code> is a different date under <code>dmy</code> than
-under <code>mdy</code>, and nothing in the value itself says which was
-intended. <code>timezone</code> defaults to the system zone. The
-analysis states which zone it used, so check that line if your times
-matter to the hour.</p>
+<p>Use <code>ymd</code>, <code>dmy</code> or <code>mdy</code> to declare
+known date order. Append <code>hm</code> or <code>hms</code> for a clock
+with minutes or seconds. Other options include <code>ydm</code>,
+<code>myd</code>, <code>dym</code>, <code>excel_serial</code>,
+<code>excel_serial_1904</code>, <code>unix_epoch</code> and
+<code>auto</code>. If a single column mixes conventions, standardize the
+source first. The text <code>03/04/2024</code> alone cannot distinguish
+3 April from 4 March.</p>
+<p>Prefer four-digit years. Under the standard pivot
+<code>15-04-50</code> read as <code>dmy</code> means 15 April 2050.
+<strong>Always in the past</strong> can move a future two-digit year
+back a century when appropriate for the whole column. A four-digit year
+such as <code>15 04 2050</code> must remain 2050. The comparison uses
+today’s date in the selected timezone. A clock time later today stays in
+the same year. Check planned visits separately.</p>
+<p>The timezone defaults to the system setting. Use the actual recording
+zone for local times. For native R date-times (<code>POSIXct</code>),
+the displayed date and hour reflect the chosen zone, which can change
+the day without changing the instant. Numeric Unix epochs are displayed
+in UTC. Excel serials have no timezone. Elapsed time between two local
+midnights can differ from 24 hours across a daylight-saving change.
+Where clocks skip midnight, a whole-day Excel serial follows the
+date-only convention and moves to the first valid time on that same
+date. Explicit clock times inside a gap and dates skipped entirely
+remain empty. For example, in <code>Pacific/Apia</code>, the date
+<code>2011-12-30</code> never occurred. Verify the original entry and
+recording zone before using the record to calculate follow-up.</p>
+<p>In R, pairing a <a href="https://stat.ethz.ch/R-manual/R-devel/library/base/html/DateTimeClasses.html" class="external-link">native
+timestamp</a> with a text timestamp in Time Interval Calculator
+preserves the native instant. With <code>timezone = "utc"</code>, a New
+York start at 23:00 on 1 January 2020 is 04:00 UTC on 2 January. The
+interval to a text end time of <code>2020-01-03 04:00:00</code> is one
+day.</p>
 <p>When daylight saving time ends, a local clock time can occur twice.
 For example, <code>2024-11-03 01:30:00</code> in New York can describe
 two instants an hour apart. DateTime Converter and Time Interval
 Calculator may both accept the ambiguous time. When elapsed hours
 matter, use timestamps exported in UTC or retain each timestamp’s
 original offset, such as <code>-04:00</code> or <code>-05:00</code>.
-Review ambiguous source records when the offset is unavailable. <a href="https://lubridate.tidyverse.org/reference/force_tz.html" class="external-link">Repeated
-local times</a></p>
+Review ambiguous source records when the offset is unavailable. See the
+<a href="https://lubridate.tidyverse.org/reference/force_tz.html" class="external-link">lubridate
+notes on repeated local times</a>.</p>
 <p>A numeric column is not automatically a date. <code>auto</code> reads
 numbers as Excel serials or Unix epoch values and warns when the result
 is implausible, so a column of clock times such as <code>930</code> is
-read as a date in 1902 with a warning: check the warning and the
-preview. The Comprehensive Time Interval Calculator refuses numbers it
-cannot read unambiguously, such as five-digit day counts whose date
-depends on the program that exported them. Format such a column as a
-date in the source file and re-import it.</p>
+read as a date in 1902. Review warnings and the preview. The
+Comprehensive Time Interval Calculator refuses numbers it cannot read
+unambiguously, such as five-digit day counts whose date depends on the
+program that exported them. Format such a column as a date in the source
+file and re-import it.</p>
 </div>
 <div class="section level4">
 <h4 id="extracting-components">Extracting Components<a class="anchor" aria-label="anchor" href="#extracting-components"></a>
 </h4>
-<p>Each <code>extract_*</code> switch adds a calendar component:
+<p>Select the calendar components you need with
 <code>extract_year</code>, <code>extract_month</code>,
 <code>extract_monthname</code>, <code>extract_day</code>,
 <code>extract_hour</code>, <code>extract_minute</code>,
@@ -217,18 +240,12 @@ falling on the first of the month.</p>
 <div class="section level4">
 <h4 id="writing-results-back-to-the-spreadsheet">Writing Results Back to the Spreadsheet<a class="anchor" aria-label="anchor" href="#writing-results-back-to-the-spreadsheet"></a>
 </h4>
-<p>The thirteen <code>*_out</code> options
-(<code>corrected_datetime_char</code>,
-<code>corrected_datetime_numeric</code>, <code>year_out</code>,
-<code>month_out</code>, <code>monthname_out</code>,
-<code>day_out</code>, <code>hour_out</code>, <code>minute_out</code>,
-<code>second_out</code>, <code>dayname_out</code>,
-<code>weeknum_out</code>, <code>quarter_out</code> and
-<code>dayofyear_out</code>) are <code>type: Output</code> options. They
-add columns to the jamovi spreadsheet, and jamovi’s compiler does not
-turn Output options into arguments of the generated R function, so they
-are available <strong>from the jamovi interface only</strong>. From R,
-read the values off the results object instead.</p>
+<p>In jamovi, save a corrected date as text or a number, or save any of
+the eleven extracted components as spreadsheet columns. Verify the saved
+year in the first workbook against the original text. These spreadsheet
+output options are available <strong>from the jamovi interface
+only</strong>. In R, <code>converted$conversionRows$asDF</code> returns
+the preview, limited to the selected number of rows.</p>
 </div>
 </div>
 <div class="section level3">
@@ -237,27 +254,38 @@ read the values off the results object instead.</p>
 <div class="section level4">
 <h4 id="using-the-comprehensive-time-interval-calculator">Using the Comprehensive Time Interval Calculator<a class="anchor" aria-label="anchor" href="#using-the-comprehensive-time-interval-calculator"></a>
 </h4>
-<p>The jSurvival module includes a time interval calculator that works
-directly from jamovi or R:</p>
+<p>In <code>timeinterval_example.omv</code>, select each saved
+<strong>Comprehensive Time Interval Calculator</strong> result. Both use
+<code>start_date</code> and <code>end_date</code> as year-month-day
+text. The first analysis exports standardized months to
+<strong>Calculated Time (months)</strong>. The second exports calendar
+months to <strong>Calculated Time (months) (2)</strong>. On a copy,
+select days and check that the first row spans 117 days.</p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co"># In jamovi: Survival &gt; Data Preparation &gt; Comprehensive Time Interval Calculator</span></span>
-<span><span class="co"># Assign:</span></span>
-<span><span class="co"># - Start Date Variable: Study entry date (e.g., SurgeryDate)</span></span>
-<span><span class="co"># - End Date Variable: Event/censoring date (e.g., LastFollowUpDate)</span></span>
-<span><span class="co"># - Time unit for results: months or years</span></span>
-<span></span>
-<span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/sbalci/ClinicoPathJamoviModule/" class="external-link">jsurvival</a></span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/utils/data.html" class="external-link">data</a></span><span class="op">(</span><span class="st">"histopathology"</span>, package <span class="op">=</span> <span class="st">"jsurvival"</span><span class="op">)</span></span>
-<span></span>
-<span><span class="va">ti_res</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/timeinterval.html">timeinterval</a></span><span class="op">(</span></span>
-<span>  data <span class="op">=</span> <span class="va">histopathology</span>,</span>
-<span>  dx_date <span class="op">=</span> <span class="st">"SurgeryDate"</span>,</span>
-<span>  fu_date <span class="op">=</span> <span class="st">"LastFollowUpDate"</span>,</span>
-<span>  time_format <span class="op">=</span> <span class="st">"auto"</span>,</span>
-<span>  output_unit <span class="op">=</span> <span class="st">"months"</span>,</span>
-<span>  time_basis <span class="op">=</span> <span class="st">"calendar"</span></span>
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/sbalci/ClinicoPathJamoviModule/" class="external-link">jsurvival</a></span><span class="op">)</span></span>
+<span><span class="va">dates</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span></span>
+<span>  start_date <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"2017-04-16"</span>, <span class="st">"2020-01-31"</span>, <span class="st">"2019-01-31"</span><span class="op">)</span>,</span>
+<span>  end_date <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"2017-08-11"</span>, <span class="st">"2020-02-29"</span>, <span class="st">"2019-02-28"</span><span class="op">)</span></span>
 <span><span class="op">)</span></span>
-<span><span class="va">ti_res</span><span class="op">$</span><span class="va">summary</span></span></code></pre></div>
+<span><span class="kw">for</span> <span class="op">(</span><span class="va">basis</span> <span class="kw">in</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"standardized"</span>, <span class="st">"calendar"</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="va">intervals</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/timeinterval.html">timeinterval</a></span><span class="op">(</span></span>
+<span>    data <span class="op">=</span> <span class="va">dates</span>, dx_date <span class="op">=</span> <span class="st">"start_date"</span>, fu_date <span class="op">=</span> <span class="st">"end_date"</span>,</span>
+<span>    time_format <span class="op">=</span> <span class="st">"ymd"</span>, output_unit <span class="op">=</span> <span class="st">"months"</span>, time_basis <span class="op">=</span> <span class="va">basis</span></span>
+<span>  <span class="op">)</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">intervals</span><span class="op">$</span><span class="va">summary</span><span class="op">)</span></span>
+<span><span class="op">}</span></span>
+<span></span>
+<span><span class="co"># Check row 1 separately because both summaries round the maximum to 3.84.</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span>standardized <span class="op">=</span> <span class="fl">117</span> <span class="op">/</span> <span class="fl">30.4375</span>, calendar <span class="op">=</span> <span class="fl">3</span> <span class="op">+</span> <span class="fl">26</span> <span class="op">/</span> <span class="fl">31</span><span class="op">)</span></span></code></pre></div>
+<p>The first pair reproduces the workbook’s first row. Standardized
+months divide 117 by 30.4375, giving <strong>3.844 months</strong>.
+Calendar months count three monthly anniversaries to 16 July and 26 of
+the next 31 days, giving <strong>3.839 months</strong>. The other two
+pairs end on the final day of February. Both span one calendar month,
+with 29 and 28 elapsed days respectively. Calendar months are the
+default. Choose the basis explicitly and report it. A precomputed
+elapsed time already has a unit. The survival analysis unit selector
+declares that unit and leaves the numeric values unchanged.</p>
 </div>
 <div class="section level4">
 <h4 id="manual-calculation-in-r">Manual Calculation in R<a class="anchor" aria-label="anchor" href="#manual-calculation-in-r"></a>
@@ -268,61 +296,41 @@ directly from jamovi or R:</p>
 <span><span class="va">clinical_data</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span></span>
 <span>  patient_id <span class="op">=</span> <span class="fl">1</span><span class="op">:</span><span class="fl">100</span>,</span>
 <span>  diagnosis_date <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/as.Date.html" class="external-link">as.Date</a></span><span class="op">(</span><span class="st">"2020-01-01"</span><span class="op">)</span> <span class="op">+</span> <span class="fu"><a href="https://rdrr.io/r/base/sample.html" class="external-link">sample</a></span><span class="op">(</span><span class="fl">0</span><span class="op">:</span><span class="fl">365</span>, <span class="fl">100</span>, replace <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span>,</span>
-<span>  death_date <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/as.Date.html" class="external-link">as.Date</a></span><span class="op">(</span><span class="st">"2020-01-01"</span><span class="op">)</span> <span class="op">+</span> <span class="fu"><a href="https://rdrr.io/r/base/sample.html" class="external-link">sample</a></span><span class="op">(</span><span class="fl">200</span><span class="op">:</span><span class="fl">1000</span>, <span class="fl">100</span>, replace <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span>,</span>
-<span>  last_followup_date <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/as.Date.html" class="external-link">as.Date</a></span><span class="op">(</span><span class="st">"2023-12-31"</span><span class="op">)</span></span>
+<span>  study_end <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/as.Date.html" class="external-link">as.Date</a></span><span class="op">(</span><span class="st">"2023-12-31"</span><span class="op">)</span></span>
 <span><span class="op">)</span></span>
-<span><span class="va">clinical_data</span><span class="op">$</span><span class="va">death_date</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/sample.html" class="external-link">sample</a></span><span class="op">(</span><span class="fl">100</span>, <span class="fl">35</span><span class="op">)</span><span class="op">]</span> <span class="op">&lt;-</span> <span class="cn">NA</span> <span class="co"># these patients are alive at last follow-up</span></span>
+<span><span class="va">clinical_data</span><span class="op">$</span><span class="va">death_date</span> <span class="op">&lt;-</span> <span class="va">clinical_data</span><span class="op">$</span><span class="va">diagnosis_date</span> <span class="op">+</span> <span class="fu"><a href="https://rdrr.io/r/base/sample.html" class="external-link">sample</a></span><span class="op">(</span><span class="fl">1</span><span class="op">:</span><span class="fl">1000</span>, <span class="fl">100</span>, replace <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
+<span><span class="va">clinical_data</span><span class="op">$</span><span class="va">death_date</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/sample.html" class="external-link">sample</a></span><span class="op">(</span><span class="fl">100</span>, <span class="fl">35</span><span class="op">)</span><span class="op">]</span> <span class="op">&lt;-</span> <span class="cn">NA</span></span>
 <span></span>
 <span><span class="co"># In this simulation only, a missing death date means verified alive at last follow-up.</span></span>
 <span><span class="co"># In a clinical export, a missing death date alone does not establish vital status.</span></span>
 <span><span class="co"># Calculate time to death or verified censoring</span></span>
 <span><span class="va">clinical_data</span><span class="op">$</span><span class="va">death_occurred</span> <span class="op">&lt;-</span> <span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html" class="external-link">is.na</a></span><span class="op">(</span><span class="va">clinical_data</span><span class="op">$</span><span class="va">death_date</span><span class="op">)</span></span>
-<span><span class="va">clinical_data</span><span class="op">$</span><span class="va">event_date</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/ifelse.html" class="external-link">ifelse</a></span><span class="op">(</span><span class="va">clinical_data</span><span class="op">$</span><span class="va">death_occurred</span>,</span>
-<span>  <span class="va">clinical_data</span><span class="op">$</span><span class="va">death_date</span>,</span>
-<span>  <span class="va">clinical_data</span><span class="op">$</span><span class="va">last_followup_date</span></span>
-<span><span class="op">)</span></span>
-<span><span class="va">clinical_data</span><span class="op">$</span><span class="va">event_date</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/as.Date.html" class="external-link">as.Date</a></span><span class="op">(</span><span class="va">clinical_data</span><span class="op">$</span><span class="va">event_date</span>, origin <span class="op">=</span> <span class="st">"1970-01-01"</span><span class="op">)</span></span>
-<span></span>
-<span><span class="co"># Time in months</span></span>
-<span><span class="va">clinical_data</span><span class="op">$</span><span class="va">time_months</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/numeric.html" class="external-link">as.numeric</a></span><span class="op">(</span></span>
-<span>  <span class="fu"><a href="https://rdrr.io/r/base/difftime.html" class="external-link">difftime</a></span><span class="op">(</span><span class="va">clinical_data</span><span class="op">$</span><span class="va">event_date</span>, <span class="va">clinical_data</span><span class="op">$</span><span class="va">diagnosis_date</span>, units <span class="op">=</span> <span class="st">"days"</span><span class="op">)</span></span>
-<span><span class="op">)</span> <span class="op">/</span> <span class="op">(</span><span class="fl">365.25</span> <span class="op">/</span> <span class="fl">12</span><span class="op">)</span> <span class="co"># Fixed-duration months, not calendar months</span></span>
-<span></span>
-<span><span class="co"># Time in years</span></span>
-<span><span class="va">clinical_data</span><span class="op">$</span><span class="va">time_years</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/numeric.html" class="external-link">as.numeric</a></span><span class="op">(</span></span>
-<span>  <span class="fu"><a href="https://rdrr.io/r/base/difftime.html" class="external-link">difftime</a></span><span class="op">(</span><span class="va">clinical_data</span><span class="op">$</span><span class="va">event_date</span>, <span class="va">clinical_data</span><span class="op">$</span><span class="va">diagnosis_date</span>, units <span class="op">=</span> <span class="st">"days"</span><span class="op">)</span></span>
-<span><span class="op">)</span> <span class="op">/</span> <span class="fl">365.25</span> <span class="co"># Accounting for leap years</span></span></code></pre></div>
-<p>These divisions use fixed-duration units. The Time Interval
-Calculator defaults to calendar intervals for months and years and also
-offers a standardized-duration basis; dates around month ends or leap
-days can therefore give different fractional values. Choose and report
-one convention. In the <strong>Time Intervals: standardized and
-calendar-aware months</strong> workbook, compare the two exports row by
-row. In the <strong>DateTime Converter</strong> workbook, compare the
-saved analyses for ISO year-month-day text and Excel 1900-system serial
-dates. Check the matching dates and the missing row before calculating
-an interval. Switch to the mixed-date column on a copy to see a parse
-failure. <a href="https://www.serdarbalci.com/jsurvival/GUI_EXAMPLES.html">Saved
-jamovi examples</a> Precalculated times in the survival analyses are
-used as supplied: selecting an output unit does not convert them.</p>
+<span><span class="va">clinical_data</span><span class="op">$</span><span class="va">event_date</span> <span class="op">&lt;-</span> <span class="va">clinical_data</span><span class="op">$</span><span class="va">study_end</span></span>
+<span><span class="va">died</span> <span class="op">&lt;-</span> <span class="va">clinical_data</span><span class="op">$</span><span class="va">death_occurred</span></span>
+<span><span class="va">clinical_data</span><span class="op">$</span><span class="va">event_date</span><span class="op">[</span><span class="va">died</span><span class="op">]</span> <span class="op">&lt;-</span> <span class="va">clinical_data</span><span class="op">$</span><span class="va">death_date</span><span class="op">[</span><span class="va">died</span><span class="op">]</span></span>
+<span><span class="va">days</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/numeric.html" class="external-link">as.numeric</a></span><span class="op">(</span><span class="va">clinical_data</span><span class="op">$</span><span class="va">event_date</span> <span class="op">-</span> <span class="va">clinical_data</span><span class="op">$</span><span class="va">diagnosis_date</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/stopifnot.html" class="external-link">stopifnot</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/all.html" class="external-link">all</a></span><span class="op">(</span><span class="va">days</span> <span class="op">&gt;=</span> <span class="fl">0</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/all.html" class="external-link">all</a></span><span class="op">(</span><span class="va">clinical_data</span><span class="op">$</span><span class="va">event_date</span> <span class="op">&lt;=</span> <span class="va">clinical_data</span><span class="op">$</span><span class="va">study_end</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">clinical_data</span><span class="op">$</span><span class="va">time_months</span> <span class="op">&lt;-</span> <span class="va">days</span> <span class="op">/</span> <span class="fl">30.4375</span></span>
+<span><span class="va">clinical_data</span><span class="op">$</span><span class="va">time_years</span> <span class="op">&lt;-</span> <span class="va">days</span> <span class="op">/</span> <span class="fl">365.25</span></span></code></pre></div>
 </div>
 </div>
 <div class="section level3">
-<h3 id="handling-time-zero-issues">Handling Time Zero Issues<a class="anchor" aria-label="anchor" href="#handling-time-zero-issues"></a>
+<h3 id="landmark-analysis-and-time-zero">Landmark analysis and time zero<a class="anchor" aria-label="anchor" href="#landmark-analysis-and-time-zero"></a>
 </h3>
-<div class="section level4">
-<h4 id="landmark-analysis">Landmark Analysis<a class="anchor" aria-label="anchor" href="#landmark-analysis"></a>
-</h4>
-<p>Use <strong>Landmark time</strong> in the analysis instead of
-shifting by hand; do not do both, or time is shifted twice. All analyses
-(including Time Interval Calculator) keep patients whose time is
-strictly greater than the landmark (<code>T &gt; L</code>), so a patient
-whose time equals the landmark exactly is excluded, and a negative
-landmark is refused. General left truncation, or delayed entry using
-<code>(start, stop, event)</code> columns, is a different problem and is
-not supported here (only Survival Analysis offers a specialized
-<strong>Age as time scale</strong> option on chronological age).</p>
-<p>If you do need a landmark dataset outside jamovi:</p>
+<p>Apply a landmark just once. The calculator retains known durations
+<strong>strictly greater</strong> than the landmark and subtracts the
+landmark from each retained value. For observed days
+<code>0, 1, 2, 3, 4, NA</code>, a one-day landmark leaves three records
+with adjusted times <code>1, 2, 3</code> days. A zero-day landmark
+leaves four positive durations. Switching the landmark off also retains
+the zero-day observation. Track missing follow-up separately from
+observations ending at or before the threshold.</p>
+<p>For survival analysis, supply the original times when enabling the
+landmark inside the model. If preparing a separate dataset in R,
+restrict the same patients in the time, status and predictor columns,
+then leave the model’s landmark switch off. A calculator with no event
+information can check length of observation only. General delayed entry
+requires a model with entry times.</p>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Example: analyzing from a landmark 3 months after diagnosis</span></span>
 <span><span class="va">landmark_time</span> <span class="op">&lt;-</span> <span class="fl">3</span> <span class="co"># months</span></span>
@@ -332,7 +340,6 @@ not supported here (only Survival Analysis offers a specialized
 <span></span>
 <span><span class="co"># Adjust time origin to landmark</span></span>
 <span><span class="va">eligible_data</span><span class="op">$</span><span class="va">time_from_landmark</span> <span class="op">&lt;-</span> <span class="va">eligible_data</span><span class="op">$</span><span class="va">time_months</span> <span class="op">-</span> <span class="va">landmark_time</span></span></code></pre></div>
-</div>
 <div class="section level4">
 <h4 id="negative-time-values">Negative Time Values<a class="anchor" aria-label="anchor" href="#negative-time-values"></a>
 </h4>
@@ -351,8 +358,8 @@ not supported here (only Survival Analysis offers a specialized
 <div class="section level2">
 <h2 id="event-indicator-preparation">Event Indicator Preparation<a class="anchor" aria-label="anchor" href="#event-indicator-preparation"></a>
 </h2>
-<p>The chunks from here on assume a fuller dataset than the dates above.
-This code adds the columns they use:</p>
+<p>Add simulated status, recurrence and predictor columns for the
+examples that follow.</p>
 <div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://dplyr.tidyverse.org" class="external-link">dplyr</a></span><span class="op">)</span></span>
 <span></span>
@@ -361,10 +368,12 @@ This code adds the columns they use:</p>
 <span><span class="va">clinical_data</span><span class="op">$</span><span class="va">vital_status</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/ifelse.html" class="external-link">ifelse</a></span><span class="op">(</span><span class="va">alive</span>, <span class="st">"Alive"</span>, <span class="st">"Dead"</span><span class="op">)</span></span>
 <span><span class="va">clinical_data</span><span class="op">$</span><span class="va">death_cause</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/ifelse.html" class="external-link">ifelse</a></span><span class="op">(</span><span class="va">alive</span>, <span class="cn">NA</span>,</span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/base/sample.html" class="external-link">sample</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Cancer"</span>, <span class="st">"Cardiovascular"</span>, <span class="st">"Other"</span><span class="op">)</span>, <span class="va">n</span>, replace <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="va">clinical_data</span><span class="op">$</span><span class="va">progression_status</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/sample.html" class="external-link">sample</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Stable Disease"</span>, <span class="st">"Progressive Disease"</span><span class="op">)</span>,</span>
-<span>  <span class="va">n</span>, replace <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
-<span><span class="va">clinical_data</span><span class="op">$</span><span class="va">recurrence_date</span> <span class="op">&lt;-</span> <span class="va">clinical_data</span><span class="op">$</span><span class="va">diagnosis_date</span> <span class="op">+</span> <span class="fl">180</span></span>
-<span><span class="va">clinical_data</span><span class="op">$</span><span class="va">recurrence_date</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/sample.html" class="external-link">sample</a></span><span class="op">(</span><span class="va">n</span>, <span class="fl">60</span><span class="op">)</span><span class="op">]</span> <span class="op">&lt;-</span> <span class="cn">NA</span></span>
+<span><span class="co"># The simulation assumes complete recurrence assessment through event_date.</span></span>
+<span><span class="va">clinical_data</span><span class="op">$</span><span class="va">recurrence</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/integer.html" class="external-link">as.integer</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/seq.html" class="external-link">seq_len</a></span><span class="op">(</span><span class="va">n</span><span class="op">)</span> <span class="op"><a href="https://rdrr.io/r/base/Arithmetic.html" class="external-link">%%</a></span> <span class="fl">3</span> <span class="op">==</span> <span class="fl">0</span> <span class="op">&amp;</span> <span class="va">days</span> <span class="op">&gt;</span> <span class="fl">1</span><span class="op">)</span></span>
+<span><span class="va">clinical_data</span><span class="op">$</span><span class="va">recurrence_date</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/as.Date.html" class="external-link">as.Date</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/rep.html" class="external-link">rep</a></span><span class="op">(</span><span class="cn">NA_character_</span>, <span class="va">n</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">relapsed</span> <span class="op">&lt;-</span> <span class="va">clinical_data</span><span class="op">$</span><span class="va">recurrence</span> <span class="op">==</span> <span class="fl">1</span></span>
+<span><span class="va">clinical_data</span><span class="op">$</span><span class="va">recurrence_date</span><span class="op">[</span><span class="va">relapsed</span><span class="op">]</span> <span class="op">&lt;-</span> <span class="va">clinical_data</span><span class="op">$</span><span class="va">diagnosis_date</span><span class="op">[</span><span class="va">relapsed</span><span class="op">]</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">floor</a></span><span class="op">(</span><span class="va">days</span><span class="op">[</span><span class="va">relapsed</span><span class="op">]</span> <span class="op">/</span> <span class="fl">2</span><span class="op">)</span></span>
 <span><span class="va">clinical_data</span><span class="op">$</span><span class="va">age_at_diagnosis</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/Normal.html" class="external-link">rnorm</a></span><span class="op">(</span><span class="va">n</span>, <span class="fl">62</span>, <span class="fl">10</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="va">clinical_data</span><span class="op">$</span><span class="va">sex</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/sample.html" class="external-link">sample</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Female"</span>, <span class="st">"Male"</span><span class="op">)</span>, <span class="va">n</span>, replace <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
 <span><span class="va">clinical_data</span><span class="op">$</span><span class="va">tumor_grade</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/sample.html" class="external-link">sample</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste</a></span><span class="op">(</span><span class="st">"Grade"</span>, <span class="fl">1</span><span class="op">:</span><span class="fl">4</span><span class="op">)</span>, <span class="va">n</span>, replace <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
@@ -381,7 +390,7 @@ This code adds the columns they use:</p>
 </h4>
 <div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># From death status variable</span></span>
-<span><span class="va">clinical_data</span><span class="op">$</span><span class="va">death_binary</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/ifelse.html" class="external-link">ifelse</a></span><span class="op">(</span><span class="va">clinical_data</span><span class="op">$</span><span class="va">vital_status</span> <span class="op">==</span> <span class="st">"Dead"</span>, <span class="fl">1</span>, <span class="fl">0</span><span class="op">)</span></span>
+<span><span class="va">clinical_data</span><span class="op">$</span><span class="va">death_binary</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/match.html" class="external-link">match</a></span><span class="op">(</span><span class="va">clinical_data</span><span class="op">$</span><span class="va">vital_status</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Alive"</span>, <span class="st">"Dead"</span><span class="op">)</span><span class="op">)</span> <span class="op">-</span> <span class="fl">1L</span></span>
 <span></span>
 <span><span class="co"># A death date can corroborate the indicator. Do not overwrite unknown status</span></span>
 <span><span class="co"># with 0 simply because its death date is missing.</span></span>
@@ -390,23 +399,48 @@ This code adds the columns they use:</p>
 <span><span class="fu"><a href="https://rdrr.io/r/base/table.html" class="external-link">table</a></span><span class="op">(</span><span class="va">clinical_data</span><span class="op">$</span><span class="va">death_binary</span>, <span class="va">clinical_data</span><span class="op">$</span><span class="va">vital_status</span>, useNA <span class="op">=</span> <span class="st">"always"</span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level4">
-<h4 id="other-events">Other Events<a class="anchor" aria-label="anchor" href="#other-events"></a>
+<h4 id="recurrence-or-death">Recurrence or death<a class="anchor" aria-label="anchor" href="#recurrence-or-death"></a>
 </h4>
+<p>For this example, the first recorded recurrence or death defines the
+event. A missing recurrence date alone cannot establish absence of
+recurrence. Here the simulation supplies a separate recurrence indicator
+and complete assessment to death or last follow-up.</p>
 <div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co"># Disease progression</span></span>
-<span><span class="va">clinical_data</span><span class="op">$</span><span class="va">progression</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/ifelse.html" class="external-link">ifelse</a></span><span class="op">(</span><span class="va">clinical_data</span><span class="op">$</span><span class="va">progression_status</span> <span class="op">==</span> <span class="st">"Progressive Disease"</span>, <span class="fl">1</span>, <span class="fl">0</span><span class="op">)</span></span>
-<span></span>
-<span><span class="co"># Recurrence</span></span>
-<span><span class="va">clinical_data</span><span class="op">$</span><span class="va">recurrence</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/ifelse.html" class="external-link">ifelse</a></span><span class="op">(</span><span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html" class="external-link">is.na</a></span><span class="op">(</span><span class="va">clinical_data</span><span class="op">$</span><span class="va">recurrence_date</span><span class="op">)</span>, <span class="fl">1</span>, <span class="fl">0</span><span class="op">)</span></span></code></pre></div>
-<p>A composite needs the time of the FIRST event as well as the
-indicator. <strong>Outcome Organizer</strong> (Survival &gt; Data
-Preparation) recodes the status for OS, CSS, Competing Risks, RFS, PFS,
-DFS, TTP, and multi-state outcomes. Composite endpoints need a
-<strong>Recurrence/Progression Variable</strong>; DFS from vital status
-alone is available only under <strong>Multiple event levels</strong>,
-with a warning. Outcome Organizer does not compute the time, so derive
-that from the earliest of the event dates with the Comprehensive Time
-Interval Calculator.</p>
+<code class="sourceCode R"><span><span class="va">clinical_data</span><span class="op">$</span><span class="va">first_event</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/integer.html" class="external-link">as.integer</a></span><span class="op">(</span></span>
+<span>  <span class="va">clinical_data</span><span class="op">$</span><span class="va">recurrence</span> <span class="op">==</span> <span class="fl">1L</span> <span class="op">|</span> <span class="va">clinical_data</span><span class="op">$</span><span class="va">death_binary</span> <span class="op">==</span> <span class="fl">1L</span></span>
+<span><span class="op">)</span></span>
+<span><span class="va">clinical_data</span><span class="op">$</span><span class="va">first_date</span> <span class="op">&lt;-</span> <span class="va">clinical_data</span><span class="op">$</span><span class="va">event_date</span></span>
+<span><span class="va">clinical_data</span><span class="op">$</span><span class="va">first_date</span><span class="op">[</span><span class="va">relapsed</span><span class="op">]</span> <span class="op">&lt;-</span> <span class="va">clinical_data</span><span class="op">$</span><span class="va">recurrence_date</span><span class="op">[</span><span class="va">relapsed</span><span class="op">]</span></span>
+<span><span class="va">clinical_data</span><span class="op">$</span><span class="va">first_time</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/numeric.html" class="external-link">as.numeric</a></span><span class="op">(</span></span>
+<span>  <span class="va">clinical_data</span><span class="op">$</span><span class="va">first_date</span> <span class="op">-</span> <span class="va">clinical_data</span><span class="op">$</span><span class="va">diagnosis_date</span></span>
+<span><span class="op">)</span> <span class="op">/</span> <span class="fl">30.4375</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/stopifnot.html" class="external-link">stopifnot</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/all.html" class="external-link">all</a></span><span class="op">(</span><span class="va">clinical_data</span><span class="op">$</span><span class="va">first_time</span> <span class="op">&lt;=</span> <span class="va">clinical_data</span><span class="op">$</span><span class="va">time_months</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<p>Pair <code>first_event</code> with <code>first_time</code>. For a
+real composite endpoint, verify the earliest qualifying date under the
+study definition and the date through which each component was assessed.
+<strong>Outcome Organizer</strong> recodes status but cannot infer an
+event date. A known qualifying event establishes the composite indicator
+even if another component is unknown. Its timing can still need
+review.</p>
+</div>
+<div class="section level4">
+<h4 id="compare-two-definitions-of-death">Compare two definitions of death<a class="anchor" aria-label="anchor" href="#compare-two-definitions-of-death"></a>
+</h4>
+<p>Open <code>outcomeorganizer_example.omv</code> and inspect both saved
+analyses. SIM001 died of another cause at 3.844 months. Follow-up is
+identical under both definitions. The overall-survival export counts
+this death as an event. The competing-risk export assigns
+<strong>Competing</strong>. Reconcile 82 disease deaths plus 24 deaths
+from other causes with 106 overall deaths and 44 censored records.</p>
+<p>Use a verified patient identifier. With the event hierarchy enabled,
+blank identifiers stay separate. An ID column called
+<code>myoutcome</code> must identify the same patients as an identical
+column named <code>id</code>. The hierarchy can retain multiple rows per
+patient. Resolve duplicates before fitting an independent-patient
+model.</p>
+<p>The separate R example below uses the 250-row
+<code>histopathology</code> dataset. Its <code>Outcome2</code> column
+contains 65 deaths of each cause and 120 patients alive.</p>
 <div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/data.html" class="external-link">data</a></span><span class="op">(</span><span class="st">"histopathology"</span>, package <span class="op">=</span> <span class="st">"jsurvival"</span><span class="op">)</span></span>
 <span></span>
@@ -467,7 +501,8 @@ Interval Calculator.</p>
 <span>  <span class="va">checks</span><span class="op">$</span><span class="va">missing_event</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html" class="external-link">sum</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html" class="external-link">is.na</a></span><span class="op">(</span><span class="va">data</span><span class="op">[[</span><span class="va">event_var</span><span class="op">]</span><span class="op">]</span><span class="op">)</span><span class="op">)</span></span>
 <span></span>
 <span>  <span class="co"># 2. Negative or zero times</span></span>
-<span>  <span class="va">checks</span><span class="op">$</span><span class="va">negative_times</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html" class="external-link">sum</a></span><span class="op">(</span><span class="va">data</span><span class="op">[[</span><span class="va">time_var</span><span class="op">]</span><span class="op">]</span> <span class="op">&lt;=</span> <span class="fl">0</span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
+<span>  <span class="va">checks</span><span class="op">$</span><span class="va">negative_times</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html" class="external-link">sum</a></span><span class="op">(</span><span class="va">data</span><span class="op">[[</span><span class="va">time_var</span><span class="op">]</span><span class="op">]</span> <span class="op">&lt;</span> <span class="fl">0</span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
+<span>  <span class="va">checks</span><span class="op">$</span><span class="va">zero_times</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html" class="external-link">sum</a></span><span class="op">(</span><span class="va">data</span><span class="op">[[</span><span class="va">time_var</span><span class="op">]</span><span class="op">]</span> <span class="op">==</span> <span class="fl">0</span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
 <span></span>
 <span>  <span class="co"># 3. Event indicator values</span></span>
 <span>  <span class="va">event_values</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/unique.html" class="external-link">unique</a></span><span class="op">(</span><span class="va">data</span><span class="op">[[</span><span class="va">event_var</span><span class="op">]</span><span class="op">]</span><span class="op">)</span></span>
@@ -481,8 +516,10 @@ Interval Calculator.</p>
 <span>    outliers <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html" class="external-link">sum</a></span><span class="op">(</span><span class="va">data</span><span class="op">[[</span><span class="va">time_var</span><span class="op">]</span><span class="op">]</span> <span class="op">&gt;</span> <span class="fu"><a href="https://rdrr.io/r/stats/quantile.html" class="external-link">quantile</a></span><span class="op">(</span><span class="va">data</span><span class="op">[[</span><span class="va">time_var</span><span class="op">]</span><span class="op">]</span>, <span class="fl">0.99</span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
 <span>  <span class="op">)</span></span>
 <span></span>
-<span>  <span class="co"># 5. Event rate</span></span>
-<span>  <span class="va">checks</span><span class="op">$</span><span class="va">event_rate</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html" class="external-link">mean</a></span><span class="op">(</span><span class="va">data</span><span class="op">[[</span><span class="va">event_var</span><span class="op">]</span><span class="op">]</span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
+<span>  <span class="co"># 5. Crude event proportion among verified observations</span></span>
+<span>  <span class="kw">if</span> <span class="op">(</span><span class="va">checks</span><span class="op">$</span><span class="va">valid_events</span> <span class="op">&amp;&amp;</span> <span class="fu"><a href="https://rdrr.io/r/base/any.html" class="external-link">any</a></span><span class="op">(</span><span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html" class="external-link">is.na</a></span><span class="op">(</span><span class="va">data</span><span class="op">[[</span><span class="va">event_var</span><span class="op">]</span><span class="op">]</span><span class="op">)</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span>
+<span>    <span class="va">checks</span><span class="op">$</span><span class="va">event_proportion</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html" class="external-link">mean</a></span><span class="op">(</span><span class="va">data</span><span class="op">[[</span><span class="va">event_var</span><span class="op">]</span><span class="op">]</span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
+<span>  <span class="op">}</span></span>
 <span></span>
 <span>  <span class="kw"><a href="https://rdrr.io/r/base/function.html" class="external-link">return</a></span><span class="op">(</span><span class="va">checks</span><span class="op">)</span></span>
 <span><span class="op">}</span></span>
@@ -494,6 +531,9 @@ Interval Calculator.</p>
 <div class="section level3">
 <h3 id="outlier-detection">Outlier Detection<a class="anchor" aria-label="anchor" href="#outlier-detection"></a>
 </h3>
+<p>Use these flags for source review. Long follow-up can be genuine, and
+removing valid observations solely because of their duration changes the
+risk sets.</p>
 <div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Identify potential outliers in survival times</span></span>
 <span><span class="va">Q1</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/quantile.html" class="external-link">quantile</a></span><span class="op">(</span><span class="va">clinical_data</span><span class="op">$</span><span class="va">time_months</span>, <span class="fl">0.25</span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
@@ -547,6 +587,9 @@ Interval Calculator.</p>
 <div class="section level4">
 <h4 id="complete-case-analysis">Complete Case Analysis<a class="anchor" aria-label="anchor" href="#complete-case-analysis"></a>
 </h4>
+<p>Count the records with both a time and a status. Review why data are
+missing before deciding whether restricting the analysis to these
+records is defensible.</p>
 <div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Use only patients with complete survival data</span></span>
 <span><span class="va">complete_data</span> <span class="op">&lt;-</span> <span class="va">clinical_data</span><span class="op">[</span><span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html" class="external-link">is.na</a></span><span class="op">(</span><span class="va">clinical_data</span><span class="op">$</span><span class="va">time_months</span><span class="op">)</span> <span class="op">&amp;</span></span>
@@ -563,9 +606,22 @@ last-contact date alone does not establish that status. Censoring at the
 last verified event-free date assumes that the subsequent censoring is
 non-informative for the estimand, conditional on modeled covariates
 where applicable. Review loss to follow-up and perform appropriate
-sensitivity analyses. Administrative censoring applies a fixed study-end
-date and retains earlier observed events; it does not mean that everyone
-is assigned a censored outcome.</p>
+sensitivity analyses.</p>
+<p>For administrative censoring, enter follow-up and the cutoff as
+durations from the same origin in the same units. With a 12-month
+cutoff, an event at month 12 remains an event. An event at month 13
+becomes censored at 12. Use the exported truncated time alongside the
+recoded status. Check diagnostics for missing cutoffs and unchanged rows
+before fitting a model. All supplied durations and cutoffs must be
+finite.</p>
+<p>In competing-risk mode with event hierarchy, patient ID and follow-up
+selected, check for contradictory death records. Suppose the same
+patient has a death from another cause at month 2 and a disease death at
+month 8. A cutoff at month 6 cannot resolve that conflict. Outcome
+Organizer withholds the patient’s records and identifies affected rows
+for source review. Reconcile the ID, cause and time of death before
+running the analysis again. For tied records the chosen event priority
+still applies.</p>
 <div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Flag unknown status for review; do not impute an event-free outcome.</span></span>
 <span><span class="va">unknown_status</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/NA.html" class="external-link">is.na</a></span><span class="op">(</span><span class="va">clinical_data</span><span class="op">$</span><span class="va">death_binary</span><span class="op">)</span></span>
@@ -606,13 +662,8 @@ is assigned a censored outcome.</p>
 <code class="sourceCode R"><span><span class="co"># Inspect sparse categories before specifying a clinically justified grouping.</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/table.html" class="external-link">table</a></span><span class="op">(</span><span class="va">clinical_data</span><span class="op">$</span><span class="va">histology</span><span class="op">)</span></span>
 <span></span>
-<span><span class="co"># Illustration only: a count threshold cannot justify combining different diseases.</span></span>
-<span><span class="va">rare_histologies</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/names.html" class="external-link">names</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/table.html" class="external-link">table</a></span><span class="op">(</span><span class="va">clinical_data</span><span class="op">$</span><span class="va">histology</span><span class="op">)</span><span class="op">)</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/table.html" class="external-link">table</a></span><span class="op">(</span><span class="va">clinical_data</span><span class="op">$</span><span class="va">histology</span><span class="op">)</span> <span class="op">&lt;</span> <span class="fl">10</span><span class="op">]</span></span>
-<span><span class="va">clinical_data</span><span class="op">$</span><span class="va">histology_grouped</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/character.html" class="external-link">as.character</a></span><span class="op">(</span><span class="va">clinical_data</span><span class="op">$</span><span class="va">histology</span><span class="op">)</span></span>
-<span><span class="va">clinical_data</span><span class="op">$</span><span class="va">histology_grouped</span><span class="op">[</span><span class="va">clinical_data</span><span class="op">$</span><span class="va">histology_grouped</span> <span class="op"><a href="https://rdrr.io/r/base/match.html" class="external-link">%in%</a></span> <span class="va">rare_histologies</span><span class="op">]</span> <span class="op">&lt;-</span> <span class="st">"Other"</span></span>
-<span><span class="va">clinical_data</span><span class="op">$</span><span class="va">histology_grouped</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html" class="external-link">factor</a></span><span class="op">(</span><span class="va">clinical_data</span><span class="op">$</span><span class="va">histology_grouped</span><span class="op">)</span></span>
-<span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/table.html" class="external-link">table</a></span><span class="op">(</span><span class="va">clinical_data</span><span class="op">$</span><span class="va">histology_grouped</span><span class="op">)</span></span></code></pre></div>
+<span><span class="co"># Review event support before choosing a model.</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/with.html" class="external-link">with</a></span><span class="op">(</span><span class="va">clinical_data</span>, <span class="fu"><a href="https://rdrr.io/r/base/table.html" class="external-link">table</a></span><span class="op">(</span><span class="va">histology</span>, <span class="va">death_binary</span>, useNA <span class="op">=</span> <span class="st">"ifany"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 </div>
 </div>
 <div class="section level3">
@@ -645,9 +696,8 @@ is assigned a censored outcome.</p>
 <span><span class="co"># Standardization (z-score)</span></span>
 <span><span class="va">clinical_data</span><span class="op">$</span><span class="va">biomarker_zscore</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/scale.html" class="external-link">scale</a></span><span class="op">(</span><span class="va">clinical_data</span><span class="op">$</span><span class="va">biomarker_value</span><span class="op">)</span><span class="op">[</span>, <span class="fl">1</span><span class="op">]</span></span>
 <span></span>
-<span><span class="co"># Handle extreme values</span></span>
-<span><span class="va">biomarker_99th</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/quantile.html" class="external-link">quantile</a></span><span class="op">(</span><span class="va">clinical_data</span><span class="op">$</span><span class="va">biomarker_value</span>, <span class="fl">0.99</span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
-<span><span class="va">clinical_data</span><span class="op">$</span><span class="va">biomarker_winsorized</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">pmin</a></span><span class="op">(</span><span class="va">clinical_data</span><span class="op">$</span><span class="va">biomarker_value</span>, <span class="va">biomarker_99th</span><span class="op">)</span></span></code></pre></div>
+<span><span class="co"># Review extreme values in the source data before deciding whether to transform them.</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary</a></span><span class="op">(</span><span class="va">clinical_data</span><span class="op">$</span><span class="va">biomarker_value</span><span class="op">)</span></span></code></pre></div>
 </div>
 </div>
 </div>
@@ -655,7 +705,7 @@ is assigned a censored outcome.</p>
 <h2 id="data-validation">Data Validation<a class="anchor" aria-label="anchor" href="#data-validation"></a>
 </h2>
 <div class="section level3">
-<h3 id="cross-validation-with-source-data">Cross-Validation with Source Data<a class="anchor" aria-label="anchor" href="#cross-validation-with-source-data"></a>
+<h3 id="compare-with-source-records">Compare with source records<a class="anchor" aria-label="anchor" href="#compare-with-source-records"></a>
 </h3>
 <div class="sourceCode" id="cb20"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Compare calculated times with expected ranges</span></span>
@@ -671,7 +721,7 @@ is assigned a censored outcome.</p>
 <span>  <span class="va">unreasonable_followup</span> <span class="op">&lt;-</span> <span class="va">data</span><span class="op">$</span><span class="va">time_months</span> <span class="op">&gt;</span> <span class="fl">240</span> <span class="co"># &gt; 20 years</span></span>
 <span>  <span class="va">issues</span><span class="op">$</span><span class="va">long_followup</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html" class="external-link">sum</a></span><span class="op">(</span><span class="va">unreasonable_followup</span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
 <span></span>
-<span>  <span class="co"># Check for impossible age at events</span></span>
+<span>  <span class="co"># Check age at diagnosis</span></span>
 <span>  <span class="va">impossible_age</span> <span class="op">&lt;-</span> <span class="va">data</span><span class="op">$</span><span class="va">age_at_diagnosis</span> <span class="op">&lt;</span> <span class="fl">0</span> <span class="op">|</span> <span class="va">data</span><span class="op">$</span><span class="va">age_at_diagnosis</span> <span class="op">&gt;</span> <span class="fl">120</span></span>
 <span>  <span class="va">issues</span><span class="op">$</span><span class="va">impossible_age</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html" class="external-link">sum</a></span><span class="op">(</span><span class="va">impossible_age</span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
 <span></span>
@@ -689,8 +739,8 @@ is assigned a censored outcome.</p>
 <span><span class="va">analysis_data</span> <span class="op">&lt;-</span> <span class="va">clinical_data</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span></span>
 <span>  <span class="co"># Include only complete cases for primary analysis</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html" class="external-link">is.na</a></span><span class="op">(</span><span class="va">time_months</span><span class="op">)</span>, <span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html" class="external-link">is.na</a></span><span class="op">(</span><span class="va">death_binary</span><span class="op">)</span><span class="op">)</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span></span>
-<span>  <span class="co"># Remove patients with negative or zero follow-up time</span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="va">time_months</span> <span class="op">&gt;</span> <span class="fl">0</span><span class="op">)</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span></span>
+<span>  <span class="co"># Check same-day events separately. The illustrative data have no negative times.</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="va">time_months</span> <span class="op">&gt;=</span> <span class="fl">0</span><span class="op">)</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span></span>
 <span>  <span class="co"># Remove patients with missing key covariates</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html" class="external-link">is.na</a></span><span class="op">(</span><span class="va">age_at_diagnosis</span><span class="op">)</span>, <span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html" class="external-link">is.na</a></span><span class="op">(</span><span class="va">stage</span><span class="op">)</span><span class="op">)</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span></span>
 <span>  <span class="co"># Select relevant variables</span></span>
@@ -705,16 +755,16 @@ is assigned a censored outcome.</p>
 <span>    <span class="va">tumor_grade</span>,</span>
 <span>    <span class="va">treatment</span>,</span>
 <span>    <span class="va">biomarker_value</span>,</span>
-<span>    <span class="va">histology_grouped</span></span>
+<span>    <span class="va">histology</span></span>
 <span>  <span class="op">)</span></span>
 <span></span>
 <span><span class="co"># Final data summary</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span><span class="st">"Final analysis dataset:\n"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span><span class="st">"N ="</span>, <span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">analysis_data</span><span class="op">)</span>, <span class="st">"\n"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span><span class="st">"Events ="</span>, <span class="fu"><a href="https://rdrr.io/r/base/sum.html" class="external-link">sum</a></span><span class="op">(</span><span class="va">analysis_data</span><span class="op">$</span><span class="va">death_binary</span><span class="op">)</span>, <span class="st">"\n"</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span><span class="st">"Event rate ="</span>, <span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/mean.html" class="external-link">mean</a></span><span class="op">(</span><span class="va">analysis_data</span><span class="op">$</span><span class="va">death_binary</span><span class="op">)</span> <span class="op">*</span> <span class="fl">100</span>, <span class="fl">1</span><span class="op">)</span>, <span class="st">"%\n"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span><span class="st">"Observed event proportion ="</span>, <span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/mean.html" class="external-link">mean</a></span><span class="op">(</span><span class="va">analysis_data</span><span class="op">$</span><span class="va">death_binary</span><span class="op">)</span> <span class="op">*</span> <span class="fl">100</span>, <span class="fl">1</span><span class="op">)</span>, <span class="st">"%\n"</span><span class="op">)</span></span>
 <span></span>
-<span><span class="co"># Median follow-up by reverse Kaplan-Meier: median(time) would be shortened by deaths</span></span>
+<span><span class="co"># Reverse Kaplan-Meier estimates potential follow-up with deaths treated as censored.</span></span>
 <span><span class="va">followup_fit</span> <span class="op">&lt;-</span> <span class="fu">survival</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/survival/man/survfit.html" class="external-link">survfit</a></span><span class="op">(</span><span class="fu">survival</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/survival/man/Surv.html" class="external-link">Surv</a></span><span class="op">(</span><span class="va">time_months</span>, <span class="fl">1</span> <span class="op">-</span> <span class="va">death_binary</span><span class="op">)</span> <span class="op">~</span> <span class="fl">1</span>, data <span class="op">=</span> <span class="va">analysis_data</span><span class="op">)</span></span>
 <span><span class="va">followup_fit</span></span></code></pre></div>
 </div>
@@ -725,6 +775,10 @@ is assigned a censored outcome.</p>
 <div class="section level3">
 <h3 id="csv-export">CSV Export<a class="anchor" aria-label="anchor" href="#csv-export"></a>
 </h3>
+<p>Use a new working directory to avoid overwriting existing files. The
+simulated data should produce 100 records, including 65 deaths. The
+observed proportion of deaths across all follow-up is different from a
+risk at a specified time.</p>
 <div class="sourceCode" id="cb22"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Export cleaned data for use in jamovi</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/write.table.html" class="external-link">write.csv</a></span><span class="op">(</span><span class="va">analysis_data</span>, <span class="st">"survival_analysis_data.csv"</span>, row.names <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
@@ -734,8 +788,8 @@ is assigned a censored outcome.</p>
 <span>  variable <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/names.html" class="external-link">names</a></span><span class="op">(</span><span class="va">analysis_data</span><span class="op">)</span>,</span>
 <span>  description <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span></span>
 <span>    <span class="st">"Patient identifier"</span>,</span>
-<span>    <span class="st">"Time from diagnosis to death or censoring (months)"</span>,</span>
-<span>    <span class="st">"Death indicator (1=death, 0=alive/censored)"</span>,</span>
+<span>    <span class="st">"Time from diagnosis to death or censoring (days divided by 30.4375)"</span>,</span>
+<span>    <span class="st">"Death indicator (1=death, 0=right-censored)"</span>,</span>
 <span>    <span class="st">"Age at diagnosis (years)"</span>,</span>
 <span>    <span class="st">"Age group categories"</span>,</span>
 <span>    <span class="st">"Patient sex"</span>,</span>
@@ -743,7 +797,7 @@ is assigned a censored outcome.</p>
 <span>    <span class="st">"Tumor grade"</span>,</span>
 <span>    <span class="st">"Treatment received"</span>,</span>
 <span>    <span class="st">"Biomarker value"</span>,</span>
-<span>    <span class="st">"Histology type (grouped)"</span></span>
+<span>    <span class="st">"Histology type"</span></span>
 <span>  <span class="op">)</span>,</span>
 <span>  type <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span></span>
 <span>    <span class="st">"Identifier"</span>,</span>
@@ -769,13 +823,12 @@ is assigned a censored outcome.</p>
 <div class="section level3">
 <h3 id="pre-analysis-checklist">Pre-Analysis Checklist<a class="anchor" aria-label="anchor" href="#pre-analysis-checklist"></a>
 </h3>
-<p>Before proceeding with survival analysis, verify:</p>
+<p>Check these items against the protocol and the original records.</p>
 <ul class="task-list">
-<li><label><input type="checkbox">Time variable contains no negative
-values; review zero values</label></li>
-<li><label><input type="checkbox">Event indicator has a clear event
-value, which you select as the Event Level; any coding
-works</label></li>
+<li><label><input type="checkbox">Review negative and zero times
+against source records</label></li>
+<li><label><input type="checkbox">Event and censor codes match the
+analysis, including any competing events</label></li>
 <li><label><input type="checkbox">Missing data patterns have been
 assessed and addressed</label></li>
 <li><label><input type="checkbox">Categorical variables have
@@ -784,64 +837,18 @@ appropriate reference levels</label></li>
 checked for outliers</label></li>
 <li><label><input type="checkbox">Data types are correct (numeric,
 factor, date)</label></li>
-<li><label><input type="checkbox">Sample size planning accounts for
-candidate parameters, event frequency and anticipated performance; a
-fixed events-per-variable rule does not establish adequacy (<a href="https://www.bmj.com/content/368/bmj.m441.short" class="external-link">Riley et al.,
+<li><label><input type="checkbox">For prediction models, sample size
+planning accounts for candidate parameters, event frequency and
+anticipated performance (<a href="https://pubmed.ncbi.nlm.nih.gov/32188600/" class="external-link">Riley et al.,
 2020</a>)</label></li>
 <li><label><input type="checkbox">Follow-up time is sufficient for
 meaningful analysis</label></li>
 </ul>
+<p>Save the time origin, cutoff, endpoint definition, units,
+missing-data decisions and exclusion counts alongside the analysis. A
+reader should be able to reconstruct the time and status for an
+individual patient from that record.</p>
 </div>
-<div class="section level3">
-<h3 id="common-data-preparation-mistakes">Common Data Preparation Mistakes<a class="anchor" aria-label="anchor" href="#common-data-preparation-mistakes"></a>
-</h3>
-<ol style="list-style-type: decimal">
-<li>
-<strong>Incorrect time calculation</strong>: Using calendar time
-instead of time from study entry</li>
-<li>
-<strong>Wrong event coding</strong>: Selecting the censored value as
-the Event Level</li>
-<li>
-<strong>Including impossible values</strong>: Negative times, events
-after last follow-up</li>
-<li>
-<strong>Wrong endpoint definition</strong>: Overall survival counts
-all deaths; cause-specific cumulative incidence retains other causes as
-competing events</li>
-<li>
-<strong>Improper handling of missing data</strong>: Excluding too
-many patients without justification</li>
-<li>
-<strong>Not checking assumptions</strong>: Ignoring data
-distribution and outliers</li>
-</ol>
-</div>
-</div>
-<div class="section level2">
-<h2 id="conclusion">Conclusion<a class="anchor" aria-label="anchor" href="#conclusion"></a>
-</h2>
-<p>Proper data preparation is essential for reliable survival analysis
-results. Key principles include:</p>
-<ol style="list-style-type: decimal">
-<li>
-<strong>Careful time calculation</strong> with appropriate handling
-of dates and time zero</li>
-<li>
-<strong>Consistent event coding</strong> with validation against
-source data</li>
-<li>
-<strong>Quality checks</strong> to identify and resolve data
-issues</li>
-<li>
-<strong>Appropriate handling of missing data</strong> based on
-missingness patterns</li>
-<li>
-<strong>Proper preparation of explanatory variables</strong> with
-attention to clinical meaning</li>
-</ol>
-<p>Taking time for thorough data preparation will ensure more reliable
-and interpretable survival analysis results in jSurvival.</p>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside>

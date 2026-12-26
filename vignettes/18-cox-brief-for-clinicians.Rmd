@@ -8,56 +8,79 @@ output: html_document
 knitr::opts_chunk$set(collapse = TRUE, comment = "#>", eval = FALSE)
 ```
 
-# What is Cox Regression?
+# What does a Cox model estimate?
 
-- Purpose: Compare the hazard of an event between groups while adjusting for multiple factors (age, stage, etc.).
-- Output: Hazard Ratio (HR). HR < 1 means a lower hazard; HR > 1 means a higher hazard. The HR is an association, not proof of a causal effect.
+A Cox model compares the instantaneous rate of an event among people still
+at risk. A hazard ratio (HR) above 1 indicates a higher hazard for the
+specified contrast. An HR below 1 indicates a lower hazard. The comparison
+holds the other model terms fixed. It cannot by itself tell a patient the
+probability of having the event by a given date or establish causality.
 
-# When to Use
+# Read a fitted model in jamovi
 
-- You need an adjusted comparison (beyond KM/log‑rank).
-- You have multiple prognostic variables to consider.
-- Time-to-event outcome (survival, progression, recurrence).
+Open **☰ → Open → Data Library → jsurvival → Multivariable Survival:
+categorical and continuous predictors**. The workbook has 150 simulated
+postoperative patients, with 106 observed endpoints and 44 right-censored
+observations. To rebuild the analysis, choose **Survival → ClinicoPath
+Survival → Multivariable Survival Analysis**.
 
-# How to Read Results
+1. Assign `time` (months) to **Time Elapsed**, `event` to **Outcome** and
+   `1` to **Event Level**. In these data `0` indicates right-censoring.
+2. Put `group` and `stage` in **Explanatory Variables**. Check the reference
+   levels, Control and stage I. Add `age` and `marker` under **Continuous
+   Explanatory Variable**. Each age increment is one year.
+3. Find the adjusted HR for `marker` in the table and forest plot. At the
+   same age, stage and group, a one-unit higher marker score is associated
+   with **2.09 times the hazard** (95% CI 1.71 to 2.55).
+4. On a copy, remove `age`, `group` and `stage`. The marker-only HR is about
+   **1.86**. Check that both models used the same 150 people. The two
+   estimates answer different questions, and their difference alone cannot
+   establish confounding.
 
-- HR and 95% CI: Magnitude and uncertainty of effect.
-- p‑value: Evidence against “no effect”, but prioritize effect size and CI.
-- Example from the `histopathology` data, adjusted for perineural invasion and age: lymphovascular invasion present against absent, HR = 2.50 (95% CI 1.81 to 3.45, p < 0.001), so about 2.5 times the hazard of death at any given time.
+The marker contrast depends on the unit. For the same linear effect, the
+HR for half a unit is approximately `sqrt(2.09)`, or 1.45. Compute contrasts
+from the unrounded coefficient when reporting. If a ratio or confidence
+limit falls outside the numeric range, check the recorded units and choose
+a more useful increment. The Wald test can still be computed from a finite
+coefficient and standard error on the log scale. A genuinely aliased term
+requires checking the model design.
 
-# Key Assumption: Proportional Hazards (PH)
+# Check the assumptions
 
-- Meaning: The HR between groups is roughly constant over time.
-- Check: Schoenfeld residual plots/tests in jSurvival (Proportional hazards assumption option).
-- If PH is doubtful for a categorical adjustment variable, stratification
-  allows it to have different baseline hazards across levels. If PH is
-  doubtful for the comparison of interest, consider a time-specific survival
-  contrast, a common-horizon RMST contrast, or a model with a time-varying HR.
+Under **Plots**, select **Proportional hazards assumption**. A constant HR
+over follow-up is the proportional hazards assumption. Look for systematic
+time trends in the Schoenfeld residual plots. In the adjusted example the
+global test gives $\chi^2(5) = 4.75$, $p = 0.447$. This provides little
+evidence against proportional hazards, but does not establish that they
+hold. Also check the assumed shape of continuous predictors on the
+log-hazard scale and whether censoring could depend on unmeasured prognosis.
 
-# Practical Tips
+If a categorical adjustment variable needs a different baseline hazard at
+each level, consider **Stratification Variables → Variable stratification**.
+Move that variable out of the predictors and into the stratification field.
+The model then estimates no single HR for that variable. jsurvival clears
+pooled risk scores and risk groups when you switch to stratification.
+If the HR of primary interest changes over time, consider a time-varying HR
+or compare survival probabilities or restricted mean survival times at a
+prespecified common horizon.
 
-- Coding: Set the Event Level to the event value. Check nonnegative times and consistent units. Review events at time zero; LASSO Cox requires strictly positive times, while the standard survival analyses can retain zero-time events with a disclosure.
-- Collinearity: Avoid highly correlated predictors; check their correlation before modeling.
-- Sample size: Count all candidate parameters, including factor levels, spline terms and interactions. A fixed ten-events rule does not establish adequacy; use context-specific planning ([Riley et al., 2020](https://www.bmj.com/content/368/bmj.m441.short)).
+# Before reporting
 
-An HR describes relative instantaneous hazard, not a risk ratio or the probability of an
-event by a specified time. In a Fine-Gray model, report a **subdistribution** HR and use
-cumulative incidence for event probabilities. An interaction main effect is conditional
-on the reference or zero value of the other interacting predictor. Interaction forest
-plots show those conditioning values and flag zero values outside the observed range.
-An interaction row is a ratio of hazard ratios, not a within-subgroup HR. Retain the
-caption when exporting or reporting the figure.
-
-# Reporting Checklist
-
-- Outcome and time unit (e.g., OS in months); event definition.
-- HR, 95% CI, and p‑value for main effect(s).
-- Variables adjusted for (age, grade, stage, etc.).
-- PH assessment result (e.g., global test p‑value; any violations noted).
-- Clinical interpretation (effect size relevance, context, safety).
-
-# In jamovi (jSurvival)
-
-- **Survival > ClinicoPath Survival > Multivariable Survival Analysis**.
-- Assign Time Elapsed, Outcome and Event Level; add Explanatory Variables and Continuous Explanatory Variable.
-- Under **Plots**, tick **Proportional hazards assumption** for the test and Schoenfeld plots.
+- Define the event, time origin, units and censoring rule. Check zero-time
+  events against the data source. Standard Cox analysis can retain them
+  with a disclosure. LASSO Cox requires strictly positive times.
+- Use predictors available at the prediction time. Keep the outcome and
+  observed follow-up out of both predictors and strata. Check for renamed
+  copies and derived variables that would reveal the endpoint.
+- Report the number analyzed, exclusions, events, adjustment variables,
+  reference categories, HRs, confidence intervals and PH assessment.
+  A confidence interval including 1 does not demonstrate equivalence.
+- Count candidate parameters, including indicator columns, splines and
+  interactions. Use [context-specific sample size planning for prediction
+  models](https://www.bmj.com/content/368/bmj.m441).
+- With interactions, read each main effect at the other predictor's
+  reference or zero value. An interaction HR is a ratio of HRs. Retain
+  the forest caption showing conditioning values and any extrapolation.
+- For Fine–Gray models, label the estimate a **subdistribution HR**.
+  Use cumulative incidence to describe event probabilities in the
+  presence of competing events.

@@ -90,79 +90,40 @@ Development Team</h4>
 <div class="section level3">
 <h3 id="what-is-lasso-cox-regression">What is Lasso-Cox Regression?<a class="anchor" aria-label="anchor" href="#what-is-lasso-cox-regression"></a>
 </h3>
-<p>Lasso-Cox regression combines the Cox proportional hazards model with
-<strong>L1 regularization</strong> (Lasso penalty) to perform automatic
-variable selection in survival analysis. This technique is particularly
-valuable when:</p>
-<ul>
-<li>You have many potential predictors (high-dimensional data)</li>
-<li>The number of variables approaches or exceeds the sample size</li>
-<li>You want to identify the most important prognostic factors</li>
-<li>You need to reduce overfitting in survival models</li>
-</ul>
-<div class="section level4">
-<h4 id="key-advantages">Key Advantages<a class="anchor" aria-label="anchor" href="#key-advantages"></a>
-</h4>
-<ol style="list-style-type: decimal">
-<li>
-<strong>Automatic Variable Selection</strong>: Shrinks coefficients
-of less important variables to exactly zero</li>
-<li>
-<strong>Handles High-Dimensional Data</strong>: Works even when p
-&gt;= n (more variables than observations)</li>
-<li>
-<strong>Reduces Overfitting</strong>: Regularization shrinks
-coefficients, which can improve performance in new patients</li>
-<li>
-<strong>Clinical Interpretability</strong>: Produces sparse models
-with selected key variables</li>
-<li>
-<strong>Cross-Validation</strong>: Optimal tuning parameter
-selection through CV</li>
-</ol>
-</div>
+<p>Lasso-Cox regression adds an L1 penalty to a Cox proportional hazards
+model. It shrinks coefficients toward zero and can set some to exactly
+zero. This is useful when many candidate predictors are available,
+including settings with more columns than patients. A selected predictor
+may be a proxy for another correlated measurement or a chance
+association. Selection alone cannot establish biological importance or
+clinical benefit.</p>
 </div>
 <div class="section level3">
-<h3 id="when-to-use-lasso-cox-regression">When to Use Lasso-Cox Regression<a class="anchor" aria-label="anchor" href="#when-to-use-lasso-cox-regression"></a>
+<h3 id="preparing-the-inputs">Preparing the inputs<a class="anchor" aria-label="anchor" href="#preparing-the-inputs"></a>
 </h3>
-<div class="section level4">
-<h4 id="ideal-scenarios">Ideal Scenarios<a class="anchor" aria-label="anchor" href="#ideal-scenarios"></a>
-</h4>
 <ul>
-<li>
-<strong>Genomic/Biomarker Studies</strong>: Gene expression,
-proteomics, metabolomics data</li>
-<li>
-<strong>Large Clinical Datasets</strong>: Many potential prognostic
-factors to screen</li>
-<li>
-<strong>Predictive Modeling</strong>: Building parsimonious
-prognostic models</li>
-<li>
-<strong>Exploratory Analysis</strong>: Identifying key variables
-from large candidate sets</li>
+<li>Use a binary event indicator and strictly positive observed
+follow-up times. Verify the event and censoring levels before
+interpreting the fit.</li>
+<li>Choose predictors available at the intended prediction time. Exclude
+the observed outcome, follow-up duration and anything derived from
+them.</li>
+<li>Check <strong>Predictor Encoding</strong>. This engine needs at
+least two nonconstant encoded predictor columns. A three-level factor
+can supply two indicator columns. Each is penalized separately, so only
+one may remain.</li>
+<li>The implementation requires at least 10 complete observations,
+including at least three events and three censored observations for its
+stratified folds. These are computational limits. <a href="https://doi.org/10.1136/bmj.m441" class="external-link">Plan a prediction study’s sample
+size</a> using the candidate parameters, expected outcomes and
+anticipated performance.</li>
 </ul>
-</div>
-<div class="section level4">
-<h4 id="prerequisites">Prerequisites<a class="anchor" aria-label="anchor" href="#prerequisites"></a>
-</h4>
-<ul>
-<li>
-<strong>Survival Outcome</strong>: Time-to-event data with
-censoring</li>
-<li>
-<strong>Multiple Predictors</strong>: At least 2 variables
-(typically many more)</li>
-<li>
-<strong>Adequate Events</strong>: Enough events to estimate the
-model; for planning a prediction model use a formal sample size
-calculation (Riley et al., <a href="https://doi.org/10.1002/sim.7992" class="external-link">Stat Med 2019</a>; <a href="https://doi.org/10.1136/bmj.m441" class="external-link">BMJ 2020</a>) rather than an
-events-per-variable rule</li>
-<li>
-<strong>No Perfect Separation</strong>: Variables shouldn’t
-perfectly predict outcomes</li>
-</ul>
-</div>
+<p>Report the increment for each continuous predictor. The coefficient
+is on the log hazard scale. If exponentiation gives zero or infinity,
+the module leaves the ratio empty and keeps the coefficient. Check units
+and refit using a meaningful increment. With standardization disabled,
+rescaling a predictor can change the penalized fit and the selected
+variables.</p>
 </div>
 </div>
 <div class="section level2">
@@ -171,45 +132,36 @@ perfectly predict outcomes</li>
 <div class="section level3">
 <h3 id="the-lasso-cox-model">The Lasso-Cox Model<a class="anchor" aria-label="anchor" href="#the-lasso-cox-model"></a>
 </h3>
-<p>The Lasso-Cox regression maximizes the penalized partial
-log-likelihood (equivalently, it minimizes
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mi>ℓ</mi><mo stretchy="false" form="prefix">(</mo><mi>β</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>λ</mi><msubsup><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mi>p</mi></msubsup><mo stretchy="false" form="prefix">|</mo><msub><mi>β</mi><mi>j</mi></msub><mo stretchy="false" form="prefix">|</mo></mrow><annotation encoding="application/x-tex">-\ell(\beta) + \lambda \sum_{j=1}^p |\beta_j|</annotation></semantics></math>):</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ℓ</mi><mo stretchy="false" form="prefix">(</mo><mi>β</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>λ</mi><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mi>p</mi></munderover><mo stretchy="false" form="prefix">|</mo><msub><mi>β</mi><mi>j</mi></msub><mo stretchy="false" form="prefix">|</mo></mrow><annotation encoding="application/x-tex">\ell(\beta) - \lambda \sum_{j=1}^p |\beta_j|</annotation></semantics></math></p>
-<p>Where: -
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ℓ</mi><mo stretchy="false" form="prefix">(</mo><mi>β</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\ell(\beta)</annotation></semantics></math>
-is the Cox partial log-likelihood (<code>glmnet</code> minimizes the
-deviance-scaled objective
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mfrac><mn>2</mn><mi>n</mi></mfrac><mi>ℓ</mi><mo stretchy="false" form="prefix">(</mo><mi>β</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>λ</mi><msubsup><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mi>p</mi></msubsup><mo stretchy="false" form="prefix">|</mo><msub><mi>β</mi><mi>j</mi></msub><mo stretchy="false" form="prefix">|</mo></mrow><annotation encoding="application/x-tex">-\frac{2}{n}\ell(\beta) + \lambda \sum_{j=1}^p |\beta_j|</annotation></semantics></math>
-and applies the penalty to standardized predictors when
-<code>standardize = TRUE</code>, returning reported coefficients on the
-original scale) -
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>λ</mi><annotation encoding="application/x-tex">\lambda</annotation></semantics></math>
-is the regularization parameter (tuning parameter) -
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mi>p</mi></msubsup><mo stretchy="false" form="prefix">|</mo><msub><mi>β</mi><mi>j</mi></msub><mo stretchy="false" form="prefix">|</mo></mrow><annotation encoding="application/x-tex">\sum_{j=1}^p |\beta_j|</annotation></semantics></math>
-is the L1 penalty (Lasso)</p>
+<p>Write the optimization problem as minimizing</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mi>ℓ</mi><mo stretchy="false" form="prefix">(</mo><mi>β</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><msup><mi>λ</mi><mo>⋆</mo></msup><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mi>p</mi></munderover><mo stretchy="false" form="prefix">|</mo><msub><mi>β</mi><mi>j</mi></msub><mo stretchy="false" form="prefix">|</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">-\ell(\beta) + \lambda^\star \sum_{j=1}^p |\beta_j|.</annotation></semantics></math></p>
+<p>Here
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ℓ</mi><annotation encoding="application/x-tex">\ell</annotation></semantics></math>
+denotes the Cox partial log-likelihood. The penalty weight
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>λ</mi><mo>⋆</mo></msup><annotation encoding="application/x-tex">\lambda^\star</annotation></semantics></math>
+absorbs any scaling of the loss. Use the exact lambda reported for the
+same software and preprocessing when reproducing a fit. jsurvival uses
+<a href="https://glmnet.stanford.edu/reference/glmnet.html" class="external-link">glmnet</a>
+with the Breslow approximation for tied event times. With
+<strong>Internal standardization</strong> enabled, the penalty acts on
+standardized columns and the reported coefficients are on the original
+column scales.</p>
 <div class="section level4">
-<h4 id="key-parameters">Key Parameters<a class="anchor" aria-label="anchor" href="#key-parameters"></a>
+<h4 id="how-the-penalty-is-chosen">How the penalty is chosen<a class="anchor" aria-label="anchor" href="#how-the-penalty-is-chosen"></a>
 </h4>
-<ol style="list-style-type: decimal">
-<li>
-<strong>Lambda (λ)</strong>: Controls the strength of regularization
+<p>Compare cross-validated partial-likelihood deviance across the
+candidate values of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>λ</mi><annotation encoding="application/x-tex">\lambda</annotation></semantics></math>.
+Lower deviance is better for this tuning criterion.</p>
 <ul>
 <li>
-<strong>lambda.min</strong>: Minimizes cross-validation error</li>
+<code>lambda.min</code> minimizes the estimated cross-validation
+loss.</li>
 <li>
-<strong>lambda.1se</strong>: Uses 1-standard-error rule (more
-parsimonious)</li>
+<code>lambda.1se</code> chooses the largest penalty with loss within
+one estimated standard error of the minimum. The two rules can select
+the same penalty. A larger penalty often yields fewer nonzero
+columns.</li>
 </ul>
-</li>
-<li>
-<strong>Cross-Validation</strong>: Selects optimal λ through k-fold
-CV
-<ul>
-<li>Typically 5-10 folds</li>
-<li>Balances model fit vs. complexity</li>
-</ul>
-</li>
-</ol>
 </div>
 </div>
 <div class="section level3">
@@ -249,8 +201,9 @@ p-value or group hazard ratio for this reason.</p>
 <div class="section level3">
 <h3 id="example-1-lung-cancer-prognostic-model">Example 1: Lung Cancer Prognostic Model<a class="anchor" aria-label="anchor" href="#example-1-lung-cancer-prognostic-model"></a>
 </h3>
-<p>We’ll analyze a lung cancer dataset to identify key prognostic
-factors from clinical variables.</p>
+<p>This simulation uses clinical variable names but generates no
+prognostic signal. Use it to see how variable selection behaves with
+noise.</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># For this example, we simulate lung cancer data</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/sbalci/ClinicoPathJamoviModule/" class="external-link">jsurvival</a></span><span class="op">)</span></span>
@@ -258,7 +211,7 @@ factors from clinical variables.</p>
 <span><span class="va">n</span> <span class="op">&lt;-</span> <span class="fl">180</span></span>
 <span><span class="va">lung_data</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span></span>
 <span>  <span class="co"># Survival outcome</span></span>
-<span>  follow_up_months <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/Exponential.html" class="external-link">rexp</a></span><span class="op">(</span><span class="va">n</span>, rate <span class="op">=</span> <span class="fl">0.05</span><span class="op">)</span> <span class="op">+</span> <span class="fu"><a href="https://rdrr.io/r/stats/Uniform.html" class="external-link">runif</a></span><span class="op">(</span><span class="va">n</span>, <span class="fl">0</span>, <span class="fl">12</span><span class="op">)</span>, <span class="fl">1</span><span class="op">)</span>,</span>
+<span>  follow_up_months <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/Exponential.html" class="external-link">rexp</a></span><span class="op">(</span><span class="va">n</span>, rate <span class="op">=</span> <span class="fl">0.05</span><span class="op">)</span> <span class="op">+</span> <span class="fu"><a href="https://rdrr.io/r/stats/Uniform.html" class="external-link">runif</a></span><span class="op">(</span><span class="va">n</span>, <span class="fl">0</span>, <span class="fl">12</span><span class="op">)</span>,</span>
 <span>  progression <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html" class="external-link">factor</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/Binomial.html" class="external-link">rbinom</a></span><span class="op">(</span><span class="va">n</span>, <span class="fl">1</span>, <span class="fl">0.6</span><span class="op">)</span>, levels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">1</span><span class="op">)</span>, labels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"No"</span>, <span class="st">"Yes"</span><span class="op">)</span><span class="op">)</span>,</span>
 <span>  </span>
 <span>  <span class="co"># Clinical variables</span></span>
@@ -270,13 +223,13 @@ factors from clinical variables.</p>
 <span>                            prob <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.5</span>, <span class="fl">0.3</span>, <span class="fl">0.2</span><span class="op">)</span><span class="op">)</span><span class="op">)</span>,</span>
 <span>  smoking_status <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html" class="external-link">factor</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/sample.html" class="external-link">sample</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Never"</span>, <span class="st">"Former"</span>, <span class="st">"Current"</span><span class="op">)</span>, <span class="va">n</span>, replace <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>                                 prob <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.2</span>, <span class="fl">0.5</span>, <span class="fl">0.3</span><span class="op">)</span><span class="op">)</span><span class="op">)</span>,</span>
-<span>  tumor_size_cm <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/Normal.html" class="external-link">rnorm</a></span><span class="op">(</span><span class="va">n</span>, <span class="fl">4.5</span>, <span class="fl">2.0</span><span class="op">)</span>, <span class="fl">1</span><span class="op">)</span>,</span>
+<span>  tumor_size_cm <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/Lognormal.html" class="external-link">rlnorm</a></span><span class="op">(</span><span class="va">n</span>, <span class="fu"><a href="https://rdrr.io/r/base/Log.html" class="external-link">log</a></span><span class="op">(</span><span class="fl">4.5</span><span class="op">)</span>, <span class="fl">0.4</span><span class="op">)</span>, <span class="fl">1</span><span class="op">)</span>,</span>
 <span>  ecog_ps <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html" class="external-link">factor</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/sample.html" class="external-link">sample</a></span><span class="op">(</span><span class="fl">0</span><span class="op">:</span><span class="fl">2</span>, <span class="va">n</span>, replace <span class="op">=</span> <span class="cn">TRUE</span>, prob <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.4</span>, <span class="fl">0.4</span>, <span class="fl">0.2</span><span class="op">)</span><span class="op">)</span><span class="op">)</span>,</span>
 <span>  </span>
 <span>  <span class="co"># Laboratory values</span></span>
 <span>  hemoglobin <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/Normal.html" class="external-link">rnorm</a></span><span class="op">(</span><span class="va">n</span>, <span class="fl">12.5</span>, <span class="fl">2.0</span><span class="op">)</span>, <span class="fl">1</span><span class="op">)</span>,</span>
-<span>  wbc_count <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/Normal.html" class="external-link">rnorm</a></span><span class="op">(</span><span class="va">n</span>, <span class="fl">8.5</span>, <span class="fl">3.0</span><span class="op">)</span>, <span class="fl">1</span><span class="op">)</span>,</span>
-<span>  creatinine <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/Normal.html" class="external-link">rnorm</a></span><span class="op">(</span><span class="va">n</span>, <span class="fl">1.1</span>, <span class="fl">0.3</span><span class="op">)</span>, <span class="fl">2</span><span class="op">)</span></span>
+<span>  wbc_count <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/Lognormal.html" class="external-link">rlnorm</a></span><span class="op">(</span><span class="va">n</span>, <span class="fu"><a href="https://rdrr.io/r/base/Log.html" class="external-link">log</a></span><span class="op">(</span><span class="fl">8.5</span><span class="op">)</span>, <span class="fl">0.3</span><span class="op">)</span>, <span class="fl">1</span><span class="op">)</span>,</span>
+<span>  creatinine <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/Lognormal.html" class="external-link">rlnorm</a></span><span class="op">(</span><span class="va">n</span>, <span class="fu"><a href="https://rdrr.io/r/base/Log.html" class="external-link">log</a></span><span class="op">(</span><span class="fl">1.1</span><span class="op">)</span>, <span class="fl">0.25</span><span class="op">)</span>, <span class="fl">2</span><span class="op">)</span></span>
 <span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># Display basic characteristics</span></span>
@@ -307,7 +260,8 @@ factors from clinical variables.</p>
 <p>These predictors are simulated independently of the outcome. LASSO
 may retain no predictors or select noise, depending on the generated
 sample and fold allocation. An empty model has an apparent C-index of
-0.5; a nonempty model can look better by chance.</p>
+0.5 when there are comparable pairs. A nonempty model can look better by
+chance.</p>
 </div>
 </div>
 <div class="section level3">
@@ -324,7 +278,7 @@ data where p &gt;&gt; n.</p>
 <span><span class="co"># Create genomic dataset</span></span>
 <span><span class="va">genomic_data</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span></span>
 <span>  <span class="co"># Survival outcome</span></span>
-<span>  survival_months <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/Weibull.html" class="external-link">rweibull</a></span><span class="op">(</span><span class="va">n_patients</span>, shape <span class="op">=</span> <span class="fl">1.5</span>, scale <span class="op">=</span> <span class="fl">24</span><span class="op">)</span>, <span class="fl">1</span><span class="op">)</span>,</span>
+<span>  survival_months <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/Weibull.html" class="external-link">rweibull</a></span><span class="op">(</span><span class="va">n_patients</span>, shape <span class="op">=</span> <span class="fl">1.5</span>, scale <span class="op">=</span> <span class="fl">24</span><span class="op">)</span>,</span>
 <span>  death <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html" class="external-link">factor</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/Binomial.html" class="external-link">rbinom</a></span><span class="op">(</span><span class="va">n_patients</span>, <span class="fl">1</span>, <span class="fl">0.4</span><span class="op">)</span>, levels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">1</span><span class="op">)</span>, labels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"No"</span>, <span class="st">"Yes"</span><span class="op">)</span><span class="op">)</span>,</span>
 <span>  </span>
 <span>  <span class="co"># Clinical variables</span></span>
@@ -359,9 +313,9 @@ data where p &gt;&gt; n.</p>
 <span>  outcomeLevel <span class="op">=</span> <span class="st">"Yes"</span>,</span>
 <span>  censorLevel <span class="op">=</span> <span class="st">"No"</span>,</span>
 <span>  explanatory <span class="op">=</span> <span class="va">genomic_predictors</span>,</span>
-<span>  lambda <span class="op">=</span> <span class="st">"lambda.1se"</span>,  <span class="co"># Prefer 1-SE rule for high-dimensional data</span></span>
-<span>  nfolds <span class="op">=</span> <span class="fl">5</span>,             <span class="co"># Reduce folds for small samples</span></span>
-<span>  standardize <span class="op">=</span> <span class="cn">TRUE</span>      <span class="co"># Essential for genomic data</span></span>
+<span>  lambda <span class="op">=</span> <span class="st">"lambda.1se"</span>,  <span class="co"># Use the prespecified 1-SE rule</span></span>
+<span>  nfolds <span class="op">=</span> <span class="fl">5</span>,             <span class="co"># Use five stratified folds</span></span>
+<span>  standardize <span class="op">=</span> <span class="cn">TRUE</span>      <span class="co"># Penalize on standardized scales</span></span>
 <span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level4">
@@ -384,7 +338,7 @@ the others and of the outcome.</p>
 <span></span>
 <span><span class="va">cvd_data</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span></span>
 <span>  <span class="co"># Outcome</span></span>
-<span>  time_to_event_years <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/Exponential.html" class="external-link">rexp</a></span><span class="op">(</span><span class="va">n_subjects</span>, rate <span class="op">=</span> <span class="fl">0.08</span><span class="op">)</span>, <span class="fl">1</span><span class="op">)</span>,</span>
+<span>  time_to_event_years <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/Exponential.html" class="external-link">rexp</a></span><span class="op">(</span><span class="va">n_subjects</span>, rate <span class="op">=</span> <span class="fl">0.08</span><span class="op">)</span>,</span>
 <span>  cv_event <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html" class="external-link">factor</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/Binomial.html" class="external-link">rbinom</a></span><span class="op">(</span><span class="va">n_subjects</span>, <span class="fl">1</span>, <span class="fl">0.3</span><span class="op">)</span>, levels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">1</span><span class="op">)</span>, </span>
 <span>                    labels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"No Event"</span>, <span class="st">"Event"</span><span class="op">)</span><span class="op">)</span>,</span>
 <span>  </span>
@@ -392,7 +346,7 @@ the others and of the outcome.</p>
 <span>  age <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/Normal.html" class="external-link">rnorm</a></span><span class="op">(</span><span class="va">n_subjects</span>, <span class="fl">62</span>, <span class="fl">15</span><span class="op">)</span><span class="op">)</span>,</span>
 <span>  gender <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html" class="external-link">factor</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/sample.html" class="external-link">sample</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Male"</span>, <span class="st">"Female"</span><span class="op">)</span>, <span class="va">n_subjects</span>, replace <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span>,</span>
 <span>  </span>
-<span>  <span class="co"># Clinical measurements (correlated variables)</span></span>
+<span>  <span class="co"># Independently simulated clinical measurements</span></span>
 <span>  bmi <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/Normal.html" class="external-link">rnorm</a></span><span class="op">(</span><span class="va">n_subjects</span>, <span class="fl">28</span>, <span class="fl">6</span><span class="op">)</span>, <span class="fl">1</span><span class="op">)</span>,</span>
 <span>  systolic_bp <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/Normal.html" class="external-link">rnorm</a></span><span class="op">(</span><span class="va">n_subjects</span>, <span class="fl">135</span>, <span class="fl">25</span><span class="op">)</span><span class="op">)</span>,</span>
 <span>  diastolic_bp <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/Normal.html" class="external-link">rnorm</a></span><span class="op">(</span><span class="va">n_subjects</span>, <span class="fl">82</span>, <span class="fl">15</span><span class="op">)</span><span class="op">)</span>,</span>
@@ -530,7 +484,8 @@ concordance reference</a>.</p>
 <strong>Vertical Lines</strong>:
 <ul>
 <li>Blue (lambda.min): Minimum CV error</li>
-<li>Green (lambda.1se): 1-SE rule (more parsimonious)</li>
+<li>Green (lambda.1se): largest penalty within one standard error of the
+minimum</li>
 </ul>
 </li>
 </ul>
@@ -577,10 +532,9 @@ patients.</li>
 <div class="section level4">
 <h4 id="cardiovascular-results">Cardiovascular Results<a class="anchor" aria-label="anchor" href="#cardiovascular-results"></a>
 </h4>
-<p>With <code>lambda.min</code>, a weaker penalty than
-<code>lambda.1se</code>, this run still selects no predictor and reports
-an apparent C-index of 0.5, as expected for noise. A different seed
-could select a few, and they would be false positives.</p>
+<p>Inspect the selected columns and apparent C-index. All predictors
+were generated independently of the event process. Any apparent signal
+here is due to chance.</p>
 </div>
 </div>
 </div>
@@ -617,7 +571,7 @@ independent patients before it means anything clinically.</p>
 <span>  censorLevel <span class="op">=</span> <span class="st">"Alive"</span>,</span>
 <span>  explanatory <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"age"</span>, <span class="st">"tumor_size_cm"</span>, <span class="st">"grade"</span>, <span class="st">"stage"</span>, <span class="st">"lymph_nodes_positive"</span>,</span>
 <span>                  <span class="st">"er_status"</span>, <span class="st">"pr_status"</span>, <span class="st">"her2_status"</span>, <span class="st">"ki67_percent"</span>, <span class="st">"lvi"</span><span class="op">)</span>,</span>
-<span>  lambda <span class="op">=</span> <span class="st">"lambda.min"</span>,            <span class="co"># Retain more clinical variables</span></span>
+<span>  lambda <span class="op">=</span> <span class="st">"lambda.min"</span>,            <span class="co"># Minimize cross-validated deviance</span></span>
 <span>  nfolds <span class="op">=</span> <span class="fl">10</span></span>
 <span><span class="op">)</span></span></code></pre></div>
 <p>This run excludes 5 of 250 rows for missing data and selects one
@@ -639,11 +593,55 @@ a treatment-by-marker interaction, preferably in a randomized trial.</p>
 </h3>
 <p>Open <strong>LASSO Cox: reproducible penalty selection</strong> from
 <strong>☰ → Open → Data Library → jsurvival</strong>. The workbook fits
-both rules to the same 150 simulated patients, with five folds, seed
-123456 and internal standardization. Compare the two
-<strong>Reproducibility details</strong> tables to check the fold counts
-and exact lambda values. Read the encoding table alongside the
-coefficient paths to see which factor contrasts each rule retained. <a href="https://www.serdarbalci.com/jsurvival/GUI_EXAMPLES.html">Saved
+both rules to the same 150 simulated patients, with 106 events and 44
+censored observations. The time unit is months and
+<code>event = 1</code> denotes the event. Both analyses use five folds,
+seed 123456 and internal standardization. Compare the two
+<strong>Reproducibility Details</strong> tables for the exact penalties
+and fold counts. Check the encoding table to see how <code>group</code>,
+<code>stage</code>, <code>age</code> and <code>marker</code> become five
+columns.</p>
+<table class="table">
+<colgroup>
+<col width="16%">
+<col width="10%">
+<col width="22%">
+<col width="26%">
+<col width="24%">
+</colgroup>
+<thead><tr class="header">
+<th align="left">Saved rule</th>
+<th align="right">Lambda</th>
+<th align="right">Nonzero columns</th>
+<th align="right">Marker coefficient</th>
+<th align="right">Apparent C-index</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td align="left"><code>lambda.min</code></td>
+<td align="right">0.04445</td>
+<td align="right">5 of 5</td>
+<td align="right">0.631</td>
+<td align="right">0.754</td>
+</tr>
+<tr class="even">
+<td align="left"><code>lambda.1se</code></td>
+<td align="right">0.26032</td>
+<td align="right">1 of 5</td>
+<td align="right">0.232</td>
+<td align="right">0.701</td>
+</tr>
+</tbody>
+</table>
+<p>Compare the exported linear predictors for row 1. The minimum-error
+fit gives about 1.062. The one-standard-error fit retains only
+<code>marker</code>. Multiplying the first marker value (0.88) by its
+rounded coefficient (0.232) gives approximately 0.204, close to the
+exported score. The score is on the log relative hazard scale and can
+exceed 1. Neither score gives an event probability. Choosing the model
+with the higher apparent C-index would reuse the training outcomes for
+model selection.</p>
+<p><a href="https://www.serdarbalci.com/jsurvival/GUI_EXAMPLES.html">Saved
 jamovi examples</a></p>
 </div>
 </div>
@@ -709,12 +707,14 @@ missingness indicator alone does not resolve the bias</li>
 <strong>Domain Knowledge</strong>: Prespecify imputation models with
 clinical and statistical input</li>
 </ol>
-<p>The analysis drops rows with a missing value in any selected
-variable, and <strong>Rows Excluded (Missing Data)</strong> in the Model
-Summary reports how many. If a selected predictor has no observed values
-among rows with recorded follow-up and outcome, the analysis asks you to
-review that predictor before fitting. Multiple imputation can be
-performed with other tools.</p>
+<p>The analysis first checks for constant predictors in patients with
+recorded time and outcome. After removing constants, it drops rows with
+a missing time, outcome or remaining predictor. <strong>Rows Excluded
+(Missing Data)</strong> in the Model Summary reports how many. If a
+selected predictor has no observed values among rows with recorded
+follow-up and outcome, the analysis asks you to review that predictor
+before fitting. Multiple imputation can be performed with other
+tools.</p>
 <p>For performance assessment, fit learned imputation and other learned
 preprocessing within each training resample. jsurvival does not pool
 LASSO fits across multiply imputed datasets.</p>
@@ -726,10 +726,10 @@ LASSO fits across multiply imputed datasets.</p>
 <div class="section level4">
 <h4 id="variable-transformation">Variable Transformation<a class="anchor" aria-label="anchor" href="#variable-transformation"></a>
 </h4>
-<p>Log-transform a skewed biomarker before adding it as a candidate. Add
-polynomial or interaction columns only when they are planned in advance.
-Avoid binning a continuous predictor, because it discards
-information.</p>
+<p>Choose a transformation to describe how a measurement relates to the
+log hazard. A skewed distribution alone does not require transformation.
+Prespecify nonlinear terms and interactions, and avoid arbitrary
+cutpoints that discard information.</p>
 </div>
 </div>
 </div>
@@ -739,27 +739,20 @@ information.</p>
 <div class="section level3">
 <h3 id="no-variables-selected">1. No Variables Selected<a class="anchor" aria-label="anchor" href="#no-variables-selected"></a>
 </h3>
-<p><strong>Problem</strong>: Lasso selects zero variables (λ too
-large)</p>
-<p><strong>Solutions</strong>:</p>
-<ul>
-<li>Check whether this is the right answer: with no real signal,
-selecting nothing is correct.</li>
-<li>Set <strong>Lambda selection rule</strong> to <strong>Minimum CV
-error</strong> instead of <strong>1-SE rule</strong>.</li>
-<li>Review predictors that are highly correlated with each other.</li>
-</ul>
+<p>The prespecified rule can select a model with all coefficients zero.
+Check outcome coding, candidate columns and the cross-validation curve.
+With identical scores, no risk-group comparison is possible. Report an
+empty model if that is the result. Switching penalties to force a
+selection changes the analysis plan.</p>
 </div>
 <div class="section level3">
-<h3 id="too-many-variables-selected">2. Too Many Variables Selected<a class="anchor" aria-label="anchor" href="#too-many-variables-selected"></a>
+<h3 id="many-variables-selected">2. Many Variables Selected<a class="anchor" aria-label="anchor" href="#many-variables-selected"></a>
 </h3>
-<p><strong>Problem</strong>: Model selects too many variables
-(overfitting)</p>
-<p><strong>Solutions</strong>:</p>
-<ul>
-<li>Set <strong>Lambda selection rule</strong> to <strong>1-SE
-rule</strong> for more regularization.</li>
-</ul>
+<p>Count encoded columns and check how factor levels contribute. Assess
+stability by repeating the entire fitting procedure, including tuning,
+in resamples. If you compare a second penalty rule after seeing the
+results, label the comparison exploratory. The number of selected
+columns alone cannot diagnose overfitting.</p>
 </div>
 <div class="section level3">
 <h3 id="poor-model-performance">3. Poor Model Performance<a class="anchor" aria-label="anchor" href="#poor-model-performance"></a>
@@ -789,10 +782,11 @@ non-events.</li>
 </ul>
 <p>With sparse events, some small penalties can produce extreme model
 scores. In glmnet 5.0 or later, jsurvival checks each fold fit on the
-full analysis cohort and excludes penalties whose scores exceed glmnet’s
-clipping threshold for the grouped cross-validation calculation. If the
-search stops early, check <strong>Lambda values used / searched</strong>
-in <strong>Reproducibility details</strong>.</p>
+full analysis cohort and tries to stop the search before linear
+predictors exceed 30. Check <strong>Lambda values used /
+searched</strong> in <strong>Reproducibility Details</strong>. If the
+warning says too few safe penalties remain, review scaling and
+separation before interpreting a potentially unstable fit.</p>
 </div>
 </div>
 <div class="section level2">
@@ -812,12 +806,9 @@ events-per-variable rule</li>
 <li>
 <strong>Total Sample Size</strong>: Consider expected censoring
 rate</li>
-<li>
-<strong>Effect Size</strong>: Larger effects require smaller
-samples</li>
-<li>
-<strong>Multiple Testing</strong>: Account for variable selection
-process</li>
+<li>Allow for all candidate parameters before selection, including
+indicators for factor levels.</li>
+<li>Include tuning and selection in internal validation.</li>
 </ol>
 </div>
 <div class="section level4">
@@ -872,8 +863,9 @@ any generalization estimates</li>
 <h4 id="reproducibility-checklist">Reproducibility Checklist<a class="anchor" aria-label="anchor" href="#reproducibility-checklist"></a>
 </h4>
 <ul>
-<li>Record the <strong>Random seed</strong>, which fixes the
-cross-validation folds.</li>
+<li>Record the <strong>Random seed</strong> and preserve the input rows
+and their order. Changing the rows or their order can change the
+folds.</li>
 <li>Tick <strong>Reproducibility details</strong> for the lambda values,
 software versions and fold counts.</li>
 <li>Tick <strong>Reproducible R code</strong> to keep the code for the

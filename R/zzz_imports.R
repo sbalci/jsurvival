@@ -15,6 +15,5 @@
 #' @importFrom rpart rpart
 #' @importFrom scales percent
 #' @importFrom tibble rownames_to_column
-#' @importFrom tidyr pivot_longer
 #' @importFrom withr local_seed
 NULL

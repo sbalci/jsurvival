@@ -56,7 +56,7 @@
 <div id="saved-jamovi-examples" class="section level1">
 
 <p>Eleven simulated workbooks contain fifteen saved analyses covering all nine jsurvival functions. Open a file below in jamovi, read its introductory teaching note, then select an analysis in the results pane to inspect its variables and settings. The native notes explain the scenario, coding, saved setup, results and suggested next steps. Save experiments under a new filename.</p>
-<p>The analyses were configured and saved through the jamovi GUI on macOS using jamovi 28.17.0.0. They can be opened directly. When jsurvival is installed in jamovi, they are also available under Open → Data Library → jsurvival. The examples are synthetic teaching material, not clinical evidence.</p>
+<p>All eleven workbooks were checked and saved in jamovi 28.19 on macOS. They can be opened directly. When jsurvival is installed in jamovi, they are also available under Open → Data Library → jsurvival. The examples are synthetic teaching material, not clinical evidence.</p>
 <div class="section level2">
 <h2 id="workbooks-and-saved-features">Workbooks and saved features<a class="anchor" aria-label="anchor" href="#workbooks-and-saved-features"></a></h2>
 <p>The standard simulated survival cohort contains 150 independent patients: 106 observed events and 44 right-censored observations. <code>time</code> and <code>followup</code> are months; <code>event = 1</code> is the observed endpoint and <code>event = 0</code> is censoring. <code>age</code> is in years and <code>marker</code> is a standardized score in arbitrary units. Control and Treatment are illustrative labels, not evidence of a treatment effect.</p>
@@ -64,11 +64,11 @@
 </th>
 <th>Saved analysis and selected features</th>
 </tr></thead><tbody><tr><td><a href="https://github.com/sbalci/jsurvival/raw/master/data/singlearm_example.omv" class="external-link"><code>singlearm_example.omv</code></a></td>
-<td>One whole-cohort Kaplan–Meier analysis with confidence intervals, risk table, censor marks, diagnostics and natural-language summaries. The same 12-, 24- and 36-month boundaries illustrate survival estimates and rates per 100 person-months.</td>
+<td>One whole-cohort Kaplan–Meier analysis with survival and cumulative event probability plots, confidence intervals, risk table, censor marks, diagnostics and natural-language summaries. The same 12-, 24- and 36-month boundaries illustrate survival estimates and rates per 100 person-months.</td>
 </tr><tr><td><a href="https://github.com/sbalci/jsurvival/raw/master/data/survival_example.omv" class="external-link"><code>survival_example.omv</code></a></td>
-<td>One group comparison with age adjustment, adjusted curves, proportional-hazards diagnostics, Kaplan–Meier displays, summaries, explanations and REMARK guidance. RMST uses an explicit <strong>24-month</strong> horizon.</td>
+<td>One group comparison with age adjustment, adjusted curves, a log-log plot, proportional-hazards diagnostics, Kaplan–Meier displays, summaries, explanations and REMARK guidance. RMST uses an explicit <strong>24-month</strong> horizon.</td>
 </tr><tr><td><a href="https://github.com/sbalci/jsurvival/raw/master/data/survivalcont_example.omv" class="external-link"><code>survivalcont_example.omv</code></a></td>
-<td>One continuous-marker Cox analysis with an exploratory optimal cut-off, grouped Kaplan–Meier curve, confidence intervals, risk table, exported cut-off group, explanations and summaries. The selected cut-off requires independent validation.</td>
+<td>One continuous-marker Cox analysis with an exploratory optimal cut-off, grouped Kaplan–Meier curve, confidence intervals, risk table, exported cut-off group, grouped-model residual diagnostics, explanations and summaries. The selected cut-off requires independent validation.</td>
 </tr><tr><td><a href="https://github.com/sbalci/jsurvival/raw/master/data/multisurvival_example.omv" class="external-link"><code>multisurvival_example.omv</code></a></td>
 <td>One Cox model with categorical <code>group</code> and <code>stage</code>, continuous <code>age</code> and <code>marker</code>, Classic hazard ratio plot, proportional-hazards diagnostics and a summary. No interaction is fitted.</td>
 </tr><tr><td><a href="https://github.com/sbalci/jsurvival/raw/master/data/lassocox_example.omv" class="external-link"><code>lassocox_example.omv</code></a></td>
@@ -85,7 +85,16 @@
 <td>Refreshed LVI comparison using <code>OverallTime</code> (months), <code>Outcome</code> (1 = death, 0 = right-censored) and <code>LVI</code> (Absent/Present) in a separate 250-record simulated cohort. Includes Kaplan–Meier curves and unadjusted Cox results.</td>
 </tr><tr><td><a href="https://github.com/sbalci/jsurvival/raw/master/data/timeinterval_example.omv" class="external-link"><code>timeinterval_example.omv</code></a></td>
 <td>Two analyses compare standardized with calendar-aware months, both with quality assessment, summary, glossary and exported calculated time. Standardized months are elapsed days / 30.4375; calendar months use whole monthly anniversaries plus the fraction of the actual span to the next anniversary.</td>
-</tr></tbody></table><p>The outcome workbook retains 82 disease deaths, 24 other-cause deaths and 44 censored records. Its overall-survival export counts both death categories as events. Its competing-risk export uses <strong>Censored / Event / Competing</strong> labels to preserve the distinction when passed to survival analyses; the underlying endpoint coding is 0 / 1 / 2, respectively. Recoding alone does not infer the time to a composite endpoint’s first event or fit a multistate model.</p>
+</tr></tbody></table></div>
+<div class="section level2">
+<h2 id="three-checks-you-can-repeat">Three checks you can repeat<a class="anchor" aria-label="anchor" href="#three-checks-you-can-repeat"></a></h2>
+<ol style="list-style-type: decimal"><li>In Single Arm Survival, read the 12-month survival estimate of 55.1%. Its complement is 44.9% in this one-event example. The rate in months 0–12 uses 66 events and 1,301.99 person-months, or 5.07 events per 100 person-months. A rate and a probability have different denominators. A 12-month landmark leaves 73 people and 40 subsequent events.</li>
+<li>In Survival Analysis, compare the areas under the two unadjusted curves through month 24. Control averages 16.08 months and Treatment 11.47 months. The difference is 4.61 months. The age-adjusted Cox table answers a different question about relative hazards.</li>
+<li>In Continuous Marker Survival, the continuous hazard ratio is 1.86 per unit. The saved split assigns marker values at or below −0.93 to low. The residual tables show up to 100 cases and 100 event times from the grouped Cox fit. Turn off the cut-off on a copy to examine the continuous fit. The candidate cut-off histogram counts thresholds tested in this sample.</li>
+</ol></div>
+<div class="section level2">
+<h2 id="interpreting-the-other-workbooks">Interpreting the other workbooks<a class="anchor" aria-label="anchor" href="#interpreting-the-other-workbooks"></a></h2>
+<p>The outcome workbook retains 82 disease deaths, 24 other-cause deaths and 44 censored records. Its overall-survival export counts both death categories as events. Its competing-risk export uses <strong>Censored / Event / Competing</strong> labels to preserve the distinction when passed to survival analyses; the underlying endpoint coding is 0 / 1 / 2, respectively. Recoding alone does not infer the time to a composite endpoint’s first event or fit a multistate model.</p>
 <p>In the binary pathology workbook, the diagnostic table contains TP = 79, FP = 20, FN = 12 and TN = 129. These unadjusted test summaries are separate from the logistic model of age, tumour size and grade. Its prediction nomogram shows the fitted model; it does not establish prediction accuracy in new data. Likewise, LASSO risk-group separation and displayed development-sample performance are apparent results, not external validation.</p>
 <p>See <a href="https://github.com/sbalci/jsurvival/blob/master/data-raw/gui-example-feature-map.md" class="external-link"><code>data-raw/gui-example-feature-map.md</code></a> for additional settings to explore beyond the saved starting points.</p>
 </div>
@@ -97,8 +106,8 @@
 </div>
 <div class="section level2">
 <h2 id="verification">Verification<a class="anchor" aria-label="anchor" href="#verification"></a></h2>
-<p>The 1.2.0 workbook validation passed <strong>287 checks</strong> across eleven archives, fifteen saved analyses and <strong>22 cached figures</strong>. Run <code>Rscript --vanilla data-raw/validate-gui-examples.R</code> from the module root to repeat the archive and numerical checks. The validator checks analysis identities, result errors, workbook options, figure resources and teaching notes. It also checks cohort counts, date conversion, both month definitions, endpoint codes, Cox hazard ratios, logistic odds ratios and diagnostic counts, LASSO settings and coefficient arithmetic, and the Firth safeguard.</p>
-<p>The three updated files were reopened directly in jamovi 28.17.0.0 to verify their saved results and settings. These were Single Arm Survival, DateTime Converter and the histopathology LVI comparison.</p>
+<p>The 1.2.0 workbook validation passed <strong>348 checks</strong> across eleven archives, fifteen saved analyses and <strong>25 cached figures</strong>. Run <code>Rscript --vanilla data-raw/validate-gui-examples.R</code> from the module root to repeat the archive and numerical checks. The validator checks analysis identities, result errors, workbook options, figure resources and teaching notes. It also checks cohort counts, date conversion, both month definitions, endpoint codes, Cox hazard ratios, logistic odds ratios and diagnostic counts, both sets of 150 exported LASSO scores, Firth estimates and profile intervals, and the Firth safeguard.</p>
+<p>The validator reconstructs the person-time intervals from individual records, integrates the group survival curves to 24 months and checks the exported marker groups and residuals against their respective Cox models. It also checks the saved PNG headers and the exercises in the cached HTML.</p>
 </div>
 <div class="section level2">
 <h2 id="local-module-bundle">Local module bundle<a class="anchor" aria-label="anchor" href="#local-module-bundle"></a></h2>
@@ -114,7 +123,7 @@
 <code>data-raw/gui-examples.yaml</code> maintains Data Library metadata. <code>Rscript --vanilla data-raw/register-gui-examples.R</code> synchronizes the entries without hand-editing the generated analysis registry. <code>prepare()</code> preserves the dataset section.</li>
 <li>
 <code>data-raw/gui-example-tutorials.json</code> maintains teaching introductions. <code>python3 data-raw/annotate-gui-examples.py</code> updates native jamovi notes while preserving data, model results and figures; <code>--check</code> verifies them without writing. Open and save in jamovi to refresh the cached HTML export as well.</li>
-<li>The validator reads nominal Integer/Output columns in the outcome workbook directly from the archive because <code><a href="https://sjentsch.github.io/jmvReadWrite/reference/read_omv.html" class="external-link">jmvReadWrite::read_omv()</a></code> currently rejects that combination. It verifies competing-risk labels separately from physical factor storage codes; validation does not modify the workbook.</li>
+<li>The validator reads nominal Integer/Output columns in the outcome and marker workbooks directly from the archive because <code><a href="https://sjentsch.github.io/jmvReadWrite/reference/read_omv.html" class="external-link">jmvReadWrite::read_omv()</a></code> currently rejects that combination. It verifies competing-risk labels separately from physical factor storage codes; validation does not modify the workbook.</li>
 <li>Refresh <code>data-raw/gui-examples-sha256.txt</code> after final saves, then rerun the validator and archive integrity checks against the final files.</li>
 </ul></div>
 </div>

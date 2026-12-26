@@ -143,8 +143,9 @@ Columns with four-digit years are unaffected by this setting.</p></dd>
 <dt id="arg-timezone">timezone<a class="anchor" aria-label="anchor" href="#arg-timezone"></a></dt>
 <dd><p>Timezone for datetime parsing. Provide an Olson identifier
 such as "Europe/Istanbul", "America/New_York", "UTC", or "system" to use
-the local machine timezone. Excel serial and Unix epoch conversions always
-use UTC regardless of this setting.</p></dd>
+the local machine timezone. Text dates and Excel serials (which carry no
+timezone) are read in this timezone; Unix epoch values are already instants
+and are not shifted.</p></dd>
 
 
 <dt id="arg-preview-rows">preview_rows<a class="anchor" aria-label="anchor" href="#arg-preview-rows"></a></dt>

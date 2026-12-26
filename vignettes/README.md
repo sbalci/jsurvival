@@ -14,7 +14,9 @@ Recommended learning path
 
 Open a saved analysis from **☰ → Open → Data Library → jsurvival**, then select
 it to inspect the variables and options. See the workbook notes for coding and
-exercises.
+exercises. Eleven workbooks cover fifteen analyses. Start with Single Arm
+for risk sets and person-time, then compare the grouped 24-month RMST and
+the continuous marker model with and without its exploratory split.
 [Saved analyses](https://www.serdarbalci.com/jsurvival/GUI_EXAMPLES.html)
 
 What you’ll learn

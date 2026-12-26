@@ -1,17 +1,105 @@
-# jsurvival 1.2.0 (2026-12-21)
+# jsurvival 1.2.0 (2026-12-25)
 
-## Pre-release validation against independent oracles
+## Changes affecting saved results
 
-Every shipped analysis was run on reference data (`survival::lung`, `colon`,
-`veteran`, `pbc`, `mgus2`) and on hand-built edge cases, and every displayed
-number was compared with an independent calculation: `survfit`, `survdiff`,
-`coxph`, `cox.zph`, `cmprsk::cuminc`/`crr`, `survRM2`, `maxstat`, `glmnet`,
-`glm`/`confint`, `logistf`, `epiR`, `flexsurv`, `rms::validate` and hand
-arithmetic. Kaplan-Meier medians and CIs, survival at time points, log-rank and
-pairwise tests, Cox, stratified Cox and Fine-Gray estimates, g-computation
-adjusted curves, nomograms, RMST, person-time rates, competing-risk cumulative
-incidence, LASSO selection, cut-off p-values, odds ratios, diagnostic metrics,
-date conversion, intervals and endpoint coding all matched. The review fixed:
+Recalculate analyses saved with earlier builds, especially if they use dates,
+landmarks, competing risks, model diagnostics or exported columns. Statistical
+defaults are unchanged.
+
+- **Multivariable Survival** keeps factor contrasts separate from similarly
+  named continuous predictors. In earlier builds, a factor called `stage`
+  and a numeric `stage2` could give the numeric predictor the wrong hazard
+  ratio in the main table. Recheck both the direction and magnitude of
+  reported effects. Interaction terms must resolve to selected predictors.
+- **Survival Analysis** preserves literal group names and separate strata.
+  Pairwise comparisons without log-rank information are left blank and
+  excluded from the adjustment. Other comparisons and medians remain
+  available. Bootstrap validation now checks the retained event count and
+  the requested stratification, and identifies the model it validates.
+- **Outcome Organizer** withholds conflicting terminal outcomes when the
+  selected follow-up times differ or are missing. Interval checks retain
+  clock times and flag rows without an observed endpoint.
+- **DateTime Converter** and **Time Interval Calculator** check clock ranges
+  and finite inputs. Mixed date and timestamp intervals account for skipped
+  midnights. Notices identify which input used Unix seconds.
+- Small positive odds ratios, continuous-marker hazard ratios and confidence
+  limits retain significant figures. Survival reporting horizons must be finite.
+- Saved output columns preserve filtered spreadsheet rows. Ambiguous R row
+  names use positions. **LASSO Cox** distinguishes unselected inputs from an
+  empty filtered dataset and preserves numeric codes in generated R examples.
+- Cox metrics and risk-group explanations have revised translations.
+  The grouped workbook demonstrates pairwise testing and bootstrap validation.
+
+- Clearing an outcome, an adjusted-curve group or a diagnostic comparison
+  now clears the associated report text. Recheck any copied reports after
+  changing inputs. Earlier workbook previews could retain old estimates.
+- **Multivariable Survival** distinguishes an extreme hazard ratio from an
+  unestimable coefficient. Small positive ratios retain scientific notation.
+  The Wald test uses the log coefficient even when a ratio exceeds the
+  numeric range. **LASSO Cox** preserves the coefficient and warns when
+  the corresponding hazard ratio cannot be represented.
+- **Outcome Organizer** checks for conflicting causes of death at different
+  follow-up times before applying competing-event priority and administrative
+  censoring. It withholds affected records for review. Infinite durations
+  and cutoffs now stop recoding.
+- **DateTime Converter** leaves skipped calendar dates empty, aligns both
+  previews with source row numbers and applies the two-digit-year past rule
+  by local date. **Time Interval Calculator** preserves native R instants
+  when the other column contains text, including fractional seconds.
+  Missing intervals no longer suppress the landmark unit warning for
+  participants with known follow-up.
+- Turkish results now translate generated group labels, risk categories and
+  endpoint checks while retaining the original data labels.
+
+- **Survival Analysis and Multivariable Survival** guard against using outcome
+  or follow-up information as predictors or strata. Calibration also checks
+  predictor choice and fit convergence. Date columns with names such as
+  `start` no longer overwrite the selected input during preparation.
+- **Single Arm and grouped survival** distinguish a competing-risk median
+  withheld at a final single-patient jump from a curve that never reaches 50%.
+  Rates preserve small positive exposures and age standardization requires
+  usable person-time. Invalid restricted mean survival horizons are rejected.
+- **Multivariable Survival** excludes actual missing factor values while
+  retaining a category named “NA”. Switching to stratified estimation clears
+  previously exported pooled risk scores. Cox and logistic model comparisons
+  use reference coding even in R sessions with custom contrasts.
+- **Odds Ratio** checks extreme estimates and limits before display rounding.
+  Selecting the outcome as its own diagnostic test stops those diagnostics.
+  The Firth forest gives counts and labels separate space.
+- **Outcome Organizer** preserves distinct patients even when an ID column
+  or a real ID matches an internal name. **DateTime Converter** preserves
+  explicit four-digit years, handles two-digit years with offsets and respects
+  the selected time zone. **Time Interval Calculator** explains that only
+  follow-up strictly beyond a landmark qualifies, even at a zero landmark.
+- **Plots and controls** show time labels with single-arm risk counts, use
+  the selected time unit for marker survival estimates and distinguish the
+  distribution of candidate cut-offs from observed marker values. Histogram
+  counts and density curves no longer share an incompatible scale.
+- **Data Library** includes eleven simulated workbooks with fifteen saved
+  analyses. All have new exercises. The single-arm file compares survival
+  and cumulative event probability and uses matching person-time intervals.
+  The group comparison adds a log-log plot. Marker residuals illustrate which
+  model is fitted with the cut-off enabled. See the
+  [workbook guide](https://www.serdarbalci.com/jsurvival/GUI_EXAMPLES.html).
+- **Follow-up and reporting** distinguish unstable bootstrap slopes from
+  too few usable estimates. Heavy censoring prompts a review of follow-up
+  and uncertainty while keeping the prespecified endpoint. The log-log
+  axes identify the transformations in both English and Turkish.
+- **Data preparation** reports final competing-event counts even when the
+  number censored stays fixed. Administrative censoring uses elapsed time
+  from the same origin as follow-up. Where a daylight-saving change skips
+  midnight, an integral Excel date uses the first valid time on that date.
+  Explicit times in a gap are still flagged.
+- **Model displays** give a reason when diagnostic counts are withheld
+  or the ordinary odds ratio forest cannot be drawn. The recursive cut-off
+  help now describes splitting eligible subgroups.
+
+## Additional changes in this version
+
+Checks across the nine analyses used reference data and constructed edge cases.
+They covered selected estimates, diagnostics, saved results, date conversion and
+endpoint mapping. These checks do not establish clinical validity or cover
+every combination of options.
 
 - **Odds Ratio (`oddsratio`):** with Firth estimation selected, the forest plot
   was never drawn, and a warning claimed there were no finite odds ratios to
@@ -65,9 +153,9 @@ date conversion, intervals and endpoint coding all matched. The review fixed:
   - The note on cut points beyond follow-up says they are dropped only for
     groups whose follow-up has ended.
   - When a hazard ratio cannot be estimated (a level with zero events), the
-    model metrics say so. The likelihood ratio test and concordance stay
-    valid under monotone likelihood; only the Wald results for that level do
-    not.
+    model metrics say so. The output distinguishes model-level likelihood and concordance
+    summaries from the withheld Wald results for that level. Interpret
+    model summaries cautiously when estimates diverge.
 - **Smaller corrections from the module audit (2026-12-23):**
   - *Survival Analysis:* pairwise sentences no longer print "NA" for a pair
     with no events, and say the pair could not be tested. A bootstrap
@@ -140,7 +228,7 @@ date conversion, intervals and endpoint coding all matched. The review fixed:
 ## Interface, localization, and metadata improvements
 
 - **Consistent option labels.** Standardized individual control labels to sentence case across `datetimeconverter`, `multisurvival`, `outcomeorganizer`, `singlearm`, `survival`, and `survivalcont`, and replaced R package names in Multivariable Survival's forest plot style choices with descriptive labels (`Classic hazard ratio plot` and `Detailed forest plot`).
-- **Localization.** Refined English and Turkish localization strings and hazard-ratio / time-interval summary text, and added Turkish translations for all new diagnostic and explanatory messages (4,396 msgids, 100% translated, zero `po`/`json` drift).
+- **Localization.** Refined English and Turkish localization strings and hazard-ratio / time-interval summary text, and added Turkish translations for all new diagnostic and explanatory messages.
 - **Documentation, references, and site hygiene.** Fixed `jsurvival-package` documentation scope and URL, updated references/citations/release metadata, declared the `Survival` ribbon icon in `jamovi/0000.yaml`, removed the duplicate icon file, aligned GUI labels and clinical caveats across README and vignettes, and excluded `RELEASE_CHECKLIST.md` from CI pkgdown builds.
 
 # jsurvival 1.1.8

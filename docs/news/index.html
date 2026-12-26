@@ -54,13 +54,77 @@
     </div>
 
     <div class="section level2">
-<h2 class="pkg-version" data-toc-text="1.2.0" id="jsurvival-120-2026-12-20">jsurvival 1.2.0 (2026-12-20)<a class="anchor" aria-label="anchor" href="#jsurvival-120-2026-12-20"></a></h2>
+<h2 class="pkg-version" data-toc-text="1.2.0" id="jsurvival-120-2026-12-25">jsurvival 1.2.0 (2026-12-25)<a class="anchor" aria-label="anchor" href="#jsurvival-120-2026-12-25"></a></h2>
+<div class="section level3">
+<h3 id="changes-affecting-saved-results-1-2-0">Changes affecting saved results<a class="anchor" aria-label="anchor" href="#changes-affecting-saved-results-1-2-0"></a></h3>
+<p>Recalculate analyses saved with earlier builds, especially if they use dates, landmarks, competing risks, model diagnostics or exported columns. Statistical defaults are unchanged.</p>
+<ul><li><p>Clearing an outcome, an adjusted-curve group or a diagnostic comparison now clears the associated report text. Recheck any copied reports after changing inputs. Earlier workbook previews could retain old estimates.</p></li>
+<li><p><strong>Multivariable Survival</strong> distinguishes an extreme hazard ratio from an unestimable coefficient. Small positive ratios retain scientific notation. The Wald test uses the log coefficient even when a ratio exceeds the numeric range. <strong>LASSO Cox</strong> preserves the coefficient and warns when the corresponding hazard ratio cannot be represented.</p></li>
+<li><p><strong>Outcome Organizer</strong> checks for conflicting causes of death at different follow-up times before applying competing-event priority and administrative censoring. It withholds affected records for review. Infinite durations and cutoffs now stop recoding.</p></li>
+<li><p><strong>DateTime Converter</strong> leaves skipped calendar dates empty, aligns both previews with source row numbers and applies the two-digit-year past rule by local date. <strong>Time Interval Calculator</strong> preserves native R instants when the other column contains text, including fractional seconds. Missing intervals no longer suppress the landmark unit warning for participants with known follow-up.</p></li>
+<li><p>Turkish results now translate generated group labels, risk categories and endpoint checks while retaining the original data labels.</p></li>
+<li><p><strong>Survival Analysis and Multivariable Survival</strong> guard against using outcome or follow-up information as predictors or strata. Calibration also checks predictor choice and fit convergence. Date columns with names such as <code>start</code> no longer overwrite the selected input during preparation.</p></li>
+<li><p><strong>Single Arm and grouped survival</strong> distinguish a competing-risk median withheld at a final single-patient jump from a curve that never reaches 50%. Rates preserve small positive exposures and age standardization requires usable person-time. Invalid restricted mean survival horizons are rejected.</p></li>
+<li><p><strong>Multivariable Survival</strong> excludes actual missing factor values while retaining a category named “NA”. Switching to stratified estimation clears previously exported pooled risk scores. Cox and logistic model comparisons use reference coding even in R sessions with custom contrasts.</p></li>
+<li><p><strong>Odds Ratio</strong> checks extreme estimates and limits before display rounding. Selecting the outcome as its own diagnostic test stops those diagnostics. The Firth forest gives counts and labels separate space.</p></li>
+<li><p><strong>Outcome Organizer</strong> preserves distinct patients even when an ID column or a real ID matches an internal name. <strong>DateTime Converter</strong> preserves explicit four-digit years, handles two-digit years with offsets and respects the selected time zone. <strong>Time Interval Calculator</strong> explains that only follow-up strictly beyond a landmark qualifies, even at a zero landmark.</p></li>
+<li><p><strong>Plots and controls</strong> show time labels with single-arm risk counts, use the selected time unit for marker survival estimates and distinguish the distribution of candidate cut-offs from observed marker values. Histogram counts and density curves no longer share an incompatible scale.</p></li>
+<li><p><strong>Data Library</strong> includes eleven simulated workbooks with fifteen saved analyses. All have new exercises. The single-arm file compares survival and cumulative event probability and uses matching person-time intervals. The group comparison adds a log-log plot. Marker residuals illustrate which model is fitted with the cut-off enabled. See the <a href="https://www.serdarbalci.com/jsurvival/GUI_EXAMPLES.html">workbook guide</a>.</p></li>
+<li><p><strong>Follow-up and reporting</strong> distinguish unstable bootstrap slopes from too few usable estimates. Heavy censoring prompts a review of follow-up and uncertainty while keeping the prespecified endpoint. The log-log axes identify the transformations in both English and Turkish.</p></li>
+<li><p><strong>Data preparation</strong> reports final competing-event counts even when the number censored stays fixed. Administrative censoring uses elapsed time from the same origin as follow-up. Where a daylight-saving change skips midnight, an integral Excel date uses the first valid time on that date. Explicit times in a gap are still flagged.</p></li>
+<li><p><strong>Model displays</strong> give a reason when diagnostic counts are withheld or the ordinary odds ratio forest cannot be drawn. The recursive cut-off help now describes splitting eligible subgroups.</p></li>
+</ul></div>
+<div class="section level3">
+<h3 id="additional-changes-in-this-version-1-2-0">Additional changes in this version<a class="anchor" aria-label="anchor" href="#additional-changes-in-this-version-1-2-0"></a></h3>
+<p>Checks across the nine analyses used reference data and constructed edge cases. They covered selected estimates, diagnostics, saved results, date conversion and endpoint mapping. These checks do not establish clinical validity or cover every combination of options.</p>
+<ul><li>
+<strong>Odds Ratio (<code>oddsratio</code>):</strong> with Firth estimation selected, the forest plot was never drawn, and a warning claimed there were no finite odds ratios to show. The table was correct throughout.</li>
+<li>
+<strong>DateTime Converter (<code>datetimeconverter</code>):</strong> Excel serial dates are now read in the selected timezone, as text dates are. They were read as UTC midnight, so a serial date and a text date for the same day were hours apart in <code>corrected_datetime_numeric</code>. Time Interval then reported fractional days, and a same-day pair came out as a negative interval. An Excel time that falls in the hour skipped when daylight-saving time starts is left empty with the same specific notice that text dates get. Timestamps that carry <code>Z</code> or a UTC offset are read as exact instants; a note now says so, because their displayed clock time differs from the text.</li>
+<li>
+<strong>Multivariable Survival (<code>multisurvival</code>):</strong>
+<ul><li>The Brier score rows now name the index of prediction accuracy (relative reduction from the Kaplan-Meier reference). The old “+1.1% vs Kaplan-Meier” could be read as 1.1% worse.</li>
+<li>The outcome-recode table stays filled when the Cox model is withheld.</li>
+<li>An adjusted median that is not reached no longer reads “not reached months”.</li>
+<li>Nomogram interaction axes use the variable names from the dataset (<code>sex (ph.karno=50)</code>), not the internal cleaned names (<code>ph_karno</code>). Only the model’s predictors are renamed, so rms’s own linear-predictor axis is not relabelled when another selected column, such as the time variable, has a matching cleaned name.</li>
+<li>With a three-way interaction entered without its two-way terms, the “HR (multivariable)” table and the HR forest plot now fit the same hierarchical model as the Cox table, nomogram, risk score and C-index. finalfit used to receive the three-way term alone, so those two outputs came from a different model, without the two-way terms.</li>
+</ul></li>
+<li>
+<strong>Outcome Organizer (<code>outcomeorganizer</code>):</strong> when administrative censoring or the event hierarchy moves events to censored, the Diagnostics coding row also gives the final counts, and the recode table notes how many censored records were events before the reset. Previously the two tables disagreed without saying why. The analysis type at the start of the Diagnostics coding row (“competing risks”) is now translated.</li>
+<li>
+<strong>Continuous Survival (<code>survivalcont</code>):</strong> a very high event rate now prompts a check of censoring codes. It used to suggest competing risks, which a high event rate does not indicate. Typed time points and person-time intervals are now used as typed, as in the other survival analyses. The built-in <code>12, 36, 60</code> used to be rescaled to 1, 3 and 5 years in this analysis only, so the same text meant different times in different analyses. Under days, weeks or years a table note now gives the values for 1, 3 and 5 years, and <code>default</code> still selects them.</li>
+<li>
+<strong>Time Interval Calculator (<code>timeinterval</code>):</strong> Unix epoch seconds were treated as a date format that could not be settled. Every epoch run warned that the day/month order was unproven and withheld the Clinical Summary. Epoch input is now reported as an information line.</li>
+<li>
+<strong>Survival Analysis (<code>survival</code>):</strong>
+<ul><li>The time-point sentences give every percentage to one decimal.</li>
+<li>The note on cut points beyond follow-up says they are dropped only for groups whose follow-up has ended.</li>
+<li>When a hazard ratio cannot be estimated (a level with zero events), the model metrics say so. The output distinguishes model-level likelihood and concordance summaries from the withheld Wald results for that level. Interpret model summaries cautiously when estimates diverge.</li>
+</ul></li>
+<li>
+<strong>Smaller corrections from the module audit (2026-12-23):</strong>
+<ul><li>
+<em>Survival Analysis:</em> pairwise sentences no longer print “NA” for a pair with no events, and say the pair could not be tested. A bootstrap calibration slope that cannot be estimated is described as withheld, not “NA”. The export summary is rewritten on every run. Calibration groups are labelled (Q1 = highest predicted risk), and their event counts stop at the calibration time.</li>
+<li>
+<em>Continuous Survival:</em> confidence limits at 0% or 100% are left blank with a note. The cut-off multiplicity note no longer appears for quantile cut-offs, and small-sample warnings appear once. The person-time overall row says “from landmark” under a landmark. Patient-level plot data is kept only for plots that are switched on.</li>
+<li>
+<em>Multivariable Survival:</em> the apparent C-index note points to the optimism-corrected table only when it is turned on, and otherwise says how to turn it on. The median follow-up sentence says “from the landmark” under a landmark.</li>
+<li>
+<em>Odds Ratio:</em> extreme odds ratios are dropped from the Firth forest plot at both ends, not only above 1e12. When the Firth plot fails, the notice says the plot could not be drawn and why, instead of blaming the data.</li>
+<li>
+<em>LASSO Cox:</em> the analysis notes are the same on the first run and on a cached re-run.</li>
+<li>
+<em>Outcome Organizer:</em> after administrative censoring, every coding row gives the final counts, including the time-to-progression and composite rows. The option previously titled “Administrative Censoring Date” is now “Administrative Censoring Time”, because it takes a cut-off on the follow-up time scale, not a calendar date.</li>
+<li>
+<em>Translation:</em> time units (“months”) and several model-summary lines that were still English in Turkish output are translated.</li>
+</ul></li>
+</ul></div>
 <div class="section level3">
 <h3 id="statistical-logical-and-clinical-safeguards-1-2-0">Statistical, logical, and clinical safeguards<a class="anchor" aria-label="anchor" href="#statistical-logical-and-clinical-safeguards-1-2-0"></a></h3>
 <ul><li>
 <strong>Survival Analysis (<code>survival</code>):</strong>
 <ul><li>
-<em>Complete separation and monotone likelihood:</em> detects divergent Cox fits on both unstratified and stratified models (<code>iter</code>, convergence warnings, extreme coefficients/SEs) and withholds divergent hazard ratios, CIs, p-values, and narrative claims; withholds <code><a href="https://rdrr.io/pkg/survival/man/cox.zph.html" class="external-link">cox.zph()</a></code> Schoenfeld testing when the model has zero-event groups, separation, or non-convergence.</li>
+<em>Complete separation and monotone likelihood:</em> detects divergent Cox fits on both unstratified and stratified models (<code>iter</code>, convergence warnings, extreme coefficients/SEs) and withholds divergent hazard ratios, CIs, p-values, and narrative claims; withholds <code>cox.zph()</code> Schoenfeld testing when the model has zero-event groups, separation, or non-convergence.</li>
 <li>
 <em>Age-adjusted and age-as-time-scale models:</em> applies the same divergence guards to unadjusted and age-adjusted Cox fits (withholding change-in-estimate percentages for divergent coefficients), reports per-level counts instead of total cohort N, aligns age-stratified calibration with age-band strata, honors <code>stratified_cox</code> in age-as-time-scale models, and validates <code>age_group_cutpoints</code> against non-numeric or infinite values.</li>
 <li>
@@ -132,7 +196,7 @@
 <ul><li>
 <strong>Consistent option labels.</strong> Standardized individual control labels to sentence case across <code>datetimeconverter</code>, <code>multisurvival</code>, <code>outcomeorganizer</code>, <code>singlearm</code>, <code>survival</code>, and <code>survivalcont</code>, and replaced R package names in Multivariable Survival’s forest plot style choices with descriptive labels (<code>Classic hazard ratio plot</code> and <code>Detailed forest plot</code>).</li>
 <li>
-<strong>Localization.</strong> Refined English and Turkish localization strings and hazard-ratio / time-interval summary text, and added Turkish translations for all new diagnostic and explanatory messages (4,389 msgids, 100% translated, zero <code>po</code>/<code>json</code> drift).</li>
+<strong>Localization.</strong> Refined English and Turkish localization strings and hazard-ratio / time-interval summary text, and added Turkish translations for all new diagnostic and explanatory messages.</li>
 <li>
 <strong>Documentation, references, and site hygiene.</strong> Fixed <code>jsurvival-package</code> documentation scope and URL, updated references/citations/release metadata, declared the <code>Survival</code> ribbon icon in <code>jamovi/0000.yaml</code>, removed the duplicate icon file, aligned GUI labels and clinical caveats across README and vignettes, and excluded <code>RELEASE_CHECKLIST.md</code> from CI pkgdown builds.</li>
 </ul></div>
@@ -255,7 +319,7 @@
 <li><p><strong>Dates typed as text are no longer misread:</strong> When follow-up time is calculated from two date columns, Survival, Continuous Survival, Single Arm Survival and Multivariable Survival now refuse text that cannot have the selected date type. Before, such text could be read as a different date without any message: <code>15/01/2020 14:30</code> under the date-time type became 20 January 2015. Those values are now reported as unreadable, with a pointer to DateTime Converter. Dates written with a two-digit year raise a warning that quotes one value and how it was read. <strong>This changes results for affected files:</strong> a patient whose date was misread before is now excluded with a warning.</p></li>
 <li><p><strong>Outcome Organizer, multi-state counts:</strong> The recode panel showed n = 0 for all four states. It now shows the real counts. For time to progression, the summary text names the recurrence variable the coding came from.</p></li>
 <li><p><strong>Survival, spline curve with stratification:</strong> When a stratification variable had missing values, the plotted hazard-ratio curve was built on different spline knots than the fitted model. The curve now uses the rows the model used. The spline results also refresh when stratification is switched on or off.</p></li>
-<li><p><strong>Survival, other corrections:</strong> The restricted-mean columns of the median table are titled and carry a note naming their horizon. The parametric model follows the same rule as the other models and is not fitted below 10 events. The calibration note lists the variables in the model it assessed. The weighted log-rank p-value now matches <code><a href="https://rdrr.io/pkg/survival/man/survdiff.html" class="external-link">survdiff()</a></code> when a group has no expected events.</p></li>
+<li><p><strong>Survival, other corrections:</strong> The restricted-mean columns of the median table are titled and carry a note naming their horizon. The parametric model follows the same rule as the other models and is not fitted below 10 events. The calibration note lists the variables in the model it assessed. The weighted log-rank p-value now matches <code>survdiff()</code> when a group has no expected events.</p></li>
 <li><p><strong>Continuous Survival:</strong> The cut-off explanation no longer says that no adjusted p-value is reported (the table reports one). The restricted-mean horizon and the multi-cut-off medians are no longer rounded to one decimal, which matters when time is in years.</p></li>
 <li><p><strong>Multivariable Survival:</strong> Kaplan-Meier curves have a legend. The “Analysis complete” notice no longer shows raw HTML when explanations are on. A competing-risk model fitted from a landmark states the landmark. The “strongest predictor” sentence was removed, because it ranked a per-year hazard ratio against a categorical one. When an optional step fails, the reason is shown on its table even with summaries off.</p></li>
 <li><p><strong>DateTime Converter:</strong> A numeric column that only partly lies in the serial-date range is questioned. A text format that does not fit a numeric column is reported as replaced by the serial reading. A few too-large values in a serial column get their own message. The copy-ready sentence carries a caveat whenever a notice questions the dates.</p></li>
@@ -738,7 +802,7 @@
 <li>
 <strong><code>singlearm</code> multi-event level validation missed unset levels.</strong> The check collected the four level options with <code><a href="https://rdrr.io/r/base/c.html" class="external-link">c()</a></code>, which silently drops <code>NULL</code>s, so a missing assignment went undetected instead of being reported. Each level is now checked individually.</li>
 <li>
-<strong><code>singlearm</code> named the wrong confidence-interval method for the median.</strong> The note said <code>conf.type = 'log-log'</code>; <code><a href="https://rdrr.io/pkg/survival/man/survfit.html" class="external-link">survfit()</a></code>’s default is <code>'log'</code> – Greenwood’s variance on the log scale. No interval changed, only the label.</li>
+<strong><code>singlearm</code> named the wrong confidence-interval method for the median.</strong> The note said <code>conf.type = 'log-log'</code>; <code>survfit()</code>’s default is <code>'log'</code> – Greenwood’s variance on the log scale. No interval changed, only the label.</li>
 <li>
 <strong><code>singlearm</code> described its survival table’s event rate inaccurately.</strong>”Event rate by this timepoint” is events <em>within the interval</em> expressed as a proportion of the initial cohort, and now says so.</li>
 <li>

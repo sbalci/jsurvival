@@ -817,7 +817,11 @@ p-value.</td>
 <td><code>show_survmetrics</code></td>
 <td>Brier score (calibration and discrimination together, lower is
 better) and time-dependent AUC at the timepoints you name in
-<code>survmetrics_timepoints</code>.</td>
+<code>survmetrics_timepoints</code>. Each Brier row also gives the index
+of prediction accuracy, 1 − Brier(model) / Brier(Kaplan-Meier): the
+relative reduction in prediction error compared with ignoring all
+covariates. Higher is better, and 0 or below means the model adds
+nothing at that horizon.</td>
 </tr>
 <tr class="even">
 <td><code>ac_summary</code></td>

@@ -20,8 +20,7 @@ capabilities including:
 
 - Flexible output units (days, weeks, months, years)
 
-- Landmark analysis for follow-up conditional on reaching a specified
-  time point
+- Landmark analysis of observed follow-up beyond a specified time point
 
 - Person-time calculations for epidemiological studies
 
@@ -33,10 +32,10 @@ capabilities including:
 
 ## Note
 
-**Landmark Analysis Exclusion:** When landmark analysis is enabled,
-participants with missing follow-up times (NA values) are implicitly
-excluded from the "at-risk" cohort because their eligibility for
-landmark criteria cannot be determined.
+A landmark excludes missing intervals and intervals ending at or before
+it. At a zero landmark, only positive intervals remain. The landmark is
+subtracted from every retained interval. The analysis has no event
+indicator.
 
 ## Super classes
 

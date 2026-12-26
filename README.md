@@ -14,7 +14,7 @@ stable](https://img.shields.io/badge/lifecycle-stable-brightgreen.svg)](https://
 jamovi and R, as part of the **ClinicoPath** suite. Its nine analyses
 cover Kaplan-Meier estimation, Cox and Fine-Gray regression, exploratory
 LASSO Cox modeling, odds ratios, dates and endpoint recoding. Results
-support research analysis; clinical interpretation depends on the
+support research analysis. Clinical interpretation depends on the
 endpoint definition, study design, data quality and model assumptions.
 
 ------------------------------------------------------------------------
@@ -67,10 +67,19 @@ remotes::install_github("sbalci/jsurvival")
     months, `event = 1` is an observed event, and `group` is the
     comparison variable.
 3.  Inspect the **Risk table** and the 24-month restricted mean survival
-    time (RMST). Change the horizon on a copy and check how the estimate
-    changes.
+    time (RMST). The simulated Control and Treatment groups average
+    16.08 and 11.47 event-free months through month 24. The difference
+    of 4.61 months is an unadjusted comparison. Change the horizon on a
+    copy and compare the areas.
+4.  Compare the unadjusted group hazard ratio (1.58) with the
+    age-adjusted estimate (1.57). Inspect the log-log plot alongside the
+    proportional-hazards diagnostics. Neither the labels nor the fitted
+    association establish a treatment effect.
 
-Downloads and a settings guide are available for all nine analyses.
+Eleven workbooks contain fifteen saved analyses. Each opens with a short
+exercise. Try the Single Arm example to compare survival with cumulative
+event probability, or switch off the exploratory cut-off in Continuous
+Marker Survival to see how the model behind the residuals changes.
 [Saved jamovi
 examples](https://www.serdarbalci.com/jsurvival/GUI_EXAMPLES.html)
 
@@ -80,7 +89,8 @@ examples](https://www.serdarbalci.com/jsurvival/GUI_EXAMPLES.html)
 library(jsurvival)
 data("melanoma", package = "jsurvival")
 # status: 1 = died of melanoma, 2 = alive, 3 = died of other causes. time is in days.
-# Treat other-cause deaths as censored for a cause-specific hazard analysis.
+# Other-cause deaths leave the risk set at death in the cause-specific analysis.
+# Use competing-risk cumulative incidence to estimate melanoma death probability.
 
 # 1. Kaplan-Meier, log-rank and Cox by group
 fit <- jsurvival::survival(
@@ -119,27 +129,52 @@ lasso_fit <- jsurvival::lassocox(
 - DateTime Converter parsing-count percentages use all observations; its
   separate parse rate excludes originally missing values. Successful
   parsing does not establish that the chosen date order is correct.
+  Check failed conversions by source row before exporting follow-up.
 - Confirm the event value and censoring rule. Missing status or a
   missing death date does not establish that a patient is alive.
-  Composite endpoints need time to the **first** qualifying event;
-  Outcome Organizer produces the status, not that time.
+  Composite endpoints need time to the **first** qualifying event.
+  Supply that time separately to Outcome Organizer. Resolve conflicting
+  causes and dates of death before applying event priority or an
+  administrative cutoff. When competing causes are recorded for a
+  patient, missing follow-up cannot establish that the deaths were tied.
 - Precalculated follow-up is used in its supplied unit. Changing **Time
   type in output** does not convert it, and typed time points are read
   in the selected unit (the default `12, 36, 60` is in months; use
   `365, 1095, 1825` for 1, 3 and 5 years in days). Landmark analyses
   (including Time Interval Calculator) retain only times strictly
-  greater than the landmark.
+  greater than the landmark. Subtract it once. When calculating months
+  from dates with `timeinterval()`, specify `time_basis` explicitly.
+  Calendar anniversaries and fixed months of 30.4375 days can give
+  different values.
+- Use predictors known at the time origin. Keep follow-up, outcome and
+  their derivatives out of predictor, stratification and calibration
+  fields. Check the number of complete records and events after
+  exclusions.
 - A group with no events or complete separation has no estimable Cox
-  hazard ratio. Survival Analysis leaves it blank with a note and
-  withholds its proportional-hazards test; compare that group with the
-  log-rank or pairwise tests.
+  hazard ratio. Survival Analysis leaves it blank and withholds its
+  proportional-hazards test. Pairwise comparisons also need informative
+  risk sets. A blank p-value means the comparison could not be
+  estimated. Only estimable pairs enter the adjustment.
+- In the grouped example, bootstrap validation assesses the group Cox
+  model with any requested stratification. The separate age-adjusted
+  model has its own coefficients. Verify the model and the number of
+  usable resamples before reporting a corrected C-index.
 - Use cumulative incidence for absolute event risk with competing
   events. Report a Cox hazard ratio for a cause-specific hazard, a
   Fine-Gray subdistribution hazard ratio for its regression estimand, or
   a logistic odds ratio for a defined binary endpoint. For diagnostic
-  performance, specify the reference outcome and both levels of the
-  binary test. The ordinary logistic nomogram maps model points to
-  fitted probabilities.
+  performance, specify the reference outcome and both levels of a
+  separate binary test. In R, supply a two-level factor for
+  `diagnosticPredictor` when requesting diagnostics and omit it
+  otherwise. The ordinary logistic nomogram maps model points to fitted
+  probabilities.
+- In R, keep patient identifiers in a separate column. Only distinct
+  positive integer row names in canonical form identify spreadsheet
+  rows. Other names, such as `01` or `2.5`, cause the entire input to
+  use row positions.
+- State the increment used for each continuous predictor. If a hazard
+  ratio falls outside the numeric range, check the original units and
+  refit using a meaningful increment before reporting the effect.
 - Treat data-derived cutoffs and LASSO selection as exploratory.
   Preserve the exact cutoff (**Low ≤ cutoff; High \> cutoff**). Lambda
   cross-validation tunes the penalty; displayed C-indices and same-data

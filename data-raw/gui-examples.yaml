@@ -5,7 +5,7 @@ datasets:
     path: singlearm_example.omv
     description: >-
       Synthetic cohort of 150 independent patients, with a saved single-cohort
-      Kaplan-Meier analysis, confidence intervals, risk table, censor marks and
+      Kaplan-Meier curve, cumulative event probability, confidence intervals, risk table, censor marks and
       person-time rates at explicit 12-, 24- and 36-month boundaries. time is in months; event 1 = observed event, 0 =
       right-censored (106 events, 44 censored). Demonstration only.
     tags: [Survival, Kaplan-Meier, Person-time]
@@ -13,8 +13,10 @@ datasets:
     path: survival_example.omv
     description: >-
       Synthetic cohort of 150 patients. Saved group comparison with Kaplan-Meier
-      curves, confidence intervals, risk table, proportional-hazards diagnostics,
-      age adjustment, adjusted curves and RMST with a fixed 24-month horizon. time is
+      curves, confidence intervals, risk table, log-log plot, proportional-hazards diagnostics,
+      a pairwise log-rank comparison, bootstrap validation of the group Cox model
+      (200 resamples, seed 42), separate age adjustment, adjusted curves and
+      RMST with a fixed 24-month horizon. time is
       in months; event 1 = observed event, 0 = right-censored. Group labels are
       illustrative and do not establish treatment effects.
     tags: [Survival, Kaplan-Meier, Cox regression, RMST]
@@ -22,7 +24,7 @@ datasets:
     path: survivalcont_example.omv
     description: >-
       Synthetic cohort of 150 patients. Saved continuous-marker Cox analysis,
-      exploratory optimal cut-off, grouped Kaplan-Meier plot, confidence intervals,
+      residual diagnostics, exploratory optimal cut-off, grouped Kaplan-Meier plot, confidence intervals,
       risk table and exported cut-off groups. time is in months; event 1 = observed
       event, 0 = right-censored. The data-derived cut-off requires independent
       validation and is not a clinical threshold.

@@ -120,9 +120,8 @@ I–III, and <code>marker</code> is a simulated score.</li>
 <div class="section level2">
 <h2 id="step-2-single-arm-survival-analysis">Step 2: Single-Arm Survival Analysis<a class="anchor" aria-label="anchor" href="#step-2-single-arm-survival-analysis"></a>
 </h2>
-<p>Before we compare the treatment groups, let’s first look at the
-overall survival of all patients in our study. This is called a
-“single-arm” survival analysis.</p>
+<p>First estimate event-free survival for the whole cohort. This is
+called a “single-arm” survival analysis.</p>
 <ol style="list-style-type: decimal">
 <li>Go to <strong>Survival &gt; ClinicoPath Survival &gt; Single Arm
 Survival</strong>.</li>
@@ -138,6 +137,14 @@ cumulative-incidence plot</strong>.</li>
 reaches 50%, the median summarizes the time scale of the endpoint. You
 can also inspect the saved <strong>Single Arm Survival: Kaplan-Meier and
 person-time</strong> workbook.</p>
+<p>At month 12, estimated survival is 55.1%. The second plot gives its
+complement, 44.9%. Dividing the 66 observed events by 150 ignores
+censoring before month 12. A different calculation divides 66 by
+1,301.99 person-months to give a rate of 5.07 per 100 person-months.</p>
+<p>On a copy, set a 12-month landmark using the original times. Check
+that 73 people remain and 40 events occur after the landmark. Times at
+or before month 12 are excluded. A new time of 12 months now refers to
+month 24 from entry.</p>
 </div>
 <div class="section level2">
 <h2 id="step-3-comparing-the-treatment-groups">Step 3: Comparing the Treatment Groups<a class="anchor" aria-label="anchor" href="#step-3-comparing-the-treatment-groups"></a>
@@ -153,6 +160,10 @@ table</strong>.</li>
 survival curve up to the horizon. The between-group difference is
 measured in months; use a shared horizon supported by follow-up in both
 groups.</li>
+<li>Subtract Treatment (11.47) from Control (16.08). The estimated
+difference in event-free time through month 24 is 4.61 months. These are
+unadjusted areas. The saved age-adjusted curves come from a separate Cox
+model.</li>
 </ol>
 <p><strong>Interpretation:</strong></p>
 <ul>
@@ -212,6 +223,12 @@ conditional association in these simulated observations.</li>
 example, the age hazard ratio is per one-year increase, and each stage
 is compared with the reference stage.</li>
 </ul>
+<p>For another check, open <strong>Continuous Marker Survival:
+exploratory cut-off</strong>. The hazard ratio of 1.86 uses the original
+marker per one-unit increase. Read the note below the residuals. With
+the cut-off active the diagnostic tables refer to the grouped model. On
+a copy, disable the cut-off and compare the residuals. Use the
+continuous estimate as the starting point for interpretation.</p>
 <div class="section level4">
 <h4 id="interpretation-cox-model">Interpretation (Cox model)<a class="anchor" aria-label="anchor" href="#interpretation-cox-model"></a>
 </h4>

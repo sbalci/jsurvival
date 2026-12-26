@@ -121,6 +121,12 @@ read_integer_output_example <- function(file) {
 saved <- list()
 represented <- character()
 event_code <- function(x) if (is.logical(x)) as.numeric(x) else as.numeric(as.character(x))
+read_member <- function(file, member, n) {
+  stream <- unz(file, member, "rb")
+  on.exit(close(stream))
+  readBin(stream, "raw", n)
+}
+
 for (entry in metadata) {
   file <- file.path("data", entry$path)
   name <- sub("_example[.]omv$", "", entry$path)
@@ -153,6 +159,10 @@ for (entry in metadata) {
   note_text <- paste0(vapply(note[["results//topText"]]$ops, function(x) x$insert,
                             character(1)), collapse = "")
   check(identical(note_text, expected_note), paste(name, "native tutorial text"))
+  html <- rawToChar(read_member(file, "index.html", 1e7))
+  exercise <- tutorial[[1]]$paragraphs[[4]]
+  check(grepl(substr(exercise, 1, 27), html, fixed = TRUE),
+        paste(name, "exercise in cached HTML"))
   analyses <- Filter(function(x) x$name != "empty", analyses)
   check(length(analyses) > 0L, paste(name, "saved module analyses present"))
   analyses <- analyses[order(vapply(analyses, function(x) x$index, integer(1)))]
@@ -165,13 +175,20 @@ for (entry in metadata) {
     images <- Filter(function(x) x$has("image") && nzchar(x$image$path), elements)
     check(all(vapply(images, function(x) x$image$path %in% listing$Name, logical(1))),
           paste(label, "image resources"))
+    for (figure in images) {
+      header <- read_member(file, figure$image$path, 8L)
+      check(identical(as.integer(header), c(137L, 80L, 78L, 71L, 13L, 10L, 26L, 10L)),
+            paste(label, "cached PNG header", figure$name))
+    }
     check_images(elements, required_images(function_name, options), label)
     list(elements = elements, options = options, image_count = length(images))
   })
   represented <- union(represented, function_name)
   check(identical(Filter(function(x) identical(x$path, entry$path), catalog), list(entry)),
         paste(name, "catalog metadata"))
-  data <- if (name == "outcomeorganizer") read_integer_output_example(file) else {
+  data <- if (name %in% c("outcomeorganizer", "survivalcont")) {
+    read_integer_output_example(file)
+  } else {
     jmvReadWrite::read_omv(file)
   }
   expected_rows <- switch(name, datetimeconverter = 8L, oddsratio_binary = 240L,
@@ -199,6 +216,103 @@ check(identical(x$options$cutp, "12, 24, 36") &&
         identical(x$options$time_intervals, "12, 24, 36") &&
         isTRUE(x$options$advancedDiagnostics),
       "Single Arm shared time boundaries and enabled diagnostics")
+check(isTRUE(x$options$ce), "Single Arm cumulative event probability enabled")
+times <- x$data$time
+events <- event_code(x$data$event)
+boundaries <- c(12, 24, 36)
+km <- summary(survival::survfit(survival::Surv(times, events) ~ 1), times = boundaries)
+st <- x$elements$survTable
+equal_numbers <- function(tab, field, expected, tolerance = 1e-8) {
+  observed <- as.numeric(column(tab, field))
+  length(observed) == length(expected) && all(abs(observed - expected) < tolerance)
+}
+check(equal_numbers(st, "time", boundaries) && equal_numbers(st, "surv", km$surv) &&
+        equal_numbers(st, "n.risk", km$n.risk), "Saved survival estimates and risk sets")
+check(sum(times > 12) == 73 && sum(events[times > 12]) == 40, "Landmark exercise")
+lower <- c(0, 0, boundaries)
+upper <- c(Inf, boundaries, Inf)
+exposure <- mapply(function(a, b) sum(pmax(0, pmin(times, b) - a)), lower, upper)
+counts <- mapply(function(a, b) sum(events[times > a & times <= b]), lower, upper)
+pt <- x$elements$personTimeTable
+check(identical(column(pt, "interval"), c("Overall (0-max)", "0-12", "12-24", "24-36", "36+")),
+      "Saved interval labels match requested boundaries")
+check(equal_numbers(pt, "events", counts) && equal_numbers(pt, "person_time", exposure, 0.0051),
+      "Events and exposure from individual follow-up")
+check(equal_numbers(pt, "rate", 100 * counts / exposure), "Rate per 100 person-months")
+
+x <- saved$survival
+check(isTRUE(x$options$loglog), "Grouped log-log plot enabled")
+age_table <- x$elements$ageAdjustedCoxTable
+unadjusted <- survival::coxph(survival::Surv(time, event) ~ group, data = x$data)
+check(isTRUE(x$options$pw) && identical(x$options$padjustmethod, "holm"),
+      "Pairwise comparisons with Holm selected")
+reference <- survival::survdiff(survival::Surv(time, event) ~ group, data = x$data)
+pair_p <- as.numeric(column(x$elements$pairwiseTable, "value"))
+check(length(pair_p) == 1L && abs(pair_p - reference$pvalue) < 1e-10,
+      "Single pair agrees with the two-group log-rank test")
+check(isTRUE(x$options$bootstrapValidation) && x$options$seed == 42 &&
+        x$options$bootstrapValN == 200, "Bootstrap validation settings")
+validation <- x$elements$bootstrapValidationTable
+apparent <- as.numeric(column(validation, "apparent"))
+corrected <- as.numeric(column(validation, "corrected"))
+optimism <- as.numeric(column(validation, "optimism"))
+check(abs(apparent[1] - unname(summary(unadjusted)$concordance[1])) < 0.000051 &&
+        as.numeric(column(validation, "n_bootstrap")[1]) == 200,
+      "Apparent C-index from the group model and successful C-index resamples")
+check(length(corrected) == 3L && all(abs(corrected - (apparent - optimism)) < 0.00016),
+      "Optimism correction agrees to the precision of the saved cells")
+adjusted <- survival::coxph(survival::Surv(time, event) ~ group + age, data = x$data)
+point_estimates <- function(tab, key) as.numeric(sub(" .*", "", column(tab, key)))
+check(abs(as.numeric(sub(" .*", "", column(age_table, "hr_unadjusted")[1])) -
+            exp(coef(unadjusted))) < 0.0051, "Unadjusted group hazard ratio")
+check(all(abs(point_estimates(age_table, "hr_age_adjusted") -
+                exp(coef(adjusted))) < 0.0051), "Age-adjusted hazard ratios")
+rmst <- x$elements$rmstTable
+# Integrate the product-limit steps until the requested horizon in each arm.
+area <- vapply(column(rmst, "group"), function(label) {
+  rows <- as.character(x$data$group) == label
+  times <- x$data$time[rows]
+  events <- event_code(x$data$event)[rows]
+  jumps <- sort(unique(times[events == 1 & times < 24]))
+  factors <- vapply(jumps, function(t) 1 - sum(events[times == t]) / sum(times >= t), 0)
+  sum(diff(c(0, jumps, 24)) * cumprod(c(1, factors)))
+}, numeric(1))
+check(setequal(column(rmst, "group"), c("Control", "Treatment")) &&
+        equal_numbers(rmst, "tau", c(24, 24)) && equal_numbers(rmst, "rmst", area),
+      "RMST by group from risk sets at 24 months")
+
+x <- saved$survivalcont
+check(isTRUE(x$options$findcut) && isTRUE(x$options$residual_diagnostics) &&
+        isTRUE(x$options$showExplanations) &&
+        grepl("Ordinary survival curves cannot establish proportional hazards",
+              x$elements$survivalPlotsExplanation$html$content, fixed = TRUE) &&
+        grepl("Lower estimated hazard", x$elements$coxRegressionExplanation$html$content,
+              fixed = TRUE) &&
+        grepl("Transformed martingale residuals",
+              x$elements$residualDiagnosticsExplanation$html$content, fixed = TRUE),
+      "Saved marker cut-off, residual diagnostics and current clinical explanations")
+output <- "Calculated Cut-off Group - from marker"
+levels_out <- jsonlite::fromJSON(unz("data/survivalcont_example.omv", "xdata.json"),
+                                simplifyVector = FALSE)[[output]]$labels
+codes <- vapply(levels_out, function(row) row[[1]], numeric(1))
+labels <- vapply(levels_out, function(row) row[[2]], character(1))
+cutpoint <- as.numeric(column(x$elements$rescutTable, "cutpoint"))
+groups <- ifelse(x$data$marker <= cutpoint, "low", "high")
+check(identical(labels[match(x$data[[output]], codes)], groups),
+      "Exported group for every marker, including equality at the cut-off")
+fit <- survival::coxph(survival::Surv(time, event) ~ marker, data = x$data)
+hr <- as.numeric(sub(" .*", "", column(x$elements$coxTable, "HR_univariable")))
+check(abs(hr - exp(coef(fit))) < 0.0051, "Continuous per-unit hazard ratio")
+group_fit <- survival::coxph(survival::Surv(time, event) ~ factor(groups), data = x$data)
+for (kind in c("martingale", "deviance")) {
+  check(equal_numbers(x$elements$residualsTable, kind,
+                      head(residuals(group_fit, type = kind), 100), 0.000051),
+        paste("First 100 grouped-model", kind, "residuals"))
+}
+sch <- residuals(group_fit, type = "schoenfeld")
+check(equal_numbers(x$elements$schoenfeldResidualsTable, "event_time",
+                    head(as.numeric(names(sch)), 100)), "Schoenfeld event times")
+
 x <- saved$histopathologySurvival.omv
 check(length(x$analyses) == 1L && identical(x$options$elapsedtime, "OverallTime") &&
         identical(x$options$outcome, "Outcome") && identical(x$options$explanatory, "LVI") &&
@@ -345,8 +459,18 @@ beta <- as.numeric(column(x$elements$coefficients, "coefficient"))
 hr <- as.numeric(column(x$elements$coefficients, "hazardRatio"))
 check(max(abs(exp(beta) - hr)) < 1e-10, "LASSO coefficient-HR arithmetic")
 check(length(x$analyses) == 2L, "Two saved LASSO penalty-rule analyses")
+# Reconstruct each saved score from the reported, unstandardized coefficients.
+design <- with(x$data, cbind(age, marker, group == "Treatment", stage == "II", stage == "III"))
+colnames(design) <- c("age", "marker", "group: Treatment (vs Control)",
+                      "stage: II (vs I)", "stage: III (vs I)")
+score_cols <- grep("^Development-Sample Linear Predictor from LASSO Cox", names(x$data))
+check(length(score_cols) == 2L, "Two exported LASSO score columns")
 for (index in seq_along(x$analyses)) {
   model <- x$analyses[[index]]
+  check(isTRUE(model$options$showRCode) &&
+          grepl("is.numeric(outcome_col)", model$elements$rCode$html$content, fixed = TRUE) &&
+          grepl("event_level != censor_level", model$elements$rCode$html$content, fixed = TRUE),
+        paste("LASSO", index, "generated code preserves distinct numeric event levels"))
   check(model$options$nfolds == 5 && model$options$random_seed == 123456 &&
           isTRUE(model$options$standardize), paste("LASSO", index, "matched CV settings"))
   check(identical(model$options$lambda, c("lambda.min", "lambda.1se")[[index]]),
@@ -361,11 +485,22 @@ for (index in seq_along(x$analyses)) {
   hr <- as.numeric(column(model$elements$coefficients, "hazardRatio"))
   check(max(abs(exp(beta) - hr)) < 1e-10,
         paste("LASSO", index, "coefficient-HR arithmetic"))
+  terms <- column(model$elements$coefficients, "variable")
+  expected <- drop(design[, terms, drop = FALSE] %*% beta)
+  check(max(abs(x$data[[score_cols[index]]] - expected)) < 1e-8,
+        paste("LASSO", index, "all exported development scores"))
 }
 x <- saved$oddsratio
 check(x$options$usePenalized && x$options$showNomogram, "Firth safeguard requested")
 check(grepl("not generated", x$elements$nomogram$html$content, fixed = TRUE),
       "Firth nomogram safeguard displayed")
+firth <- logistf::logistf(event ~ group + age + marker, data = x$data)
+firth_cells <- column(x$elements$fittedTable, "column6")[-1]
+displayed <- as.numeric(sub(" .*", "", firth_cells))
+check(all(abs(displayed - exp(coef(firth)[-1])) < 0.0051), "Firth adjusted odds ratios")
+bounds <- sprintf("(%.2f-%.2f,", exp(firth$ci.lower[-1]), exp(firth$ci.upper[-1]))
+check(all(mapply(grepl, bounds, firth_cells, MoreArgs = list(fixed = TRUE))),
+      "Firth profile confidence limits")
 
 x <- saved$oddsratio_binary
 check(!isTRUE(x$options$usePenalized) && isTRUE(x$options$showNomogram),

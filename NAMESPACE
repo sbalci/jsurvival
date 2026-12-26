@@ -78,7 +78,6 @@ importFrom(survminer,
   ggsurvplot
 )
 importFrom(tibble,rownames_to_column)
-importFrom(tidyr,pivot_longer)
 importFrom(tools,toTitleCase)
 importFrom(utils,
   install.packages,
