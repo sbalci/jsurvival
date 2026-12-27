@@ -306,11 +306,6 @@ datasets:
       - Odds ratio
       - Diagnostic coding
       - Synthetic pathology
-  - name: Continuous Marker Survival: Exploratory Cut Off
-    path: Continuous Marker Survival: exploratory cut-off.omv
-    description: Example dataset for the Continuous Marker Survival: Exploratory Cut Off analysis.
-    tags:
-      - Continuous Marker Survival: Exploratory Cut Off
 usesNative: true
 minApp: 2.7.27
 menuIcons:
