@@ -19,7 +19,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">jsurvival</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.8</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -124,11 +124,18 @@ summaries alongside the tables.</p>
 <span>    awd <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>    awod <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>    timetypedata <span class="op">=</span> <span class="st">"ymdhms"</span>,</span>
+<span>    timetypeoutput <span class="op">=</span> <span class="st">"months"</span>,</span>
 <span>    showSummaries <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>    sc <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>    ce <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>    ch <span class="op">=</span> <span class="cn">TRUE</span></span>
 <span>    <span class="op">)</span></span></code></pre></div>
+<p>For a direct comparison with the saved LVI workbook, use
+<code>elapsedtime = "OverallTime"</code> with <code>tint = FALSE</code>
+and omit both date arguments. Check the complete records used in each
+analysis. When calculating a separate follow-up column with
+<code><a href="../reference/timeinterval.html">timeinterval()</a></code>, specify <code>time_basis</code> and avoid
+applying a landmark twice.</p>
 </div>
 <div class="section level2">
 <h2 id="read-the-results">Read the results<a class="anchor" aria-label="anchor" href="#read-the-results"></a>
@@ -479,7 +486,7 @@ A hazard ratio greater than 1 indicates a higher event rate than the reference g
 <td style="padding: 4px 8px 4px 8px; position: relative; border-bottom: 2px solid #333333;"></td>
 </tr>
 <tr><td colspan="7" style="padding: 2px 8px 2px 8px; position: relative; text-align: left; font-size: smaller;">
-<em>Note.</em> Cutpoint(s) 60 exceed the observed follow-up in at least one group (longest follow-up per group: Absent = 58.2; Present = 53.5 months) and were omitted. Kaplan-Meier estimates beyond the last observation are extrapolation, not estimates, and would be shown with no patients still at risk.</td></tr>
+<em>Note.</em> Cutpoint(s) 60 exceed the observed follow-up in at least one group (longest follow-up per group: Absent = 58.2; Present = 53.5 months) and were omitted for each group whose follow-up ended earlier, unless its curve had already reached 0%; groups still under follow-up keep them. Kaplan-Meier estimates beyond the last observation are extrapolation, not estimates, and would be shown with no patients still at risk.</td></tr>
 <tr><td colspan="7" style="padding: 2px 8px 2px 8px; position: relative; text-align: left; font-size: smaller;">
 <em>Note.</em> Confidence limits are left blank where the Kaplan-Meier event-free estimate is exactly 0% or 100%. The Greenwood-based complementary log-log interval degenerates at a probability boundary; the absence of observed events does not establish zero population risk.</td></tr>
 <tr><td colspan="7" style="padding: 2px 8px 2px 8px; position: relative; text-align: left; font-size: smaller;">
@@ -512,11 +519,11 @@ A hazard ratio greater than 1 indicates a higher event rate than the reference g
 .jmv-results a { color: #3E6DA9; }
 </style>
 <h2>Survival at Selected Time Points, Summary - LVI</h2>
-<pre style="font-family: Consolas, Menlo, monospace;">When LVI is Absent, 12 month survival is 70.86% [62.06%-78.0%, 95% CI]. For the LVI is Absent group, the estimated probability of surviving beyond 12 months was 70.86% [62.06%-78.0%, 95% CI]. At this time point, 82 subjects were still at risk; 37 events occurred since the previous time point, 37 in total by this time.
-When LVI is Absent, 36 month survival is 27.36% [18.68%-36.7%, 95% CI]. For the LVI is Absent group, the estimated probability of surviving beyond 36 months was 27.36% [18.68%-36.7%, 95% CI]. At this time point, 21 subjects were still at risk; 41 events occurred since the previous time point, 78 in total by this time.
-When LVI is Present, 12 month survival is 28.21% [18.79%-38.4%, 95% CI]. For the LVI is Present group, the estimated probability of surviving beyond 12 months was 28.21% [18.79%-38.4%, 95% CI]. At this time point, 17 subjects were still at risk; 64 events occurred since the previous time point, 64 in total by this time.
-When LVI is Present, 36 month survival is 9.80% [3.77%-19.3%, 95% CI]. For the LVI is Present group, the estimated probability of surviving beyond 36 months was 9.80% [3.77%-19.3%, 95% CI]. At this time point, 4 subjects were still at risk; 10 events occurred since the previous time point, 74 in total by this time.
-When LVI is Present, 60 month survival is 0.00% [95% CI not estimable]. For the LVI is Present group, the estimated probability of surviving beyond 60 months was 0.00% [95% CI not estimable]. At this time point, 0 subjects were still at risk; 3 events occurred since the previous time point, 77 in total by this time.
+<pre style="font-family: Consolas, Menlo, monospace;">When LVI is Absent, 12 month survival is 70.9% [62.1%-78.0%, 95% CI]. For the LVI is Absent group, the estimated probability of surviving beyond 12 months was 70.9% [62.1%-78.0%, 95% CI]. At this time point, 82 subjects were still at risk; 37 events occurred since the previous time point, 37 in total by this time.
+When LVI is Absent, 36 month survival is 27.4% [18.7%-36.7%, 95% CI]. For the LVI is Absent group, the estimated probability of surviving beyond 36 months was 27.4% [18.7%-36.7%, 95% CI]. At this time point, 21 subjects were still at risk; 41 events occurred since the previous time point, 78 in total by this time.
+When LVI is Present, 12 month survival is 28.2% [18.8%-38.4%, 95% CI]. For the LVI is Present group, the estimated probability of surviving beyond 12 months was 28.2% [18.8%-38.4%, 95% CI]. At this time point, 17 subjects were still at risk; 64 events occurred since the previous time point, 64 in total by this time.
+When LVI is Present, 36 month survival is 9.8% [3.8%-19.3%, 95% CI]. For the LVI is Present group, the estimated probability of surviving beyond 36 months was 9.8% [3.8%-19.3%, 95% CI]. At this time point, 4 subjects were still at risk; 10 events occurred since the previous time point, 74 in total by this time.
+When LVI is Present, 60 month survival is 0.0% [95% CI not estimable]. For the LVI is Present group, the estimated probability of surviving beyond 60 months was 0.0% [95% CI not estimable]. At this time point, 0 subjects were still at risk; 3 events occurred since the previous time point, 77 in total by this time.
 Note: Confidence intervals for survival probabilities are calculated on the complementary log-log scale (conf.type = 'log-log') using Greenwood's variance estimate, for better performance with censored survival data.</pre>
 </div>
 </div>

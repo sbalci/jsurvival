@@ -19,7 +19,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">jsurvival</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.8</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -103,26 +103,68 @@ estimates separately.</p>
 <h2 id="building-an-interaction-term-in-the-gui">Building an interaction term in the GUI<a class="anchor" aria-label="anchor" href="#building-an-interaction-term-in-the-gui"></a>
 </h2>
 <ol style="list-style-type: decimal">
-<li>Assign variables to <strong>Explanatory Variables</strong> and/or
-<strong>Continuous Explanatory Variable</strong> as usual - these become
-the main effects in the Cox model.</li>
-<li>Open the <strong>Interaction Terms</strong> section (collapsed by
-default). It lists every variable already chosen as a main effect as an
-available predictor.</li>
-<li>Select two (or more) of those variables and use the transfer button
-to cross them into a term, exactly like jamovi’s regression/ANOVA Model
-Terms builders.</li>
+<li>Assign the main effects under <strong>Explanatory Variables</strong>
+and <strong>Continuous Explanatory Variable</strong>.</li>
+<li>Open <strong>Interaction Terms</strong>. <strong>Available
+Predictors</strong> lists the main effects.</li>
+<li>Select the predictors and use the transfer button to create the
+interaction. Keep both main effects for a two-way interaction. For
+higher-order terms, also include the relevant lower-order
+interactions.</li>
 </ol>
-<p>Because only variables already selected as main effects can be
-crossed, the builder enforces the <strong>marginality (hierarchy)
-principle</strong> by construction - you cannot add
-<code>Treatment:Biomarker</code> without both <code>Treatment</code> and
-<code>Biomarker</code> already present as main effects.</p>
 <p>With two categorical variables, the first term is the focal effect
 and the second is the moderator that defines the subgroups. With one
 categorical variable and one continuous variable, the categorical
 variable defines the subgroups. Read the table labels to confirm which
 comparison is reported.</p>
+</div>
+<div class="section level2">
+<h2 id="try-a-three-level-moderator">Try a three-level moderator<a class="anchor" aria-label="anchor" href="#try-a-three-level-moderator"></a>
+</h2>
+<p>Open <strong>Multivariable Survival: categorical and continuous
+predictors</strong> in the jsurvival Data Library. The saved analysis
+fits main effects in 150 simulated patients. On a copy, keep
+<code>age</code> and <code>marker</code> continuous and add the
+<code>group × stage</code> interaction. Check that <code>group</code> is
+the focal term, <code>stage</code> defines the subgroups, and the
+reference levels are Control and stage I.</p>
+<table class="table">
+<thead><tr class="header">
+<th align="left">Stage</th>
+<th align="right">Treatment vs Control HR</th>
+<th align="right">Ratio to the stage I HR</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td align="left">I</td>
+<td align="right">2.615</td>
+<td align="right">1 (reference)</td>
+</tr>
+<tr class="even">
+<td align="left">II</td>
+<td align="right">2.536</td>
+<td align="right">0.970</td>
+</tr>
+<tr class="odd">
+<td align="left">III</td>
+<td align="right">1.696</td>
+<td align="right">0.648</td>
+</tr>
+</tbody>
+</table>
+<p>The main effect of <code>group</code> now describes stage I. The
+stage III interaction row compares two HRs. Multiply the stage I HR by
+this ratio to recover the stage III HR, allowing for rounding. For the
+confidence interval, use <strong>Within-Subgroup Hazard Ratios</strong>
+because the estimates are correlated.</p>
+<p>In the interaction table note, the joint Wald test across both
+interaction coefficients gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>χ</mi><mn>2</mn></msup><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>1.02</mn></mrow><annotation encoding="application/x-tex">\chi^2(2) = 1.02</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mn>0.601</mn></mrow><annotation encoding="application/x-tex">p = 0.601</annotation></semantics></math>.
+These data give little evidence that the group HR varies by stage.
+Comparing the significance of the separate subgroup HRs cannot answer
+that question. The simulated group labels carry no evidence about an
+actual treatment.</p>
 </div>
 <div class="section level2">
 <h2 id="what-you-get">What you get<a class="anchor" aria-label="anchor" href="#what-you-get"></a>
@@ -148,10 +190,10 @@ interaction whose moderator is <strong>categorical</strong>,
 <code>multisurvival</code> relevels the data to each moderator level in
 turn and refits the <em>same full</em> Cox model (all covariates and
 interactions, unchanged), then reports the focal variable’s hazard ratio
-within that subgroup. This gives the fully-adjusted “HR for Treatment in
-Biomarker-positive patients” / “HR for Treatment in Biomarker-negative
-patients” rows clinicians actually want to read, computed from one
-coherent model rather than separate subgroup-only fits.</p>
+within that subgroup. The refits use all patients and preserve the
+shared effects of covariates outside the interaction. If the focal
+predictor interacts with another variable too, check the reference or
+zero value at which that variable is held fixed.</p>
 </div>
 <div class="section level2">
 <h2 id="limitations">Limitations<a class="anchor" aria-label="anchor" href="#limitations"></a>
@@ -181,8 +223,9 @@ subgroup can make a subgroup refit unstable.</li>
 <div class="section level2">
 <h2 id="in-r">In R<a class="anchor" aria-label="anchor" href="#in-r"></a>
 </h2>
-<p>The GUI builds exactly the Cox interaction model you would write
-directly with the <code>survival</code> package:</p>
+<p>A simulated binary biomarker makes the ratio calculation easy to
+verify using the <code>survival</code> package. The code specifies the
+reference levels.</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/therneau/survival" class="external-link">survival</a></span><span class="op">)</span></span>
 <span></span>
@@ -190,8 +233,10 @@ directly with the <code>survival</code> package:</p>
 <span><span class="fu"><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed</a></span><span class="op">(</span><span class="fl">1</span><span class="op">)</span></span>
 <span><span class="va">n</span> <span class="op">&lt;-</span> <span class="fl">300</span></span>
 <span><span class="va">dat</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span></span>
-<span>  Treatment <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html" class="external-link">factor</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/sample.html" class="external-link">sample</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Control"</span>, <span class="st">"Drug"</span><span class="op">)</span>, <span class="va">n</span>, replace <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span>,</span>
-<span>  Biomarker <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html" class="external-link">factor</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/sample.html" class="external-link">sample</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Negative"</span>, <span class="st">"Positive"</span><span class="op">)</span>, <span class="va">n</span>, replace <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span></span>
+<span>  Treatment <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html" class="external-link">factor</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/sample.html" class="external-link">sample</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Control"</span>, <span class="st">"Drug"</span><span class="op">)</span>, <span class="va">n</span>, replace <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span>,</span>
+<span>                     levels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Control"</span>, <span class="st">"Drug"</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>  Biomarker <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html" class="external-link">factor</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/sample.html" class="external-link">sample</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Negative"</span>, <span class="st">"Positive"</span><span class="op">)</span>, <span class="va">n</span>, replace <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span>,</span>
+<span>                     levels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Negative"</span>, <span class="st">"Positive"</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="op">)</span></span>
 <span><span class="va">lp</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/with.html" class="external-link">with</a></span><span class="op">(</span><span class="va">dat</span>, <span class="op">-</span><span class="fl">0.1</span> <span class="op">*</span> <span class="op">(</span><span class="va">Treatment</span> <span class="op">==</span> <span class="st">"Drug"</span><span class="op">)</span> <span class="op">+</span></span>
 <span>                 <span class="op">-</span><span class="fl">0.9</span> <span class="op">*</span> <span class="op">(</span><span class="va">Treatment</span> <span class="op">==</span> <span class="st">"Drug"</span> <span class="op">&amp;</span> <span class="va">Biomarker</span> <span class="op">==</span> <span class="st">"Positive"</span><span class="op">)</span><span class="op">)</span></span>
@@ -205,13 +250,17 @@ directly with the <code>survival</code> package:</p>
 <span><span class="co"># Within-subgroup HR for Treatment, computed the same way multisurvival does:</span></span>
 <span><span class="co"># relevel Biomarker to each level and re-read the Treatment coefficient.</span></span>
 <span><span class="va">fit_neg</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/survival/man/coxph.html" class="external-link">coxph</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/pkg/survival/man/Surv.html" class="external-link">Surv</a></span><span class="op">(</span><span class="va">time</span>, <span class="va">event</span><span class="op">)</span> <span class="op">~</span> <span class="va">Treatment</span> <span class="op">*</span> <span class="fu"><a href="https://rdrr.io/r/stats/relevel.html" class="external-link">relevel</a></span><span class="op">(</span><span class="va">Biomarker</span>, ref <span class="op">=</span> <span class="st">"Negative"</span><span class="op">)</span>, data <span class="op">=</span> <span class="va">dat</span><span class="op">)</span></span>
-<span><span class="va">fit_pos</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/survival/man/coxph.html" class="external-link">coxph</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/pkg/survival/man/Surv.html" class="external-link">Surv</a></span><span class="op">(</span><span class="va">time</span>, <span class="va">event</span><span class="op">)</span> <span class="op">~</span> <span class="va">Treatment</span> <span class="op">*</span> <span class="fu"><a href="https://rdrr.io/r/stats/relevel.html" class="external-link">relevel</a></span><span class="op">(</span><span class="va">Biomarker</span>, ref <span class="op">=</span> <span class="st">"Positive"</span><span class="op">)</span>, data <span class="op">=</span> <span class="va">dat</span><span class="op">)</span></span></code></pre></div>
-<p><code>multisurvival</code>’s Interaction (Effect-Modification) Test
-table reports the same HR/CI/p as the
-<code>Treatment:BiomarkerPositive</code> row of
-<code>summary(fit)</code> above, and its Within-Subgroup Hazard Ratios
-table reports the <code>TreatmentDrug</code> coefficient from each
-releveled refit.</p>
+<span><span class="va">fit_pos</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/survival/man/coxph.html" class="external-link">coxph</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/pkg/survival/man/Surv.html" class="external-link">Surv</a></span><span class="op">(</span><span class="va">time</span>, <span class="va">event</span><span class="op">)</span> <span class="op">~</span> <span class="va">Treatment</span> <span class="op">*</span> <span class="fu"><a href="https://rdrr.io/r/stats/relevel.html" class="external-link">relevel</a></span><span class="op">(</span><span class="va">Biomarker</span>, ref <span class="op">=</span> <span class="st">"Positive"</span><span class="op">)</span>, data <span class="op">=</span> <span class="va">dat</span><span class="op">)</span></span>
+<span><span class="va">hr_neg</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/Log.html" class="external-link">exp</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/coef.html" class="external-link">coef</a></span><span class="op">(</span><span class="va">fit_neg</span><span class="op">)</span><span class="op">[[</span><span class="st">"TreatmentDrug"</span><span class="op">]</span><span class="op">]</span><span class="op">)</span></span>
+<span><span class="va">hr_pos</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/Log.html" class="external-link">exp</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/coef.html" class="external-link">coef</a></span><span class="op">(</span><span class="va">fit_pos</span><span class="op">)</span><span class="op">[[</span><span class="st">"TreatmentDrug"</span><span class="op">]</span><span class="op">]</span><span class="op">)</span></span>
+<span><span class="va">ratio</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/Log.html" class="external-link">exp</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/coef.html" class="external-link">coef</a></span><span class="op">(</span><span class="va">fit</span><span class="op">)</span><span class="op">[[</span><span class="st">"TreatmentDrug:BiomarkerPositive"</span><span class="op">]</span><span class="op">]</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span>negative <span class="op">=</span> <span class="va">hr_neg</span>, positive <span class="op">=</span> <span class="va">hr_pos</span>, ratio <span class="op">=</span> <span class="va">ratio</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/stopifnot.html" class="external-link">stopifnot</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/Logic.html" class="external-link">isTRUE</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/all.equal.html" class="external-link">all.equal</a></span><span class="op">(</span><span class="va">hr_pos</span> <span class="op">/</span> <span class="va">hr_neg</span>, <span class="va">ratio</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<p>Match the <code>TreatmentDrug:BiomarkerPositive</code> row in
+<code>summary(fit)</code> to the <strong>Interaction
+(Effect-Modification) Test</strong>. The two exponentiated
+<code>TreatmentDrug</code> coefficients correspond to
+<strong>Within-Subgroup Hazard Ratios</strong>.</p>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside>

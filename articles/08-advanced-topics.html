@@ -19,7 +19,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">jsurvival</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.8</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -433,7 +433,7 @@ options that pair with it.</p>
 </h3>
 <p>Fine–Gray regression uses a weighted risk set that includes patients
 after a competing event. In Multivariable Survival, use <strong>Multiple
-event levels</strong> with <strong>Survival Type</strong> set to
+event levels</strong> with <strong>Survival type</strong> set to
 <strong>Competing Risks</strong>. Report the ratio as a subdistribution
 hazard ratio. Use a cumulative incidence estimate to report event
 probabilities at a particular time. <a href="https://doi.org/10.1080/01621459.1999.10474144" class="external-link">Fine and
@@ -706,10 +706,9 @@ combined with the above:</p>
 </tr>
 <tr class="odd">
 <td><code>age_standardization = TRUE</code></td>
-<td>Standardized mortality ratio;
-<code>age_standardization_method</code> is <code>"indirect"</code> or
-<code>"direct"</code>
-</td>
+<td>Age-standardized rates: <code>"indirect"</code> computes SMRs;
+<code>"direct"</code> computes direct age-standardized rates (per
+<code>rate_multiplier</code> person-time units)</td>
 </tr>
 <tr class="even">
 <td><code>age_stratified_km = TRUE</code></td>
@@ -817,7 +816,11 @@ p-value.</td>
 <td><code>show_survmetrics</code></td>
 <td>Brier score (calibration and discrimination together, lower is
 better) and time-dependent AUC at the timepoints you name in
-<code>survmetrics_timepoints</code>.</td>
+<code>survmetrics_timepoints</code>. Each Brier row also gives the index
+of prediction accuracy, 1 − Brier(model) / Brier(Kaplan-Meier): the
+relative reduction in prediction error compared with ignoring all
+covariates. Higher is better, and 0 or below means the model adds
+nothing at that horizon.</td>
 </tr>
 <tr class="even">
 <td><code>ac_summary</code></td>

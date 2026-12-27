@@ -19,7 +19,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">jsurvival</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.8</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -83,467 +83,162 @@ Development Team</h4>
 
     
     
+<p>Open <strong>Single Arm</strong> in the <a href="https://www.serdarbalci.com/jsurvival/GUI_EXAMPLES.html">saved
+jamovi examples</a> (<code>singlearm_example.omv</code>). In these 150
+simulated patients, 106 endpoints were observed and 44 patients were
+right-censored. How often did events occur during observation, and what
+was the probability of an event by 12 months? These two questions use
+different denominators.</p>
 <div class="section level2">
-<h2 id="introduction">Introduction<a class="anchor" aria-label="anchor" href="#introduction"></a>
+<h2 id="reproduce-the-person-time-table">Reproduce the person-time table<a class="anchor" aria-label="anchor" href="#reproduce-the-person-time-table"></a>
 </h2>
-<p>Person-time analysis is a fundamental concept in epidemiology and
-survival analysis that accounts for the varying observation periods of
-study participants. The jSurvival module provides person-time
-calculations and incidence rates across its survival analysis
-functions.</p>
-<div class="section level3">
-<h3 id="what-is-person-time">What is Person-Time?<a class="anchor" aria-label="anchor" href="#what-is-person-time"></a>
-</h3>
-<p><strong>Person-time</strong> represents the total observation time
-contributed by all participants in a study while being at risk for the
-event of interest. Unlike simple participant counts, person-time
-captures both the number of subjects and their observation duration,
-providing accurate denominators for rate calculations.</p>
-<div class="section level4">
-<h4 id="key-concepts">Key Concepts<a class="anchor" aria-label="anchor" href="#key-concepts"></a>
-</h4>
+<ol style="list-style-type: decimal">
+<li>Select the saved analysis. Check that <strong>Time Elapsed</strong>
+is <code>time</code> in months. Each patient contributes one observation
+from the same defined origin to their first event or last event-free
+contact.</li>
+<li>For <strong>Outcome</strong>, use <code>event</code> with event
+level <code>1</code>. A value of <code>0</code> means observation ended
+without a recorded event. Keep unknown statuses missing and investigate
+them separately.</li>
+<li>Under <strong>Person-Time Analysis</strong>, select
+<strong>Person-time metrics</strong>. Enter <code>12, 24, 36</code> in
+<strong>Time interval stratification</strong> and <code>100</code> in
+<strong>Rate multiplier</strong>.</li>
+<li>Look at <strong>Survival Tables</strong>. Its separate time points
+request survival probabilities. The workbook uses the same three numbers
+for both options so you can compare the outputs.</li>
+</ol>
+<table class="table">
+<colgroup>
+<col width="19%">
+<col width="8%">
+<col width="16%">
+<col width="30%">
+<col width="24%">
+</colgroup>
+<thead><tr class="header">
+<th align="left">Months observed</th>
+<th align="right">Events</th>
+<th align="right">Person-months</th>
+<th align="right">Rate per 100 person-months</th>
+<th align="right">95% Poisson interval</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td align="left">All follow-up</td>
+<td align="right">106</td>
+<td align="right">2,353.44</td>
+<td align="right">4.50</td>
+<td align="right">3.69–5.45</td>
+</tr>
+<tr class="even">
+<td align="left">0 through 12</td>
+<td align="right">66</td>
+<td align="right">1,301.99</td>
+<td align="right">5.07</td>
+<td align="right">3.92–6.45</td>
+</tr>
+<tr class="odd">
+<td align="left">After 12 through 24</td>
+<td align="right">29</td>
+<td align="right">621.18</td>
+<td align="right">4.67</td>
+<td align="right">3.13–6.70</td>
+</tr>
+<tr class="even">
+<td align="left">After 24 through 36</td>
+<td align="right">6</td>
+<td align="right">265.66</td>
+<td align="right">2.26</td>
+<td align="right">0.83–4.92</td>
+</tr>
+<tr class="odd">
+<td align="left">After 36</td>
+<td align="right">5</td>
+<td align="right">164.61</td>
+<td align="right">3.04</td>
+<td align="right">0.99–7.09</td>
+</tr>
+</tbody>
+</table>
+<p>The crude rate is <code>100 × 106 / 2353.44</code>, about
+<strong>4.50 events per 100 person-months</strong>. Sum the four
+interval counts and exposure times to recover the overall row. The
+interval with the most exposure gets the most weight in the overall
+rate. An arithmetic average of the four rates would give equal weight to
+1,301.99 and 164.61 person-months.</p>
+<p>To check the boundaries, consider a patient with an event at 15
+months. This patient contributes 12 months to the first interval and 3
+months plus one event to the second. An event at exactly 12 months
+belongs to the first interval. A patient censored at month 15
+contributes the same observation time and zero events.</p>
+<p>The exact Poisson limits describe uncertainty under a count model for
+the given exposure. The last interval has just five events. Its wide
+interval illustrates why an apparent increase from 2.26 to 3.04 is hard
+to interpret. Patients still under observation late in follow-up may
+also differ from those present at entry.</p>
+</div>
+<div class="section level2">
+<h2 id="read-both-plots-at-month-12">Read both plots at month 12<a class="anchor" aria-label="anchor" href="#read-both-plots-at-month-12"></a>
+</h2>
+<p>The Kaplan–Meier plot estimates <strong>55.1% event-free
+survival</strong> at 12 months. The saved <strong>Cumulative event
+probability</strong> plot shows the complement,
+<code>1 − 0.551 = 0.449</code>, or <strong>44.9%</strong>. The estimate
+uses the changing risk set at each event time. Simply dividing 66 events
+by 150 patients gives 44.0% because that calculation ignores the timing
+of censoring. The first-interval rate of 5.07 uses accrued person-months
+and has no percentage interpretation.</p>
+<p>This complement works for the single endpoint in the workbook. If
+death from another cause precludes the event of interest, use
+competing-risk cumulative incidence to estimate its probability. In
+Single Arm competing-risk mode a competing event stops exposure on that
+date. Only the event of interest contributes to the cause-specific rate
+numerator. <a href="https://stat.ethz.ch/R-manual/R-devel/library/survival/doc/compete.pdf" class="external-link">Competing
+events and cumulative incidence</a></p>
+</div>
+<div class="section level2">
+<h2 id="try-three-changes-on-a-copy">Try three changes on a copy<a class="anchor" aria-label="anchor" href="#try-three-changes-on-a-copy"></a>
+</h2>
 <ul>
 <li>
-<strong>Total Person-Time</strong>: Sum of all individual follow-up
-periods</li>
+<strong>Change the multiplier to 1,000.</strong> The overall rate
+becomes 45.04 per 1,000 person-months. Event counts, exposure and
+survival probabilities stay the same.</li>
 <li>
-<strong>Incidence Rate</strong>: Number of events ÷ Total
-person-time<br>
-</li>
+<strong>Keep only 12 as an interval boundary.</strong> The second
+interval now pools all follow-up after month 12. It contains 40 events
+and about 1,051.45 person-months. The survival table keeps its own time
+points.</li>
 <li>
-<strong>Time Units</strong>: Typically expressed as person-days,
-person-months, or person-years</li>
-<li>
-<strong>Censoring</strong>: Counts observed exposure up to the
-endpoint or censoring; informative loss to follow-up can still bias
-comparisons</li>
-<li>
-<strong>Varying Follow-up</strong>: Handles different observation
-periods for each participant</li>
+<strong>Use a 12-month landmark.</strong> Begin with the original
+times. Exactly 73 patients have observation beyond month 12. Follow-up
+restarts there, and the whole landmark cohort contributes the same 40
+subsequent events. A survival estimate at 12 months on this new clock
+concerns month 24 from the original origin, conditional on reaching the
+landmark under observation and event-free. Applying the landmark twice
+changes the cohort.</li>
 </ul>
 </div>
-<div class="section level4">
-<h4 id="why-person-time-matters">Why Person-Time Matters<a class="anchor" aria-label="anchor" href="#why-person-time-matters"></a>
-</h4>
-<ol style="list-style-type: decimal">
-<li>
-<strong>Accurate Rate Calculations</strong>: Provides proper
-denominators for incidence rates</li>
-<li>
-<strong>Comparison Across Studies</strong>: Expresses counts on a
-common exposure scale; differences in case mix, follow-up period and
-ascertainment still require assessment</li>
-<li>
-<strong>Adjustment for Time</strong>: Accounts for varying exposure
-periods in survival analysis</li>
-</ol>
-</div>
-</div>
-</div>
 <div class="section level2">
-<h2 id="person-time-in-jsurvival-modules">Person-Time in jSurvival Modules<a class="anchor" aria-label="anchor" href="#person-time-in-jsurvival-modules"></a>
+<h2 id="check-units-and-unusual-values-before-reporting">Check units and unusual values before reporting<a class="anchor" aria-label="anchor" href="#check-units-and-unusual-values-before-reporting"></a>
 </h2>
-<p>The jSurvival module includes person-time analysis in five
-functions:</p>
-<div class="section level3">
-<h3 id="comprehensive-time-interval-calculator">1. Comprehensive Time Interval Calculator<a class="anchor" aria-label="anchor" href="#comprehensive-time-interval-calculator"></a>
-</h3>
-<p><strong>Purpose</strong>: Calculate time intervals that form the
-basis of person-time analysis</p>
-<p><strong>Features</strong>: - Date-based time calculations with
-multiple formats - Person-time concept explanation - Total person-time
-calculation - Landmark analysis support</p>
-<p><strong>Usage</strong>:</p>
-<pre><code>Analyses → Survival → Data Preparation → Comprehensive Time Interval Calculator</code></pre>
-<p><strong>Key Outputs</strong>: - Time interval summary with total
-person-time - Educational information about person-time concepts -
-Calculated time variables for further analysis</p>
-</div>
-<div class="section level3">
-<h3 id="single-arm-survival">2. Single Arm Survival<a class="anchor" aria-label="anchor" href="#single-arm-survival"></a>
-</h3>
-<p><strong>Purpose</strong>: Analyze survival for a single cohort with
-person-time metrics</p>
-<p><strong>Features</strong>: - Overall incidence rate calculation -
-Time-stratified person-time analysis - Confidence intervals using
-Poisson exact methods - Rate multiplier options (per 100, 1000
-person-time units)</p>
-<p><strong>Usage</strong>:</p>
-<pre><code>Analyses → Survival → ClinicoPath Survival → Single Arm Survival
-Enable: "Person-time metrics"</code></pre>
-<p><strong>Key Outputs</strong>: - Person-time analysis table with rates
-and confidence intervals - Time-interval stratified analysis - Summary
-with interpretation</p>
-</div>
-<div class="section level3">
-<h3 id="survival-analysis-univariate">3. Survival Analysis (Univariate)<a class="anchor" aria-label="anchor" href="#survival-analysis-univariate"></a>
-</h3>
-<p><strong>Purpose</strong>: Compare survival between groups with
-group-specific person-time analysis</p>
-<p><strong>Features</strong>: - Group-specific person-time calculations
-- Incidence rates per group, shown side by side - Time-stratified
-analysis</p>
-<p><strong>Usage</strong>:</p>
-<pre><code>Analyses → Survival → ClinicoPath Survival → Survival Analysis
-Enable: "Person-time rates"</code></pre>
-<p><strong>Key Outputs</strong>: - Person-time table by group -
-Group-specific incidence rates - Confidence intervals for each group -
-Overall and stratified summaries</p>
-</div>
-<div class="section level3">
-<h3 id="multivariable-survival">4. Multivariable Survival<a class="anchor" aria-label="anchor" href="#multivariable-survival"></a>
-</h3>
-<p><strong>Purpose</strong>: Report person-time rates alongside a model
-with multiple covariates. The rates are crude, not adjusted by the
-model</p>
-<p><strong>Features</strong>: - Overall person-time, and crude rates per
-covariate level - Person-time summary with multiple predictors</p>
-<p><strong>Usage</strong>:</p>
-<pre><code>Analyses → Survival → ClinicoPath Survival → Multivariable Survival Analysis
-Enable: "Person-time metrics"</code></pre>
-<p><strong>Key Outputs</strong>: - Overall person-time summary -
-Person-time and crude rates per covariate level - Time-interval
-stratified rates</p>
-</div>
-<div class="section level3">
-<h3 id="survival-analysis-for-continuous-explanatory-variable">5. Survival Analysis for Continuous Explanatory Variable<a class="anchor" aria-label="anchor" href="#survival-analysis-for-continuous-explanatory-variable"></a>
-</h3>
-<p><strong>Purpose</strong>: Report person-time rates alongside the
-analysis of a continuous predictor</p>
-<p><strong>Usage</strong>:</p>
-<pre><code>Analyses → Survival → ClinicoPath Survival → Survival Analysis for Continuous Explanatory Variable
-Enable: "Person-time rates (events per time unit)"</code></pre>
-</div>
-</div>
-<div class="section level2">
-<h2 id="getting-started-with-person-time-analysis">Getting Started with Person-Time Analysis<a class="anchor" aria-label="anchor" href="#getting-started-with-person-time-analysis"></a>
-</h2>
-<div class="section level3">
-<h3 id="step-1-prepare-your-data">Step 1: Prepare Your Data<a class="anchor" aria-label="anchor" href="#step-1-prepare-your-data"></a>
-</h3>
-<p>Your dataset should include: - <strong>Time variable</strong>:
-Follow-up duration (numeric) - <strong>Event variable</strong>: Event
-indicator, in any coding; you select the Event Level - <strong>Group
-variables</strong>: For comparisons (optional) - <strong>Date
-variables</strong>: For time calculation (optional)</p>
-<p>Example data structure:</p>
-<pre><code><span><span class="va">patient_id</span> <span class="op">|</span> <span class="va">followup_months</span> <span class="op">|</span> <span class="va">event</span> <span class="op">|</span> <span class="va">treatment_group</span> <span class="op">|</span> <span class="va">diagnosis_date</span> <span class="op">|</span> <span class="va">last_contact</span></span>
-<span><span class="va">PT0001</span>     <span class="op">|</span> <span class="fl">24.5</span>           <span class="op">|</span> <span class="fl">1</span>     <span class="op">|</span> <span class="va">Standard</span>       <span class="op">|</span> <span class="fl">2020</span><span class="op">-</span><span class="fl">01</span><span class="op">-</span><span class="fl">15</span>     <span class="op">|</span> <span class="fl">2022</span><span class="op">-</span><span class="fl">01</span><span class="op">-</span><span class="fl">30</span></span>
-<span><span class="va">PT0002</span>     <span class="op">|</span> <span class="fl">36.2</span>           <span class="op">|</span> <span class="fl">0</span>     <span class="op">|</span> <span class="va">Experimental</span>   <span class="op">|</span> <span class="fl">2020</span><span class="op">-</span><span class="fl">02</span><span class="op">-</span><span class="fl">10</span>     <span class="op">|</span> <span class="fl">2023</span><span class="op">-</span><span class="fl">02</span><span class="op">-</span><span class="fl">15</span></span></code></pre>
-</div>
-<div class="section level3">
-<h3 id="step-2-choose-the-appropriate-analysis">Step 2: Choose the Appropriate Analysis<a class="anchor" aria-label="anchor" href="#step-2-choose-the-appropriate-analysis"></a>
-</h3>
-<p><strong>Comprehensive Time Interval Calculator</strong>: If you need
-to calculate follow-up times from dates - Input: Start and end dates -
-Output: Time intervals and person-time concepts</p>
-<p><strong>Single Arm Survival</strong>: For overall cohort analysis -
-Input: Time, event variables - Output: Overall incidence rates and
-time-stratified analysis</p>
-<p><strong>Survival Analysis</strong>: For group comparisons - Input:
-Time, event, grouping variables - Output: Group-specific rates</p>
-<p><strong>Multivariable Survival</strong>: For a Cox model with
-multiple covariates - Input: Time, event, multiple covariates - Output:
-Crude rates per covariate level, alongside the Cox model</p>
-</div>
-<div class="section level3">
-<h3 id="step-3-configure-person-time-options">Step 3: Configure Person-Time Options<a class="anchor" aria-label="anchor" href="#step-3-configure-person-time-options"></a>
-</h3>
-<ol style="list-style-type: decimal">
-<li>
-<strong>Enable person-time analysis</strong>: Tick the person-time
-option named above for your analysis</li>
-<li>
-<strong>Set time intervals</strong>: Specify intervals for
-stratified analysis (e.g., “12, 36, 60”)</li>
-<li>
-<strong>Choose rate multiplier</strong>: Enter 100 or 1000 for rate
-presentation</li>
-<li>
-<strong>Configure time units</strong>: Ensure consistent units
-throughout</li>
-</ol>
-</div>
-<div class="section level3">
-<h3 id="step-4-interpret-results">Step 4: Interpret Results<a class="anchor" aria-label="anchor" href="#step-4-interpret-results"></a>
-</h3>
-<div class="section level4">
-<h4 id="person-time-table-columns">Person-Time Table Columns<a class="anchor" aria-label="anchor" href="#person-time-table-columns"></a>
-</h4>
-<ul>
-<li>
-<strong>Time Interval</strong>: Period analyzed (e.g., 0-12 months,
-12-36 months)</li>
-<li>
-<strong>Events</strong>: Number of events in the interval</li>
-<li>
-<strong>Person-Time</strong>: Total observation time in the
-interval</li>
-<li>
-<strong>Incidence Rate</strong>: Events per person-time unit</li>
-<li>
-<strong>Lower</strong> and <strong>Upper</strong>: 95% confidence
-interval for the rate (Poisson exact)</li>
-</ul>
-</div>
-<div class="section level4">
-<h4 id="key-metrics-to-report">Key Metrics to Report<a class="anchor" aria-label="anchor" href="#key-metrics-to-report"></a>
-</h4>
-<ol style="list-style-type: decimal">
-<li>
-<strong>Total Person-Time</strong>: Overall observation time</li>
-<li>
-<strong>Overall Incidence Rate</strong>: Events per 100 person-time
-units</li>
-<li>
-<strong>Time-Specific Rates</strong>: Rates in different follow-up
-periods</li>
-<li>
-<strong>Group Rates</strong>: The rate in each group</li>
-<li>
-<strong>Confidence Intervals</strong>: Precision of rate
-estimates</li>
-</ol>
-</div>
-</div>
-</div>
-<div class="section level2">
-<h2 id="clinical-applications">Clinical Applications<a class="anchor" aria-label="anchor" href="#clinical-applications"></a>
-</h2>
-<p>The counts in these examples are made up to show the arithmetic. The
-module reports rates and their confidence intervals; it does not report
-rate ratios or differences, so compute those by hand.</p>
-<div class="section level3">
-<h3 id="example-1-cancer-survival-study">Example 1: Cancer Survival Study<a class="anchor" aria-label="anchor" href="#example-1-cancer-survival-study"></a>
-</h3>
-<p><strong>Scenario</strong>: Comparing survival between two treatment
-groups</p>
-<p><strong>Analysis Setup</strong>: - Module: Survival Analysis -
-Variables: treatment_group, survival_months, death_status - Enable:
-Person-time rates</p>
-<p><strong>Expected Results</strong>: - Person-time by treatment group -
-Group-specific incidence rates - Time-stratified analysis</p>
-<p><strong>Interpretation</strong>:</p>
-<pre><code>Standard Treatment: 45 deaths in 2,400 person-months (1.88 per 100 person-months)
-New Treatment: 32 deaths in 2,200 person-months (1.45 per 100 person-months)
-Rate Ratio, by hand: 0.78 (22% lower death rate)</code></pre>
-</div>
-<div class="section level3">
-<h3 id="example-2-epidemiological-cohort-study">Example 2: Epidemiological Cohort Study<a class="anchor" aria-label="anchor" href="#example-2-epidemiological-cohort-study"></a>
-</h3>
-<p><strong>Scenario</strong>: Disease incidence in exposed vs. unexposed
-populations</p>
-<p><strong>Analysis Setup</strong>: - Module: Survival Analysis<br>
-- Variables: exposure_status, followup_years, disease_onset - Enable:
-Person-time rates</p>
-<p><strong>Expected Results</strong>: - Exposure-specific person-time -
-Incidence rates by exposure - Time trends in incidence</p>
-<p><strong>Interpretation</strong>:</p>
-<pre><code>Exposed Group: 15 cases in 850 person-years (1.76 per 100 person-years)
-Unexposed Group: 8 cases in 920 person-years (0.87 per 100 person-years)
-Rate Difference, by hand: 0.90 per 100 person-years
-Rate Ratio, by hand: 2.03</code></pre>
-</div>
-<div class="section level3">
-<h3 id="example-3-drug-safety-monitoring">Example 3: Drug Safety Monitoring<a class="anchor" aria-label="anchor" href="#example-3-drug-safety-monitoring"></a>
-</h3>
-<p><strong>Scenario</strong>: Adverse event rates during drug
-therapy</p>
-<p><strong>Analysis Setup</strong>: - Module: Single Arm Survival -
-Variables: treatment_duration, adverse_event - Enable: Person-time
-metrics with time stratification</p>
-<p><strong>Expected Results</strong>: - Overall adverse event rate -
-Time-stratified rates (early vs. late) - Confidence intervals for safety
-assessment</p>
-<p><strong>Interpretation</strong>:</p>
-<pre><code>Overall Rate: 12 events in 1,500 person-months (0.80 per 100 person-months)
-0-6 months: 8 events in 600 person-months (1.33 per 100 person-months)
-6+ months: 4 events in 900 person-months (0.44 per 100 person-months)
-Conclusion: Higher event rate in early treatment period</code></pre>
-</div>
-</div>
-<div class="section level2">
-<h2 id="advanced-features">Advanced Features<a class="anchor" aria-label="anchor" href="#advanced-features"></a>
-</h2>
-<div class="section level3">
-<h3 id="time-stratified-analysis">Time-Stratified Analysis<a class="anchor" aria-label="anchor" href="#time-stratified-analysis"></a>
-</h3>
-<p>Time-stratified rates summarize observed events per exposure in each
-interval. Later intervals describe patients who have remained under
-observation and event-free until those intervals. Differences can
-reflect changes in that risk set as well as changes in individual
-hazards.</p>
-<p><strong>Setup</strong>: Specify intervals in “Time Interval
-Stratification” option</p>
-<pre><code>Example: "6, 12, 24" creates intervals: 0-6, 6-12, 12-24 months and the remaining follow-up</code></pre>
-</div>
-<div class="section level3">
-<h3 id="rate-multipliers">Rate Multipliers<a class="anchor" aria-label="anchor" href="#rate-multipliers"></a>
-</h3>
-<p>Choose appropriate multipliers based on event frequency: -
-<strong>Rate per 100 person-time</strong>: Common for moderate event
-rates - <strong>Rate per 1000 person-time</strong>: Useful for rare
-events - <strong>Rate per 10,000 person-time</strong>: For very rare
-events</p>
-</div>
-<div class="section level3">
-<h3 id="confidence-intervals">Confidence Intervals<a class="anchor" aria-label="anchor" href="#confidence-intervals"></a>
-</h3>
-<p>Person-time rates use Poisson exact confidence intervals: -
-<strong>Exact method</strong>: Based on Poisson distribution of event
-counts - <strong>Coverage</strong>: Exact count limits under a Poisson
-model; they do not correct informative censoring, confounding or
-dependence between patients - <strong>Asymmetric intervals</strong>:
-Reflects the nature of count data</p>
-</div>
-<div class="section level3">
-<h3 id="integration-with-survival-analysis">Integration with Survival Analysis<a class="anchor" aria-label="anchor" href="#integration-with-survival-analysis"></a>
-</h3>
-<p>Person-time analysis complements traditional survival methods: -
-<strong>Kaplan-Meier curves</strong>: Show survival probability over
-time - <strong>Cox regression</strong>: Models hazard rates
-(instantaneous person-time rates) - <strong>Log-rank tests</strong>:
-Compare survival distributions - <strong>Person-time rates</strong>:
-Provide absolute event rates</p>
-</div>
-</div>
-<div class="section level2">
-<h2 id="quality-assurance">Quality Assurance<a class="anchor" aria-label="anchor" href="#quality-assurance"></a>
-</h2>
-<div class="section level3">
-<h3 id="data-validation">Data Validation<a class="anchor" aria-label="anchor" href="#data-validation"></a>
-</h3>
-<p>Before person-time analysis:</p>
-<ol style="list-style-type: decimal">
-<li>
-<strong>Check time variables</strong>: Ensure positive, numeric
-values</li>
-<li>
-<strong>Validate event coding</strong>: Confirm the Event Level</li>
-<li>
-<strong>Review missingness</strong>: Address missing time or event
-data</li>
-<li>
-<strong>Assess outliers</strong>: Investigate extremely long or
-short follow-up times</li>
-</ol>
-</div>
-<div class="section level3">
-<h3 id="results-interpretation">Results Interpretation<a class="anchor" aria-label="anchor" href="#results-interpretation"></a>
-</h3>
-<p>When reviewing person-time results:</p>
-<ol style="list-style-type: decimal">
-<li>
-<strong>Biological plausibility</strong>: Do rates make clinical
-sense?</li>
-<li>
-<strong>Confidence intervals</strong>: Are they appropriately wide
-for the data?</li>
-<li>
-<strong>Time trends</strong>: Do time-stratified rates show expected
-patterns?</li>
-<li>
-<strong>Group differences</strong>: Are rate differences clinically
-meaningful?</li>
-</ol>
-</div>
-<div class="section level3">
-<h3 id="common-issues">Common Issues<a class="anchor" aria-label="anchor" href="#common-issues"></a>
-</h3>
-<div class="section level4">
-<h4 id="issue-1-zero-events-in-intervals">Issue 1: Zero Events in Intervals<a class="anchor" aria-label="anchor" href="#issue-1-zero-events-in-intervals"></a>
-</h4>
-<p><strong>Problem</strong>: Some time intervals have no events
-<strong>Solution</strong>: Retain prespecified intervals and report the
-zero rate with its upper confidence limit. A zero count does not
-establish zero hazard; no rate is defined if exposure is also zero.</p>
-</div>
-<div class="section level4">
-<h4 id="issue-2-very-unequal-follow-up">Issue 2: Very Unequal Follow-up<a class="anchor" aria-label="anchor" href="#issue-2-very-unequal-follow-up"></a>
-</h4>
-<p><strong>Problem</strong>: Large variation in follow-up times
-<strong>Solution</strong>: Use time-stratified analysis and report
-median follow-up</p>
-</div>
-<div class="section level4">
-<h4 id="issue-3-competing-risks">Issue 3: Competing Risks<a class="anchor" aria-label="anchor" href="#issue-3-competing-risks"></a>
-</h4>
-<p><strong>Problem</strong>: Multiple event types affecting person-time
-<strong>Note</strong>: jSurvival has no event-specific person-time. Use
-cumulative incidence in competing-risk mode for these data</p>
-</div>
-</div>
-</div>
-<div class="section level2">
-<h2 id="reporting-person-time-results">Reporting Person-Time Results<a class="anchor" aria-label="anchor" href="#reporting-person-time-results"></a>
-</h2>
-<div class="section level3">
-<h3 id="methods-section">Methods Section<a class="anchor" aria-label="anchor" href="#methods-section"></a>
-</h3>
-<pre><code>Person-time analysis was performed to calculate incidence rates accounting 
-for varying follow-up periods. Total person-time was calculated as the sum 
-of individual follow-up periods from [entry criteria] to [endpoint definition]. 
-Incidence rates were calculated as the number of events divided by person-time 
-at risk, expressed per [time unit]. Confidence intervals were calculated using 
-Poisson exact methods. Time-stratified analysis was performed using intervals 
-of [specify intervals] to assess for time-varying hazards.</code></pre>
-</div>
-<div class="section level3">
-<h3 id="results-section">Results Section<a class="anchor" aria-label="anchor" href="#results-section"></a>
-</h3>
-<pre><code>A total of [N] participants contributed [total person-time] [time units] of 
-follow-up (median [median], range [range]). [Number] events occurred during 
-the observation period, yielding an overall incidence rate of [rate] per 
-[multiplier] [time units] (95% CI: [CI]). Incidence rates were [rate 1] in 
-[group 1] and [rate 2] in [group 2] per [multiplier] [time units].</code></pre>
-</div>
-<div class="section level3">
-<h3 id="tables-and-figures">Tables and Figures<a class="anchor" aria-label="anchor" href="#tables-and-figures"></a>
-</h3>
-<div class="section level4">
-<h4 id="table-person-time-analysis-results">Table: Person-Time Analysis Results<a class="anchor" aria-label="anchor" href="#table-person-time-analysis-results"></a>
-</h4>
-<p>A layout example with made-up counts:</p>
-<pre><code>Group           N    Events   Person-Time   Rate/100 PT   95% CI
-Control        150    25       4,200        0.60         0.39-0.88
-Treatment      145    18       4,150        0.43         0.26-0.69
-Total          295    43       8,350        0.51         0.37-0.69</code></pre>
-</div>
-<div class="section level4">
-<h4 id="figure-incidence-rates-by-time-period">Figure: Incidence Rates by Time Period<a class="anchor" aria-label="anchor" href="#figure-incidence-rates-by-time-period"></a>
-</h4>
-<ul>
-<li>Forest plot showing rates and confidence intervals</li>
-<li>Time-stratified analysis results</li>
-<li>Group comparisons over time</li>
-</ul>
-</div>
-</div>
-</div>
-<div class="section level2">
-<h2 id="conclusion">Conclusion<a class="anchor" aria-label="anchor" href="#conclusion"></a>
-</h2>
-<p>Person-time analysis gives event rates that account for varying
-follow-up. The jSurvival module:</p>
-<ol style="list-style-type: decimal">
-<li>
-<strong>Explains</strong> person-time concepts</li>
-<li>
-<strong>Calculates rates</strong> with exact confidence
-intervals</li>
-<li>
-<strong>Reports rates per group</strong>, for crude comparison by
-hand</li>
-<li>
-<strong>Supports time-stratified analysis</strong> for detecting
-temporal patterns</li>
-</ol>
-<p>By incorporating person-time analysis into your survival studies, you
-can: - Provide more accurate and interpretable results - Put study rates
-on a common exposure scale while assessing comparability of populations
-- Better understand temporal patterns in your data - Meet
-epidemiological standards for rate-based analysis</p>
-<p>For questions about person-time analysis, see the <a href="https://www.serdarbalci.com/jsurvival/">jsurvival website</a>.</p>
+<p>The time interval calculator can derive durations from dates. State
+whether you used calendar months or standardized months of 30.4375 days.
+For existing numeric durations, changing the unit label leaves the
+values untouched. Convert the data and interval boundaries together when
+changing units.</p>
+<p>A zero count with positive exposure gives a zero rate and a positive
+upper confidence limit. With zero exposure a rate is undefined. Check
+dates, time resolution and the definition of entry if events occur at
+time zero. Such events count in the numerator and add no exposure.
+Preserve short positive durations when preparing the data.</p>
+<p>When comparing groups, report the group-specific event counts,
+exposure, units and uncertainty. Crude rates can differ because the age
+mix or follow-up patterns differ. The <a href="19-methods-and-reporting.html">methods and reporting guide</a>
+shows how to check rate intervals, age standardization and risk
+sets.</p>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside>

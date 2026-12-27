@@ -79,8 +79,9 @@ datetimeconverter(
 
   Timezone for datetime parsing. Provide an Olson identifier such as
   "Europe/Istanbul", "America/New_York", "UTC", or "system" to use the
-  local machine timezone. Excel serial and Unix epoch conversions always
-  use UTC regardless of this setting.
+  local machine timezone. Text dates and Excel serials (which carry no
+  timezone) are read in this timezone; Unix epoch values are already
+  instants and are not shifted.
 
 - preview_rows:
 

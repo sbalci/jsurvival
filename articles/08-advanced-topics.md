@@ -341,7 +341,7 @@ other_death <- survival(
 
 Fine–Gray regression uses a weighted risk set that includes patients
 after a competing event. In Multivariable Survival, use **Multiple event
-levels** with **Survival Type** set to **Competing Risks**. Report the
+levels** with **Survival type** set to **Competing Risks**. Report the
 ratio as a subdistribution hazard ratio. Use a cumulative incidence
 estimate to report event probabilities at a particular time. [Fine and
 Gray](https://doi.org/10.1080/01621459.1999.10474144)
@@ -578,7 +578,7 @@ combined with the above:
 | `age_stratified_cox = TRUE` | Adjust for age without assuming proportional hazards across age |
 | `age_group_cutpoints` | Age bands for stratification (default `"50, 65, 75"`) |
 | `age_time_scale = TRUE` | Use age, not time-on-study, as the time scale |
-| `age_standardization = TRUE` | Standardized mortality ratio; `age_standardization_method` is `"indirect"` or `"direct"` |
+| `age_standardization = TRUE` | Age-standardized rates: `"indirect"` computes SMRs; `"direct"` computes direct age-standardized rates (per `rate_multiplier` person-time units) |
 | `age_stratified_km = TRUE` | Kaplan-Meier curves per age band |
 
 ### Parametric Survival Models
@@ -664,7 +664,7 @@ res_ms <- multisurvival(
 |----|----|
 | `ci_optimism` | The apparent C-index of a model fitted and evaluated on the same rows is optimistic. This bootstraps the whole fitting procedure to estimate that optimism and subtracts it. Report the corrected figure. |
 | `compare_models` | Drops each term in turn and reports the change in fit, which answers “what is this covariate contributing?” more honestly than reading its p-value. |
-| `show_survmetrics` | Brier score (calibration and discrimination together, lower is better) and time-dependent AUC at the timepoints you name in `survmetrics_timepoints`. |
+| `show_survmetrics` | Brier score (calibration and discrimination together, lower is better) and time-dependent AUC at the timepoints you name in `survmetrics_timepoints`. Each Brier row also gives the index of prediction accuracy, 1 − Brier(model) / Brier(Kaplan-Meier): the relative reduction in prediction error compared with ignoring all covariates. Higher is better, and 0 or below means the model adds nothing at that horizon. |
 | `ac_summary` | With `ac = TRUE` and `adjexplanatory` set, adds adjusted probability summary tables to the adjusted survival curves. |
 
 Optimism correction is still *internal* validation. It tells you how

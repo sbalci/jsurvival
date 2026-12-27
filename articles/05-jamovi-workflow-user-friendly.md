@@ -26,9 +26,8 @@ Each row represents one simulated patient.
 
 ## Step 2: Single-Arm Survival Analysis
 
-Before we compare the treatment groups, let’s first look at the overall
-survival of all patients in our study. This is called a “single-arm”
-survival analysis.
+First estimate event-free survival for the whole cohort. This is called
+a “single-arm” survival analysis.
 
 1.  Go to **Survival \> ClinicoPath Survival \> Single Arm Survival**.
 2.  Move `time` into **Time Elapsed** and keep months as the output
@@ -44,6 +43,16 @@ reaches 50%, the median summarizes the time scale of the endpoint. You
 can also inspect the saved **Single Arm Survival: Kaplan-Meier and
 person-time** workbook.
 
+At month 12, estimated survival is 55.1%. The second plot gives its
+complement, 44.9%. Dividing the 66 observed events by 150 ignores
+censoring before month 12. A different calculation divides 66 by
+1,301.99 person-months to give a rate of 5.07 per 100 person-months.
+
+On a copy, set a 12-month landmark using the original times. Check that
+73 people remain and 40 events occur after the landmark. Times at or
+before month 12 are excluded. A new time of 12 months now refers to
+month 24 from entry.
+
 ## Step 3: Comparing the Treatment Groups
 
 1.  Select the saved **Survival Analysis** result. It assigns `group` to
@@ -54,6 +63,10 @@ person-time** workbook.
     survival curve up to the horizon. The between-group difference is
     measured in months; use a shared horizon supported by follow-up in
     both groups.
+4.  Subtract Treatment (11.47) from Control (16.08). The estimated
+    difference in event-free time through month 24 is 4.61 months. These
+    are unadjusted areas. The saved age-adjusted curves come from a
+    separate Cox model.
 
 **Interpretation:**
 
@@ -100,6 +113,13 @@ The main output of the Cox regression is the **Hazard Ratio (HR)**.
 - **Other covariates** have separate hazard ratios. For example, the age
   hazard ratio is per one-year increase, and each stage is compared with
   the reference stage.
+
+For another check, open **Continuous Marker Survival: exploratory
+cut-off**. The hazard ratio of 1.86 uses the original marker per
+one-unit increase. Read the note below the residuals. With the cut-off
+active the diagnostic tables refer to the grouped model. On a copy,
+disable the cut-off and compare the residuals. Use the continuous
+estimate as the starting point for interpretation.
 
 #### Interpretation (Cox model)
 
