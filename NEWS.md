@@ -1,8 +1,17 @@
 # jsurvival 1.2.3 (2026-12-27)
 
-- No analysis, default or result has changed since 1.2.0. Saved analyses do not
-  need to be recalculated for this version. Versions 1.2.1 and 1.2.2 updated
-  only version numbers and release dates.
+- No statistic or default has changed since 1.2.0. Versions 1.2.1 and 1.2.2
+  updated only version numbers and release dates.
+- **Percentages are proportions.** The Percent column of the Risk Score Summary
+  (Multivariable Survival) and the Percentage column of the Recoded Outcome
+  Summary (Outcome Organizer) now hold 0.375 instead of 37.5 and are no longer
+  rounded. jamovi shows them as percentages, with the number format chosen in
+  its settings. R scripts that read `riskScoreTable$percent` or
+  `outputTable$percentage` need this change. Re-run saved analyses that show
+  these tables.
+- Multivariable Survival names its two hazard ratio plots after the plot style:
+  *Classic Hazard Ratio Plot* and *Detailed Forest Plot*. Both were called
+  *Hazards Regression Plot*.
 - The continuous marker example was listed twice in the Data Library. The
   duplicate entry and its file are removed. The remaining example is
   *Continuous Marker Survival: exploratory cut-off*.

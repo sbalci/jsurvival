@@ -5541,6 +5541,10 @@ msgstr ""
 msgid "Classic hazard ratio plot"
 msgstr ""
 
+#: multisurvival/results/plot.title
+msgid "Classic Hazard Ratio Plot"
+msgstr ""
+
 #: R/survivalcont.b.R
 msgid ""
 "Clear departures from parallelism may indicate a time-varying hazard ratio. "
@@ -7491,6 +7495,10 @@ msgstr ""
 
 #: multisurvival/options/sty/t3.title
 msgid "Detailed forest plot"
+msgstr ""
+
+#: multisurvival/results/plot3.title
+msgid "Detailed Forest Plot"
 msgstr ""
 
 #: singlearm/ui[8].label
@@ -10123,11 +10131,6 @@ msgid ""
 "Hazard-ratio forest plot is not shown for competing risks.\n"
 "The model is Fine-Gray, whose estimates are subdistribution\n"
 "hazard ratios and must not be read as ordinary hazard ratios."
-msgstr ""
-
-#: multisurvival/results/plot.title
-#: multisurvival/results/plot3.title
-msgid "Hazards Regression Plot"
 msgstr ""
 
 #: multisurvival/options/hr.title

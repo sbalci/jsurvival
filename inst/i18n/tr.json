@@ -2972,6 +2972,9 @@
             "Classic hazard ratio plot": [
                 "Klasik tehlike oranı grafiği"
             ],
+            "Classic Hazard Ratio Plot": [
+                "Klasik Tehlike Oranı Grafiği"
+            ],
             "Clear departures from parallelism may indicate a time-varying hazard ratio. Inspect the uncertainty and numbers at risk before drawing conclusions.": [
                 "Paralellikten belirgin sapmalar, tehlike oranının zamanla değiştiğini düşündürebilir. Sonuca varmadan önce belirsizliği ve risk altındaki kişi sayılarını inceleyin."
             ],
@@ -4147,6 +4150,9 @@
             ],
             "Detailed forest plot": [
                 "Ayrıntılı orman grafiği"
+            ],
+            "Detailed Forest Plot": [
+                "Ayrıntılı Orman Grafiği (Forest Plot)"
             ],
             "Detailed Output": [
                 "Ayrıntılı Çıktı"
@@ -5665,9 +5671,6 @@
             ],
             "Hazard-ratio forest plot is not shown for competing risks.\nThe model is Fine-Gray, whose estimates are subdistribution\nhazard ratios and must not be read as ordinary hazard ratios.": [
                 "Yarışan risklerde tehlike oranı forest grafiği gösterilmez.\nModel Fine-Gray'dir; tahminleri alt dağılım\ntehlike oranlarıdır ve olağan tehlike oranları gibi okunmamalıdır."
-            ],
-            "Hazards Regression Plot": [
-                "Tehlike Regresyon Grafiği"
             ],
             "Hazards regression plot": [
                 "Tehlike regresyon grafiği"

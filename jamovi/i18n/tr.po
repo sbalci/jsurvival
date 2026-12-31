@@ -7011,6 +7011,10 @@ msgstr ""
 msgid "Classic hazard ratio plot"
 msgstr "Klasik tehlike oranı grafiği"
 
+#: multisurvival/results/plot.title
+msgid "Classic Hazard Ratio Plot"
+msgstr "Klasik Tehlike Oranı Grafiği"
+
 #: R/survivalcont.b.R
 msgid ""
 "Clear departures from parallelism may indicate a time-varying hazard ratio. "
@@ -9261,6 +9265,10 @@ msgstr "Ayrıntı"
 #: multisurvival/options/sty/t3.title
 msgid "Detailed forest plot"
 msgstr "Ayrıntılı orman grafiği"
+
+#: multisurvival/results/plot3.title
+msgid "Detailed Forest Plot"
+msgstr "Ayrıntılı Orman Grafiği (Forest Plot)"
 
 #: singlearm/ui[8].label
 #: survivalcont/ui[8].label
@@ -12460,11 +12468,6 @@ msgstr ""
 "Yarışan risklerde tehlike oranı forest grafiği gösterilmez.\n"
 "Model Fine-Gray'dir; tahminleri alt dağılım\n"
 "tehlike oranlarıdır ve olağan tehlike oranları gibi okunmamalıdır."
-
-#: multisurvival/results/plot.title
-#: multisurvival/results/plot3.title
-msgid "Hazards Regression Plot"
-msgstr "Tehlike Regresyon Grafiği"
 
 #: multisurvival/options/hr.title
 msgid "Hazards regression plot"

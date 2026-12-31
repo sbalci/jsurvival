@@ -2972,6 +2972,9 @@
             "Classic hazard ratio plot": [
                 ""
             ],
+            "Classic Hazard Ratio Plot": [
+                ""
+            ],
             "Clear departures from parallelism may indicate a time-varying hazard ratio. Inspect the uncertainty and numbers at risk before drawing conclusions.": [
                 ""
             ],
@@ -4146,6 +4149,9 @@
                 ""
             ],
             "Detailed forest plot": [
+                ""
+            ],
+            "Detailed Forest Plot": [
                 ""
             ],
             "Detailed Output": [
@@ -5664,9 +5670,6 @@
                 ""
             ],
             "Hazard-ratio forest plot is not shown for competing risks.\nThe model is Fine-Gray, whose estimates are subdistribution\nhazard ratios and must not be read as ordinary hazard ratios.": [
-                ""
-            ],
-            "Hazards Regression Plot": [
                 ""
             ],
             "Hazards regression plot": [
