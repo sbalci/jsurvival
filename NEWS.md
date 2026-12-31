@@ -1,3 +1,12 @@
+# jsurvival 1.2.3 (2026-12-27)
+
+- No analysis, default or result has changed since 1.2.0. Saved analyses do not
+  need to be recalculated for this version. Versions 1.2.1 and 1.2.2 updated
+  only version numbers and release dates.
+- The continuous marker example was listed twice in the Data Library. The
+  duplicate entry and its file are removed. The remaining example is
+  *Continuous Marker Survival: exploratory cut-off*.
+
 # jsurvival 1.2.0 (2026-12-25)
 
 ## Changes affecting saved results
