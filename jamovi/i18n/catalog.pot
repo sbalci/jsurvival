@@ -8425,10 +8425,6 @@ msgstr ""
 msgid "Error setting variable labels."
 msgstr ""
 
-#: R/multisurvival.b.R
-msgid "Error:"
-msgstr ""
-
 #: R/survival.b.R
 msgid "Error: {message}"
 msgstr ""

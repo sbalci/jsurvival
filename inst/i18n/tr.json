@@ -4667,9 +4667,6 @@
             "Error setting variable labels.": [
                 "Değişken etiketleri ayarlanırken hata oluştu."
             ],
-            "Error:": [
-                "Hata:"
-            ],
             "Error: {message}": [
                 "Hata: {message}"
             ],

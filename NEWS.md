@@ -12,6 +12,12 @@
 - Multivariable Survival names its two hazard ratio plots after the plot style:
   *Classic Hazard Ratio Plot* and *Detailed Forest Plot*. Both were called
   *Hazards Regression Plot*.
+- After an input error, Multivariable Survival, Outcome Organizer and LASSO Cox
+  Regression keep the previous results on screen, greyed, below the error
+  message. Before, the results disappeared. jamovi still removes tables and
+  plots that depend on the setting you changed.
+- When LASSO Cox Regression has too few predictors left to run, the error
+  message names the constant variables it removed.
 - The continuous marker example was listed twice in the Data Library. The
   duplicate entry and its file are removed. The remaining example is
   *Continuous Marker Survival: exploratory cut-off*.
