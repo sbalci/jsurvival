@@ -4814,10 +4814,6 @@ msgstr "Zaman Noktalarında Düzeltilmiş Olasılık"
 msgid "Adjusted probability curve"
 msgstr "Düzeltilmiş olasılık eğrisi"
 
-#: multisurvival/ui[6][0].label
-msgid "Adjusted Probability Curves"
-msgstr "Düzeltilmiş Olasılık Eğrileri"
-
 #: multisurvival/results/plot_adj.title
 msgid "Adjusted Probability Plot"
 msgstr "Düzeltilmiş Olasılık Grafiği"
@@ -4829,10 +4825,6 @@ msgstr "Düzeltilmiş Olasılık Özeti"
 #: multisurvival/options/ac_summary.title
 msgid "Adjusted probability summary tables"
 msgstr "Düzeltilmiş olasılık özet tabloları"
-
-#: multisurvival/ui[6][2].label
-msgid "Adjusted Probability Tables"
-msgstr "Düzeltilmiş Olasılık Tabloları"
 
 #: R/multisurvival.b.R
 msgid "adjusted survival"
@@ -4881,7 +4873,6 @@ msgstr ""
 "Düzeltilmiş eğri zaman noktaları sayısal ve sıfırdan büyük olmalıdır. "
 "Geçersiz girdiler yok sayıldı."
 
-#: multisurvival/ui[6][1].label
 #: survival/options/padjustmethod.title
 msgid "Adjustment Method"
 msgstr "Düzeltme Yöntemi"
@@ -6084,6 +6075,14 @@ msgstr ""
 msgid "Before interpreting results, verify these assumptions:"
 msgstr "Sonuçları yorumlamadan önce şu varsayımları doğrulayın:"
 
+#: survival/options/padjustmethod/BH.title
+msgid "Benjamini-Hochberg (BH)"
+msgstr "Benjamini-Hochberg (BH)"
+
+#: survival/options/padjustmethod/BY.title
+msgid "Benjamini-Yekutieli (BY)"
+msgstr "Benjamini-Yekutieli (BY)"
+
 #: R/survival.b.R
 msgid "Best For"
 msgstr "En Uygun Olduğu Durum"
@@ -6107,10 +6106,6 @@ msgstr ""
 #: R/survivalcont.b.R
 msgid "Beyond the observed follow-up of this group."
 msgstr "Bu grubun gözlemlenen takip süresinin ötesinde."
-
-#: survival/options/padjustmethod/BH.title
-msgid "BH"
-msgstr "BH"
 
 #: R/multisurvival.b.R
 msgid "Bias-corrected estimate"
@@ -6163,8 +6158,8 @@ msgid "Blue: lambda.min, Green: lambda.1se"
 msgstr "Mavi: lambda.min, yeşil: lambda.1se"
 
 #: survival/options/padjustmethod/bonferroni.title
-msgid "bonferroni"
-msgstr "bonferroni"
+msgid "Bonferroni"
+msgstr "Bonferroni"
 
 #: R/survival.b.R
 #: survival/results/bootstrapValidationTable.title
@@ -6231,13 +6226,6 @@ msgid ""
 msgstr ""
 "Değişken başına olay sayısı sınırda (EPV ≈ {epv}). Odds oranlarını dikkatle "
 "yorumlayın."
-
-#: multisurvival/options/medianline/hv.title
-#: singlearm/options/medianline/hv.title
-#: survival/options/medianline/hv.title
-#: survivalcont/options/medianline/hv.title
-msgid "both"
-msgstr "her ikisi"
 
 #: R/timeinterval.b.R
 msgid ""
@@ -6316,10 +6304,6 @@ msgstr ""
 "Brier skoru, zamana bağlı EAA ve IBS tam olarak tanımlanmış bir model "
 "gerektirir; etkilenen terimleri çıkarın ya da birleştirin ve yeniden "
 "çalıştırın."
-
-#: survival/options/padjustmethod/BY.title
-msgid "BY"
-msgstr "BY"
 
 #: R/survival.b.R
 #: multisurvival/results/cindexValidation.columns.title
@@ -6400,11 +6384,6 @@ msgstr ""
 "Hesaplanan süreler sonlu olmalıdır. Tarih aralıklarını ve zaman birimlerini "
 "kontrol edin."
 
-#: multisurvival/ui[2][2].label
-#: singlearm/ui[2][2].label
-msgid "Calculated Outcome to Data"
-msgstr "Hesaplanan Sonlanımı Veriye Ekle"
-
 #: survivalcont/options/calculatedtime.title
 #: survivalcont/ui[2][0][0]/calculatedtime.label
 msgid "Calculated survival time"
@@ -6435,11 +6414,6 @@ msgstr ""
 #: timeinterval/results/calculated_time.title
 msgid "Calculated Time Intervals"
 msgstr "Hesaplanan Zaman Aralıkları"
-
-#: multisurvival/ui[1][2].label
-#: singlearm/ui[1][2].label
-msgid "Calculated Time to Data"
-msgstr "Hesaplanan Süreyi Veriye Ekle"
 
 #: R/timeinterval.b.R
 msgid ""
@@ -9036,18 +9010,21 @@ msgstr ""
 
 #: R/outcomeorganizer.b.R
 #: R/utils-survivaldata.R
+msgid "days"
+msgstr "gün"
+
 #: multisurvival/options/timetypeoutput/days.title
 #: singlearm/options/timetypeoutput/days.title
 #: survival/options/timetypeoutput/days.title
 #: survivalcont/options/timetypeoutput/days.title
-msgid "days"
-msgstr "gün"
-
 #: timeinterval/options/output_unit/days.title
 msgid "Days"
 msgstr "Gün"
 
 #: datetimeconverter/options/datetime_format/dmy.title
+#: singlearm/options/timetypedata/dmy.title
+#: survival/options/timetypedata/dmy.title
+#: survivalcont/options/timetypedata/dmy.title
 #: timeinterval/options/time_format/dmy.title
 msgid "DD-MM-YYYY (or DD/MM/YYYY)"
 msgstr "GG-AA-YYYY (veya GG/AA/YYYY)"
@@ -9065,6 +9042,9 @@ msgid "DD-MM-YYYY or DD/MM/YYYY (European format)"
 msgstr "DD-MM-YYYY veya DD/MM/YYYY (Avrupa biçimi)"
 
 #: datetimeconverter/options/datetime_format/dym.title
+#: singlearm/options/timetypedata/dym.title
+#: survival/options/timetypedata/dym.title
+#: survivalcont/options/timetypedata/dym.title
 #: timeinterval/options/time_format/dym.title
 msgid "DD-YYYY-MM"
 msgstr "GG-YYYY-AA"
@@ -9782,12 +9762,6 @@ msgstr "Sapma Kalıntılarının Dağılımı"
 msgid "Distribution of Recoded Outcome Values"
 msgstr "Yeniden Kodlanan Sonuç Değerlerinin Dağılımı"
 
-#: singlearm/options/timetypedata/dmy.title
-#: survival/options/timetypedata/dmy.title
-#: survivalcont/options/timetypedata/dmy.title
-msgid "dmy"
-msgstr "gaa"
-
 #: R/survivalcont.b.R
 msgid "Do not infer treatment benefit or causality from prognostic separation"
 msgstr "Prognostik ayrışmadan tedavi yararı veya nedensellik çıkarmayın"
@@ -9834,12 +9808,6 @@ msgid ""
 msgstr ""
 "Yinelenen, pozitif olmayan, sayısal olmayan veya aralık dışı aralık "
 "sınırları yoksayıldı."
-
-#: singlearm/options/timetypedata/dym.title
-#: survival/options/timetypedata/dym.title
-#: survivalcont/options/timetypedata/dym.title
-msgid "dym"
-msgstr "gya"
 
 #: R/survivalcont.b.R
 msgid ""
@@ -11406,6 +11374,10 @@ msgstr "Orta"
 msgid "Fair (70 to <85% success)"
 msgstr "Orta (%70 ile <%85 başarı)"
 
+#: survival/options/padjustmethod/fdr.title
+msgid "False discovery rate (same as Benjamini-Hochberg)"
+msgstr "Yanlış keşif oranı (Benjamini-Hochberg ile aynı)"
+
 #: R/oddsratio.b.R
 msgid "False Negative"
 msgstr "Yanlış Negatif"
@@ -11413,10 +11385,6 @@ msgstr "Yanlış Negatif"
 #: R/oddsratio.b.R
 msgid "False Positive"
 msgstr "Yanlış Pozitif"
-
-#: survival/options/padjustmethod/fdr.title
-msgid "fdr (same method as BH)"
-msgstr "fdr (BH ile aynı yöntem)"
 
 #: R/datetimeconverter.b.R
 msgid "Features:"
@@ -11439,6 +11407,10 @@ msgstr "daha az"
 #: R/survival.b.R
 msgid "Fewer patients = wider confidence intervals"
 msgstr "Daha az hasta = daha geniş güven aralıkları"
+
+#: R/survival.b.R
+msgid "Fewer than 5 patients fall in this risk group, so it is not assessed."
+msgstr "Bu risk grubunda 5'ten az hasta bulunduğu için grup değerlendirilmedi."
 
 #: R/survival.b.R
 msgid ""
@@ -12041,10 +12013,6 @@ msgstr "Biçim Algılama"
 msgid "Format Detection Failed"
 msgstr "Biçim Algılama Başarısız Oldu"
 
-#: datetimeconverter/ui[1][0].label
-msgid "Format Selection"
-msgstr "Biçim Seçimi"
-
 #: R/datetimeconverter.b.R
 msgid ""
 "Format was automatically detected. If results look incorrect, try manually "
@@ -12567,23 +12535,30 @@ msgid "Historical controls from your institution"
 msgstr "Kurumunuzun tarihsel kontrolleri"
 
 #: survival/options/padjustmethod/hochberg.title
-msgid "hochberg"
-msgstr "hochberg"
+msgid "Hochberg"
+msgstr "Hochberg"
 
 #: survival/options/padjustmethod/holm.title
-msgid "holm"
-msgstr "holm"
+msgid "Holm"
+msgstr "Holm"
 
 #: survival/options/padjustmethod/hommel.title
-msgid "hommel"
-msgstr "hommel"
+msgid "Hommel"
+msgstr "Hommel"
 
 #: multisurvival/options/medianline/h.title
 #: singlearm/options/medianline/h.title
 #: survival/options/medianline/h.title
 #: survivalcont/options/medianline/h.title
-msgid "horizontal"
-msgstr "yatay"
+msgid "Horizontal"
+msgstr "Yatay"
+
+#: multisurvival/options/medianline/hv.title
+#: singlearm/options/medianline/hv.title
+#: survival/options/medianline/hv.title
+#: survivalcont/options/medianline/hv.title
+msgid "Horizontal and vertical"
+msgstr "Yatay ve dikey"
 
 #: R/datetimeconverter.b.R
 #: datetimeconverter/options/extract_hour.title
@@ -13856,9 +13831,9 @@ msgstr ""
 msgid "Kaplan-Meier"
 msgstr "Kaplan-Meier"
 
-#: multisurvival/ui[3][2].label
-msgid "Kaplan-Meier by 1 or 2 Categorical Variables"
-msgstr "1 veya 2 Kategorik Değişkene Göre Kaplan-Meier"
+#: multisurvival/ui[3][2]/km.label
+msgid "Kaplan-Meier by 1 or 2 categorical variables"
+msgstr "1 veya 2 kategorik değişkene göre Kaplan-Meier"
 
 #: R/multisurvival.b.R
 msgid ""
@@ -14002,10 +13977,6 @@ msgstr "KMunicate tarzı grafik (yayına hazır)"
 #: R/lassocox.b.R
 msgid "Lambda rule"
 msgstr "Lambda kuralı"
-
-#: lassocox/ui[2][0].label
-msgid "Lambda selection"
-msgstr "Lambda seçimi"
 
 #: lassocox/options/lambda.title
 msgid "Lambda selection rule"
@@ -14719,12 +14690,6 @@ msgstr ""
 "tahmin edilemedi: {variables}. Modele dayalı tahminleri yorumlamadan önce "
 "Firth cezalı regresyonu etkinleştirin veya seyrek kategorileri birleştirin."
 
-#: singlearm/options/timetypedata/mdy.title
-#: survival/options/timetypedata/mdy.title
-#: survivalcont/options/timetypedata/mdy.title
-msgid "mdy"
-msgstr "ayg"
-
 #: R/survival.b.R
 msgid "Mean absolute difference across risk groups"
 msgstr "Risk grupları arasındaki ortalama mutlak fark"
@@ -15240,6 +15205,9 @@ msgid "Mixing cause-specific and subdistribution hazards in competing risks"
 msgstr "Yarışan risklerde nedene özgü ve alt dağılım tehlikelerini karıştırmak"
 
 #: datetimeconverter/options/datetime_format/mdy.title
+#: singlearm/options/timetypedata/mdy.title
+#: survival/options/timetypedata/mdy.title
+#: survivalcont/options/timetypedata/mdy.title
 #: timeinterval/options/time_format/mdy.title
 msgid "MM-DD-YYYY (or MM/DD/YYYY)"
 msgstr "AA-GG-YYYY (veya AA/GG/YYYY)"
@@ -15261,6 +15229,9 @@ msgid "MM-YYYY (day set to the 1st)"
 msgstr "MM-YYYY (gün 1 olarak ayarlanır)"
 
 #: datetimeconverter/options/datetime_format/myd.title
+#: singlearm/options/timetypedata/myd.title
+#: survival/options/timetypedata/myd.title
+#: survivalcont/options/timetypedata/myd.title
 #: timeinterval/options/time_format/myd.title
 msgid "MM-YYYY-DD"
 msgstr "AA-YYYY-GG"
@@ -15504,19 +15475,19 @@ msgid "Month-Year-Day"
 msgstr "Ay-Yıl-Gün"
 
 #: R/utils-survivaldata.R
-#: multisurvival/options/timetypeoutput/months.title
-#: survival/options/timetypeoutput/months.title
-#: survivalcont/options/timetypeoutput/months.title
 msgid "months"
 msgstr "ay"
 
+#: multisurvival/options/timetypeoutput/months.title
+#: survival/options/timetypeoutput/months.title
+#: survivalcont/options/timetypeoutput/months.title
 #: timeinterval/options/output_unit/months.title
 msgid "Months"
 msgstr "Ay"
 
 #: singlearm/options/timetypeoutput/months.title
-msgid "months (recommended for oncology)"
-msgstr "ay (onkoloji için önerilir)"
+msgid "Months (recommended for oncology)"
+msgstr "Ay (onkoloji için önerilir)"
 
 #: R/survivalcont.b.R
 msgid "more"
@@ -15740,12 +15711,6 @@ msgstr "Çok Değişkenli Sağkalım böyle bir model kurar."
 #: package/datasets/MultivariableSurvival:categoricalandcontinuouspredictors.name
 msgid "Multivariable Survival: categorical and continuous predictors"
 msgstr "Çok Değişkenli Sağkalım: kategorik ve sürekli öngördürücüler"
-
-#: singlearm/options/timetypedata/myd.title
-#: survival/options/timetypedata/myd.title
-#: survivalcont/options/timetypedata/myd.title
-msgid "myd"
-msgstr "ayg"
 
 #: R/survival.b.R
 msgid "N = {n} observations."
@@ -16347,6 +16312,11 @@ msgstr ""
 "Hariç tutmalardan sonra {var} değişkeninin {levels} düzey(ler)inde hasta "
 "kalmadı; bu nedenle bu düzeyler çıkarıldı."
 
+#: R/multisurvival.b.R
+#: R/survival.b.R
+msgid "No patients remain in this group after exclusions."
+msgstr "Dışlamalardan sonra bu grupta hasta kalmadı."
+
 #: R/survivalcont.b.R
 msgid "No Positive Follow-up"
 msgstr "Pozitif Takip Süresi Yok"
@@ -16702,16 +16672,16 @@ msgid "Non-Linearity Test (Likelihood Ratio)"
 msgstr "Doğrusalsızlık Testi (Olabilirlik Oranı)"
 
 #: R/lassocox.b.R
-msgid "None"
-msgstr "Yok"
-
-#: R/lassocox.b.R
-#: R/outcomeorganizer.b.R
 #: multisurvival/options/medianline/none.title
 #: singlearm/options/medianline/none.title
 #: survival/options/padjustmethod/none.title
 #: survival/options/medianline/none.title
 #: survivalcont/options/medianline/none.title
+msgid "None"
+msgstr "Yok"
+
+#: R/lassocox.b.R
+#: R/outcomeorganizer.b.R
 msgid "none"
 msgstr "yok"
 
@@ -19645,10 +19615,6 @@ msgstr ""
 msgid "Preview"
 msgstr "Önizleme"
 
-#: datetimeconverter/ui[2][0].label
-msgid "Preview Options"
-msgstr "Önizleme Seçenekleri"
-
 #: outcomeorganizer/options/eventPriority.title
 msgid "Priority event type"
 msgstr "Öncelikli Olay Türü"
@@ -19718,7 +19684,6 @@ msgstr "Orantılı Tehlikeler Değerlendirmesi"
 msgid "Proportional Hazards Assessment & Recommendations"
 msgstr "Orantılı Hazardlar Değerlendirmesi ve Önerileri"
 
-#: multisurvival/ui[3][1].label
 #: multisurvival/results/cox_phTable.title
 #: survival/results/cox_phTable.title
 msgid "Proportional Hazards Assumption"
@@ -22337,10 +22302,6 @@ msgstr "İstatistiksel analiz yöntemleri"
 msgid "Statistical Analysis Warning"
 msgstr "İstatistiksel analiz uyarısı"
 
-#: R/oddsratio.b.R
-msgid "Statistical Assumptions Check:"
-msgstr "İstatistiksel Varsayım Kontrolü:"
-
 #: multisurvival/results/glossaryPanel.title
 msgid "Statistical Glossary"
 msgstr "İstatistik Sözlüğü"
@@ -22420,7 +22381,6 @@ msgstr "Tabakalama değişkeni"
 #: multisurvival/options/stratvar.title
 #: multisurvival/ui[0][7].label
 #: multisurvival/ui[7].label
-#: multisurvival/ui[7][0].label
 msgid "Stratification Variables"
 msgstr "Tabakalandırma Değişkenleri"
 
@@ -23261,7 +23221,6 @@ msgstr "Sistem varsayılanı"
 msgid "System Timezone"
 msgstr "Sistem Saat Dilimi"
 
-#: survival/ui[6][0].label
 #: survivalcont/ui[5][0].label
 msgid "Table Configuration"
 msgstr "Tablo Yapılandırması"
@@ -26769,7 +26728,7 @@ msgstr ""
 "değerleri verir. \"default\" sözcüğü (veya boş kutu) seçilen birimde 1, 3 ve "
 "5 yılı seçer (örneğin gün için 365, 1095 ve 1825)."
 
-#: survival/ui[6][0][0]/cutp.label
+#: survival/ui[6][0]/cutp.label
 msgid "Time points for table"
 msgstr "Tablo için Zaman Noktaları"
 
@@ -26896,7 +26855,7 @@ msgstr "Çıktı Zaman Türü"
 #: multisurvival/options/timetypeoutput.title
 #: singlearm/options/timetypeoutput.title
 #: survival/ui[2][0][0][1][0]/timetypeoutput.label
-#: survivalcont/ui[2][1][0]/timetypeoutput.label
+#: survivalcont/ui[2][1]/timetypeoutput.label
 msgid "Time type in output"
 msgstr "Çıktı Zaman Türü"
 
@@ -26912,10 +26871,6 @@ msgstr "Zaman birimi"
 #: timeinterval/options/output_unit.title
 msgid "Time unit for results"
 msgstr "Sonuçlar için zaman birimi"
-
-#: survivalcont/ui[2][1].label
-msgid "Time Unit of the Analysis"
-msgstr "Analizin Zaman Birimi"
 
 #: R/outcomeorganizer.b.R
 #: R/survivalcont.b.R
@@ -27040,7 +26995,6 @@ msgid "Times In A Daylight-Saving Gap"
 msgstr "Yaz Saati Geçiş Boşluğundaki Saatler"
 
 #: datetimeconverter/options/timezone.title
-#: datetimeconverter/ui[3][1].label
 #: timeinterval/options/timezone.title
 msgid "Timezone"
 msgstr "Saat Dilimi"
@@ -27319,7 +27273,6 @@ msgstr "İki Grup"
 #: R/survival.b.R
 #: R/survivalcont.b.R
 #: datetimeconverter/options/two_digit_year.title
-#: datetimeconverter/ui[3][0].label
 msgid "Two-digit years"
 msgstr "İki basamaklı yıllar"
 
@@ -28109,7 +28062,7 @@ msgstr "Değişken Bulunamadı"
 msgid "Variable Requirements:"
 msgstr "Değişken Gereksinimleri:"
 
-#: multisurvival/ui[7][0]/use_stratify.label
+#: multisurvival/ui[7]/use_stratify.label
 msgid "Variable stratification"
 msgstr "Değişken tabakalandırması"
 
@@ -28179,8 +28132,8 @@ msgstr "Değişken adında özel karakter olmadığını doğrulayın"
 #: singlearm/options/medianline/v.title
 #: survival/options/medianline/v.title
 #: survivalcont/options/medianline/v.title
-msgid "vertical"
-msgstr "dikey"
+msgid "Vertical"
+msgstr "Dikey"
 
 #: R/survivalcont.b.R
 msgid "Very Few Events in Group"
@@ -28388,13 +28341,13 @@ msgid "Week number (Jan-1 blocks, not ISO)"
 msgstr "Hafta numarası (ISO değil, 1 Ocak blokları)"
 
 #: R/utils-survivaldata.R
+msgid "weeks"
+msgstr "hafta"
+
 #: multisurvival/options/timetypeoutput/weeks.title
 #: singlearm/options/timetypeoutput/weeks.title
 #: survival/options/timetypeoutput/weeks.title
 #: survivalcont/options/timetypeoutput/weeks.title
-msgid "weeks"
-msgstr "hafta"
-
 #: timeinterval/options/output_unit/weeks.title
 msgid "Weeks"
 msgstr "Hafta"
@@ -28408,13 +28361,12 @@ msgid "Weighted Log-Rank Test Interpretation"
 msgstr "Ağırlıklı Log-Rank Testi Yorumu"
 
 #: R/survival.b.R
-#: survival/ui[4][5].label
 msgid "Weighted Log-Rank Tests"
 msgstr "Ağırlıklı Log-Rank Testleri"
 
 #: R/survival.b.R
 #: survival/options/weightedLogRank.title
-#: survival/ui[4][5][0]/weightedLogRank.label
+#: survival/ui[4][5]/weightedLogRank.label
 msgid "Weighted log-rank tests"
 msgstr "Ağırlıklı log-rank testleri"
 
@@ -28933,12 +28885,6 @@ msgstr "Y ekseni başlangıcı"
 msgid "Y-axis:"
 msgstr "Y ekseni:"
 
-#: singlearm/options/timetypedata/ydm.title
-#: survival/options/timetypedata/ydm.title
-#: survivalcont/options/timetypedata/ydm.title
-msgid "ydm"
-msgstr "yga"
-
 #: R/datetimeconverter.b.R
 #: datetimeconverter/options/extract_year.title
 #: datetimeconverter/options/year_out.title
@@ -28968,13 +28914,13 @@ msgid "Year-Month-Day Hour-Minute-Second"
 msgstr "Yıl-Ay-Gün Saat-Dakika-Saniye"
 
 #: R/utils-survivaldata.R
+msgid "years"
+msgstr "yıl"
+
 #: multisurvival/options/timetypeoutput/years.title
 #: singlearm/options/timetypeoutput/years.title
 #: survival/options/timetypeoutput/years.title
 #: survivalcont/options/timetypeoutput/years.title
-msgid "years"
-msgstr "yıl"
-
 #: timeinterval/options/output_unit/years.title
 msgid "Years"
 msgstr "Yıl"
@@ -28982,18 +28928,6 @@ msgstr "Yıl"
 #: R/lassocox.b.R
 msgid "Yes"
 msgstr "Evet"
-
-#: singlearm/options/timetypedata/ymd.title
-#: survival/options/timetypedata/ymd.title
-#: survivalcont/options/timetypedata/ymd.title
-msgid "ymd"
-msgstr "yag"
-
-#: singlearm/options/timetypedata/ymdhms.title
-#: survival/options/timetypedata/ymdhms.title
-#: survivalcont/options/timetypedata/ymdhms.title
-msgid "ymdhms"
-msgstr "yagssd"
 
 #: R/multisurvival.b.R
 msgid "You have selected more than two variables."
@@ -29008,6 +28942,9 @@ msgstr ""
 "içerebilir. Tek bir saat dilimindeki yerel çalışmalar için uygundur."
 
 #: datetimeconverter/options/datetime_format/ydm.title
+#: singlearm/options/timetypedata/ydm.title
+#: survival/options/timetypedata/ydm.title
+#: survivalcont/options/timetypedata/ydm.title
 #: timeinterval/options/time_format/ydm.title
 msgid "YYYY-DD-MM"
 msgstr "YYYY-GG-AA"
@@ -29017,6 +28954,9 @@ msgid "YYYY-MM (day set to the 1st)"
 msgstr "YYYY-MM (gün 1 olarak ayarlanır)"
 
 #: datetimeconverter/options/datetime_format/ymd.title
+#: singlearm/options/timetypedata/ymd.title
+#: survival/options/timetypedata/ymd.title
+#: survivalcont/options/timetypedata/ymd.title
 #: timeinterval/options/time_format/ymd.title
 msgid "YYYY-MM-DD"
 msgstr "YYYY-AA-GG"
@@ -29030,6 +28970,9 @@ msgid "YYYY-MM-DD HH:MM"
 msgstr "YYYY-AA-GG SS:DD"
 
 #: datetimeconverter/options/datetime_format/ymdhms.title
+#: singlearm/options/timetypedata/ymdhms.title
+#: survival/options/timetypedata/ymdhms.title
+#: survivalcont/options/timetypedata/ymdhms.title
 #: timeinterval/options/time_format/ymdhms.title
 msgid "YYYY-MM-DD HH:MM:SS"
 msgstr "YYYY-AA-GG SS:DD:SS"

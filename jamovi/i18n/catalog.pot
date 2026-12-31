@@ -3684,10 +3684,6 @@ msgstr ""
 msgid "Adjusted probability curve"
 msgstr ""
 
-#: multisurvival/ui[6][0].label
-msgid "Adjusted Probability Curves"
-msgstr ""
-
 #: multisurvival/results/plot_adj.title
 msgid "Adjusted Probability Plot"
 msgstr ""
@@ -3698,10 +3694,6 @@ msgstr ""
 
 #: multisurvival/options/ac_summary.title
 msgid "Adjusted probability summary tables"
-msgstr ""
-
-#: multisurvival/ui[6][2].label
-msgid "Adjusted Probability Tables"
 msgstr ""
 
 #: R/multisurvival.b.R
@@ -3744,7 +3736,6 @@ msgid ""
 "entries were ignored."
 msgstr ""
 
-#: multisurvival/ui[6][1].label
 #: survival/options/padjustmethod.title
 msgid "Adjustment Method"
 msgstr ""
@@ -4746,6 +4737,14 @@ msgstr ""
 msgid "Before interpreting results, verify these assumptions:"
 msgstr ""
 
+#: survival/options/padjustmethod/BH.title
+msgid "Benjamini-Hochberg (BH)"
+msgstr ""
+
+#: survival/options/padjustmethod/BY.title
+msgid "Benjamini-Yekutieli (BY)"
+msgstr ""
+
 #: R/survival.b.R
 msgid "Best For"
 msgstr ""
@@ -4766,10 +4765,6 @@ msgstr ""
 
 #: R/survivalcont.b.R
 msgid "Beyond the observed follow-up of this group."
-msgstr ""
-
-#: survival/options/padjustmethod/BH.title
-msgid "BH"
 msgstr ""
 
 #: R/multisurvival.b.R
@@ -4818,7 +4813,7 @@ msgid "Blue: lambda.min, Green: lambda.1se"
 msgstr ""
 
 #: survival/options/padjustmethod/bonferroni.title
-msgid "bonferroni"
+msgid "Bonferroni"
 msgstr ""
 
 #: R/survival.b.R
@@ -4885,13 +4880,6 @@ msgid ""
 "caution."
 msgstr ""
 
-#: multisurvival/options/medianline/hv.title
-#: singlearm/options/medianline/hv.title
-#: survival/options/medianline/hv.title
-#: survivalcont/options/medianline/hv.title
-msgid "both"
-msgstr ""
-
 #: R/timeinterval.b.R
 msgid ""
 "Both date columns were read as Unix epoch seconds (seconds since 1970-01-01 "
@@ -4951,10 +4939,6 @@ msgstr ""
 msgid ""
 "Brier score, time-dependent AUC and IBS require a fully identified model; "
 "remove or combine the affected term(s) and re-run."
-msgstr ""
-
-#: survival/options/padjustmethod/BY.title
-msgid "BY"
 msgstr ""
 
 #: R/survival.b.R
@@ -5023,11 +5007,6 @@ msgstr ""
 msgid "Calculated intervals must be finite. Check the date ranges and time units."
 msgstr ""
 
-#: multisurvival/ui[2][2].label
-#: singlearm/ui[2][2].label
-msgid "Calculated Outcome to Data"
-msgstr ""
-
 #: survivalcont/options/calculatedtime.title
 #: survivalcont/ui[2][0][0]/calculatedtime.label
 msgid "Calculated survival time"
@@ -5054,11 +5033,6 @@ msgstr ""
 
 #: timeinterval/results/calculated_time.title
 msgid "Calculated Time Intervals"
-msgstr ""
-
-#: multisurvival/ui[1][2].label
-#: singlearm/ui[1][2].label
-msgid "Calculated Time to Data"
 msgstr ""
 
 #: R/timeinterval.b.R
@@ -7299,18 +7273,21 @@ msgstr ""
 
 #: R/outcomeorganizer.b.R
 #: R/utils-survivaldata.R
+msgid "days"
+msgstr ""
+
 #: multisurvival/options/timetypeoutput/days.title
 #: singlearm/options/timetypeoutput/days.title
 #: survival/options/timetypeoutput/days.title
 #: survivalcont/options/timetypeoutput/days.title
-msgid "days"
-msgstr ""
-
 #: timeinterval/options/output_unit/days.title
 msgid "Days"
 msgstr ""
 
 #: datetimeconverter/options/datetime_format/dmy.title
+#: singlearm/options/timetypedata/dmy.title
+#: survival/options/timetypedata/dmy.title
+#: survivalcont/options/timetypedata/dmy.title
 #: timeinterval/options/time_format/dmy.title
 msgid "DD-MM-YYYY (or DD/MM/YYYY)"
 msgstr ""
@@ -7328,6 +7305,9 @@ msgid "DD-MM-YYYY or DD/MM/YYYY (European format)"
 msgstr ""
 
 #: datetimeconverter/options/datetime_format/dym.title
+#: singlearm/options/timetypedata/dym.title
+#: survival/options/timetypedata/dym.title
+#: survivalcont/options/timetypedata/dym.title
 #: timeinterval/options/time_format/dym.title
 msgid "DD-YYYY-MM"
 msgstr ""
@@ -7922,12 +7902,6 @@ msgstr ""
 msgid "Distribution of Recoded Outcome Values"
 msgstr ""
 
-#: singlearm/options/timetypedata/dmy.title
-#: survival/options/timetypedata/dmy.title
-#: survivalcont/options/timetypedata/dmy.title
-msgid "dmy"
-msgstr ""
-
 #: R/survivalcont.b.R
 msgid "Do not infer treatment benefit or causality from prognostic separation"
 msgstr ""
@@ -7962,12 +7936,6 @@ msgstr ""
 msgid ""
 "Duplicate, non-positive, non-numeric, or out-of-range interval boundaries "
 "were ignored."
-msgstr ""
-
-#: singlearm/options/timetypedata/dym.title
-#: survival/options/timetypedata/dym.title
-#: survivalcont/options/timetypedata/dym.title
-msgid "dym"
 msgstr ""
 
 #: R/survivalcont.b.R
@@ -9258,16 +9226,16 @@ msgstr ""
 msgid "Fair (70 to <85% success)"
 msgstr ""
 
+#: survival/options/padjustmethod/fdr.title
+msgid "False discovery rate (same as Benjamini-Hochberg)"
+msgstr ""
+
 #: R/oddsratio.b.R
 msgid "False Negative"
 msgstr ""
 
 #: R/oddsratio.b.R
 msgid "False Positive"
-msgstr ""
-
-#: survival/options/padjustmethod/fdr.title
-msgid "fdr (same method as BH)"
 msgstr ""
 
 #: R/datetimeconverter.b.R
@@ -9287,6 +9255,10 @@ msgstr ""
 
 #: R/survival.b.R
 msgid "Fewer patients = wider confidence intervals"
+msgstr ""
+
+#: R/survival.b.R
+msgid "Fewer than 5 patients fall in this risk group, so it is not assessed."
 msgstr ""
 
 #: R/survival.b.R
@@ -9776,10 +9748,6 @@ msgstr ""
 msgid "Format Detection Failed"
 msgstr ""
 
-#: datetimeconverter/ui[1][0].label
-msgid "Format Selection"
-msgstr ""
-
 #: R/datetimeconverter.b.R
 msgid ""
 "Format was automatically detected. If results look incorrect, try manually "
@@ -10223,22 +10191,29 @@ msgid "Historical controls from your institution"
 msgstr ""
 
 #: survival/options/padjustmethod/hochberg.title
-msgid "hochberg"
+msgid "Hochberg"
 msgstr ""
 
 #: survival/options/padjustmethod/holm.title
-msgid "holm"
+msgid "Holm"
 msgstr ""
 
 #: survival/options/padjustmethod/hommel.title
-msgid "hommel"
+msgid "Hommel"
 msgstr ""
 
 #: multisurvival/options/medianline/h.title
 #: singlearm/options/medianline/h.title
 #: survival/options/medianline/h.title
 #: survivalcont/options/medianline/h.title
-msgid "horizontal"
+msgid "Horizontal"
+msgstr ""
+
+#: multisurvival/options/medianline/hv.title
+#: singlearm/options/medianline/hv.title
+#: survival/options/medianline/hv.title
+#: survivalcont/options/medianline/hv.title
+msgid "Horizontal and vertical"
 msgstr ""
 
 #: R/datetimeconverter.b.R
@@ -11289,8 +11264,8 @@ msgstr ""
 msgid "Kaplan-Meier"
 msgstr ""
 
-#: multisurvival/ui[3][2].label
-msgid "Kaplan-Meier by 1 or 2 Categorical Variables"
+#: multisurvival/ui[3][2]/km.label
+msgid "Kaplan-Meier by 1 or 2 categorical variables"
 msgstr ""
 
 #: R/multisurvival.b.R
@@ -11421,10 +11396,6 @@ msgstr ""
 
 #: R/lassocox.b.R
 msgid "Lambda rule"
-msgstr ""
-
-#: lassocox/ui[2][0].label
-msgid "Lambda selection"
 msgstr ""
 
 #: lassocox/options/lambda.title
@@ -12046,12 +12017,6 @@ msgid ""
 "before interpreting model-based predictions."
 msgstr ""
 
-#: singlearm/options/timetypedata/mdy.title
-#: survival/options/timetypedata/mdy.title
-#: survivalcont/options/timetypedata/mdy.title
-msgid "mdy"
-msgstr ""
-
 #: R/survival.b.R
 msgid "Mean absolute difference across risk groups"
 msgstr ""
@@ -12508,6 +12473,9 @@ msgid "Mixing cause-specific and subdistribution hazards in competing risks"
 msgstr ""
 
 #: datetimeconverter/options/datetime_format/mdy.title
+#: singlearm/options/timetypedata/mdy.title
+#: survival/options/timetypedata/mdy.title
+#: survivalcont/options/timetypedata/mdy.title
 #: timeinterval/options/time_format/mdy.title
 msgid "MM-DD-YYYY (or MM/DD/YYYY)"
 msgstr ""
@@ -12529,6 +12497,9 @@ msgid "MM-YYYY (day set to the 1st)"
 msgstr ""
 
 #: datetimeconverter/options/datetime_format/myd.title
+#: singlearm/options/timetypedata/myd.title
+#: survival/options/timetypedata/myd.title
+#: survivalcont/options/timetypedata/myd.title
 #: timeinterval/options/time_format/myd.title
 msgid "MM-YYYY-DD"
 msgstr ""
@@ -12748,18 +12719,18 @@ msgid "Month-Year-Day"
 msgstr ""
 
 #: R/utils-survivaldata.R
-#: multisurvival/options/timetypeoutput/months.title
-#: survival/options/timetypeoutput/months.title
-#: survivalcont/options/timetypeoutput/months.title
 msgid "months"
 msgstr ""
 
+#: multisurvival/options/timetypeoutput/months.title
+#: survival/options/timetypeoutput/months.title
+#: survivalcont/options/timetypeoutput/months.title
 #: timeinterval/options/output_unit/months.title
 msgid "Months"
 msgstr ""
 
 #: singlearm/options/timetypeoutput/months.title
-msgid "months (recommended for oncology)"
+msgid "Months (recommended for oncology)"
 msgstr ""
 
 #: R/survivalcont.b.R
@@ -12957,12 +12928,6 @@ msgstr ""
 
 #: package/datasets/MultivariableSurvival:categoricalandcontinuouspredictors.name
 msgid "Multivariable Survival: categorical and continuous predictors"
-msgstr ""
-
-#: singlearm/options/timetypedata/myd.title
-#: survival/options/timetypedata/myd.title
-#: survivalcont/options/timetypedata/myd.title
-msgid "myd"
 msgstr ""
 
 #: R/survival.b.R
@@ -13461,6 +13426,11 @@ msgid ""
 "were dropped."
 msgstr ""
 
+#: R/multisurvival.b.R
+#: R/survival.b.R
+msgid "No patients remain in this group after exclusions."
+msgstr ""
+
 #: R/survivalcont.b.R
 msgid "No Positive Follow-up"
 msgstr ""
@@ -13759,16 +13729,16 @@ msgid "Non-Linearity Test (Likelihood Ratio)"
 msgstr ""
 
 #: R/lassocox.b.R
-msgid "None"
-msgstr ""
-
-#: R/lassocox.b.R
-#: R/outcomeorganizer.b.R
 #: multisurvival/options/medianline/none.title
 #: singlearm/options/medianline/none.title
 #: survival/options/padjustmethod/none.title
 #: survival/options/medianline/none.title
 #: survivalcont/options/medianline/none.title
+msgid "None"
+msgstr ""
+
+#: R/lassocox.b.R
+#: R/outcomeorganizer.b.R
 msgid "none"
 msgstr ""
 
@@ -16224,10 +16194,6 @@ msgstr ""
 msgid "Preview"
 msgstr ""
 
-#: datetimeconverter/ui[2][0].label
-msgid "Preview Options"
-msgstr ""
-
 #: outcomeorganizer/options/eventPriority.title
 msgid "Priority event type"
 msgstr ""
@@ -16294,7 +16260,6 @@ msgstr ""
 msgid "Proportional Hazards Assessment & Recommendations"
 msgstr ""
 
-#: multisurvival/ui[3][1].label
 #: multisurvival/results/cox_phTable.title
 #: survival/results/cox_phTable.title
 msgid "Proportional Hazards Assumption"
@@ -18471,10 +18436,6 @@ msgstr ""
 msgid "Statistical Analysis Warning"
 msgstr ""
 
-#: R/oddsratio.b.R
-msgid "Statistical Assumptions Check:"
-msgstr ""
-
 #: multisurvival/results/glossaryPanel.title
 msgid "Statistical Glossary"
 msgstr ""
@@ -18550,7 +18511,6 @@ msgstr ""
 #: multisurvival/options/stratvar.title
 #: multisurvival/ui[0][7].label
 #: multisurvival/ui[7].label
-#: multisurvival/ui[7][0].label
 msgid "Stratification Variables"
 msgstr ""
 
@@ -19246,7 +19206,6 @@ msgstr ""
 msgid "System Timezone"
 msgstr ""
 
-#: survival/ui[6][0].label
 #: survivalcont/ui[5][0].label
 msgid "Table Configuration"
 msgstr ""
@@ -21851,7 +21810,7 @@ msgid ""
 "and 1825 for days)."
 msgstr ""
 
-#: survival/ui[6][0][0]/cutp.label
+#: survival/ui[6][0]/cutp.label
 msgid "Time points for table"
 msgstr ""
 
@@ -21955,7 +21914,7 @@ msgstr ""
 #: multisurvival/options/timetypeoutput.title
 #: singlearm/options/timetypeoutput.title
 #: survival/ui[2][0][0][1][0]/timetypeoutput.label
-#: survivalcont/ui[2][1][0]/timetypeoutput.label
+#: survivalcont/ui[2][1]/timetypeoutput.label
 msgid "Time type in output"
 msgstr ""
 
@@ -21970,10 +21929,6 @@ msgstr ""
 
 #: timeinterval/options/output_unit.title
 msgid "Time unit for results"
-msgstr ""
-
-#: survivalcont/ui[2][1].label
-msgid "Time Unit of the Analysis"
 msgstr ""
 
 #: R/outcomeorganizer.b.R
@@ -22073,7 +22028,6 @@ msgid "Times In A Daylight-Saving Gap"
 msgstr ""
 
 #: datetimeconverter/options/timezone.title
-#: datetimeconverter/ui[3][1].label
 #: timeinterval/options/timezone.title
 msgid "Timezone"
 msgstr ""
@@ -22314,7 +22268,6 @@ msgstr ""
 #: R/survival.b.R
 #: R/survivalcont.b.R
 #: datetimeconverter/options/two_digit_year.title
-#: datetimeconverter/ui[3][0].label
 msgid "Two-digit years"
 msgstr ""
 
@@ -23027,7 +22980,7 @@ msgstr ""
 msgid "Variable Requirements:"
 msgstr ""
 
-#: multisurvival/ui[7][0]/use_stratify.label
+#: multisurvival/ui[7]/use_stratify.label
 msgid "Variable stratification"
 msgstr ""
 
@@ -23091,7 +23044,7 @@ msgstr ""
 #: singlearm/options/medianline/v.title
 #: survival/options/medianline/v.title
 #: survivalcont/options/medianline/v.title
-msgid "vertical"
+msgid "Vertical"
 msgstr ""
 
 #: R/survivalcont.b.R
@@ -23272,13 +23225,13 @@ msgid "Week number (Jan-1 blocks, not ISO)"
 msgstr ""
 
 #: R/utils-survivaldata.R
+msgid "weeks"
+msgstr ""
+
 #: multisurvival/options/timetypeoutput/weeks.title
 #: singlearm/options/timetypeoutput/weeks.title
 #: survival/options/timetypeoutput/weeks.title
 #: survivalcont/options/timetypeoutput/weeks.title
-msgid "weeks"
-msgstr ""
-
 #: timeinterval/options/output_unit/weeks.title
 msgid "Weeks"
 msgstr ""
@@ -23292,13 +23245,12 @@ msgid "Weighted Log-Rank Test Interpretation"
 msgstr ""
 
 #: R/survival.b.R
-#: survival/ui[4][5].label
 msgid "Weighted Log-Rank Tests"
 msgstr ""
 
 #: R/survival.b.R
 #: survival/options/weightedLogRank.title
-#: survival/ui[4][5][0]/weightedLogRank.label
+#: survival/ui[4][5]/weightedLogRank.label
 msgid "Weighted log-rank tests"
 msgstr ""
 
@@ -23730,12 +23682,6 @@ msgstr ""
 msgid "Y-axis:"
 msgstr ""
 
-#: singlearm/options/timetypedata/ydm.title
-#: survival/options/timetypedata/ydm.title
-#: survivalcont/options/timetypedata/ydm.title
-msgid "ydm"
-msgstr ""
-
 #: R/datetimeconverter.b.R
 #: datetimeconverter/options/extract_year.title
 #: datetimeconverter/options/year_out.title
@@ -23765,31 +23711,19 @@ msgid "Year-Month-Day Hour-Minute-Second"
 msgstr ""
 
 #: R/utils-survivaldata.R
+msgid "years"
+msgstr ""
+
 #: multisurvival/options/timetypeoutput/years.title
 #: singlearm/options/timetypeoutput/years.title
 #: survival/options/timetypeoutput/years.title
 #: survivalcont/options/timetypeoutput/years.title
-msgid "years"
-msgstr ""
-
 #: timeinterval/options/output_unit/years.title
 msgid "Years"
 msgstr ""
 
 #: R/lassocox.b.R
 msgid "Yes"
-msgstr ""
-
-#: singlearm/options/timetypedata/ymd.title
-#: survival/options/timetypedata/ymd.title
-#: survivalcont/options/timetypedata/ymd.title
-msgid "ymd"
-msgstr ""
-
-#: singlearm/options/timetypedata/ymdhms.title
-#: survival/options/timetypedata/ymdhms.title
-#: survivalcont/options/timetypedata/ymdhms.title
-msgid "ymdhms"
 msgstr ""
 
 #: R/multisurvival.b.R
@@ -23803,6 +23737,9 @@ msgid ""
 msgstr ""
 
 #: datetimeconverter/options/datetime_format/ydm.title
+#: singlearm/options/timetypedata/ydm.title
+#: survival/options/timetypedata/ydm.title
+#: survivalcont/options/timetypedata/ydm.title
 #: timeinterval/options/time_format/ydm.title
 msgid "YYYY-DD-MM"
 msgstr ""
@@ -23812,6 +23749,9 @@ msgid "YYYY-MM (day set to the 1st)"
 msgstr ""
 
 #: datetimeconverter/options/datetime_format/ymd.title
+#: singlearm/options/timetypedata/ymd.title
+#: survival/options/timetypedata/ymd.title
+#: survivalcont/options/timetypedata/ymd.title
 #: timeinterval/options/time_format/ymd.title
 msgid "YYYY-MM-DD"
 msgstr ""
@@ -23825,6 +23765,9 @@ msgid "YYYY-MM-DD HH:MM"
 msgstr ""
 
 #: datetimeconverter/options/datetime_format/ymdhms.title
+#: singlearm/options/timetypedata/ymdhms.title
+#: survival/options/timetypedata/ymdhms.title
+#: survivalcont/options/timetypedata/ymdhms.title
 #: timeinterval/options/time_format/ymdhms.title
 msgid "YYYY-MM-DD HH:MM:SS"
 msgstr ""

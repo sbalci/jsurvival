@@ -18,6 +18,24 @@
   plots that depend on the setting you changed.
 - When LASSO Cox Regression has too few predictors left to run, the error
   message names the constant variables it removed.
+- **Groups without cases keep their row**, left blank with a footnote that gives
+  the reason, in Survival Analysis, Multivariable Survival, Single Arm Survival
+  and Odds Ratio Analysis. A risk group with fewer than 5 patients is listed as
+  not assessed. In R, the row names of these tables changed, and a script that
+  counts rows may find more of them.
+- **Lists show choices in words** in the survival analyses, for example
+  "Benjamini-Hochberg (BH)" instead of `BH` and "Months" instead of `months`.
+  The values used in R are unchanged.
+- Times, hazard ratios and test statistics follow the number format chosen in
+  jamovi's settings.
+- After an input error, Survival Analysis, Single Arm Survival and Odds Ratio
+  Analysis also keep the previous tables and plots. In R, the reason for the
+  refusal is the error message; the `errors` panel no longer repeats it.
+- Odds Ratio Analysis lists its cautions about likelihood ratios in the Warnings
+  panel instead of a coloured box between the results.
+- **For developers:** the longest functions of Survival Analysis and Odds Ratio
+  Analysis are split into short ones. Their results were compared before and
+  after the split.
 - The continuous marker example was listed twice in the Data Library. The
   duplicate entry and its file are removed. The remaining example is
   *Continuous Marker Survival: exploratory cut-off*.

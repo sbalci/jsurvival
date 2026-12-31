@@ -1889,9 +1889,6 @@
             "Adjusted probability curve": [
                 "Düzeltilmiş olasılık eğrisi"
             ],
-            "Adjusted Probability Curves": [
-                "Düzeltilmiş Olasılık Eğrileri"
-            ],
             "Adjusted Probability Plot": [
                 "Düzeltilmiş Olasılık Grafiği"
             ],
@@ -1900,9 +1897,6 @@
             ],
             "Adjusted probability summary tables": [
                 "Düzeltilmiş olasılık özet tabloları"
-            ],
-            "Adjusted Probability Tables": [
-                "Düzeltilmiş Olasılık Tabloları"
             ],
             "adjusted survival": [
                 "düzeltilmiş sağkalım"
@@ -2492,6 +2486,12 @@
             "Before interpreting results, verify these assumptions:": [
                 "Sonuçları yorumlamadan önce şu varsayımları doğrulayın:"
             ],
+            "Benjamini-Hochberg (BH)": [
+                "Benjamini-Hochberg (BH)"
+            ],
+            "Benjamini-Yekutieli (BY)": [
+                "Benjamini-Yekutieli (BY)"
+            ],
             "Best For": [
                 "En Uygun Olduğu Durum"
             ],
@@ -2506,9 +2506,6 @@
             ],
             "Beyond the observed follow-up of this group.": [
                 "Bu grubun gözlemlenen takip süresinin ötesinde."
-            ],
-            "BH": [
-                "BH"
             ],
             "Bias-corrected estimate": [
                 "Yanlılık düzeltmeli tahmin"
@@ -2540,8 +2537,8 @@
             "Blue: lambda.min, Green: lambda.1se": [
                 "Mavi: lambda.min, yeşil: lambda.1se"
             ],
-            "bonferroni": [
-                "bonferroni"
+            "Bonferroni": [
+                "Bonferroni"
             ],
             "Bootstrap Internal Validation": [
                 "Bootstrap Dahili Doğrulama"
@@ -2588,9 +2585,6 @@
             "Borderline events-per-variable (EPV ≈ {epv}). Interpret odds ratios with caution.": [
                 "Değişken başına olay sayısı sınırda (EPV ≈ {epv}). Odds oranlarını dikkatle yorumlayın."
             ],
-            "both": [
-                "her ikisi"
-            ],
             "Both date columns were read as Unix epoch seconds (seconds since 1970-01-01 UTC).": [
                 "Her iki tarih sütunu da Unix epoch saniyesi (1970-01-01 UTC'den itibaren saniye) olarak okundu."
             ],
@@ -2623,9 +2617,6 @@
             ],
             "Brier score, time-dependent AUC and IBS require a fully identified model; remove or combine the affected term(s) and re-run.": [
                 "Brier skoru, zamana bağlı EAA ve IBS tam olarak tanımlanmış bir model gerektirir; etkilenen terimleri çıkarın ya da birleştirin ve yeniden çalıştırın."
-            ],
-            "BY": [
-                "BY"
             ],
             "C-index": [
                 "C-indeksi"
@@ -2666,9 +2657,6 @@
             "Calculated intervals must be finite. Check the date ranges and time units.": [
                 "Hesaplanan süreler sonlu olmalıdır. Tarih aralıklarını ve zaman birimlerini kontrol edin."
             ],
-            "Calculated Outcome to Data": [
-                "Hesaplanan Sonlanımı Veriye Ekle"
-            ],
             "Calculated survival time": [
                 "Hesaplanan sağkalım süresi"
             ],
@@ -2686,9 +2674,6 @@
             ],
             "Calculated Time Intervals": [
                 "Hesaplanan Zaman Aralıkları"
-            ],
-            "Calculated Time to Data": [
-                "Hesaplanan Süreyi Veriye Ekle"
             ],
             "Calculates time intervals between two dates, designed for survival analysis and epidemiological studies.": [
                 "İki tarih arasındaki zaman aralıklarını hesaplar; sağkalım analizi ve epidemiyolojik çalışmalar için tasarlanmıştır."
@@ -4388,9 +4373,6 @@
             "Distribution of Recoded Outcome Values": [
                 "Yeniden Kodlanan Sonuç Değerlerinin Dağılımı"
             ],
-            "dmy": [
-                "gaa"
-            ],
             "Do not infer treatment benefit or causality from prognostic separation": [
                 "Prognostik ayrışmadan tedavi yararı veya nedensellik çıkarmayın"
             ],
@@ -4411,9 +4393,6 @@
             ],
             "Duplicate, non-positive, non-numeric, or out-of-range interval boundaries were ignored.": [
                 "Yinelenen, pozitif olmayan, sayısal olmayan veya aralık dışı aralık sınırları yoksayıldı."
-            ],
-            "dym": [
-                "gya"
             ],
             "Each additional unit of protein X is associated with a 2% lower estimated hazard.": [
                 "Protein X düzeyindeki her bir birim artış, tahmini tehlikenin %2 daha düşük olmasıyla ilişkilidir."
@@ -5165,14 +5144,14 @@
             "Fair (70 to <85% success)": [
                 "Orta (%70 ile <%85 başarı)"
             ],
+            "False discovery rate (same as Benjamini-Hochberg)": [
+                "Yanlış keşif oranı (Benjamini-Hochberg ile aynı)"
+            ],
             "False Negative": [
                 "Yanlış Negatif"
             ],
             "False Positive": [
                 "Yanlış Pozitif"
-            ],
-            "fdr (same method as BH)": [
-                "fdr (BH ile aynı yöntem)"
             ],
             "Features:": [
                 "Özellikler:"
@@ -5185,6 +5164,9 @@
             ],
             "Fewer patients = wider confidence intervals": [
                 "Daha az hasta = daha geniş güven aralıkları"
+            ],
+            "Fewer than 5 patients fall in this risk group, so it is not assessed.": [
+                "Bu risk grubunda 5'ten az hasta bulunduğu için grup değerlendirilmedi."
             ],
             "Fewer than two groups had positive expected events, so the weighted log-rank test is not estimable.": [
                 "İkiden az grupta pozitif beklenen olay olduğundan ağırlıklı log-rank testi tahmin edilemiyor."
@@ -5462,9 +5444,6 @@
             "Format Detection Failed": [
                 "Biçim Algılama Başarısız Oldu"
             ],
-            "Format Selection": [
-                "Biçim Seçimi"
-            ],
             "Format was automatically detected. If results look incorrect, try manually specifying the format.": [
                 "Biçim otomatik olarak algılandı. Sonuçlar hatalı görünüyorsa biçimi elle belirtmeyi deneyin."
             ],
@@ -5732,17 +5711,20 @@
             "Historical controls from your institution": [
                 "Kurumunuzun tarihsel kontrolleri"
             ],
-            "hochberg": [
-                "hochberg"
+            "Hochberg": [
+                "Hochberg"
             ],
-            "holm": [
-                "holm"
+            "Holm": [
+                "Holm"
             ],
-            "hommel": [
-                "hommel"
+            "Hommel": [
+                "Hommel"
             ],
-            "horizontal": [
-                "yatay"
+            "Horizontal": [
+                "Yatay"
+            ],
+            "Horizontal and vertical": [
+                "Yatay ve dikey"
             ],
             "Hour": [
                 "Saat"
@@ -6338,8 +6320,8 @@
             "Kaplan-Meier": [
                 "Kaplan-Meier"
             ],
-            "Kaplan-Meier by 1 or 2 Categorical Variables": [
-                "1 veya 2 Kategorik Değişkene Göre Kaplan-Meier"
+            "Kaplan-Meier by 1 or 2 categorical variables": [
+                "1 veya 2 kategorik değişkene göre Kaplan-Meier"
             ],
             "Kaplan-Meier curves show <i>unadjusted</i> survival; adjusted curves account for covariates; forest plots show hazard ratios with confidence intervals.": [
                 "Kaplan-Meier eğrileri <i>düzeltilmemiş</i> sağkalımı gösterir; düzeltilmiş eğriler kovaryatları hesaba katar; forest grafikleri güven aralıklarıyla tehlike oranlarını gösterir."
@@ -6424,9 +6406,6 @@
             ],
             "Lambda rule": [
                 "Lambda kuralı"
-            ],
-            "Lambda selection": [
-                "Lambda seçimi"
             ],
             "Lambda selection rule": [
                 "Lambda seçim kuralı"
@@ -6781,9 +6760,6 @@
             ],
             "Maximum-likelihood odds ratios could not be estimated due to separation for: {variables}. Enable Firth penalized regression or combine sparse categories before interpreting model-based predictions.": [
                 "Şu değişkenler için ayrışma nedeniyle en çok olabilirlik odds oranları tahmin edilemedi: {variables}. Modele dayalı tahminleri yorumlamadan önce Firth cezalı regresyonu etkinleştirin veya seyrek kategorileri birleştirin."
-            ],
-            "mdy": [
-                "ayg"
             ],
             "Mean absolute difference across risk groups": [
                 "Risk grupları arasındaki ortalama mutlak fark"
@@ -7223,8 +7199,8 @@
             "Months": [
                 "Ay"
             ],
-            "months (recommended for oncology)": [
-                "ay (onkoloji için önerilir)"
+            "Months (recommended for oncology)": [
+                "Ay (onkoloji için önerilir)"
             ],
             "more": [
                 "daha fazla"
@@ -7342,9 +7318,6 @@
             ],
             "Multivariable Survival: categorical and continuous predictors": [
                 "Çok Değişkenli Sağkalım: kategorik ve sürekli öngördürücüler"
-            ],
-            "myd": [
-                "ayg"
             ],
             "N = {n} observations.": [
                 "N = {n} gözlem."
@@ -7630,6 +7603,9 @@
             ],
             "No patients remain in level(s) {levels} of {var} after exclusions, so they were dropped.": [
                 "Hariç tutmalardan sonra {var} değişkeninin {levels} düzey(ler)inde hasta kalmadı; bu nedenle bu düzeyler çıkarıldı."
+            ],
+            "No patients remain in this group after exclusions.": [
+                "Dışlamalardan sonra bu grupta hasta kalmadı."
             ],
             "No Positive Follow-up": [
                 "Pozitif Takip Süresi Yok"
@@ -9230,9 +9206,6 @@
             "Preview": [
                 "Önizleme"
             ],
-            "Preview Options": [
-                "Önizleme Seçenekleri"
-            ],
             "Priority event type": [
                 "Öncelikli Olay Türü"
             ],
@@ -10522,9 +10495,6 @@
             ],
             "Statistical Analysis Warning": [
                 "İstatistiksel analiz uyarısı"
-            ],
-            "Statistical Assumptions Check:": [
-                "İstatistiksel Varsayım Kontrolü:"
             ],
             "Statistical Glossary": [
                 "İstatistik Sözlüğü"
@@ -12275,9 +12245,6 @@
             "Time unit for results": [
                 "Sonuçlar için zaman birimi"
             ],
-            "Time Unit of the Analysis": [
-                "Analizin Zaman Birimi"
-            ],
             "time units": [
                 "zaman birimleri"
             ],
@@ -12944,8 +12911,8 @@
             "Verify there are no special characters in the variable name": [
                 "Değişken adında özel karakter olmadığını doğrulayın"
             ],
-            "vertical": [
-                "dikey"
+            "Vertical": [
+                "Dikey"
             ],
             "Very Few Events in Group": [
                 "Grupta Çok Az Olay"
@@ -13322,9 +13289,6 @@
             "Y-axis:": [
                 "Y ekseni:"
             ],
-            "ydm": [
-                "yga"
-            ],
             "Year": [
                 "Yıl"
             ],
@@ -13351,12 +13315,6 @@
             ],
             "Yes": [
                 "Evet"
-            ],
-            "ymd": [
-                "yag"
-            ],
-            "ymdhms": [
-                "yagssd"
             ],
             "You have selected more than two variables.": [
                 "İkiden fazla değişken seçtiniz."

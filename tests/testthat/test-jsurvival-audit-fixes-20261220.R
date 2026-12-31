@@ -240,7 +240,8 @@ test_that("multisurvival guards aliased interaction g-computation and expands 3-
     ac = TRUE, adjexplanatory = "grade", ac_method = "average", ac_summary = TRUE,
     cutp = "12, 24"
   )
-  expect_equal(r_alias$adjustedSurvTable$rowCount, 0L)
+  expect_true(all(is.na(r_alias$adjustedSurvTable$asDF$atrisk)))   # one blank row and a note
+  expect_match(r_alias$adjustedSurvTable$notes[["unavailable"]]$note, "unavailable")
   expect_match(r_alias$warnings$content, "aliased", ignore.case = TRUE)
 
   # 3-way interaction auto-expands lower-order 2-way terms

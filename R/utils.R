@@ -235,6 +235,7 @@ NULL
 #' @return `table`, invisibly.
 #' @noRd
 .deleteTableRows <- function(table) {
+    if (is.null(table) || !is.function(table$deleteRows)) return(invisible(table))
     table$deleteRows()
     if (length(table$names) > 0)
         table$.__enclos_env__$private$.rowNames <- character()
@@ -255,6 +256,28 @@ NULL
 .fillRow <- function(table, rowKey, values) {
     if (rowKey %in% table$rowKeys) table$setRow(rowKey = rowKey, values = values)
     else table$addRow(rowKey = rowKey, values = values)
+    invisible(table)
+}
+
+# Rows that are known before the calculation (levels of a grouping variable, pairs of selected
+# variables). `.init()` lays them out so the table does not grow under the reader, and `.run()` calls
+# this again: the rows stay unless the keys differ (a level that only the values reveal).
+# `labels` holds one named list of label cells per key.
+.layoutRows <- function(table, keys, labels) {
+    if (!identical(as.character(unlist(table$rowKeys)), as.character(unlist(keys)))) {
+        .deleteTableRows(table)
+        for (i in seq_along(keys))
+            table$addRow(rowKey = keys[[i]], values = labels[[i]])
+    }
+    invisible(table)
+}
+
+# A laid-out row with nothing to report: the labels, blank cells and a footnote with the reason.
+.blankRow <- function(table, rowKey, labels, col, note) {
+    values <- stats::setNames(rep(list(""), length(table$columns)), names(table$columns))
+    values[names(labels)] <- labels
+    table$setRow(rowKey = rowKey, values = values)
+    table$addFootnote(rowKey = rowKey, col = col, note = note)
     invisible(table)
 }
 

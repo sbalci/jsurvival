@@ -1889,9 +1889,6 @@
             "Adjusted probability curve": [
                 ""
             ],
-            "Adjusted Probability Curves": [
-                ""
-            ],
             "Adjusted Probability Plot": [
                 ""
             ],
@@ -1899,9 +1896,6 @@
                 ""
             ],
             "Adjusted probability summary tables": [
-                ""
-            ],
-            "Adjusted Probability Tables": [
                 ""
             ],
             "adjusted survival": [
@@ -2492,6 +2486,12 @@
             "Before interpreting results, verify these assumptions:": [
                 ""
             ],
+            "Benjamini-Hochberg (BH)": [
+                ""
+            ],
+            "Benjamini-Yekutieli (BY)": [
+                ""
+            ],
             "Best For": [
                 ""
             ],
@@ -2505,9 +2505,6 @@
                 ""
             ],
             "Beyond the observed follow-up of this group.": [
-                ""
-            ],
-            "BH": [
                 ""
             ],
             "Bias-corrected estimate": [
@@ -2540,7 +2537,7 @@
             "Blue: lambda.min, Green: lambda.1se": [
                 ""
             ],
-            "bonferroni": [
+            "Bonferroni": [
                 ""
             ],
             "Bootstrap Internal Validation": [
@@ -2588,9 +2585,6 @@
             "Borderline events-per-variable (EPV ≈ {epv}). Interpret odds ratios with caution.": [
                 ""
             ],
-            "both": [
-                ""
-            ],
             "Both date columns were read as Unix epoch seconds (seconds since 1970-01-01 UTC).": [
                 ""
             ],
@@ -2622,9 +2616,6 @@
                 ""
             ],
             "Brier score, time-dependent AUC and IBS require a fully identified model; remove or combine the affected term(s) and re-run.": [
-                ""
-            ],
-            "BY": [
                 ""
             ],
             "C-index": [
@@ -2666,9 +2657,6 @@
             "Calculated intervals must be finite. Check the date ranges and time units.": [
                 ""
             ],
-            "Calculated Outcome to Data": [
-                ""
-            ],
             "Calculated survival time": [
                 ""
             ],
@@ -2685,9 +2673,6 @@
                 ""
             ],
             "Calculated Time Intervals": [
-                ""
-            ],
-            "Calculated Time to Data": [
                 ""
             ],
             "Calculates time intervals between two dates, designed for survival analysis and epidemiological studies.": [
@@ -4388,9 +4373,6 @@
             "Distribution of Recoded Outcome Values": [
                 ""
             ],
-            "dmy": [
-                ""
-            ],
             "Do not infer treatment benefit or causality from prognostic separation": [
                 ""
             ],
@@ -4410,9 +4392,6 @@
                 ""
             ],
             "Duplicate, non-positive, non-numeric, or out-of-range interval boundaries were ignored.": [
-                ""
-            ],
-            "dym": [
                 ""
             ],
             "Each additional unit of protein X is associated with a 2% lower estimated hazard.": [
@@ -5165,13 +5144,13 @@
             "Fair (70 to <85% success)": [
                 ""
             ],
+            "False discovery rate (same as Benjamini-Hochberg)": [
+                ""
+            ],
             "False Negative": [
                 ""
             ],
             "False Positive": [
-                ""
-            ],
-            "fdr (same method as BH)": [
                 ""
             ],
             "Features:": [
@@ -5184,6 +5163,9 @@
                 ""
             ],
             "Fewer patients = wider confidence intervals": [
+                ""
+            ],
+            "Fewer than 5 patients fall in this risk group, so it is not assessed.": [
                 ""
             ],
             "Fewer than two groups had positive expected events, so the weighted log-rank test is not estimable.": [
@@ -5462,9 +5444,6 @@
             "Format Detection Failed": [
                 ""
             ],
-            "Format Selection": [
-                ""
-            ],
             "Format was automatically detected. If results look incorrect, try manually specifying the format.": [
                 ""
             ],
@@ -5732,16 +5711,19 @@
             "Historical controls from your institution": [
                 ""
             ],
-            "hochberg": [
+            "Hochberg": [
                 ""
             ],
-            "holm": [
+            "Holm": [
                 ""
             ],
-            "hommel": [
+            "Hommel": [
                 ""
             ],
-            "horizontal": [
+            "Horizontal": [
+                ""
+            ],
+            "Horizontal and vertical": [
                 ""
             ],
             "Hour": [
@@ -6338,7 +6320,7 @@
             "Kaplan-Meier": [
                 ""
             ],
-            "Kaplan-Meier by 1 or 2 Categorical Variables": [
+            "Kaplan-Meier by 1 or 2 categorical variables": [
                 ""
             ],
             "Kaplan-Meier curves show <i>unadjusted</i> survival; adjusted curves account for covariates; forest plots show hazard ratios with confidence intervals.": [
@@ -6423,9 +6405,6 @@
                 ""
             ],
             "Lambda rule": [
-                ""
-            ],
-            "Lambda selection": [
                 ""
             ],
             "Lambda selection rule": [
@@ -6780,9 +6759,6 @@
                 ""
             ],
             "Maximum-likelihood odds ratios could not be estimated due to separation for: {variables}. Enable Firth penalized regression or combine sparse categories before interpreting model-based predictions.": [
-                ""
-            ],
-            "mdy": [
                 ""
             ],
             "Mean absolute difference across risk groups": [
@@ -7223,7 +7199,7 @@
             "Months": [
                 ""
             ],
-            "months (recommended for oncology)": [
+            "Months (recommended for oncology)": [
                 ""
             ],
             "more": [
@@ -7341,9 +7317,6 @@
                 ""
             ],
             "Multivariable Survival: categorical and continuous predictors": [
-                ""
-            ],
-            "myd": [
                 ""
             ],
             "N = {n} observations.": [
@@ -7629,6 +7602,9 @@
                 ""
             ],
             "No patients remain in level(s) {levels} of {var} after exclusions, so they were dropped.": [
+                ""
+            ],
+            "No patients remain in this group after exclusions.": [
                 ""
             ],
             "No Positive Follow-up": [
@@ -9230,9 +9206,6 @@
             "Preview": [
                 ""
             ],
-            "Preview Options": [
-                ""
-            ],
             "Priority event type": [
                 ""
             ],
@@ -10521,9 +10494,6 @@
                 ""
             ],
             "Statistical Analysis Warning": [
-                ""
-            ],
-            "Statistical Assumptions Check:": [
                 ""
             ],
             "Statistical Glossary": [
@@ -12275,9 +12245,6 @@
             "Time unit for results": [
                 ""
             ],
-            "Time Unit of the Analysis": [
-                ""
-            ],
             "time units": [
                 ""
             ],
@@ -12944,7 +12911,7 @@
             "Verify there are no special characters in the variable name": [
                 ""
             ],
-            "vertical": [
+            "Vertical": [
                 ""
             ],
             "Very Few Events in Group": [
@@ -13322,9 +13289,6 @@
             "Y-axis:": [
                 ""
             ],
-            "ydm": [
-                ""
-            ],
             "Year": [
                 ""
             ],
@@ -13351,12 +13315,6 @@
             ],
             "Yes": [
                 "Yes"
-            ],
-            "ymd": [
-                ""
-            ],
-            "ymdhms": [
-                ""
             ],
             "You have selected more than two variables.": [
                 ""
