@@ -80,7 +80,7 @@ stopifnot(
 rate
 #>          interval events person_time     rate rate_ci_lower rate_ci_upper
 #> 1 Overall (0-max)      3          17 17.64706      3.639248      51.57219
-#> 2            0-12     NA          NA       NA            NA            NA
+#> 2            0-12      3          17 17.64706      3.639248      51.57219
 #> 3           12-36     NA          NA       NA            NA            NA
 #> 4           36-60     NA          NA       NA            NA            NA
 #> 5             60+     NA          NA       NA            NA            NA

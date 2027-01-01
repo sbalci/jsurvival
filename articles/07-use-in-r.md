@@ -136,9 +136,9 @@ overall_survival$medianTable
 |:---|---:|---:|---:|---:|---:|---:|---:|
 |  |  |  |  |  |  | 95% Confidence Interval |  |
 | Levels | Records | Events | Restricted mean | SE (restricted mean) | Median | Lower | Upper |
-| Absent | 141 | 89 | 27.24 | 1.670 | 26.000 | 18.933 | 31.19 |
+| Absent | 141 | 89 | 26.78 | 1.581 | 26.000 | 18.933 | 31.19 |
 | Present | 105 | 77 | 14.30 | 1.459 | 9.290 | 8.633 | 10.14 |
-| *Note.* Restricted mean: mean survival time up to 58.2258, the longest follow-up in any group. A group followed for a shorter time is carried forward at its last estimate; the RMST table uses a horizon every group reaches. |  |  |  |  |  |  |  |
+| *Note.* Restricted mean: mean survival time up to 53.5484, the shortest group's longest follow-up (the common horizon reached by every group, matching the RMST table). |  |  |  |  |  |  |  |
 | *Note.* Confidence intervals use the complementary log-log transformation with Greenwood's variance, as in Single Arm Survival. |  |  |  |  |  |  |  |
 
 ``` r
