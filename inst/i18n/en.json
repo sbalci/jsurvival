@@ -314,6 +314,9 @@
             "{n} negative time intervals detected (end date before start date)": [
                 ""
             ],
+            "{n} of {total} rows used": [
+                ""
+            ],
             "{n} patients with survival time 0, including {events} with an event, were excluded from this model because it needs positive times.": [
                 ""
             ],
@@ -324,9 +327,6 @@
                 ""
             ],
             "{n} row(s) with a missing status and follow-up past the cut-off were kept as missing rather than coded censored, because missing status does not establish being event-free at the cut-off.": [
-                ""
-            ],
-            "{n} rows excluded; {constants} constant predictors or columns removed": [
                 ""
             ],
             "{n} time value(s) are negative (smallest {min}). Time values must be zero or positive: negative follow-up means the event/follow-up date precedes study entry; verify the date order and the elapsed-time variable.": [
@@ -1928,6 +1928,9 @@
             "Adjusted-curve timepoints must be numeric and greater than zero. Invalid entries were ignored.": [
                 ""
             ],
+            "Adjustment for prognostic variables": [
+                ""
+            ],
             "Adjustment Method": [
                 ""
             ],
@@ -2351,6 +2354,9 @@
             "Apparent C-index": [
                 ""
             ],
+            "Apparent calibration is not validation": [
+                ""
+            ],
             "Apparent Development Performance": [
                 ""
             ],
@@ -2370,6 +2376,9 @@
                 ""
             ],
             "Assay methods": [
+                ""
+            ],
+            "Assay protocol and blinding": [
                 ""
             ],
             "Assess calibration of the Cox model by comparing predicted versus observed survival at specified time points. Groups patients by predicted risk quintiles and computes Kaplan-Meier survival per group. Includes calibration slope, calibration-in-the-large, and calibration plot. Requires Cox model to be fitted.": [
@@ -2472,6 +2481,9 @@
                 ""
             ],
             "Before interpreting results, verify these assumptions:": [
+                ""
+            ],
+            "Below the pairwise warning threshold": [
                 ""
             ],
             "Benjamini-Hochberg (BH)": [
@@ -2577,6 +2589,9 @@
                 ""
             ],
             "Both optional comparison rows are unpenalized development-data fits. Their AIC values are not a formal selection-adjusted model comparison.": [
+                ""
+            ],
+            "Both outcomes represented": [
                 ""
             ],
             "Both rows are unpenalized Cox fits on the same development data. The first is fitted only after those columns were selected by LASSO; it is not the penalized model. C-index, log-likelihood, and AIC are apparent and selection-biased. In particular, the AIC values must not be used as a formal model-selection comparison because the candidate model was chosen from these same data.": [
@@ -2741,6 +2756,9 @@
             "Candidate Predictors": [
                 ""
             ],
+            "Candidate variables": [
+                ""
+            ],
             "Cannot create risk groups - too little variation in predicted survival. Add continuous covariates for meaningful calibration.": [
                 ""
             ],
@@ -2754,6 +2772,9 @@
                 ""
             ],
             "carrying {ptShare}% of the raw person-time in days, before filters or landmark": [
+                ""
+            ],
+            "Case selection and follow-up": [
                 ""
             ],
             "Case-Level Cox Model Residuals": [
@@ -2858,6 +2879,9 @@
             "Check proportional hazards": [
                 ""
             ],
+            "Check sample size for the planned model": [
+                ""
+            ],
             "Check that all variables have valid names after cleaning": [
                 ""
             ],
@@ -2946,6 +2970,9 @@
                 ""
             ],
             "Clinical Context": [
+                ""
+            ],
+            "Clinical endpoints": [
                 ""
             ],
             "Clinical Example": [
@@ -3431,6 +3458,9 @@
             "Corrected DateTime Numeric - from {datetimeVar}": [
                 ""
             ],
+            "Correlation unavailable": [
+                ""
+            ],
             "Could not assess": [
                 ""
             ],
@@ -3714,6 +3744,9 @@
                 ""
             ],
             "Cumulative Incidence of the Event of Interest at Selected Time Points (%s)": [
+                ""
+            ],
+            "Cumulative incidence shown instead": [
                 ""
             ],
             "Cumulative incidence, not 1 - Kaplan-Meier: competing events are accounted for.": [
@@ -4001,6 +4034,9 @@
             "Decreasing \"n.risk\" over time is normal (patients complete follow-up)": [
                 ""
             ],
+            "Define the outcome in the manuscript": [
+                ""
+            ],
             "Defines how the four mapped categories are coded. Overall counts both death categories as events. Cause Specific counts Dead of Disease as the event and treats other categories as censored; its Kaplan-Meier probability is net/cause-specific survival and can overstate real-world absolute risk when other-cause death competes. Disease-Free counts death and Alive with Disease as events; the supplied time for Alive with Disease must be time to recurrence/progression, not last follow-up. Competing Risks estimates cumulative incidence of Dead of Disease while retaining Dead of Other Causes as a competing terminal event.": [
                 ""
             ],
@@ -4008,6 +4044,9 @@
                 ""
             ],
             "Derive a single data-dependent cut-off for the continuous explanatory variable using a maximally selected rank statistic. Treat the continuous Cox model as the primary analysis and validate the selected cut-off in independent data.": [
+                ""
+            ],
+            "Describe any cutpoint selection": [
                 ""
             ],
             "Describe the characteristics (for example, disease stage or co-morbidities) of the study patients, including their source and inclusion and exclusion criteria.": [
@@ -4187,6 +4226,9 @@
             "Diagnostic test performance metrics (sensitivity, specificity, likelihood ratios) are calculated from a 2×2 contingency table:": [
                 ""
             ],
+            "Diagnostic unavailable": [
+                ""
+            ],
             "Different follow-up durations contribute appropriately to the denominator": [
                 ""
             ],
@@ -4301,6 +4343,9 @@
             "Distribution of Recoded Outcome Values": [
                 ""
             ],
+            "Distributions and missing values": [
+                ""
+            ],
             "Do not infer treatment benefit or causality from prognostic separation": [
                 ""
             ],
@@ -4380,6 +4425,9 @@
                 ""
             ],
             "Elapsed time and outcome must be different variables.": [
+                ""
+            ],
+            "Eligibility and patient characteristics": [
                 ""
             ],
             "Empty level dropped": [
@@ -5012,6 +5060,9 @@
             "Extreme observations can distort estimates. Check deviance residuals and dfbeta plots.": [
                 ""
             ],
+            "Extreme outcome imbalance": [
+                ""
+            ],
             "Extreme outcome imbalance provides limited information for one outcome state and may destabilize cross-validation.": [
                 ""
             ],
@@ -5372,6 +5423,12 @@
             "Full state breakdown (of {total} coded records): {states}.": [
                 ""
             ],
+            "Further investigations": [
+                ""
+            ],
+            "Future research and clinical value": [
+                ""
+            ],
             "Gamma": [
                 ""
             ],
@@ -5433,6 +5490,9 @@
                 ""
             ],
             "Group": [
+                ""
+            ],
+            "Group counts in the median survival table": [
                 ""
             ],
             "Group curves end at each stratum's own observed follow-up; shorter follow-up ended earlier for: {groups}.": [
@@ -5573,7 +5633,13 @@
             "High Censoring Rate": [
                 ""
             ],
+            "High collinearity": [
+                ""
+            ],
             "High collinearity. Strongly recommend Elastic Net or Ridge regression.": [
+                ""
+            ],
+            "High dimensionality favors penalization": [
                 ""
             ],
             "High early event rate": [
@@ -5897,6 +5963,9 @@
             "Include only participants observed beyond the chosen time and measure subsequent follow-up from there. A 6-month landmark excludes follow-up of exactly 6 months. This analysis has no event indicator and selects participants by length of follow-up. Short follow-up can reflect early death or recent enrollment.": [
                 ""
             ],
+            "Include standard prognostic variables": [
+                ""
+            ],
             "Incomplete observation of survival time (patient still alive, lost to follow-up, or event not observed).": [
                 ""
             ],
@@ -6051,6 +6120,9 @@
                 ""
             ],
             "Interpretation": [
+                ""
+            ],
+            "Interpretation and limitations": [
                 ""
             ],
             "Interpretation Example:": [
@@ -6431,6 +6503,9 @@
             "Limited Events": [
                 ""
             ],
+            "Limited events per encoded column": [
+                ""
+            ],
             "Limited Variability": [
                 ""
             ],
@@ -6545,6 +6620,9 @@
             "Low Risk": [
                 ""
             ],
+            "Low-dimensional with ample events": [
+                ""
+            ],
             "Low-dimensional with ample events. LASSO is valid but standard Cox regression may suffice.": [
                 ""
             ],
@@ -6620,10 +6698,25 @@
             "Manual override: forcing Unix epoch interpretation.": [
                 ""
             ],
+            "Marker and age included": [
+                ""
+            ],
+            "Marker and hypotheses": [
+                ""
+            ],
+            "Marker and prognostic variables": [
+                ""
+            ],
             "Marker Group": [
                 ""
             ],
             "Marker groups": [
+                ""
+            ],
+            "Marker named below": [
+                ""
+            ],
+            "Marker values and cutpoints": [
                 ""
             ],
             "Martingale": [
@@ -7013,16 +7106,25 @@
             "Model-based adjusted survival.": [
                 ""
             ],
+            "Models, assumptions and missing data": [
+                ""
+            ],
             "Moderate": [
                 ""
             ],
             "Moderate Censoring": [
                 ""
             ],
+            "Moderate collinearity": [
+                ""
+            ],
             "Moderate collinearity. LASSO may select one of several correlated columns, and that choice can be unstable. Consider Elastic Net if retaining correlated predictors is important.": [
                 ""
             ],
             "Moderate datetime parsing success rate: {pct}% • {parsed} of {total} non-missing values were successfully parsed. • Review the failed samples in the Quality Assessment panel. • Consider specifying the format manually if auto-detection is incorrect.": [
+                ""
+            ],
+            "Moderate dimensionality with ample events": [
                 ""
             ],
             "Moderate dimensionality with ample events. LASSO is valid, and standard Cox regression (Multivariable Survival in ClinicoPath) may also be considered.": [
@@ -7080,6 +7182,9 @@
                 ""
             ],
             "more": [
+                ""
+            ],
+            "More events per encoded column": [
                 ""
             ],
             "Most of this column looks like Excel serial day counts, but {count} value(s) are too large to be serial dates (for example {value}), so the column could not be read as one format. If they are missing-data codes, blank them and convert again.": [
@@ -7175,6 +7280,9 @@
             "Multivariable Cox-regression, Adjusted Survival": [
                 ""
             ],
+            "Multivariable estimates and intervals": [
+                ""
+            ],
             "multivariable OR (95% CI, p-value)": [
                 ""
             ],
@@ -7233,6 +7341,9 @@
                 ""
             ],
             "Natural-language summary": [
+                ""
+            ],
+            "Near-perfect collinearity": [
                 ""
             ],
             "Near-perfect collinearity detected. Remove redundant variables before analysis.": [
@@ -7302,6 +7413,9 @@
                 ""
             ],
             "no better than ignoring covariates": [
+                ""
+            ],
+            "No between-predictor comparison": [
                 ""
             ],
             "No clear separation by eye; overlap is not evidence of no difference - check the log-rank test, especially with few events": [
@@ -7418,6 +7532,9 @@
             "No evidence of non-proportional hazards in an exploratory unpenalized refit of the selected encoded columns. Limited power and post-selection use mean that this does not prove the assumption.": [
                 ""
             ],
+            "No evidence of violation in the refit": [
+                ""
+            ],
             "No fitted hazard-rate association on that contrast": [
                 ""
             ],
@@ -7521,6 +7638,12 @@
                 ""
             ],
             "No requested timepoint was estimable; the nomogram uses the median observed follow-up (%.2f %s).": [
+                ""
+            ],
+            "No second column to compare": [
+                ""
+            ],
+            "No selected predictor effects": [
                 ""
             ],
             "no split met the tree criteria": [
@@ -8258,6 +8381,9 @@
             "Outcome has multiple levels; analysis will treat non-event levels as censored where applicable.": [
                 ""
             ],
+            "Outcome imbalance": [
+                ""
+            ],
             "Outcome imbalance may make folds and performance estimates unstable; inspect absolute event and censoring counts.": [
                 ""
             ],
@@ -8283,6 +8409,9 @@
                 ""
             ],
             "outcome level(s) {levels}, treated as censored": [
+                ""
+            ],
+            "Outcome level(s) not assigned to any category: {unmapped}. All four event categories are already assigned; recode or filter extra levels of '{outcomeName}' before running a multi-event survival analysis.": [
                 ""
             ],
             "Outcome level(s) not assigned to any category: {unmapped}. Assign every level of '{outcomeName}' to one of: {titles}. Unassigned levels would otherwise be dropped from the analysis.": [
@@ -8399,6 +8528,9 @@
             "Outside plotting range": [
                 ""
             ],
+            "Over 500 encoded columns": [
+                ""
+            ],
             "Overall": [
                 ""
             ],
@@ -8469,6 +8601,9 @@
                 ""
             ],
             "Pairwise comparisons": [
+                ""
+            ],
+            "Pairwise comparisons are unstratified and do not adjust for the stratification variable used in the Cox model.": [
                 ""
             ],
             "Pairwise comparisons require at least two observed groups.": [
@@ -8573,6 +8708,9 @@
             "Path Inclusion Proportion": [
                 ""
             ],
+            "Patient flow and event counts": [
+                ""
+            ],
             "Patient ID": [
                 ""
             ],
@@ -8619,6 +8757,9 @@
                 ""
             ],
             "Pattern": [
+                ""
+            ],
+            "Penalization may be useful": [
                 ""
             ],
             "Penalized AIC: {aic} (-2 x penalized log-likelihood + 2 x {nPar} parameters).": [
@@ -8943,6 +9084,9 @@
                 ""
             ],
             "Possible solutions:": [
+                ""
+            ],
+            "Possible violation in the refit": [
                 ""
             ],
             "post-landmark": [
@@ -9281,6 +9425,9 @@
             "Ratio, interval and p-value in one column": [
                 ""
             ],
+            "Ratios, probabilities and curve shown": [
+                ""
+            ],
             "RCS analysis error: {message}": [
                 ""
             ],
@@ -9557,7 +9704,7 @@
             "Restricted mean survival time": [
                 ""
             ],
-            "Restricted mean survival time (rmean) in this table is integrated up to the longest observed follow-up ({max} {unit}, survival::survfit default). For RMST at a prespecified or common group horizon (tau), see the Restricted Mean Survival Time table.": [
+            "Restricted mean survival time (rmean) in this table is integrated up to {max} {unit}, the shortest group's longest follow-up (the common horizon reached by every group). For RMST at a custom horizon (tau), see the Restricted Mean Survival Time table.": [
                 ""
             ],
             "Restricted mean survival time (RMST)": [
@@ -9578,7 +9725,7 @@
             "Restricted mean survival time is the area under the Kaplan-Meier curve from time 0 to the largest observed time in this analysis (%s %s). It is therefore horizon-dependent and should only be compared when the same restriction time is used.": [
                 ""
             ],
-            "Restricted mean: mean survival time up to {tau}, the longest follow-up in any group. A group followed for a shorter time is carried forward at its last estimate; the RMST table uses a horizon every group reaches.": [
+            "Restricted mean: mean survival time up to {tau}, the shortest group's longest follow-up (the common horizon reached by every group, matching the RMST table).": [
                 ""
             ],
             "Result": [
@@ -9597,6 +9744,9 @@
                 ""
             ],
             "Review events per estimated coefficient, confidence intervals, separation, and validation. Ten EPV is a conventional warning threshold, not a hard validity boundary.": [
+                ""
+            ],
+            "Review exclusions and constants": [
                 ""
             ],
             "Review extreme values - anything above {extremeMultiplier}× the 99th percentile is counted as extreme. With fewer than 101 intervals the 99th percentile is interpolated between the two longest intervals, so this rule can flag at most the single longest one, and none at all when n ≤ 51 at the default multiplier of 2": [
@@ -9755,6 +9905,9 @@
             "Rows Excluded (Missing Data)": [
                 ""
             ],
+            "Rows excluded = {n}, constants removed = {constants}": [
+                ""
+            ],
             "Rows missing time or outcome are excluded by complete-case analysis; bias depends on why values are missing.": [
                 ""
             ],
@@ -9780,6 +9933,9 @@
                 ""
             ],
             "Sample size (n=%d) is very small for survival analysis. Statistical inference is highly unreliable. Results should be considered exploratory only. Collect more data before drawing conclusions.": [
+                ""
+            ],
+            "Sample size and power": [
                 ""
             ],
             "Sample size is small relative to number of explanatory variables. Risk of overfitting or convergence issues.": [
@@ -10151,6 +10307,9 @@
             "Some issues require attention before relying on these results.": [
                 ""
             ],
+            "Some outputs are missing": [
+                ""
+            ],
             "Some rows could not be computed ({detail}). Empty cells mean the model could not be fitted, not that it performed poorly.": [
                 ""
             ],
@@ -10227,6 +10386,9 @@
                 ""
             ],
             "Specimen characteristics": [
+                ""
+            ],
+            "Specimen handling": [
                 ""
             ],
             "Spline ({variable}, {knots} knots)": [
@@ -12176,6 +12338,9 @@
             "Treatment A has 0.60 times the hazard of Treatment B at any moment - a relative rate, not a 40% cut in cumulative risk": [
                 ""
             ],
+            "Treatment allocation": [
+                ""
+            ],
             "Treatment indicators": [
                 ""
             ],
@@ -12206,7 +12371,13 @@
             "Try reloading your data file": [
                 ""
             ],
+            "TTP defines status from '{rec}' alone: {n_na} non-progressing row(s) with missing '{out}' and {n_unrec} with unassigned level(s) are retained as censored (0). Verify follow-up status for these rows; other survival endpoints exclude or reject them.": [
+                ""
+            ],
             "TTP handling": [
+                ""
+            ],
+            "TTP ignores missing or unassigned vital status": [
                 ""
             ],
             "TTP status produced - pair it with time to progression": [
@@ -12479,6 +12650,9 @@
             "Univariable and multivariable columns use the same {n} complete cases.": [
                 ""
             ],
+            "Univariable effects": [
+                ""
+            ],
             "Univariable, Firth": [
                 ""
             ],
@@ -12564,6 +12738,9 @@
                 ""
             ],
             "Use landmark time": [
+                ""
+            ],
+            "Use Multivariable Survival": [
                 ""
             ],
             "Use the 'Positive Level' and 'Negative Level' dropdown menus below the outcome variable to make your selections. Any other levels in a multi-level outcome variable will be excluded.": [
@@ -12705,6 +12882,9 @@
                 ""
             ],
             "Very few events in group \"%s\" (%d events out of %d observations). Survival estimates and confidence intervals are highly unstable. Median survival may be undefined. Cox regression unreliable.": [
+                ""
+            ],
+            "Very few events per encoded column": [
                 ""
             ],
             "Very high event rate ({rate}%): few patients are censored. Check that censored patients were not coded as events.": [

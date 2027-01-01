@@ -568,6 +568,10 @@ msgid "{n} negative time intervals detected (end date before start date)"
 msgstr ""
 
 #: R/survival.b.R
+msgid "{n} of {total} rows used"
+msgstr ""
+
+#: R/survival.b.R
 msgid ""
 "{n} patients with survival time 0, including {events} with an event, were "
 "excluded from this model because it needs positive times."
@@ -588,10 +592,6 @@ msgid ""
 "{n} row(s) with a missing status and follow-up past the cut-off were kept as "
 "missing rather than coded censored, because missing status does not "
 "establish being event-free at the cut-off."
-msgstr ""
-
-#: R/lassocox.b.R
-msgid "{n} rows excluded; {constants} constant predictors or columns removed"
 msgstr ""
 
 #: R/singlearm.b.R
@@ -3765,6 +3765,10 @@ msgid ""
 "entries were ignored."
 msgstr ""
 
+#: R/survival.b.R
+msgid "Adjustment for prognostic variables"
+msgstr ""
+
 #: survival/options/padjustmethod.title
 msgid "Adjustment Method"
 msgstr ""
@@ -4516,6 +4520,10 @@ msgstr ""
 msgid "Apparent C-index"
 msgstr ""
 
+#: R/survival.b.R
+msgid "Apparent calibration is not validation"
+msgstr ""
+
 #: lassocox/results/performance.title
 msgid "Apparent Development Performance"
 msgstr ""
@@ -4542,6 +4550,10 @@ msgstr ""
 
 #: R/survival.b.R
 msgid "Assay methods"
+msgstr ""
+
+#: R/survival.b.R
+msgid "Assay protocol and blinding"
 msgstr ""
 
 #: survival/options/calibration_curves.description
@@ -4751,6 +4763,10 @@ msgstr ""
 msgid "Before interpreting results, verify these assumptions:"
 msgstr ""
 
+#: R/lassocox.b.R
+msgid "Below the pairwise warning threshold"
+msgstr ""
+
 #: survival/options/padjustmethod/BH.title
 msgid "Benjamini-Hochberg (BH)"
 msgstr ""
@@ -4910,6 +4926,10 @@ msgstr ""
 msgid ""
 "Both optional comparison rows are unpenalized development-data fits. Their "
 "AIC values are not a formal selection-adjusted model comparison."
+msgstr ""
+
+#: R/lassocox.b.R
+msgid "Both outcomes represented"
 msgstr ""
 
 #: R/lassocox.b.R
@@ -5178,6 +5198,10 @@ msgid "Candidate Predictors"
 msgstr ""
 
 #: R/survival.b.R
+msgid "Candidate variables"
+msgstr ""
+
+#: R/survival.b.R
 msgid ""
 "Cannot create risk groups - too little variation in predicted survival. Add "
 "continuous covariates for meaningful calibration."
@@ -5202,6 +5226,10 @@ msgstr ""
 msgid ""
 "carrying {ptShare}% of the raw person-time in days, before filters or "
 "landmark"
+msgstr ""
+
+#: R/survival.b.R
+msgid "Case selection and follow-up"
 msgstr ""
 
 #: survivalcont/results/residualsTable.title
@@ -5380,6 +5408,10 @@ msgstr ""
 msgid "Check proportional hazards"
 msgstr ""
 
+#: R/lassocox.b.R
+msgid "Check sample size for the planned model"
+msgstr ""
+
 #: R/multisurvival.b.R
 msgid "Check that all variables have valid names after cleaning"
 msgstr ""
@@ -5537,6 +5569,10 @@ msgstr ""
 
 #: R/survival.b.R
 msgid "Clinical Context"
+msgstr ""
+
+#: R/survival.b.R
+msgid "Clinical endpoints"
 msgstr ""
 
 #: R/survivalcont.b.R
@@ -6346,6 +6382,10 @@ msgid "Corrected DateTime Numeric - from {datetimeVar}"
 msgstr ""
 
 #: R/lassocox.b.R
+msgid "Correlation unavailable"
+msgstr ""
+
+#: R/lassocox.b.R
 msgid "Could not assess"
 msgstr ""
 
@@ -6825,6 +6865,10 @@ msgstr ""
 
 #: R/singlearm.b.R
 msgid "Cumulative Incidence of the Event of Interest at Selected Time Points (%s)"
+msgstr ""
+
+#: R/survival.b.R
+msgid "Cumulative incidence shown instead"
 msgstr ""
 
 #: R/multisurvival.b.R
@@ -7310,6 +7354,10 @@ msgstr ""
 msgid "Decreasing \"n.risk\" over time is normal (patients complete follow-up)"
 msgstr ""
 
+#: R/survival.b.R
+msgid "Define the outcome in the manuscript"
+msgstr ""
+
 #: singlearm/options/analysistype.description
 msgid ""
 "Defines how the four mapped categories are coded. Overall counts both death "
@@ -7333,6 +7381,10 @@ msgid ""
 "variable using a maximally selected rank statistic. Treat the continuous Cox "
 "model as the primary analysis and validate the selected cut-off in "
 "independent data."
+msgstr ""
+
+#: R/survival.b.R
+msgid "Describe any cutpoint selection"
 msgstr ""
 
 #: R/survival.b.R
@@ -7637,6 +7689,10 @@ msgid ""
 "ratios) are calculated from a 2×2 contingency table:"
 msgstr ""
 
+#: R/lassocox.b.R
+msgid "Diagnostic unavailable"
+msgstr ""
+
 #: R/singlearm.b.R
 msgid "Different follow-up durations contribute appropriately to the denominator"
 msgstr ""
@@ -7847,6 +7903,10 @@ msgstr ""
 msgid "Distribution of Recoded Outcome Values"
 msgstr ""
 
+#: R/survival.b.R
+msgid "Distributions and missing values"
+msgstr ""
+
 #: R/survivalcont.b.R
 msgid "Do not infer treatment benefit or causality from prognostic separation"
 msgstr ""
@@ -8001,6 +8061,10 @@ msgstr ""
 #: R/multisurvival.b.R
 #: R/singlearm.b.R
 msgid "Elapsed time and outcome must be different variables."
+msgstr ""
+
+#: R/survival.b.R
+msgid "Eligibility and patient characteristics"
 msgstr ""
 
 #: R/multisurvival.b.R
@@ -9078,6 +9142,10 @@ msgid ""
 msgstr ""
 
 #: R/lassocox.b.R
+msgid "Extreme outcome imbalance"
+msgstr ""
+
+#: R/lassocox.b.R
 msgid ""
 "Extreme outcome imbalance provides limited information for one outcome state "
 "and may destabilize cross-validation."
@@ -9702,6 +9770,14 @@ msgstr ""
 msgid "Full state breakdown (of {total} coded records): {states}."
 msgstr ""
 
+#: R/survival.b.R
+msgid "Further investigations"
+msgstr ""
+
+#: R/survival.b.R
+msgid "Future research and clinical value"
+msgstr ""
+
 #: survival/options/parametric_distribution/gamma.title
 msgid "Gamma"
 msgstr ""
@@ -9815,6 +9891,10 @@ msgstr ""
 #: survival/results/rmstTable.columns.title
 #: survivalcont/results/rmstTable.columns.title
 msgid "Group"
+msgstr ""
+
+#: R/survival.b.R
+msgid "Group counts in the median survival table"
 msgstr ""
 
 #: R/multisurvival.b.R
@@ -10049,7 +10129,15 @@ msgid "High Censoring Rate"
 msgstr ""
 
 #: R/lassocox.b.R
+msgid "High collinearity"
+msgstr ""
+
+#: R/lassocox.b.R
 msgid "High collinearity. Strongly recommend Elastic Net or Ridge regression."
+msgstr ""
+
+#: R/lassocox.b.R
+msgid "High dimensionality favors penalization"
 msgstr ""
 
 #: R/survival.b.R
@@ -10631,6 +10719,10 @@ msgid ""
 "or recent enrollment."
 msgstr ""
 
+#: R/survival.b.R
+msgid "Include standard prognostic variables"
+msgstr ""
+
 #: R/outcomeorganizer.b.R
 msgid ""
 "Incomplete observation of survival time (patient still alive, lost to "
@@ -10886,6 +10978,10 @@ msgstr ""
 #: multisurvival/results/survMetricsTable.columns.title
 #: survival/results/calibrationTable.columns.title
 msgid "Interpretation"
+msgstr ""
+
+#: R/survival.b.R
+msgid "Interpretation and limitations"
 msgstr ""
 
 #: R/timeinterval.b.R
@@ -11551,6 +11647,10 @@ msgstr ""
 msgid "Limited Events"
 msgstr ""
 
+#: R/lassocox.b.R
+msgid "Limited events per encoded column"
+msgstr ""
+
 #: R/survivalcont.b.R
 msgid "Limited Variability"
 msgstr ""
@@ -11739,6 +11839,10 @@ msgid "Low Risk"
 msgstr ""
 
 #: R/lassocox.b.R
+msgid "Low-dimensional with ample events"
+msgstr ""
+
+#: R/lassocox.b.R
 msgid ""
 "Low-dimensional with ample events. LASSO is valid but standard Cox "
 "regression may suffice."
@@ -11878,6 +11982,18 @@ msgstr ""
 msgid "Manual override: forcing Unix epoch interpretation."
 msgstr ""
 
+#: R/survival.b.R
+msgid "Marker and age included"
+msgstr ""
+
+#: R/survival.b.R
+msgid "Marker and hypotheses"
+msgstr ""
+
+#: R/survival.b.R
+msgid "Marker and prognostic variables"
+msgstr ""
+
 #: survivalcont/results/multipleMedianTable.columns.title
 #: survivalcont/results/multipleSurvTable.columns.title
 msgid "Marker Group"
@@ -11885,6 +12001,14 @@ msgstr ""
 
 #: R/survivalcont.b.R
 msgid "Marker groups"
+msgstr ""
+
+#: R/survival.b.R
+msgid "Marker named below"
+msgstr ""
+
+#: R/survival.b.R
+msgid "Marker values and cutpoints"
 msgstr ""
 
 #: survival/results/residualsTable.columns.title
@@ -12521,11 +12645,19 @@ msgid "Model-based adjusted survival."
 msgstr ""
 
 #: R/survival.b.R
+msgid "Models, assumptions and missing data"
+msgstr ""
+
+#: R/survival.b.R
 msgid "Moderate"
 msgstr ""
 
 #: R/survivalcont.b.R
 msgid "Moderate Censoring"
+msgstr ""
+
+#: R/lassocox.b.R
+msgid "Moderate collinearity"
 msgstr ""
 
 #: R/lassocox.b.R
@@ -12541,6 +12673,10 @@ msgid ""
 "non-missing values were successfully parsed. • Review the failed samples in "
 "the Quality Assessment panel. • Consider specifying the format manually if "
 "auto-detection is incorrect."
+msgstr ""
+
+#: R/lassocox.b.R
+msgid "Moderate dimensionality with ample events"
 msgstr ""
 
 #: R/lassocox.b.R
@@ -12632,6 +12768,10 @@ msgstr ""
 
 #: R/survivalcont.b.R
 msgid "more"
+msgstr ""
+
+#: R/lassocox.b.R
+msgid "More events per encoded column"
 msgstr ""
 
 #: R/datetimeconverter.b.R
@@ -12796,6 +12936,10 @@ msgstr ""
 msgid "Multivariable Cox-regression, Adjusted Survival"
 msgstr ""
 
+#: R/survival.b.R
+msgid "Multivariable estimates and intervals"
+msgstr ""
+
 #: R/oddsratio.b.R
 msgid "multivariable OR (95% CI, p-value)"
 msgstr ""
@@ -12886,6 +13030,10 @@ msgstr ""
 #: datetimeconverter/options/show_summary.title
 #: timeinterval/options/show_summary.title
 msgid "Natural-language summary"
+msgstr ""
+
+#: R/lassocox.b.R
+msgid "Near-perfect collinearity"
 msgstr ""
 
 #: R/lassocox.b.R
@@ -13004,6 +13152,10 @@ msgstr ""
 
 #: R/multisurvival.b.R
 msgid "no better than ignoring covariates"
+msgstr ""
+
+#: R/lassocox.b.R
+msgid "No between-predictor comparison"
 msgstr ""
 
 #: R/survival.b.R
@@ -13222,6 +13374,10 @@ msgid ""
 "that this does not prove the assumption."
 msgstr ""
 
+#: R/lassocox.b.R
+msgid "No evidence of violation in the refit"
+msgstr ""
+
 #: R/multisurvival.b.R
 msgid "No fitted hazard-rate association on that contrast"
 msgstr ""
@@ -13398,6 +13554,14 @@ msgstr ""
 msgid ""
 "No requested timepoint was estimable; the nomogram uses the median observed "
 "follow-up (%.2f %s)."
+msgstr ""
+
+#: R/lassocox.b.R
+msgid "No second column to compare"
+msgstr ""
+
+#: R/lassocox.b.R
+msgid "No selected predictor effects"
 msgstr ""
 
 #: R/survivalcont.b.R
@@ -14663,6 +14827,10 @@ msgid ""
 msgstr ""
 
 #: R/lassocox.b.R
+msgid "Outcome imbalance"
+msgstr ""
+
+#: R/lassocox.b.R
 msgid ""
 "Outcome imbalance may make folds and performance estimates unstable; inspect "
 "absolute event and censoring counts."
@@ -14706,6 +14874,13 @@ msgstr ""
 
 #: R/outcomeorganizer.b.R
 msgid "outcome level(s) {levels}, treated as censored"
+msgstr ""
+
+#: R/utils-eventindicator.R
+msgid ""
+"Outcome level(s) not assigned to any category: {unmapped}. All four event "
+"categories are already assigned; recode or filter extra levels of "
+"'{outcomeName}' before running a multi-event survival analysis."
 msgstr ""
 
 #: R/utils-eventindicator.R
@@ -14931,6 +15106,10 @@ msgstr ""
 msgid "Outside plotting range"
 msgstr ""
 
+#: R/lassocox.b.R
+msgid "Over 500 encoded columns"
+msgstr ""
+
 #: R/multisurvival.b.R
 #: multisurvival/options/analysistype/overall.title
 #: singlearm/options/analysistype/overall.title
@@ -15053,6 +15232,12 @@ msgstr ""
 #: survival/options/pw.title
 #: survival/ui[4][4][0]/pw.label
 msgid "Pairwise comparisons"
+msgstr ""
+
+#: R/survival.b.R
+msgid ""
+"Pairwise comparisons are unstratified and do not adjust for the "
+"stratification variable used in the Cox model."
 msgstr ""
 
 #: R/survival.b.R
@@ -15198,6 +15383,10 @@ msgstr ""
 msgid "Path Inclusion Proportion"
 msgstr ""
 
+#: R/survival.b.R
+msgid "Patient flow and event counts"
+msgstr ""
+
 #: outcomeorganizer/options/patientID.title
 #: outcomeorganizer/ui[0][2].label
 msgid "Patient ID"
@@ -15275,6 +15464,10 @@ msgstr ""
 
 #: R/survivalcont.b.R
 msgid "Pattern"
+msgstr ""
+
+#: R/lassocox.b.R
+msgid "Penalization may be useful"
 msgstr ""
 
 #: R/oddsratio.b.R
@@ -15878,6 +16071,10 @@ msgstr ""
 msgid "Possible solutions:"
 msgstr ""
 
+#: R/lassocox.b.R
+msgid "Possible violation in the refit"
+msgstr ""
+
 #: R/timeinterval.b.R
 msgid "post-landmark"
 msgstr ""
@@ -16435,6 +16632,10 @@ msgid "Ratio, interval and p-value in one column"
 msgstr ""
 
 #: R/survival.b.R
+msgid "Ratios, probabilities and curve shown"
+msgstr ""
+
+#: R/survival.b.R
 msgid "RCS analysis error: {message}"
 msgstr ""
 
@@ -16893,10 +17094,10 @@ msgstr ""
 
 #: R/survivalcont.b.R
 msgid ""
-"Restricted mean survival time (rmean) in this table is integrated up to the "
-"longest observed follow-up ({max} {unit}, survival::survfit default). For "
-"RMST at a prespecified or common group horizon (tau), see the Restricted "
-"Mean Survival Time table."
+"Restricted mean survival time (rmean) in this table is integrated up to "
+"{max} {unit}, the shortest group's longest follow-up (the common horizon "
+"reached by every group). For RMST at a custom horizon (tau), see the "
+"Restricted Mean Survival Time table."
 msgstr ""
 
 #: survival/options/rmst_analysis.title
@@ -16949,9 +17150,9 @@ msgstr ""
 
 #: R/survival.b.R
 msgid ""
-"Restricted mean: mean survival time up to {tau}, the longest follow-up in "
-"any group. A group followed for a shorter time is carried forward at its "
-"last estimate; the RMST table uses a horizon every group reaches."
+"Restricted mean: mean survival time up to {tau}, the shortest group's "
+"longest follow-up (the common horizon reached by every group, matching the "
+"RMST table)."
 msgstr ""
 
 #: outcomeorganizer/results/diagnosticsTable.columns.title
@@ -16981,6 +17182,10 @@ msgid ""
 "Review events per estimated coefficient, confidence intervals, separation, "
 "and validation. Ten EPV is a conventional warning threshold, not a hard "
 "validity boundary."
+msgstr ""
+
+#: R/lassocox.b.R
+msgid "Review exclusions and constants"
 msgstr ""
 
 #: R/timeinterval.b.R
@@ -17240,6 +17445,10 @@ msgstr ""
 msgid "Rows Excluded (Missing Data)"
 msgstr ""
 
+#: R/lassocox.b.R
+msgid "Rows excluded = {n}, constants removed = {constants}"
+msgstr ""
+
 #: R/singlearm.b.R
 msgid ""
 "Rows missing time or outcome are excluded by complete-case analysis; bias "
@@ -17283,6 +17492,10 @@ msgid ""
 "Sample size (n=%d) is very small for survival analysis. Statistical "
 "inference is highly unreliable. Results should be considered exploratory "
 "only. Collect more data before drawing conclusions."
+msgstr ""
+
+#: R/survival.b.R
+msgid "Sample size and power"
 msgstr ""
 
 #: R/oddsratio.b.R
@@ -17968,6 +18181,10 @@ msgstr ""
 msgid "Some issues require attention before relying on these results."
 msgstr ""
 
+#: R/survival.b.R
+msgid "Some outputs are missing"
+msgstr ""
+
 #: R/lassocox.b.R
 msgid ""
 "Some rows could not be computed ({detail}). Empty cells mean the model could "
@@ -18146,6 +18363,10 @@ msgstr ""
 
 #: R/survival.b.R
 msgid "Specimen characteristics"
+msgstr ""
+
+#: R/survival.b.R
+msgid "Specimen handling"
 msgstr ""
 
 #: R/survival.b.R
@@ -22036,6 +22257,10 @@ msgid ""
 "relative rate, not a 40% cut in cumulative risk"
 msgstr ""
 
+#: R/survival.b.R
+msgid "Treatment allocation"
+msgstr ""
+
 #: R/lassocox.b.R
 msgid "Treatment indicators"
 msgstr ""
@@ -22077,7 +22302,19 @@ msgid "Try reloading your data file"
 msgstr ""
 
 #: R/outcomeorganizer.b.R
+msgid ""
+"TTP defines status from '{rec}' alone: {n_na} non-progressing row(s) with "
+"missing '{out}' and {n_unrec} with unassigned level(s) are retained as "
+"censored (0). Verify follow-up status for these rows; other survival "
+"endpoints exclude or reject them."
+msgstr ""
+
+#: R/outcomeorganizer.b.R
 msgid "TTP handling"
+msgstr ""
+
+#: R/outcomeorganizer.b.R
+msgid "TTP ignores missing or unassigned vital status"
 msgstr ""
 
 #: R/outcomeorganizer.b.R
@@ -22497,6 +22734,10 @@ msgstr ""
 msgid "Univariable and multivariable columns use the same {n} complete cases."
 msgstr ""
 
+#: R/survival.b.R
+msgid "Univariable effects"
+msgstr ""
+
 #: R/oddsratio.b.R
 msgid "Univariable, Firth"
 msgstr ""
@@ -22656,6 +22897,10 @@ msgstr ""
 #: survival/options/uselandmark.title
 #: survivalcont/options/uselandmark.title
 msgid "Use landmark time"
+msgstr ""
+
+#: R/survival.b.R
+msgid "Use Multivariable Survival"
 msgstr ""
 
 #: R/oddsratio.b.R
@@ -22906,6 +23151,10 @@ msgid ""
 "Very few events in group \"%s\" (%d events out of %d observations). Survival "
 "estimates and confidence intervals are highly unstable. Median survival may "
 "be undefined. Cox regression unreliable."
+msgstr ""
+
+#: R/lassocox.b.R
+msgid "Very few events per encoded column"
 msgstr ""
 
 #: R/survivalcont.b.R

@@ -722,6 +722,10 @@ msgid "{n} negative time intervals detected (end date before start date)"
 msgstr "{n} negatif zaman aralığı saptandı (bitiş tarihi başlangıç tarihinden önce)"
 
 #: R/survival.b.R
+msgid "{n} of {total} rows used"
+msgstr ""
+
+#: R/survival.b.R
 msgid ""
 "{n} patients with survival time 0, including {events} with an event, were "
 "excluded from this model because it needs positive times."
@@ -750,10 +754,6 @@ msgstr ""
 "Durumu eksik ve takip süresi kesim noktasının ötesinde olan {n} satır, eksik "
 "durum kesim noktasında olaysız kalındığını göstermediği için sansürlü olarak "
 "kodlanmayıp eksik bırakıldı."
-
-#: R/lassocox.b.R
-msgid "{n} rows excluded; {constants} constant predictors or columns removed"
-msgstr "{n} satır dışlandı; {constants} sabit yordayıcı veya sütun çıkarıldı"
 
 #: R/singlearm.b.R
 msgid ""
@@ -4906,6 +4906,10 @@ msgstr ""
 "Düzeltilmiş eğri zaman noktaları sayısal ve sıfırdan büyük olmalıdır. "
 "Geçersiz girdiler yok sayıldı."
 
+#: R/survival.b.R
+msgid "Adjustment for prognostic variables"
+msgstr ""
+
 #: survival/options/padjustmethod.title
 msgid "Adjustment Method"
 msgstr "Düzeltme Yöntemi"
@@ -5789,6 +5793,10 @@ msgstr "Görünür AIC"
 msgid "Apparent C-index"
 msgstr "Görünür C-indeksi"
 
+#: R/survival.b.R
+msgid "Apparent calibration is not validation"
+msgstr ""
+
 #: lassocox/results/performance.title
 msgid "Apparent Development Performance"
 msgstr "Geliştirme verisindeki görünür performans"
@@ -5816,6 +5824,10 @@ msgstr "hastaların kantillere (tersil, çeyrek vb.) bölünmesiyle oluşturulur
 #: R/survival.b.R
 msgid "Assay methods"
 msgstr "Ölçüm (assay) yöntemleri"
+
+#: R/survival.b.R
+msgid "Assay protocol and blinding"
+msgstr ""
 
 #: survival/options/calibration_curves.description
 msgid ""
@@ -6091,6 +6103,10 @@ msgstr ""
 msgid "Before interpreting results, verify these assumptions:"
 msgstr "Sonuçları yorumlamadan önce şu varsayımları doğrulayın:"
 
+#: R/lassocox.b.R
+msgid "Below the pairwise warning threshold"
+msgstr ""
+
 #: survival/options/padjustmethod/BH.title
 msgid "Benjamini-Hochberg (BH)"
 msgstr "Benjamini-Hochberg (BH)"
@@ -6267,6 +6283,10 @@ msgstr ""
 "İsteğe bağlı iki karşılaştırma satırı da geliştirme verisinde kurulan "
 "cezasız modellerdir. AIC değerleri, seçimi dikkate alan biçimsel bir model "
 "karşılaştırması değildir."
+
+#: R/lassocox.b.R
+msgid "Both outcomes represented"
+msgstr ""
 
 #: R/lassocox.b.R
 msgid ""
@@ -6582,6 +6602,10 @@ msgid "Candidate Predictors"
 msgstr "Aday Yordayıcılar"
 
 #: R/survival.b.R
+msgid "Candidate variables"
+msgstr ""
+
+#: R/survival.b.R
 msgid ""
 "Cannot create risk groups - too little variation in predicted survival. Add "
 "continuous covariates for meaningful calibration."
@@ -6616,6 +6640,10 @@ msgid ""
 msgstr ""
 "gün cinsinden ham kişi-zamanın %{ptShare} kadarını taşıyor; filtreler veya "
 "landmark öncesi"
+
+#: R/survival.b.R
+msgid "Case selection and follow-up"
+msgstr ""
 
 #: survivalcont/results/residualsTable.title
 msgid "Case-Level Cox Model Residuals"
@@ -6816,6 +6844,10 @@ msgstr "Yakınsama uyarıları için model özetini kontrol edin"
 msgid "Check proportional hazards"
 msgstr "Orantılı tehlikeleri denetleyin"
 
+#: R/lassocox.b.R
+msgid "Check sample size for the planned model"
+msgstr ""
+
 #: R/multisurvival.b.R
 msgid "Check that all variables have valid names after cleaning"
 msgstr ""
@@ -7013,6 +7045,10 @@ msgstr "Klinik Hususlar"
 #: R/survival.b.R
 msgid "Clinical Context"
 msgstr "Klinik Bağlam"
+
+#: R/survival.b.R
+msgid "Clinical endpoints"
+msgstr ""
 
 #: R/survivalcont.b.R
 msgid "Clinical Example"
@@ -7956,6 +7992,10 @@ msgid "Corrected DateTime Numeric - from {datetimeVar}"
 msgstr "Düzeltilmiş Tarih-Saat (Sayısal) - kaynak: {datetimeVar}"
 
 #: R/lassocox.b.R
+msgid "Correlation unavailable"
+msgstr ""
+
+#: R/lassocox.b.R
 msgid "Could not assess"
 msgstr "Değerlendirilemedi"
 
@@ -8520,6 +8560,10 @@ msgstr "Kümülatif İnsidans Doğal Dil Özeti"
 msgid "Cumulative Incidence of the Event of Interest at Selected Time Points (%s)"
 msgstr "Seçilen Zaman Noktalarında İlgilenilen Olayın Kümülatif İnsidansı (%s)"
 
+#: R/survival.b.R
+msgid "Cumulative incidence shown instead"
+msgstr ""
+
 #: R/multisurvival.b.R
 msgid ""
 "Cumulative incidence, not 1 - Kaplan-Meier: competing events are accounted "
@@ -9049,6 +9093,10 @@ msgstr "azalmış tehlike"
 msgid "Decreasing \"n.risk\" over time is normal (patients complete follow-up)"
 msgstr "Zamanla azalan \"n.risk\" normaldir (hastalar izlemi tamamlar)"
 
+#: R/survival.b.R
+msgid "Define the outcome in the manuscript"
+msgstr ""
+
 #: singlearm/options/analysistype.description
 msgid ""
 "Defines how the four mapped categories are coded. Overall counts both death "
@@ -9087,6 +9135,10 @@ msgstr ""
 "için veriye dayalı tek bir kesim noktası türetin. Sürekli Cox modelini "
 "birincil analiz olarak değerlendirin ve seçilen kesim noktasını bağımsız "
 "verilerde doğrulayın."
+
+#: R/survival.b.R
+msgid "Describe any cutpoint selection"
+msgstr ""
 
 #: R/survival.b.R
 msgid ""
@@ -9454,6 +9506,10 @@ msgstr ""
 "Tanısal test performansı ölçütleri (duyarlılık, özgüllük, olabilirlik "
 "oranları) bir 2×2 çapraz tablodan hesaplanır:"
 
+#: R/lassocox.b.R
+msgid "Diagnostic unavailable"
+msgstr ""
+
 #: R/singlearm.b.R
 msgid "Different follow-up durations contribute appropriately to the denominator"
 msgstr "Farklı izlem süreleri paydaya uygun biçimde katkıda bulunur"
@@ -9709,6 +9765,10 @@ msgstr "Sapma Kalıntılarının Dağılımı"
 msgid "Distribution of Recoded Outcome Values"
 msgstr "Yeniden Kodlanan Sonuç Değerlerinin Dağılımı"
 
+#: R/survival.b.R
+msgid "Distributions and missing values"
+msgstr ""
+
 #: R/survivalcont.b.R
 msgid "Do not infer treatment benefit or causality from prognostic separation"
 msgstr "Prognostik ayrışmadan tedavi yararı veya nedensellik çıkarmayın"
@@ -9917,6 +9977,10 @@ msgstr ""
 #: R/singlearm.b.R
 msgid "Elapsed time and outcome must be different variables."
 msgstr "Geçen süre ve sonuç farklı değişkenler olmalıdır."
+
+#: R/survival.b.R
+msgid "Eligibility and patient characteristics"
+msgstr ""
 
 #: R/multisurvival.b.R
 msgid "Empty level dropped"
@@ -11212,6 +11276,10 @@ msgstr ""
 "kontrol edin."
 
 #: R/lassocox.b.R
+msgid "Extreme outcome imbalance"
+msgstr ""
+
+#: R/lassocox.b.R
 msgid ""
 "Extreme outcome imbalance provides limited information for one outcome state "
 "and may destabilize cross-validation."
@@ -11975,6 +12043,14 @@ msgstr "Frekans"
 msgid "Full state breakdown (of {total} coded records): {states}."
 msgstr "Tam durum dökümü ({total} kodlanmış kayıt içinde): {states}."
 
+#: R/survival.b.R
+msgid "Further investigations"
+msgstr ""
+
+#: R/survival.b.R
+msgid "Future research and clinical value"
+msgstr ""
+
 #: survival/options/parametric_distribution/gamma.title
 msgid "Gamma"
 msgstr "Gama"
@@ -12112,6 +12188,10 @@ msgstr ""
 #: survivalcont/results/rmstTable.columns.title
 msgid "Group"
 msgstr "Grup"
+
+#: R/survival.b.R
+msgid "Group counts in the median survival table"
+msgstr ""
 
 #: R/multisurvival.b.R
 msgid ""
@@ -12394,8 +12474,16 @@ msgid "High Censoring Rate"
 msgstr "Yüksek Sansürleme Oranı"
 
 #: R/lassocox.b.R
+msgid "High collinearity"
+msgstr ""
+
+#: R/lassocox.b.R
 msgid "High collinearity. Strongly recommend Elastic Net or Ridge regression."
 msgstr "Yüksek çoklu bağlantı. Elastic net veya ridge regresyonu önemle önerilir."
+
+#: R/lassocox.b.R
+msgid "High dimensionality favors penalization"
+msgstr ""
 
 #: R/survival.b.R
 msgid "High early event rate"
@@ -13100,6 +13188,10 @@ msgstr ""
 "izlem süresine göre seçer. Kısa izlem erken ölümden veya çalışmaya yakın "
 "zamanda katılımdan kaynaklanabilir."
 
+#: R/survival.b.R
+msgid "Include standard prognostic variables"
+msgstr ""
+
 #: R/outcomeorganizer.b.R
 msgid ""
 "Incomplete observation of survival time (patient still alive, lost to "
@@ -13395,6 +13487,10 @@ msgstr ""
 #: survival/results/calibrationTable.columns.title
 msgid "Interpretation"
 msgstr "Yorum"
+
+#: R/survival.b.R
+msgid "Interpretation and limitations"
+msgstr ""
 
 #: R/timeinterval.b.R
 msgid "Interpretation Example:"
@@ -14174,6 +14270,10 @@ msgstr ""
 msgid "Limited Events"
 msgstr "Sınırlı Olay Sayısı"
 
+#: R/lassocox.b.R
+msgid "Limited events per encoded column"
+msgstr ""
+
 #: R/survivalcont.b.R
 msgid "Limited Variability"
 msgstr "Sınırlı Değişkenlik"
@@ -14394,6 +14494,10 @@ msgid "Low Risk"
 msgstr "Düşük risk"
 
 #: R/lassocox.b.R
+msgid "Low-dimensional with ample events"
+msgstr ""
+
+#: R/lassocox.b.R
 msgid ""
 "Low-dimensional with ample events. LASSO is valid but standard Cox "
 "regression may suffice."
@@ -14547,6 +14651,18 @@ msgstr "Elle geçersiz kılma: Excel seri numarası yorumu zorlanıyor."
 msgid "Manual override: forcing Unix epoch interpretation."
 msgstr "Elle geçersiz kılma: Unix epoch yorumu zorlanıyor."
 
+#: R/survival.b.R
+msgid "Marker and age included"
+msgstr ""
+
+#: R/survival.b.R
+msgid "Marker and hypotheses"
+msgstr ""
+
+#: R/survival.b.R
+msgid "Marker and prognostic variables"
+msgstr ""
+
 #: survivalcont/results/multipleMedianTable.columns.title
 #: survivalcont/results/multipleSurvTable.columns.title
 msgid "Marker Group"
@@ -14555,6 +14671,14 @@ msgstr "Belirteç Grubu"
 #: R/survivalcont.b.R
 msgid "Marker groups"
 msgstr "Belirteç grupları"
+
+#: R/survival.b.R
+msgid "Marker named below"
+msgstr ""
+
+#: R/survival.b.R
+msgid "Marker values and cutpoints"
+msgstr ""
 
 #: survival/results/residualsTable.columns.title
 #: survivalcont/results/residualsTable.columns.title
@@ -15267,12 +15391,20 @@ msgid "Model-based adjusted survival."
 msgstr "Modele dayalı düzeltilmiş sağkalım."
 
 #: R/survival.b.R
+msgid "Models, assumptions and missing data"
+msgstr ""
+
+#: R/survival.b.R
 msgid "Moderate"
 msgstr "Orta"
 
 #: R/survivalcont.b.R
 msgid "Moderate Censoring"
 msgstr "Orta Düzeyde Sansürleme"
+
+#: R/lassocox.b.R
+msgid "Moderate collinearity"
+msgstr ""
 
 #: R/lassocox.b.R
 msgid ""
@@ -15295,6 +15427,10 @@ msgstr ""
 "{total} değerden {parsed} tanesi başarıyla ayrıştırıldı. • Kalite "
 "Değerlendirmesi panelindeki başarısız örnekleri inceleyin. • Otomatik "
 "algılama yanlışsa biçimi manuel olarak belirtmeyi düşünün."
+
+#: R/lassocox.b.R
+msgid "Moderate dimensionality with ample events"
+msgstr ""
 
 #: R/lassocox.b.R
 msgid ""
@@ -15390,6 +15526,10 @@ msgstr "Ay (onkoloji için önerilir)"
 #: R/survivalcont.b.R
 msgid "more"
 msgstr "daha fazla"
+
+#: R/lassocox.b.R
+msgid "More events per encoded column"
+msgstr ""
 
 #: R/datetimeconverter.b.R
 msgid ""
@@ -15579,6 +15719,10 @@ msgstr "Çok değişkenli"
 msgid "Multivariable Cox-regression, Adjusted Survival"
 msgstr "Çok Değişkenli Cox Regresyonu, Düzeltilmiş Sağkalım"
 
+#: R/survival.b.R
+msgid "Multivariable estimates and intervals"
+msgstr ""
+
 #: R/oddsratio.b.R
 msgid "multivariable OR (95% CI, p-value)"
 msgstr "çok değişkenli OR (%95 GA, p değeri)"
@@ -15670,6 +15814,10 @@ msgstr "Doğal Dil Özeti (Kopyalamaya Hazır)"
 #: timeinterval/options/show_summary.title
 msgid "Natural-language summary"
 msgstr "Doğal dil özeti"
+
+#: R/lassocox.b.R
+msgid "Near-perfect collinearity"
+msgstr ""
 
 #: R/lassocox.b.R
 msgid ""
@@ -15811,6 +15959,10 @@ msgstr ""
 #: R/multisurvival.b.R
 msgid "no better than ignoring covariates"
 msgstr "kovaryatları yok saymaktan daha iyi değil"
+
+#: R/lassocox.b.R
+msgid "No between-predictor comparison"
+msgstr ""
 
 #: R/survival.b.R
 msgid ""
@@ -16088,6 +16240,10 @@ msgstr ""
 "orantılı hazard ihlaline dair bulgu yoktur. Gücün sınırlı olması ve seçim "
 "sonrası kullanım, varsayımın kanıtlandığı anlamına gelmez."
 
+#: R/lassocox.b.R
+msgid "No evidence of violation in the refit"
+msgstr ""
+
 #: R/multisurvival.b.R
 msgid "No fitted hazard-rate association on that contrast"
 msgstr "O kontrastta model tehlike hızı ilişkisi yok"
@@ -16303,6 +16459,14 @@ msgid ""
 msgstr ""
 "İstenen zaman noktalarının hiçbiri tahmin edilemedi; nomogram gözlenen "
 "ortanca izlem süresini (%.2f %s) kullanıyor."
+
+#: R/lassocox.b.R
+msgid "No second column to compare"
+msgstr ""
+
+#: R/lassocox.b.R
+msgid "No selected predictor effects"
+msgstr ""
 
 #: R/survivalcont.b.R
 msgid "no split met the tree criteria"
@@ -17816,6 +17980,10 @@ msgstr ""
 "düzeyleri sansürlü kabul edecektir."
 
 #: R/lassocox.b.R
+msgid "Outcome imbalance"
+msgstr ""
+
+#: R/lassocox.b.R
 msgid ""
 "Outcome imbalance may make folds and performance estimates unstable; inspect "
 "absolute event and censoring counts."
@@ -17870,6 +18038,13 @@ msgstr "Nüks/progresyon olmadan sonuç düzey(ler)i {levels}: 0 olarak kodland�
 #: R/outcomeorganizer.b.R
 msgid "outcome level(s) {levels}, treated as censored"
 msgstr "sonuç düzey(ler)i {levels}, sansürlü kabul edildi"
+
+#: R/utils-eventindicator.R
+msgid ""
+"Outcome level(s) not assigned to any category: {unmapped}. All four event "
+"categories are already assigned; recode or filter extra levels of "
+"'{outcomeName}' before running a multi-event survival analysis."
+msgstr ""
 
 #: R/utils-eventindicator.R
 msgid ""
@@ -18153,6 +18328,10 @@ msgstr "Çıktı tablosu"
 msgid "Outside plotting range"
 msgstr "Grafik aralığı dışında"
 
+#: R/lassocox.b.R
+msgid "Over 500 encoded columns"
+msgstr ""
+
 #: R/multisurvival.b.R
 #: multisurvival/options/analysistype/overall.title
 #: singlearm/options/analysistype/overall.title
@@ -18282,6 +18461,12 @@ msgstr "İkili Karşılaştırmalar"
 #: survival/ui[4][4][0]/pw.label
 msgid "Pairwise comparisons"
 msgstr "İkili karşılaştırmalar"
+
+#: R/survival.b.R
+msgid ""
+"Pairwise comparisons are unstratified and do not adjust for the "
+"stratification variable used in the Cox model."
+msgstr ""
 
 #: R/survival.b.R
 msgid "Pairwise comparisons require at least two observed groups."
@@ -18435,6 +18620,10 @@ msgstr ""
 msgid "Path Inclusion Proportion"
 msgstr "Yolda yer alma oranı"
 
+#: R/survival.b.R
+msgid "Patient flow and event counts"
+msgstr ""
+
 #: outcomeorganizer/options/patientID.title
 #: outcomeorganizer/ui[0][2].label
 msgid "Patient ID"
@@ -18527,6 +18716,10 @@ msgstr ""
 #: R/survivalcont.b.R
 msgid "Pattern"
 msgstr "Örüntü"
+
+#: R/lassocox.b.R
+msgid "Penalization may be useful"
+msgstr ""
 
 #: R/oddsratio.b.R
 msgid "Penalized AIC: {aic} (-2 x penalized log-likelihood + 2 x {nPar} parameters)."
@@ -19255,6 +19448,10 @@ msgstr ""
 msgid "Possible solutions:"
 msgstr "Olası çözümler:"
 
+#: R/lassocox.b.R
+msgid "Possible violation in the refit"
+msgstr ""
+
 #: R/timeinterval.b.R
 msgid "post-landmark"
 msgstr "landmark sonrası"
@@ -19894,6 +20091,10 @@ msgid "Ratio, interval and p-value in one column"
 msgstr "Oran, aralık ve p değeri tek sütunda"
 
 #: R/survival.b.R
+msgid "Ratios, probabilities and curve shown"
+msgstr ""
+
+#: R/survival.b.R
 msgid "RCS analysis error: {message}"
 msgstr "RCS analizi hatası: {message}"
 
@@ -20420,15 +20621,11 @@ msgstr "Kısıtlı ortalama sağkalım süresi"
 
 #: R/survivalcont.b.R
 msgid ""
-"Restricted mean survival time (rmean) in this table is integrated up to the "
-"longest observed follow-up ({max} {unit}, survival::survfit default). For "
-"RMST at a prespecified or common group horizon (tau), see the Restricted "
-"Mean Survival Time table."
+"Restricted mean survival time (rmean) in this table is integrated up to "
+"{max} {unit}, the shortest group's longest follow-up (the common horizon "
+"reached by every group). For RMST at a custom horizon (tau), see the "
+"Restricted Mean Survival Time table."
 msgstr ""
-"Bu tablodaki kısıtlı ortalama sağkalım süresi (rmean), gözlenen en uzun "
-"takibe ({max} {unit}, survival::survfit varsayılanı) kadar integre edilir. "
-"Önceden belirlenmiş veya ortak bir grup ufkundaki (tau) RMST için Kısıtlı "
-"Ortalama Sağkalım Süresi tablosuna bakın."
 
 #: survival/options/rmst_analysis.title
 #: survival/ui[4][6][0]/rmst_analysis.label
@@ -20501,13 +20698,10 @@ msgstr ""
 
 #: R/survival.b.R
 msgid ""
-"Restricted mean: mean survival time up to {tau}, the longest follow-up in "
-"any group. A group followed for a shorter time is carried forward at its "
-"last estimate; the RMST table uses a horizon every group reaches."
+"Restricted mean: mean survival time up to {tau}, the shortest group's "
+"longest follow-up (the common horizon reached by every group, matching the "
+"RMST table)."
 msgstr ""
-"Kısıtlı ortalama: herhangi bir gruptaki en uzun takip olan {tau} zamanına "
-"kadarki ortalama sağkalım süresi. Daha kısa süre izlenen bir grup son "
-"tahminiyle ileri taşınır; RMST tablosu her grubun ulaştığı bir ufuk kullanır."
 
 #: outcomeorganizer/results/diagnosticsTable.columns.title
 msgid "Result"
@@ -20540,6 +20734,10 @@ msgstr ""
 "Tahmin edilen katsayı başına olay sayısını, güven aralıklarını, ayrışmayı ve "
 "doğrulamayı gözden geçirin. On EPV geleneksel bir uyarı eşiğidir; katı bir "
 "geçerlilik sınırı değildir."
+
+#: R/lassocox.b.R
+msgid "Review exclusions and constants"
+msgstr ""
 
 #: R/timeinterval.b.R
 msgid ""
@@ -20826,6 +21024,10 @@ msgstr "Satır {row}: Başlangıç={start}, Bitiş={end}"
 msgid "Rows Excluded (Missing Data)"
 msgstr "Dışlanan satırlar (eksik veri)"
 
+#: R/lassocox.b.R
+msgid "Rows excluded = {n}, constants removed = {constants}"
+msgstr ""
+
 #: R/singlearm.b.R
 msgid ""
 "Rows missing time or outcome are excluded by complete-case analysis; bias "
@@ -20878,6 +21080,10 @@ msgstr ""
 "Örneklem büyüklüğü (n=%d) sağkalım analizi için çok küçüktür. İstatistiksel "
 "çıkarım oldukça güvenilmezdir. Sonuçlar yalnızca keşif amaçlı "
 "değerlendirilmelidir. Sonuç çıkarmadan önce daha fazla veri toplayın."
+
+#: R/survival.b.R
+msgid "Sample size and power"
+msgstr ""
 
 #: R/oddsratio.b.R
 msgid ""
@@ -21726,6 +21932,10 @@ msgstr ""
 msgid "Some issues require attention before relying on these results."
 msgstr "Bu sonuçlara güvenmeden önce bazı sorunların ele alınması gerekir."
 
+#: R/survival.b.R
+msgid "Some outputs are missing"
+msgstr ""
+
 #: R/lassocox.b.R
 msgid ""
 "Some rows could not be computed ({detail}). Empty cells mean the model could "
@@ -21979,6 +22189,10 @@ msgstr ""
 #: R/survival.b.R
 msgid "Specimen characteristics"
 msgstr "Örnek özellikleri"
+
+#: R/survival.b.R
+msgid "Specimen handling"
+msgstr ""
 
 #: R/survival.b.R
 msgid "Spline ({variable}, {knots} knots)"
@@ -27035,6 +27249,10 @@ msgstr ""
 "Tedavi A'nın tehlikesi herhangi bir anda Tedavi B'nin 0.60 katıdır - bu "
 "göreli bir hızdır, kümülatif riskte %40'lık bir azalma değildir"
 
+#: R/survival.b.R
+msgid "Treatment allocation"
+msgstr ""
+
 #: R/lassocox.b.R
 msgid "Treatment indicators"
 msgstr "Referans kategori göstergeleri"
@@ -27076,8 +27294,20 @@ msgid "Try reloading your data file"
 msgstr "Veri dosyanızı yeniden yüklemeyi deneyin"
 
 #: R/outcomeorganizer.b.R
+msgid ""
+"TTP defines status from '{rec}' alone: {n_na} non-progressing row(s) with "
+"missing '{out}' and {n_unrec} with unassigned level(s) are retained as "
+"censored (0). Verify follow-up status for these rows; other survival "
+"endpoints exclude or reject them."
+msgstr ""
+
+#: R/outcomeorganizer.b.R
 msgid "TTP handling"
 msgstr "TTP için kodlama"
+
+#: R/outcomeorganizer.b.R
+msgid "TTP ignores missing or unassigned vital status"
+msgstr ""
 
 #: R/outcomeorganizer.b.R
 msgid "TTP status produced - pair it with time to progression"
@@ -27526,6 +27756,10 @@ msgstr "Tek değişkenli"
 msgid "Univariable and multivariable columns use the same {n} complete cases."
 msgstr "Tek değişkenli ve çok değişkenli sütunlar aynı {n} tam olguyu kullanır."
 
+#: R/survival.b.R
+msgid "Univariable effects"
+msgstr ""
+
 #: R/oddsratio.b.R
 msgid "Univariable, Firth"
 msgstr "Tek değişkenli, Firth"
@@ -27700,6 +27934,10 @@ msgstr ""
 #: survivalcont/options/uselandmark.title
 msgid "Use landmark time"
 msgstr "Landmark zamanı kullan"
+
+#: R/survival.b.R
+msgid "Use Multivariable Survival"
+msgstr ""
 
 #: R/oddsratio.b.R
 msgid ""
@@ -27996,6 +28234,10 @@ msgstr ""
 "\"%s\" grubunda çok az olay (%d gözlemden %d olay). Sağkalım tahminleri ve "
 "güven aralıkları oldukça kararsızdır. Medyan sağkalım tanımsız olabilir. Cox "
 "regresyonu güvenilmezdir."
+
+#: R/lassocox.b.R
+msgid "Very few events per encoded column"
+msgstr ""
 
 #: R/survivalcont.b.R
 msgid ""

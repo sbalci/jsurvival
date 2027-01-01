@@ -314,6 +314,9 @@
             "{n} negative time intervals detected (end date before start date)": [
                 "{n} negatif zaman aralığı saptandı (bitiş tarihi başlangıç tarihinden önce)"
             ],
+            "{n} of {total} rows used": [
+                ""
+            ],
             "{n} patients with survival time 0, including {events} with an event, were excluded from this model because it needs positive times.": [
                 "Sağkalım süresi 0 olan, {events} tanesinde olay bulunan {n} hasta, bu model pozitif süreler gerektirdiği için modelden hariç tutuldu."
             ],
@@ -325,9 +328,6 @@
             ],
             "{n} row(s) with a missing status and follow-up past the cut-off were kept as missing rather than coded censored, because missing status does not establish being event-free at the cut-off.": [
                 "Durumu eksik ve takip süresi kesim noktasının ötesinde olan {n} satır, eksik durum kesim noktasında olaysız kalındığını göstermediği için sansürlü olarak kodlanmayıp eksik bırakıldı."
-            ],
-            "{n} rows excluded; {constants} constant predictors or columns removed": [
-                "{n} satır dışlandı; {constants} sabit yordayıcı veya sütun çıkarıldı"
             ],
             "{n} time value(s) are negative (smallest {min}). Time values must be zero or positive: negative follow-up means the event/follow-up date precedes study entry; verify the date order and the elapsed-time variable.": [
                 "{n} zaman değeri negatif (en küçüğü {min}). Zaman değerleri sıfır veya pozitif olmalıdır: negatif takip, olay/takip tarihinin çalışmaya girişten önce olduğu anlamına gelir; tarih sırasını ve geçen süre değişkenini doğrulayın."
@@ -1928,6 +1928,9 @@
             "Adjusted-curve timepoints must be numeric and greater than zero. Invalid entries were ignored.": [
                 "Düzeltilmiş eğri zaman noktaları sayısal ve sıfırdan büyük olmalıdır. Geçersiz girdiler yok sayıldı."
             ],
+            "Adjustment for prognostic variables": [
+                ""
+            ],
             "Adjustment Method": [
                 "Düzeltme Yöntemi"
             ],
@@ -2351,6 +2354,9 @@
             "Apparent C-index": [
                 "Görünür C-indeksi"
             ],
+            "Apparent calibration is not validation": [
+                ""
+            ],
             "Apparent Development Performance": [
                 "Geliştirme verisindeki görünür performans"
             ],
@@ -2371,6 +2377,9 @@
             ],
             "Assay methods": [
                 "Ölçüm (assay) yöntemleri"
+            ],
+            "Assay protocol and blinding": [
+                ""
             ],
             "Assess calibration of the Cox model by comparing predicted versus observed survival at specified time points. Groups patients by predicted risk quintiles and computes Kaplan-Meier survival per group. Includes calibration slope, calibration-in-the-large, and calibration plot. Requires Cox model to be fitted.": [
                 "Belirtilen zaman noktalarında öngörülen ve gözlemlenen sağkalımı karşılaştırarak Cox modelinin kalibrasyonunu değerlendirin. Hastaları öngörülen risk kuintillerine göre gruplandırır ve grup başına Kaplan-Meier sağkalımını hesaplar. Kalibrasyon eğimini, geniş ölçekli kalibrasyonu (calibration-in-the-large) ve kalibrasyon grafiğini içerir. Cox modelinin kurulmasını gerektirir."
@@ -2473,6 +2482,9 @@
             ],
             "Before interpreting results, verify these assumptions:": [
                 "Sonuçları yorumlamadan önce şu varsayımları doğrulayın:"
+            ],
+            "Below the pairwise warning threshold": [
+                ""
             ],
             "Benjamini-Hochberg (BH)": [
                 "Benjamini-Hochberg (BH)"
@@ -2578,6 +2590,9 @@
             ],
             "Both optional comparison rows are unpenalized development-data fits. Their AIC values are not a formal selection-adjusted model comparison.": [
                 "İsteğe bağlı iki karşılaştırma satırı da geliştirme verisinde kurulan cezasız modellerdir. AIC değerleri, seçimi dikkate alan biçimsel bir model karşılaştırması değildir."
+            ],
+            "Both outcomes represented": [
+                ""
             ],
             "Both rows are unpenalized Cox fits on the same development data. The first is fitted only after those columns were selected by LASSO; it is not the penalized model. C-index, log-likelihood, and AIC are apparent and selection-biased. In particular, the AIC values must not be used as a formal model-selection comparison because the candidate model was chosen from these same data.": [
                 "İki satır da aynı geliştirme verisinde kurulan cezasız Cox modelleridir. İlk model yalnızca LASSO ile seçilen sütunlarla yeniden kurulur; cezalı model değildir. C-indeksi, log-olabilirlik ve AIC görünür değerlerdir ve seçim yanlılığı içerir. Aday model aynı veriden seçildiği için AIC değerleri biçimsel model seçimi amacıyla kullanılmamalıdır."
@@ -2741,6 +2756,9 @@
             "Candidate Predictors": [
                 "Aday Yordayıcılar"
             ],
+            "Candidate variables": [
+                ""
+            ],
             "Cannot create risk groups - too little variation in predicted survival. Add continuous covariates for meaningful calibration.": [
                 "Risk grupları oluşturulamıyor - tahmin edilen sağkalımda çok az değişkenlik var. Anlamlı bir kalibrasyon için sürekli ortak değişkenler ekleyin."
             ],
@@ -2755,6 +2773,9 @@
             ],
             "carrying {ptShare}% of the raw person-time in days, before filters or landmark": [
                 "gün cinsinden ham kişi-zamanın %{ptShare} kadarını taşıyor; filtreler veya landmark öncesi"
+            ],
+            "Case selection and follow-up": [
+                ""
             ],
             "Case-Level Cox Model Residuals": [
                 "Olgu Düzeyinde Cox Modeli Kalıntıları"
@@ -2858,6 +2879,9 @@
             "Check proportional hazards": [
                 "Orantılı tehlikeleri denetleyin"
             ],
+            "Check sample size for the planned model": [
+                ""
+            ],
             "Check that all variables have valid names after cleaning": [
                 "Temizleme sonrası tüm değişkenlerin geçerli adlara sahip olduğunu kontrol edin"
             ],
@@ -2947,6 +2971,9 @@
             ],
             "Clinical Context": [
                 "Klinik Bağlam"
+            ],
+            "Clinical endpoints": [
+                ""
             ],
             "Clinical Example": [
                 "Klinik Örnek"
@@ -3431,6 +3458,9 @@
             "Corrected DateTime Numeric - from {datetimeVar}": [
                 "Düzeltilmiş Tarih-Saat (Sayısal) - kaynak: {datetimeVar}"
             ],
+            "Correlation unavailable": [
+                ""
+            ],
             "Could not assess": [
                 "Değerlendirilemedi"
             ],
@@ -3715,6 +3745,9 @@
             ],
             "Cumulative Incidence of the Event of Interest at Selected Time Points (%s)": [
                 "Seçilen Zaman Noktalarında İlgilenilen Olayın Kümülatif İnsidansı (%s)"
+            ],
+            "Cumulative incidence shown instead": [
+                ""
             ],
             "Cumulative incidence, not 1 - Kaplan-Meier: competing events are accounted for.": [
                 "Kümülatif insidans, 1 - Kaplan-Meier değil: yarışan olaylar hesaba katılmıştır."
@@ -4001,6 +4034,9 @@
             "Decreasing \"n.risk\" over time is normal (patients complete follow-up)": [
                 "Zamanla azalan \"n.risk\" normaldir (hastalar izlemi tamamlar)"
             ],
+            "Define the outcome in the manuscript": [
+                ""
+            ],
             "Defines how the four mapped categories are coded. Overall counts both death categories as events. Cause Specific counts Dead of Disease as the event and treats other categories as censored; its Kaplan-Meier probability is net/cause-specific survival and can overstate real-world absolute risk when other-cause death competes. Disease-Free counts death and Alive with Disease as events; the supplied time for Alive with Disease must be time to recurrence/progression, not last follow-up. Competing Risks estimates cumulative incidence of Dead of Disease while retaining Dead of Other Causes as a competing terminal event.": [
                 "Eşlenen dört kategorinin nasıl kodlandığını tanımlar. Genel, her iki ölüm kategorisini de olay olarak sayar. Nedene Özgü, Hastalığa Bağlı Ölümü olay olarak sayar ve diğer kategorileri sansürlenmiş olarak değerlendirir; Kaplan-Meier olasılığı net/nedene özgü sağkalımdır ve diğer nedene bağlı ölüm yarıştığında gerçek dünyadaki mutlak riski abartabilir. Hastalıksız, ölüm ve Hastalıkla Yaşıyor durumlarını olay olarak sayar; Hastalıkla Yaşıyor için sağlanan süre son takip değil, nüks/ilerlemeye kadar geçen süre olmalıdır. Yarışan Riskler, Diğer Nedenlere Bağlı Ölümü yarışan bir nihai olay olarak tutarken Hastalığa Bağlı Ölümün kümülatif insidansını tahmin eder."
             ],
@@ -4009,6 +4045,9 @@
             ],
             "Derive a single data-dependent cut-off for the continuous explanatory variable using a maximally selected rank statistic. Treat the continuous Cox model as the primary analysis and validate the selected cut-off in independent data.": [
                 "Maksimum seçilmiş sıra istatistiği kullanarak sürekli açıklayıcı değişken için veriye dayalı tek bir kesim noktası türetin. Sürekli Cox modelini birincil analiz olarak değerlendirin ve seçilen kesim noktasını bağımsız verilerde doğrulayın."
+            ],
+            "Describe any cutpoint selection": [
+                ""
             ],
             "Describe the characteristics (for example, disease stage or co-morbidities) of the study patients, including their source and inclusion and exclusion criteria.": [
                 "Çalışma hastalarının özelliklerini (örneğin hastalık evresi veya eşlik eden hastalıklar), kaynakları ile dahil etme ve dışlama ölçütleriyle birlikte tanımlayın."
@@ -4187,6 +4226,9 @@
             "Diagnostic test performance metrics (sensitivity, specificity, likelihood ratios) are calculated from a 2×2 contingency table:": [
                 "Tanısal test performansı ölçütleri (duyarlılık, özgüllük, olabilirlik oranları) bir 2×2 çapraz tablodan hesaplanır:"
             ],
+            "Diagnostic unavailable": [
+                ""
+            ],
             "Different follow-up durations contribute appropriately to the denominator": [
                 "Farklı izlem süreleri paydaya uygun biçimde katkıda bulunur"
             ],
@@ -4301,6 +4343,9 @@
             "Distribution of Recoded Outcome Values": [
                 "Yeniden Kodlanan Sonuç Değerlerinin Dağılımı"
             ],
+            "Distributions and missing values": [
+                ""
+            ],
             "Do not infer treatment benefit or causality from prognostic separation": [
                 "Prognostik ayrışmadan tedavi yararı veya nedensellik çıkarmayın"
             ],
@@ -4381,6 +4426,9 @@
             ],
             "Elapsed time and outcome must be different variables.": [
                 "Geçen süre ve sonuç farklı değişkenler olmalıdır."
+            ],
+            "Eligibility and patient characteristics": [
+                ""
             ],
             "Empty level dropped": [
                 "Boş düzey çıkarıldı"
@@ -5012,6 +5060,9 @@
             "Extreme observations can distort estimates. Check deviance residuals and dfbeta plots.": [
                 "Uç gözlemler tahminleri bozabilir. Sapma artıklarını ve dfbeta grafiklerini kontrol edin."
             ],
+            "Extreme outcome imbalance": [
+                ""
+            ],
             "Extreme outcome imbalance provides limited information for one outcome state and may destabilize cross-validation.": [
                 "Aşırı sonlanım dengesizliği, sonlanım durumlarından biri için sınırlı bilgi sağlar ve çapraz doğrulamayı kararsızlaştırabilir."
             ],
@@ -5372,6 +5423,12 @@
             "Full state breakdown (of {total} coded records): {states}.": [
                 "Tam durum dökümü ({total} kodlanmış kayıt içinde): {states}."
             ],
+            "Further investigations": [
+                ""
+            ],
+            "Future research and clinical value": [
+                ""
+            ],
             "Gamma": [
                 "Gama"
             ],
@@ -5434,6 +5491,9 @@
             ],
             "Group": [
                 "Grup"
+            ],
+            "Group counts in the median survival table": [
+                ""
             ],
             "Group curves end at each stratum's own observed follow-up; shorter follow-up ended earlier for: {groups}.": [
                 "Grup eğrileri her tabakanın kendi gözlenen takip süresinde sona erer; daha kısa takip şu gruplarda daha erken bitti: {groups}."
@@ -5573,8 +5633,14 @@
             "High Censoring Rate": [
                 "Yüksek Sansürleme Oranı"
             ],
+            "High collinearity": [
+                ""
+            ],
             "High collinearity. Strongly recommend Elastic Net or Ridge regression.": [
                 "Yüksek çoklu bağlantı. Elastic net veya ridge regresyonu önemle önerilir."
+            ],
+            "High dimensionality favors penalization": [
+                ""
             ],
             "High early event rate": [
                 "Erken dönemde yüksek olay hızı"
@@ -5897,6 +5963,9 @@
             "Include only participants observed beyond the chosen time and measure subsequent follow-up from there. A 6-month landmark excludes follow-up of exactly 6 months. This analysis has no event indicator and selects participants by length of follow-up. Short follow-up can reflect early death or recent enrollment.": [
                 "Yalnızca belirlenen zamandan daha uzun izlenen katılımcıları dahil edin ve sonraki izlemi bu noktadan itibaren ölçün. Altı aylık dönüm noktası tam altı aylık izlemleri dışlar. Bu analiz olay göstergesi içermez ve katılımcıları izlem süresine göre seçer. Kısa izlem erken ölümden veya çalışmaya yakın zamanda katılımdan kaynaklanabilir."
             ],
+            "Include standard prognostic variables": [
+                ""
+            ],
             "Incomplete observation of survival time (patient still alive, lost to follow-up, or event not observed).": [
                 "Sağkalım süresinin eksik gözlenmesi (hasta hâlâ hayatta, izlemden çıkmış veya olay gözlenmemiş)."
             ],
@@ -6052,6 +6121,9 @@
             ],
             "Interpretation": [
                 "Yorum"
+            ],
+            "Interpretation and limitations": [
+                ""
             ],
             "Interpretation Example:": [
                 "Yorum Örneği:"
@@ -6431,6 +6503,9 @@
             "Limited Events": [
                 "Sınırlı Olay Sayısı"
             ],
+            "Limited events per encoded column": [
+                ""
+            ],
             "Limited Variability": [
                 "Sınırlı Değişkenlik"
             ],
@@ -6545,6 +6620,9 @@
             "Low Risk": [
                 "Düşük risk"
             ],
+            "Low-dimensional with ample events": [
+                ""
+            ],
             "Low-dimensional with ample events. LASSO is valid but standard Cox regression may suffice.": [
                 "Boyut düşüktür ve olay sayısı fazladır. LASSO geçerlidir, ancak standart Cox regresyonu yeterli olabilir."
             ],
@@ -6620,11 +6698,26 @@
             "Manual override: forcing Unix epoch interpretation.": [
                 "Elle geçersiz kılma: Unix epoch yorumu zorlanıyor."
             ],
+            "Marker and age included": [
+                ""
+            ],
+            "Marker and hypotheses": [
+                ""
+            ],
+            "Marker and prognostic variables": [
+                ""
+            ],
             "Marker Group": [
                 "Belirteç Grubu"
             ],
             "Marker groups": [
                 "Belirteç grupları"
+            ],
+            "Marker named below": [
+                ""
+            ],
+            "Marker values and cutpoints": [
+                ""
             ],
             "Martingale": [
                 "Martingale"
@@ -7013,17 +7106,26 @@
             "Model-based adjusted survival.": [
                 "Modele dayalı düzeltilmiş sağkalım."
             ],
+            "Models, assumptions and missing data": [
+                ""
+            ],
             "Moderate": [
                 "Orta"
             ],
             "Moderate Censoring": [
                 "Orta Düzeyde Sansürleme"
             ],
+            "Moderate collinearity": [
+                ""
+            ],
             "Moderate collinearity. LASSO may select one of several correlated columns, and that choice can be unstable. Consider Elastic Net if retaining correlated predictors is important.": [
                 "Orta düzeyde çoklu bağlantı. LASSO ilişkili sütunlardan birini seçebilir ve bu seçim kararsız olabilir. İlişkili yordayıcıların korunması önemliyse elastic net düşününüz."
             ],
             "Moderate datetime parsing success rate: {pct}% • {parsed} of {total} non-missing values were successfully parsed. • Review the failed samples in the Quality Assessment panel. • Consider specifying the format manually if auto-detection is incorrect.": [
                 "Orta düzeyde tarih-saat ayrıştırma başarı oranı: %{pct} • Eksik olmayan {total} değerden {parsed} tanesi başarıyla ayrıştırıldı. • Kalite Değerlendirmesi panelindeki başarısız örnekleri inceleyin. • Otomatik algılama yanlışsa biçimi manuel olarak belirtmeyi düşünün."
+            ],
+            "Moderate dimensionality with ample events": [
+                ""
             ],
             "Moderate dimensionality with ample events. LASSO is valid, and standard Cox regression (Multivariable Survival in ClinicoPath) may also be considered.": [
                 "Yeterli olayla orta boyutluluk. LASSO geçerlidir; standart Cox regresyonu da (ClinicoPath içinde Çok Değişkenli Sağkalım) değerlendirilebilir."
@@ -7081,6 +7183,9 @@
             ],
             "more": [
                 "daha fazla"
+            ],
+            "More events per encoded column": [
+                ""
             ],
             "Most of this column looks like Excel serial day counts, but {count} value(s) are too large to be serial dates (for example {value}), so the column could not be read as one format. If they are missing-data codes, blank them and convert again.": [
                 "Bu sütunun çoğu Excel seri gün sayılarına benziyor, ancak {count} değer seri tarih olamayacak kadar büyük (örneğin {value}); bu yüzden sütun tek bir biçimde okunamadı. Bunlar eksik veri kodlarıysa boşaltıp yeniden dönüştürün."
@@ -7175,6 +7280,9 @@
             "Multivariable Cox-regression, Adjusted Survival": [
                 "Çok Değişkenli Cox Regresyonu, Düzeltilmiş Sağkalım"
             ],
+            "Multivariable estimates and intervals": [
+                ""
+            ],
             "multivariable OR (95% CI, p-value)": [
                 "çok değişkenli OR (%95 GA, p değeri)"
             ],
@@ -7234,6 +7342,9 @@
             ],
             "Natural-language summary": [
                 "Doğal dil özeti"
+            ],
+            "Near-perfect collinearity": [
+                ""
             ],
             "Near-perfect collinearity detected. Remove redundant variables before analysis.": [
                 "Neredeyse tam çoklu bağlantı saptandı. Analizden önce gereksiz tekrar içeren değişkenleri çıkarınız."
@@ -7303,6 +7414,9 @@
             ],
             "no better than ignoring covariates": [
                 "kovaryatları yok saymaktan daha iyi değil"
+            ],
+            "No between-predictor comparison": [
+                ""
             ],
             "No clear separation by eye; overlap is not evidence of no difference - check the log-rank test, especially with few events": [
                 "Gözle belirgin bir ayrışma yok; örtüşme fark olmadığının kanıtı değildir - özellikle az sayıda olay varsa log-rank testine bakın"
@@ -7418,6 +7532,9 @@
             "No evidence of non-proportional hazards in an exploratory unpenalized refit of the selected encoded columns. Limited power and post-selection use mean that this does not prove the assumption.": [
                 "Seçilen kodlanmış sütunlarla yapılan keşifsel cezasız yeniden kurulumda orantılı hazard ihlaline dair bulgu yoktur. Gücün sınırlı olması ve seçim sonrası kullanım, varsayımın kanıtlandığı anlamına gelmez."
             ],
+            "No evidence of violation in the refit": [
+                ""
+            ],
             "No fitted hazard-rate association on that contrast": [
                 "O kontrastta model tehlike hızı ilişkisi yok"
             ],
@@ -7522,6 +7639,12 @@
             ],
             "No requested timepoint was estimable; the nomogram uses the median observed follow-up (%.2f %s).": [
                 "İstenen zaman noktalarının hiçbiri tahmin edilemedi; nomogram gözlenen ortanca izlem süresini (%.2f %s) kullanıyor."
+            ],
+            "No second column to compare": [
+                ""
+            ],
+            "No selected predictor effects": [
+                ""
             ],
             "no split met the tree criteria": [
                 "hiçbir bölünme ağaç ölçütlerini karşılamadı"
@@ -8258,6 +8381,9 @@
             "Outcome has multiple levels; analysis will treat non-event levels as censored where applicable.": [
                 "Sonlanımın birden fazla düzeyi var; analiz, uygun olduğu yerde olay olmayan düzeyleri sansürlü kabul edecektir."
             ],
+            "Outcome imbalance": [
+                ""
+            ],
             "Outcome imbalance may make folds and performance estimates unstable; inspect absolute event and censoring counts.": [
                 "Sonlanım dengesizliği katları ve performans tahminlerini kararsızlaştırabilir; mutlak olay ve sansürlü gözlem sayılarını inceleyiniz."
             ],
@@ -8284,6 +8410,9 @@
             ],
             "outcome level(s) {levels}, treated as censored": [
                 "sonuç düzey(ler)i {levels}, sansürlü kabul edildi"
+            ],
+            "Outcome level(s) not assigned to any category: {unmapped}. All four event categories are already assigned; recode or filter extra levels of '{outcomeName}' before running a multi-event survival analysis.": [
+                ""
             ],
             "Outcome level(s) not assigned to any category: {unmapped}. Assign every level of '{outcomeName}' to one of: {titles}. Unassigned levels would otherwise be dropped from the analysis.": [
                 "Hiçbir kategoriye atanmamış sonlanım düzeyleri: {unmapped}. '{outcomeName}' değişkeninin her düzeyini şunlardan birine atayın: {titles}. Atanmamış düzeyler aksi halde analizden çıkarılır."
@@ -8399,6 +8528,9 @@
             "Outside plotting range": [
                 "Grafik aralığı dışında"
             ],
+            "Over 500 encoded columns": [
+                ""
+            ],
             "Overall": [
                 "Genel"
             ],
@@ -8470,6 +8602,9 @@
             ],
             "Pairwise comparisons": [
                 "İkili karşılaştırmalar"
+            ],
+            "Pairwise comparisons are unstratified and do not adjust for the stratification variable used in the Cox model.": [
+                ""
             ],
             "Pairwise comparisons require at least two observed groups.": [
                 "İkili karşılaştırmalar en az iki gözlenen grup gerektirir."
@@ -8573,6 +8708,9 @@
             "Path Inclusion Proportion": [
                 "Yolda yer alma oranı"
             ],
+            "Patient flow and event counts": [
+                ""
+            ],
             "Patient ID": [
                 "Hasta Kimliği"
             ],
@@ -8620,6 +8758,9 @@
             ],
             "Pattern": [
                 "Örüntü"
+            ],
+            "Penalization may be useful": [
+                ""
             ],
             "Penalized AIC: {aic} (-2 x penalized log-likelihood + 2 x {nPar} parameters).": [
                 "Cezalı AIC: {aic} (-2 x cezalı log-olabilirlik + 2 x {nPar} parametre)."
@@ -8944,6 +9085,9 @@
             ],
             "Possible solutions:": [
                 "Olası çözümler:"
+            ],
+            "Possible violation in the refit": [
+                ""
             ],
             "post-landmark": [
                 "landmark sonrası"
@@ -9281,6 +9425,9 @@
             "Ratio, interval and p-value in one column": [
                 "Oran, aralık ve p değeri tek sütunda"
             ],
+            "Ratios, probabilities and curve shown": [
+                ""
+            ],
             "RCS analysis error: {message}": [
                 "RCS analizi hatası: {message}"
             ],
@@ -9557,8 +9704,8 @@
             "Restricted mean survival time": [
                 "Kısıtlı ortalama sağkalım süresi"
             ],
-            "Restricted mean survival time (rmean) in this table is integrated up to the longest observed follow-up ({max} {unit}, survival::survfit default). For RMST at a prespecified or common group horizon (tau), see the Restricted Mean Survival Time table.": [
-                "Bu tablodaki kısıtlı ortalama sağkalım süresi (rmean), gözlenen en uzun takibe ({max} {unit}, survival::survfit varsayılanı) kadar integre edilir. Önceden belirlenmiş veya ortak bir grup ufkundaki (tau) RMST için Kısıtlı Ortalama Sağkalım Süresi tablosuna bakın."
+            "Restricted mean survival time (rmean) in this table is integrated up to {max} {unit}, the shortest group's longest follow-up (the common horizon reached by every group). For RMST at a custom horizon (tau), see the Restricted Mean Survival Time table.": [
+                ""
             ],
             "Restricted mean survival time (RMST)": [
                 "Kısıtlı ortalama sağkalım süresi (RMST)"
@@ -9578,8 +9725,8 @@
             "Restricted mean survival time is the area under the Kaplan-Meier curve from time 0 to the largest observed time in this analysis (%s %s). It is therefore horizon-dependent and should only be compared when the same restriction time is used.": [
                 "Kısıtlı ortalama sağkalım süresi, bu analizdeki zaman 0'dan gözlemlenen en büyük zamana (%s %s) kadar Kaplan-Meier eğrisi altındaki alandır. Bu nedenle ufka bağlıdır ve yalnızca aynı kısıtlama süresi kullanıldığında karşılaştırılmalıdır."
             ],
-            "Restricted mean: mean survival time up to {tau}, the longest follow-up in any group. A group followed for a shorter time is carried forward at its last estimate; the RMST table uses a horizon every group reaches.": [
-                "Kısıtlı ortalama: herhangi bir gruptaki en uzun takip olan {tau} zamanına kadarki ortalama sağkalım süresi. Daha kısa süre izlenen bir grup son tahminiyle ileri taşınır; RMST tablosu her grubun ulaştığı bir ufuk kullanır."
+            "Restricted mean: mean survival time up to {tau}, the shortest group's longest follow-up (the common horizon reached by every group, matching the RMST table).": [
+                ""
             ],
             "Result": [
                 "Sonuç"
@@ -9598,6 +9745,9 @@
             ],
             "Review events per estimated coefficient, confidence intervals, separation, and validation. Ten EPV is a conventional warning threshold, not a hard validity boundary.": [
                 "Tahmin edilen katsayı başına olay sayısını, güven aralıklarını, ayrışmayı ve doğrulamayı gözden geçirin. On EPV geleneksel bir uyarı eşiğidir; katı bir geçerlilik sınırı değildir."
+            ],
+            "Review exclusions and constants": [
+                ""
             ],
             "Review extreme values - anything above {extremeMultiplier}× the 99th percentile is counted as extreme. With fewer than 101 intervals the 99th percentile is interpolated between the two longest intervals, so this rule can flag at most the single longest one, and none at all when n ≤ 51 at the default multiplier of 2": [
                 "Uç değerleri gözden geçirin - 99. persentilin {extremeMultiplier}× üzerindeki her değer uç sayılır. 101'den az aralık varsa 99. persentil en uzun iki aralık arasında interpolasyonla bulunur; dolayısıyla bu kural en fazla tek bir en uzun aralığı işaretleyebilir ve varsayılan çarpan 2 iken n ≤ 51 olduğunda hiçbirini işaretlemez"
@@ -9755,6 +9905,9 @@
             "Rows Excluded (Missing Data)": [
                 "Dışlanan satırlar (eksik veri)"
             ],
+            "Rows excluded = {n}, constants removed = {constants}": [
+                ""
+            ],
             "Rows missing time or outcome are excluded by complete-case analysis; bias depends on why values are missing.": [
                 "Zamanı veya sonlanımı eksik olan satırlar tam olgu analiziyle dışlanır; yanlılık, değerlerin neden eksik olduğuna bağlıdır."
             ],
@@ -9781,6 +9934,9 @@
             ],
             "Sample size (n=%d) is very small for survival analysis. Statistical inference is highly unreliable. Results should be considered exploratory only. Collect more data before drawing conclusions.": [
                 "Örneklem büyüklüğü (n=%d) sağkalım analizi için çok küçüktür. İstatistiksel çıkarım oldukça güvenilmezdir. Sonuçlar yalnızca keşif amaçlı değerlendirilmelidir. Sonuç çıkarmadan önce daha fazla veri toplayın."
+            ],
+            "Sample size and power": [
+                ""
             ],
             "Sample size is small relative to number of explanatory variables. Risk of overfitting or convergence issues.": [
                 "Örneklem büyüklüğü açıklayıcı değişken sayısına göre küçük. Aşırı uyum veya yakınsama sorunu riski var."
@@ -10151,6 +10307,9 @@
             "Some issues require attention before relying on these results.": [
                 "Bu sonuçlara güvenmeden önce bazı sorunların ele alınması gerekir."
             ],
+            "Some outputs are missing": [
+                ""
+            ],
             "Some rows could not be computed ({detail}). Empty cells mean the model could not be fitted, not that it performed poorly.": [
                 "Bazı satırlar hesaplanamadı ({detail}). Boş hücreler modelin kötü performansını değil, modelin kurulamadığını belirtir."
             ],
@@ -10228,6 +10387,9 @@
             ],
             "Specimen characteristics": [
                 "Örnek özellikleri"
+            ],
+            "Specimen handling": [
+                ""
             ],
             "Spline ({variable}, {knots} knots)": [
                 "Spline ({variable}, {knots} düğüm)"
@@ -12176,6 +12338,9 @@
             "Treatment A has 0.60 times the hazard of Treatment B at any moment - a relative rate, not a 40% cut in cumulative risk": [
                 "Tedavi A'nın tehlikesi herhangi bir anda Tedavi B'nin 0.60 katıdır - bu göreli bir hızdır, kümülatif riskte %40'lık bir azalma değildir"
             ],
+            "Treatment allocation": [
+                ""
+            ],
             "Treatment indicators": [
                 "Referans kategori göstergeleri"
             ],
@@ -12206,8 +12371,14 @@
             "Try reloading your data file": [
                 "Veri dosyanızı yeniden yüklemeyi deneyin"
             ],
+            "TTP defines status from '{rec}' alone: {n_na} non-progressing row(s) with missing '{out}' and {n_unrec} with unassigned level(s) are retained as censored (0). Verify follow-up status for these rows; other survival endpoints exclude or reject them.": [
+                ""
+            ],
             "TTP handling": [
                 "TTP için kodlama"
+            ],
+            "TTP ignores missing or unassigned vital status": [
+                ""
             ],
             "TTP status produced - pair it with time to progression": [
                 "TTP durumu üretildi - progresyona kadar geçen süreyle eşleştirin"
@@ -12479,6 +12650,9 @@
             "Univariable and multivariable columns use the same {n} complete cases.": [
                 "Tek değişkenli ve çok değişkenli sütunlar aynı {n} tam olguyu kullanır."
             ],
+            "Univariable effects": [
+                ""
+            ],
             "Univariable, Firth": [
                 "Tek değişkenli, Firth"
             ],
@@ -12565,6 +12739,9 @@
             ],
             "Use landmark time": [
                 "Landmark zamanı kullan"
+            ],
+            "Use Multivariable Survival": [
+                ""
             ],
             "Use the 'Positive Level' and 'Negative Level' dropdown menus below the outcome variable to make your selections. Any other levels in a multi-level outcome variable will be excluded.": [
                 "Seçimlerinizi yapmak için sonlanım değişkeninin altındaki 'Pozitif Düzey' ve 'Negatif Düzey' açılır menülerini kullanın. Çok düzeyli bir sonlanım değişkenindeki diğer düzeyler dışlanır."
@@ -12706,6 +12883,9 @@
             ],
             "Very few events in group \"%s\" (%d events out of %d observations). Survival estimates and confidence intervals are highly unstable. Median survival may be undefined. Cox regression unreliable.": [
                 "\"%s\" grubunda çok az olay (%d gözlemden %d olay). Sağkalım tahminleri ve güven aralıkları oldukça kararsızdır. Medyan sağkalım tanımsız olabilir. Cox regresyonu güvenilmezdir."
+            ],
+            "Very few events per encoded column": [
+                ""
             ],
             "Very high event rate ({rate}%): few patients are censored. Check that censored patients were not coded as events.": [
                 "Olay hızı çok yüksek (%{rate}): sansürlenen hasta sayısı az. Sansürlenen hastaların olay olarak kodlanmadığını kontrol edin."
