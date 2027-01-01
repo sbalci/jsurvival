@@ -27,7 +27,12 @@ flatten <- function(x) {
   c(setNames(list(x), x$name), unlist(lapply(children, flatten), recursive = FALSE))
 }
 column <- function(x, name) {
-  col <- Filter(function(z) z$name == name, x$table$columns)[[1]]
+  col <- Filter(function(z) z$name == name, x$table$columns)
+  if (!length(col)) {
+    stop("table '", x$name, "' has no column '", name, "'. The workbook was saved by an older ",
+         "version: open it in jamovi, let every analysis run again and save it.", call. = FALSE)
+  }
+  col <- col[[1]]
   vapply(col$cells, function(z) {
     if (z$has("s")) return(z$s)
     if (z$has("d")) return(as.character(z$d))
@@ -226,6 +231,16 @@ equal_numbers <- function(tab, field, expected, tolerance = 1e-8) {
   observed <- as.numeric(column(tab, field))
   length(observed) == length(expected) && all(abs(observed - expected) < tolerance)
 }
+# Reference levels are blank, so the ratios are the filled cells in model order.
+ratios <- function(tab, field) {
+  values <- suppressWarnings(as.numeric(column(tab, field)))
+  values[is.finite(values)]
+}
+equal_ratios <- function(tab, field, expected, first = FALSE, tolerance = 1e-6) {
+  observed <- ratios(tab, field)
+  if (first) observed <- observed[1]
+  length(observed) == length(expected) && all(abs(observed - expected) < tolerance)
+}
 check(equal_numbers(st, "time", boundaries) && equal_numbers(st, "surv", km$surv) &&
         equal_numbers(st, "n.risk", km$n.risk), "Saved survival estimates and risk sets")
 check(sum(times > 12) == 73 && sum(events[times > 12]) == 40, "Landmark exercise")
@@ -262,11 +277,9 @@ check(abs(apparent[1] - unname(summary(unadjusted)$concordance[1])) < 0.000051 &
 check(length(corrected) == 3L && all(abs(corrected - (apparent - optimism)) < 0.00016),
       "Optimism correction agrees to the precision of the saved cells")
 adjusted <- survival::coxph(survival::Surv(time, event) ~ group + age, data = x$data)
-point_estimates <- function(tab, key) as.numeric(sub(" .*", "", column(tab, key)))
-check(abs(as.numeric(sub(" .*", "", column(age_table, "hr_unadjusted")[1])) -
-            exp(coef(unadjusted))) < 0.0051, "Unadjusted group hazard ratio")
-check(all(abs(point_estimates(age_table, "hr_age_adjusted") -
-                exp(coef(adjusted))) < 0.0051), "Age-adjusted hazard ratios")
+check(equal_ratios(age_table, "uni_hr", exp(coef(unadjusted)), first = TRUE),
+      "Unadjusted group hazard ratio")
+check(equal_ratios(age_table, "multi_hr", exp(coef(adjusted))), "Age-adjusted hazard ratios")
 rmst <- x$elements$rmstTable
 # Integrate the product-limit steps until the requested horizon in each arm.
 area <- vapply(column(rmst, "group"), function(label) {
@@ -301,8 +314,7 @@ groups <- ifelse(x$data$marker <= cutpoint, "low", "high")
 check(identical(labels[match(x$data[[output]], codes)], groups),
       "Exported group for every marker, including equality at the cut-off")
 fit <- survival::coxph(survival::Surv(time, event) ~ marker, data = x$data)
-hr <- as.numeric(sub(" .*", "", column(x$elements$coxTable, "HR_univariable")))
-check(abs(hr - exp(coef(fit))) < 0.0051, "Continuous per-unit hazard ratio")
+check(equal_ratios(x$elements$coxTable, "hr", exp(coef(fit))), "Continuous per-unit hazard ratio")
 group_fit <- survival::coxph(survival::Surv(time, event) ~ factor(groups), data = x$data)
 for (kind in c("martingale", "deviance")) {
   check(equal_numbers(x$elements$residualsTable, kind,
@@ -322,9 +334,7 @@ check(sum(stats::complete.cases(x$data[c("OverallTime", "Outcome", "LVI")])) == 
       "Histopathology complete-case LVI analysis cohort")
 lvi_fit <- survival::coxph(survival::Surv(OverallTime, event_code(Outcome)) ~ LVI,
                            data = x$data)
-lvi_hr <- suppressWarnings(as.numeric(sub(" .*", "", column(x$elements$coxTable,
-                                                            "HR_univariable"))))
-check(identical(lvi_hr[is.finite(lvi_hr)], round(unname(exp(stats::coef(lvi_fit))), 2)),
+check(equal_ratios(x$elements$coxTable, "hr", exp(stats::coef(lvi_fit))),
       "Histopathology cached LVI hazard ratio matches independent Cox fit")
 x <- saved$survival
 check(isTRUE(x$options$rmst_analysis) && x$options$rmst_tau == 24,
@@ -339,25 +349,25 @@ by_date_source <- setNames(x$analyses, vapply(x$analyses, function(model) {
 }, character(1)))
 iso <- by_date_source$iso_date
 excel <- by_date_source$excel_date
-check(identical(as.numeric(column(iso$elements$qualityCounts, "column2")), c(8, 1, 7, 0)),
+check(identical(as.numeric(column(iso$elements$qualityCounts, "count")), c(8, 1, 7, 0)),
       "DateTime parsing counts")
-check(identical(as.numeric(column(iso$elements$qualityCounts, "column3")), c(100, 12.5, 87.5, 0)),
+check(identical(as.numeric(column(iso$elements$qualityCounts, "percentage")), c(1, 0.125, 0.875, 0)),
       "DateTime percentages")
 check(identical(excel$options$datetime_var, "excel_date") &&
         identical(excel$options$datetime_format, "excel_serial") &&
         identical(excel$options$timezone, "UTC") &&
         all(vapply(excel$options[c("extract_year", "extract_month", "extract_day")],
                    isTRUE, logical(1))), "Excel date source, origin, UTC and preview settings")
-check(identical(as.numeric(column(excel$elements$qualityCounts, "column2")), c(8, 1, 7, 0)),
+check(identical(as.numeric(column(excel$elements$qualityCounts, "count")), c(8, 1, 7, 0)),
       "Excel date parsing counts")
 excel_dates <- as.Date(as.numeric(x$data$excel_date), origin = "1899-12-30")
-check(identical(column(excel$elements$conversionRows, "column3"),
-                format(excel_dates, "%Y-%m-%d 00:00:00")),
+check(identical(column(excel$elements$conversionRows, "converted"),
+                ifelse(is.na(excel_dates), "", format(excel_dates, "%Y-%m-%d 00:00:00"))),
       "Excel UTC date conversion matches independent serial arithmetic")
 for (format_index in seq_len(3L)) {
   expected_component <- as.integer(format(excel_dates, c("%Y", "%m", "%d")[[format_index]]))
   actual_component <- as.integer(column(excel$elements$componentRows,
-                                        paste0("column", format_index + 1L)))
+                                        c("year", "month", "day")[[format_index]]))
   check(identical(actual_component, expected_component), "Excel cached component preview")
 }
 x <- saved$timeinterval
@@ -447,8 +457,7 @@ x <- saved$multisurvival
 data <- x$data
 data$event <- event_code(data$event)
 fit <- survival::coxph(survival::Surv(time, event) ~ group + stage + age + marker, data)
-displayed <- as.numeric(sub(" .*", "", column(x$elements$fittedTable, "column5")[c(2, 4:7)]))
-check(max(abs(displayed - exp(stats::coef(fit)))) < 0.0051,
+check(equal_ratios(x$elements$fittedTable, "multi_hr", exp(stats::coef(fit))),
       "Independent multivariable Cox hazard ratios")
 x <- saved$lassocox
 check(x$options$nfolds == 5 && x$options$lambda == "lambda.min" &&
@@ -492,14 +501,15 @@ for (index in seq_along(x$analyses)) {
 }
 x <- saved$oddsratio
 check(x$options$usePenalized && x$options$showNomogram, "Firth safeguard requested")
-check(grepl("not generated", x$elements$nomogram$html$content, fixed = TRUE),
+notices <- Filter(function(z) z$has("notice"), x$elements)
+check(any(vapply(notices, function(z) grepl("nomogram was not generated", z$notice$content, fixed = TRUE),
+                 logical(1))),
       "Firth nomogram safeguard displayed")
 firth <- logistf::logistf(event ~ group + age + marker, data = x$data)
-firth_cells <- column(x$elements$fittedTable, "column6")[-1]
-displayed <- as.numeric(sub(" .*", "", firth_cells))
-check(all(abs(displayed - exp(coef(firth)[-1])) < 0.0051), "Firth adjusted odds ratios")
-bounds <- sprintf("(%.2f-%.2f,", exp(firth$ci.lower[-1]), exp(firth$ci.upper[-1]))
-check(all(mapply(grepl, bounds, firth_cells, MoreArgs = list(fixed = TRUE))),
+firth_table <- x$elements$fittedTable
+check(equal_ratios(firth_table, "multi_or", exp(coef(firth)[-1])), "Firth adjusted odds ratios")
+check(equal_ratios(firth_table, "multi_lower", exp(firth$ci.lower[-1])) &&
+        equal_ratios(firth_table, "multi_upper", exp(firth$ci.upper[-1])),
       "Firth profile confidence limits")
 
 x <- saved$oddsratio_binary
@@ -520,28 +530,19 @@ check(setequal(predictors, c("grade", "age", "tumor_size")),
 fit <- stats::glm(stats::reformulate(predictors, ".reference_positive"),
                   data = data, family = stats::binomial())
 check(isTRUE(fit$converged), "Independent binary logistic model converged")
-odds_columns <- Filter(function(col) grepl("OR (", col$title, fixed = TRUE),
-                       x$elements$fittedTable$table$columns)
-displayed_or <- function(kind) {
-  cols <- Filter(function(col) grepl(kind, col$title, fixed = TRUE), odds_columns)
-  check(length(cols) == 1L, paste("Binary pathology", kind, "OR column"))
-  values <- suppressWarnings(as.numeric(sub(" .*", "",
-    column(x$elements$fittedTable, cols[[1]]$name))))
-  sort(values[is.finite(values)])
-}
 expected_multivariable <- sort(exp(stats::coef(fit)[-1L]))
-actual_multivariable <- displayed_or("multivariable")
+actual_multivariable <- sort(ratios(x$elements$fittedTable, "multi_or"))
 check(length(actual_multivariable) == length(expected_multivariable) &&
-        max(abs(actual_multivariable - expected_multivariable)) < 0.0051,
+        max(abs(actual_multivariable - expected_multivariable)) < 1e-6,
       "Independent multivariable logistic odds ratios")
 expected_univariable <- sort(unlist(lapply(predictors, function(predictor) {
   fit <- stats::glm(stats::reformulate(predictor, ".reference_positive"),
                     data = data, family = stats::binomial())
   exp(stats::coef(fit)[-1L])
 })))
-actual_univariable <- displayed_or("univariable")
+actual_univariable <- sort(ratios(x$elements$fittedTable, "uni_or"))
 check(length(actual_univariable) == length(expected_univariable) &&
-        max(abs(actual_univariable - expected_univariable)) < 0.0051,
+        max(abs(actual_univariable - expected_univariable)) < 1e-6,
       "Independent univariable logistic odds ratios")
 positive_test <- as.character(data$diagnostic_test) == "Positive"
 positive_outcome <- data$.reference_positive == 1L
@@ -551,11 +552,11 @@ counts <- c(TN = sum(!positive_test & !positive_outcome),
             TP = sum(positive_test & positive_outcome))
 check(identical(counts, c(TN = 129L, FP = 20L, FN = 12L, TP = 79L)),
       "Independent binary diagnostic counts")
-check(identical(column(x$elements$diagnosticContingency, "column1"),
+check(identical(column(x$elements$diagnosticContingency, "predictor"),
                 c("Positive", "Negative")) &&
-        identical(as.numeric(column(x$elements$diagnosticContingency, "column2")),
+        identical(as.numeric(column(x$elements$diagnosticContingency, "outcome_positive")),
                   as.numeric(counts[c("TP", "FN")])) &&
-        identical(as.numeric(column(x$elements$diagnosticContingency, "column3")),
+        identical(as.numeric(column(x$elements$diagnosticContingency, "outcome_negative")),
                   as.numeric(counts[c("FP", "TN")])),
       "Displayed binary diagnostic contingency counts")
 cat("PASS:", checks, "saved-example checks.\n")

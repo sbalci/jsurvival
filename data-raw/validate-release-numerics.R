@@ -124,8 +124,8 @@ check_models <- function() {
   p <- 2 * pnorm(-abs(fit$par / sqrt(diag(solve(fit$hessian)))))
   lhs <- m$adjustedCoxTable$asDF
   cat("Cox:", exp(fit$par), "expected p", p, "reported", lhs$Pvalue, "\n")
-  reported_hr <- as.numeric(sub(" .*", "", lhs$HR))
-  stopifnot(length(reported_hr) == 3L, max(abs(reported_hr - exp(fit$par))) < 0.0051,
+  reported_hr <- lhs$hr
+  stopifnot(length(reported_hr) == 3L, max(abs(reported_hr - exp(fit$par))) < 1e-5,
             max(abs(lhs$Pvalue - p)) < 1e-5)
   compare <- function(eta) {
     idx <- which(outer(d$t, d$t, "<") & d$s == 1, arr.ind = TRUE)
@@ -155,9 +155,10 @@ check_models <- function() {
   )
   p <- glm(b ~ z + a, data = d, family = binomial())
   or <- exp(coef(p))[-1]
-  obs <- as.numeric(sub(" .*", "", o$fittedTable$asDF$column6[-1L]))
+  obs <- as.numeric(o$fittedTable$asDF$multi_or)
+  obs <- obs[is.finite(obs)]
   cat("OR", or, "reported", obs, "\n")
-  stopifnot(all(round(or, 2) == obs))
+  stopifnot(length(obs) == length(or), all(abs(obs - or) < 1e-6))
   pp <- fitted(p)
   AUC <- mean(outer(pp[d$b == "Yes"], pp[d$b == "No"], ">"))
   cat("Logistic C", AUC, "\n")
