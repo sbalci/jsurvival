@@ -254,7 +254,10 @@
             "{label} or recurrence/progression": [
                 ""
             ],
-            "{label}: {value} person-{unit}": [
+            "{label}, person-{unit}": [
+                ""
+            ],
+            "{level}% Confidence Interval": [
                 ""
             ],
             "{levels} (only without recurrence/progression)": [
@@ -282,9 +285,6 @@
                 ""
             ],
             "{median}: Natural Language Summary": [
-                ""
-            ],
-            "{missing} (no interval could be calculated; these rows are excluded from the observations above)": [
                 ""
             ],
             "{missing} of the {total} rows were missing": [
@@ -399,6 +399,9 @@
                 ""
             ],
             "{summaryText}Difference in RMST ({v1} vs {v2}): {diffRmst} {timetypeoutput}. A 95% confidence interval is unavailable because at least one group has no usable standard error. Cut-off groups are data-derived, so this comparison is exploratory and requires external validation.": [
+                ""
+            ],
+            "{title}: {detail}": [
                 ""
             ],
             "{tooltip}<p><b>Model Metrics:</b> {metrics}</p>": [
@@ -563,10 +566,10 @@
             "%s could not be estimated: no events were observed (longest follow-up %%.1f %%s)": [
                 ""
             ],
-            "%s is not available for competing-risks analysis: it assumes a single event type, and \"%s\" is coded 0/1/2, where 2 marks a competing event. \"Survival Type\" is not what put the analysis in this mode, so changing it will not bring this plot back. Read the cumulative incidence in the median and survival tables, which already account for the competing event, or supply an outcome with censored and event values only.": [
+            "%s is not available for competing-risks analysis: it assumes a single event type, and \"%s\" is coded 0/1/2, where 2 marks a competing event. \"Analysis type\" is not what put the analysis in this mode, so changing it will not bring this plot back. Read the cumulative incidence in the median and survival tables, which already account for the competing event, or supply an outcome with censored and event values only.": [
                 ""
             ],
-            "%s is not available for competing-risks analysis: it assumes a single event type, and the competing-risk outcome is coded 0/1/2. Read the cumulative incidence in the median and survival tables instead, or set \"Survival Type\" to Overall, Cause Specific or Disease-Free to analyse these data as ordinary survival.": [
+            "%s is not available for competing-risks analysis: it assumes a single event type, and the competing-risk outcome is coded 0/1/2. Read the cumulative incidence in the median and survival tables instead, or set \"Analysis type\" to Overall, Cause Specific or Disease-Free to analyze these data as ordinary survival.": [
                 ""
             ],
             "%s must be finite and zero or positive: %s ignored. Time is measured forward from the start of follow-up, so a negative or infinite time point is not valid.": [
@@ -599,25 +602,25 @@
             "`Cox Regression Summary and Table - ${explanatory}`": [
                 ""
             ],
-            "`Cox Table- ${contexpl}`": [
+            "`Cox Table - ${contexpl}`": [
                 ""
             ],
-            "`Cox Table- ${explanatory}`": [
+            "`Cox Table - ${explanatory}`": [
                 ""
             ],
-            "`Cumulative Events  - ${contexpl} Grouped with New Cut-Off`": [
+            "`Cumulative Events - ${contexpl} Grouped with New Cut-Off`": [
                 ""
             ],
             "`Cumulative Events - ${explanatory}`": [
                 ""
             ],
-            "`Cumulative Hazard  - ${contexpl} Grouped with New Cut-Off`": [
+            "`Cumulative Hazard - ${contexpl} Grouped with New Cut-Off`": [
                 ""
             ],
             "`Cumulative Hazard - ${explanatory}`": [
                 ""
             ],
-            "`KMunicate-Style Plot  - ${contexpl} Grouped with New Cut-Off`": [
+            "`KMunicate-Style Plot - ${contexpl} Grouped with New Cut-Off`": [
                 ""
             ],
             "`KMunicate-Style Plot - ${explanatory}`": [
@@ -1613,9 +1616,6 @@
             "85% still event-free": [
                 ""
             ],
-            "95 percent CI": [
-                ""
-            ],
             "95% CI": [
                 ""
             ],
@@ -1797,6 +1797,12 @@
                 ""
             ],
             "Add Risk Score to Data": [
+                ""
+            ],
+            "Add text columns to the Cox table that give the hazard ratio, its 95 percent confidence interval and the p-value together, ready to paste into a manuscript. The number columns are always shown.": [
+                ""
+            ],
+            "Add text columns to the Cox tables that give each hazard ratio with its 95 percent confidence interval in one cell, ready to paste into a manuscript. The number columns are always shown.": [
                 ""
             ],
             "Add the Kaplan-Meier survival probability at each case's own follow-up time as a new column in the dataset. With an explanatory variable the probability is taken from that case's own group curve. One value per case; confidence intervals and risk tables are shown in the results panels, not exported.": [
@@ -2069,6 +2075,9 @@
             "Age interaction test unavailable": [
                 ""
             ],
+            "Age is not in the unadjusted model.": [
+                ""
+            ],
             "Age range:": [
                 ""
             ],
@@ -2100,6 +2109,9 @@
                 ""
             ],
             "Age x Group Interaction Test": [
+                ""
+            ],
+            "Age-Adjusted": [
                 ""
             ],
             "Age-adjusted analysis": [
@@ -2180,22 +2192,13 @@
             "Alive with Disease": [
                 ""
             ],
-            "Alive with disease": [
-                ""
-            ],
             "Alive without Disease": [
-                ""
-            ],
-            "Alive without disease": [
                 ""
             ],
             "all": [
                 ""
             ],
             "All {n} intervals are identical, so the confidence interval has zero width. It reflects the absence of any spread in these data, not precision of estimation.": [
-                ""
-            ],
-            "All {n} participants were excluded by the landmark. None had recorded follow-up beyond <strong>{amount}</strong>.": [
                 ""
             ],
             "all %d patients would be truncated": [
@@ -2232,9 +2235,6 @@
                 ""
             ],
             "All values in the selected variable are missing (NA) or are negative numbers, which cannot be dates. • Select a different variable or check your data source.": [
-                ""
-            ],
-            "All Values Missing": [
                 ""
             ],
             "Allows different hazard shapes over time for each stratum": [
@@ -2309,9 +2309,6 @@
             "Analysis completed. Review detailed results below.": [
                 ""
             ],
-            "Analysis Error": [
-                ""
-            ],
             "Analysis Explanations": [
                 ""
             ],
@@ -2319,9 +2316,6 @@
                 ""
             ],
             "Analysis Features:": [
-                ""
-            ],
-            "Analysis Notes": [
                 ""
             ],
             "Analysis of {variable} could not determine hazard ratio.": [
@@ -2333,13 +2327,7 @@
             "Analysis Summary": [
                 ""
             ],
-            "Analysis Type": [
-                ""
-            ],
             "Analysis type": [
-                ""
-            ],
-            "Analysis warning": [
                 ""
             ],
             "Analysis with Multiple Outcomes": [
@@ -2519,9 +2507,6 @@
             "Binary check": [
                 ""
             ],
-            "Binary Outcome": [
-                ""
-            ],
             "Binary Outcome Coding": [
                 ""
             ],
@@ -2562,9 +2547,6 @@
                 ""
             ],
             "Bootstrap resamples (optimism)": [
-                ""
-            ],
-            "Bootstrap seed": [
                 ""
             ],
             "Bootstrap validation failed: {message}": [
@@ -2642,9 +2624,6 @@
             "Calculate from diagnosis/follow-up dates using advanced time options": [
                 ""
             ],
-            "Calculate person-time metrics": [
-                ""
-            ],
             "Calculate Restricted Mean Survival Time, which represents the average survival time up to a specified time horizon. Useful when median survival cannot be estimated or for comparing survival over a specific time period.": [
                 ""
             ],
@@ -2658,9 +2637,6 @@
                 ""
             ],
             "Calculated intervals must be finite. Check the date ranges and time units.": [
-                ""
-            ],
-            "Calculated survival time": [
                 ""
             ],
             "Calculated time": [
@@ -2762,9 +2738,6 @@
             "Candidate cut-off values": [
                 ""
             ],
-            "Candidate predictors": [
-                ""
-            ],
             "Candidate Predictors": [
                 ""
             ],
@@ -2828,9 +2801,6 @@
             "Caveats & Assumptions": [
                 ""
             ],
-            "Censor marks": [
-                ""
-            ],
             "Censored": [
                 ""
             ],
@@ -2850,9 +2820,6 @@
                 ""
             ],
             "Censored observations": [
-                ""
-            ],
-            "Censored points": [
                 ""
             ],
             "censored records ({levels})": [
@@ -2898,9 +2865,6 @@
                 ""
             ],
             "Check that the data was imported correctly": [
-                ""
-            ],
-            "Check that the landmark is expressed in the same unit as the results ({unit})": [
                 ""
             ],
             "Check that the positive and negative outcome and predictor levels are correct for your study": [
@@ -2967,12 +2931,6 @@
                 ""
             ],
             "Clinical Application Tips": [
-                ""
-            ],
-            "Clinical Assumptions and Warnings": [
-                ""
-            ],
-            "Clinical Assumptions Warning": [
                 ""
             ],
             "Clinical Benefits": [
@@ -3176,7 +3134,7 @@
             "competing risks": [
                 ""
             ],
-            "Competing Risks (use dedicated analysis)": [
+            "Competing Risks (not available here)": [
                 ""
             ],
             "Competing risks analysis requires multiple event types. Please enable 'Multiple Event Levels' option.": [
@@ -3363,9 +3321,6 @@
                 ""
             ],
             "Continuous Explanatory Variable": [
-                ""
-            ],
-            "Continuous explanatory variable": [
                 ""
             ],
             "Continuous Marker Survival: exploratory cut-off": [
@@ -3653,9 +3608,6 @@
             "Creates <b>separate baseline hazards</b> for each stratum (level of the stratification variable)": [
                 ""
             ],
-            "Critical Errors": [
-                ""
-            ],
             "Critical validation errors detected: {errors}. Ensure distinct positive and negative outcome levels are selected, explanatory variables have sufficient variation, and consider removing rows with missing data.": [
                 ""
             ],
@@ -3722,9 +3674,6 @@
             "Cumulative events for {group}": [
                 ""
             ],
-            "Cumulative events plot": [
-                ""
-            ],
             "Cumulative Hazard": [
                 ""
             ],
@@ -3738,9 +3687,6 @@
                 ""
             ],
             "Cumulative Hazard of the Whole Group": [
-                ""
-            ],
-            "Cumulative hazard plot": [
                 ""
             ],
             "Cumulative incidence": [
@@ -3836,9 +3782,6 @@
             "Cutpoint(s) {dropped} lie at or beyond the observed maximum follow-up ({max} {unit}) and were not used.": [
                 ""
             ],
-            "Cutpoints": [
-                ""
-            ],
             "Dashed blue: lambda.min; dotted orange: lambda.1se": [
                 ""
             ],
@@ -3846,9 +3789,6 @@
                 ""
             ],
             "Data contains no (complete) rows": [
-                ""
-            ],
-            "Data contains non-missing values": [
                 ""
             ],
             "Data entry errors in date fields": [
@@ -3920,13 +3860,7 @@
             "Dataset contains no rows. • Please ensure your dataset has at least one observation. • Check for data loading or filtering issues.": [
                 ""
             ],
-            "Dataset Memory Usage": [
-                ""
-            ],
             "Date and time values must be finite. Check {count} value(s) in {column}, starting at row {row}. Correct invalid values or leave them missing.": [
-                ""
-            ],
-            "Date columns contain valid dates": [
                 ""
             ],
             "Date Components": [
@@ -3936,12 +3870,6 @@
                 ""
             ],
             "Date Format Configuration": [
-                ""
-            ],
-            "Date Format in Data": [
-                ""
-            ],
-            "Date format settings match your data": [
                 ""
             ],
             "Date format used: {fmtLabel}": [
@@ -4052,13 +3980,7 @@
             "Dead of Disease": [
                 ""
             ],
-            "Dead of disease": [
-                ""
-            ],
             "Dead of Other Causes": [
-                ""
-            ],
-            "Dead of other causes": [
                 ""
             ],
             "death from any cause": [
@@ -4080,6 +4002,9 @@
                 ""
             ],
             "Defines how the four mapped categories are coded. Overall counts both death categories as events. Cause Specific counts Dead of Disease as the event and treats other categories as censored; its Kaplan-Meier probability is net/cause-specific survival and can overstate real-world absolute risk when other-cause death competes. Disease-Free counts death and Alive with Disease as events; the supplied time for Alive with Disease must be time to recurrence/progression, not last follow-up. Competing Risks estimates cumulative incidence of Dead of Disease while retaining Dead of Other Causes as a competing terminal event.": [
+                ""
+            ],
+            "Dependent: {outcome}": [
                 ""
             ],
             "Derive a single data-dependent cut-off for the continuous explanatory variable using a maximally selected rank statistic. Treat the continuous Cox model as the primary analysis and validate the selected cut-off in independent data.": [
@@ -4205,9 +4130,6 @@
             "Diagnosis Date": [
                 ""
             ],
-            "Diagnosis date": [
-                ""
-            ],
             "Diagnosis date and follow-up date must be in the same format (both numeric or both text)": [
                 ""
             ],
@@ -4244,9 +4166,6 @@
             "Diagnostic metrics were not calculated because no diagnostic predictor was available.": [
                 ""
             ],
-            "Diagnostic Metrics:": [
-                ""
-            ],
             "Diagnostic predictor '{variable}' has {n} observed levels ({allLevels}). Excluded {nExcl} observation(s) with unselected predictor level(s) ({excluded}) from the 2x2 diagnostic table so only '{pos}' (+) vs '{neg}' (-) are compared.": [
                 ""
             ],
@@ -4254,6 +4173,9 @@
                 ""
             ],
             "Diagnostic predictor label matches multiple variables; using '{variable}'.": [
+                ""
+            ],
+            "Diagnostic Test Interpretation": [
                 ""
             ],
             "Diagnostic Test Performance": [
@@ -4439,9 +4361,6 @@
             "Educational Content": [
                 ""
             ],
-            "Educational explanations": [
-                ""
-            ],
             "Effect": [
                 ""
             ],
@@ -4461,9 +4380,6 @@
                 ""
             ],
             "Elapsed time and outcome must be different variables.": [
-                ""
-            ],
-            "Empty Dataset": [
                 ""
             ],
             "Empty level dropped": [
@@ -4550,13 +4466,7 @@
             "End dates missing or unreadable": [
                 ""
             ],
-            "End dates occur after start dates": [
-                ""
-            ],
             "End y-axis": [
-                ""
-            ],
-            "End Y-axis": [
                 ""
             ],
             "Enhanced Clinical Interpretation": [
@@ -4610,9 +4520,6 @@
             "Equal-width intervals; events divided by exact person-time": [
                 ""
             ],
-            "Error": [
-                ""
-            ],
             "Error bars show cross-validation standard errors. The blue line marks lambda.min and the green line marks lambda.1se.": [
                 ""
             ],
@@ -4637,6 +4544,9 @@
             "Error generating Cox regression table:": [
                 ""
             ],
+            "Error generating Cox regression table: {message} Please check your data and variable selections.": [
+                ""
+            ],
             "Error generating PH interpretation: {message}": [
                 ""
             ],
@@ -4659,9 +4569,6 @@
                 ""
             ],
             "Error: Non-binary variables detected": [
-                ""
-            ],
-            "Errors": [
                 ""
             ],
             "Estimand:": [
@@ -4853,9 +4760,6 @@
             "Every interaction must use selected explanatory variables. Remove or rebuild invalid terms.": [
                 ""
             ],
-            "Every observation was removed by the data quality filters ({n} in total).": [
-                ""
-            ],
             "every one of the %d events would be reset to censored": [
                 ""
             ],
@@ -4964,13 +4868,7 @@
             "Expected Events": [
                 ""
             ],
-            "Explanations": [
-                ""
-            ],
             "Explanatory": [
-                ""
-            ],
-            "Explanatory notes": [
                 ""
             ],
             "Explanatory Output": [
@@ -5174,6 +5072,9 @@
             "Fewer patients = wider confidence intervals": [
                 ""
             ],
+            "Fewer risk groups than requested": [
+                ""
+            ],
             "Fewer than 5 patients fall in this risk group, so it is not assessed.": [
                 ""
             ],
@@ -5223,6 +5124,9 @@
                 ""
             ],
             "Fine-Gray subdistribution model": [
+                ""
+            ],
+            "First quartile": [
                 ""
             ],
             "First time the estimated event-free probability reaches 50% or lower (the midpoint, if the curve is exactly 50% over an interval)": [
@@ -5288,28 +5192,16 @@
             "Follow-up Date": [
                 ""
             ],
-            "Follow-up date": [
-                ""
-            ],
-            "Follow-Up Date": [
-                ""
-            ],
             "Follow-up date occurs before diagnosis date": [
                 ""
             ],
             "Follow-up extending beyond the Administrative Censoring Time is truncated at that time. Events after the cut-off are censored. Events at the cut-off still count.": [
                 ""
             ],
-            "Follow-up Range (min-max)": [
-                ""
-            ],
             "Follow-up support counts": [
                 ""
             ],
             "Follow-up Time": [
-                ""
-            ],
-            "Follow-up time": [
                 ""
             ],
             "follow-up time": [
@@ -5783,6 +5675,9 @@
             "HR (Age-Adjusted)": [
                 ""
             ],
+            "HR (multivariable)": [
+                ""
+            ],
             "HR (One-Predictor Model)": [
                 ""
             ],
@@ -5793,6 +5688,9 @@
                 ""
             ],
             "HR (Univariable)": [
+                ""
+            ],
+            "HR (univariable)": [
                 ""
             ],
             "HR < 1.0": [
@@ -5861,9 +5759,6 @@
             "If enabled, the recoded event indicator is added to your data as a new variable, so you can verify how the outcome levels were mapped: 0 = censored, 1 = event, or, for competing risks, a Censored/Event/Competing factor that the survival analyses read back as competing risks. It covers every row of the dataset; a row whose original outcome was missing or was mapped to no category stays empty.": [
                 ""
             ],
-            "If every interval was negative, the start and end date columns are probably swapped": [
-                ""
-            ],
             "If imputation or cutoffs are developed, learn them only in the development training splits and apply the frozen definitions to validation patients.": [
                 ""
             ],
@@ -5928,9 +5823,6 @@
                 ""
             ],
             "Important for interpreting late time points": [
-                ""
-            ],
-            "Important Information": [
                 ""
             ],
             "Important Limitations": [
@@ -6062,19 +5954,7 @@
             "infinite (no true negatives)": [
                 ""
             ],
-            "Info": [
-                ""
-            ],
-            "Information": [
-                ""
-            ],
             "Input Requirements:": [
-                ""
-            ],
-            "Input time type": [
-                ""
-            ],
-            "Input time type (e.g., YYYY-MM-DD)": [
                 ""
             ],
             "Input Variables": [
@@ -6083,7 +5963,7 @@
             "Input was already stored as datetime values; original encoding was preserved.": [
                 ""
             ],
-            "Install it with <code>install.packages('riskRegression')</code> to compute the Brier score, IBS and time-dependent AUC.": [
+            "Install it with install.packages('riskRegression') to compute the Brier score, IBS and time-dependent AUC.": [
                 ""
             ],
             "Insufficient Data for RMST": [
@@ -6123,6 +6003,9 @@
                 ""
             ],
             "Interaction Terms — how to read this": [
+                ""
+            ],
+            "Interaction terms are fitted in the multivariable model only.": [
                 ""
             ],
             "Interaction Terms:": [
@@ -6404,16 +6287,10 @@
             "KM Upper CI": [
                 ""
             ],
-            "KMunicate plot": [
-                ""
-            ],
             "KMunicate-Style Plot": [
                 ""
             ],
             "KMunicate-style plot": [
-                ""
-            ],
-            "KMunicate-style plot (publication ready)": [
                 ""
             ],
             "Lambda rule": [
@@ -6443,7 +6320,7 @@
             "Landmark analysis at %s %s: no subject was excluded, but every time is measured from the landmark and estimates are conditional on surviving to it.": [
                 ""
             ],
-            "Landmark analysis excluded every participant. None of the {n} observations had recorded follow-up beyond {amount}. Review the threshold and the dates, or switch off landmark analysis.": [
+            "Landmark analysis excluded every participant. None of the {n} observations had recorded follow-up beyond {amount}. Lower the landmark time or switch landmark analysis off, and check that the landmark is in the same unit as the results ({unit}).": [
                 ""
             ],
             "Landmark analysis is on: rows with follow-up ending at or before the landmark time were excluded before this check.": [
@@ -6596,9 +6473,6 @@
             "Log-Log Plot": [
                 ""
             ],
-            "Log-log plot (proportional hazards check)": [
-                ""
-            ],
             "Log-Log Plot for {contexpl}": [
                 ""
             ],
@@ -6636,6 +6510,9 @@
                 ""
             ],
             "Longer follow-up may make the median estimable, but it can remain undefined if the curve plateaus above 50%": [
+                ""
+            ],
+            "Longest Follow-up": [
                 ""
             ],
             "Longest interval in the data is {years} years ({value} {unit}, before any landmark or filter). Intervals beyond 50 years exceed the follow-up of essentially every clinical cohort, and usually mean the dates were parsed with the wrong format rather than observed. Check the Date Format setting and the raw date columns before reporting this person-time. If the intervals are genuinely this long (a lifetime cohort, or an age computed from date of birth), this message can be ignored.": [
@@ -6687,9 +6564,6 @@
                 ""
             ],
             "Lower is better. Solid = model; dashed = Kaplan-Meier (no covariates). Apparent, in-sample estimates.": [
-                ""
-            ],
-            "Lower the landmark time, or switch it off, and re-read the interval range in the summary": [
                 ""
             ],
             "Lower-order interaction terms added": [
@@ -6765,6 +6639,9 @@
                 ""
             ],
             "Martingale Residuals vs Fitted": [
+                ""
+            ],
+            "Maximum": [
                 ""
             ],
             "Maximum DateTime:": [
@@ -6854,9 +6731,6 @@
             "Median is better than mean for survival data as it is not affected by extreme values": [
                 ""
             ],
-            "Median line": [
-                ""
-            ],
             "Median observed time (reverse Kaplan-Meier follow-up not estimable)": [
                 ""
             ],
@@ -6905,6 +6779,9 @@
             "Median survival was not reached for the {group} group: estimated Kaplan-Meier survival probability remained above 50% during the observed follow-up.": [
                 ""
             ],
+            "Median time": [
+                ""
+            ],
             "Median time to event": [
                 ""
             ],
@@ -6932,16 +6809,13 @@
             "Median Time-to-Event Table": [
                 ""
             ],
-            "Median time: {median} (IQR: {q1} to {q3})": [
-                ""
-            ],
             "Medians from 18 to 30 months are compatible with these data; over repeated studies, 95% of such intervals would contain the true median": [
                 ""
             ],
             "Medians from 28 to 45 months are compatible with these data": [
                 ""
             ],
-            "Method explanations": [
+            "Memory used by the analyzed data: {size}.": [
                 ""
             ],
             "Method for finding multiple cut-offs. Quantile-based uses equally spaced quantiles. Recursive compares eligible subgroups and splits the one with the largest standardized log-rank statistic. Both children must meet the minimum size. Tree-based uses survival-tree splits. Minimum P-value exhaustively searches up to 1000 admissible combinations; for larger candidate spaces it evaluates 1000 unique combinations selected reproducibly from the Random seed. All data-derived cut-offs and their group comparisons are exploratory and require external validation.": [
@@ -6969,6 +6843,9 @@
                 ""
             ],
             "Minimal optimism; the apparent performance is close to the internally validated estimate.": [
+                ""
+            ],
+            "Minimum": [
                 ""
             ],
             "Minimum CV error": [
@@ -7013,9 +6890,6 @@
             "Missing data: {percent}% of rows will be removed ({removed} out of {total} rows).": [
                 ""
             ],
-            "Missing Dependencies": [
-                ""
-            ],
             "Missing observations are removed only for variables used by each analysis path (complete cases across the selected outcome and explanatory variables for the regression table; paired complete outcome and diagnostic-predictor observations for diagnostic metrics). Variable names with spaces or special characters are handled automatically and restored in the output.": [
                 ""
             ],
@@ -7037,10 +6911,10 @@
             "Missing Values": [
                 ""
             ],
-            "Missing Values in Explanatory Variable": [
+            "Missing values": [
                 ""
             ],
-            "Missing values: {text}": [
+            "Missing Values in Explanatory Variable": [
                 ""
             ],
             "Missing values: Incomplete data after cleaning": [
@@ -7121,19 +6995,10 @@
             "Model Performance Summary": [
                 ""
             ],
-            "Model residual diagnostics": [
-                ""
-            ],
-            "Model residual diagnostics (outlier detection)": [
-                ""
-            ],
             "Model selection requires a binary outcome; no selection performed. Consider using cause-specific coding for competing risks.": [
                 ""
             ],
             "Model selection requires binary outcome": [
-                ""
-            ],
-            "Model stability warnings": [
                 ""
             ],
             "Model Summary": [
@@ -7226,9 +7091,6 @@
             "Multi-category variables (e.g., Grade 1/2/3): Only observations with the selected positive and negative levels are included in the 2×2 diagnostic table; unselected levels are excluded with a warning": [
                 ""
             ],
-            "Multi-State Outcome Coding:": [
-                ""
-            ],
             "Multicollinearity": [
                 ""
             ],
@@ -7271,13 +7133,7 @@
             "Multiple Cutoffs Visualization\nError in plot generation": [
                 ""
             ],
-            "Multiple event analysis": [
-                ""
-            ],
             "Multiple Event Configuration": [
-                ""
-            ],
-            "Multiple Event Levels": [
                 ""
             ],
             "Multiple event levels": [
@@ -7313,6 +7169,9 @@
             "Multistate: Healthy (0), Disease (1), Death-disease (2), Death-other (3)": [
                 ""
             ],
+            "Multivariable": [
+                ""
+            ],
             "Multivariable Cox-regression, Adjusted Survival": [
                 ""
             ],
@@ -7331,6 +7190,9 @@
             "Multivariable Survival: categorical and continuous predictors": [
                 ""
             ],
+            "Multivariable, Firth": [
+                ""
+            ],
             "N = {n} observations.": [
                 ""
             ],
@@ -7347,9 +7209,6 @@
                 ""
             ],
             "n.risk": [
-                ""
-            ],
-            "n/a": [
                 ""
             ],
             "N/A (no non-missing values)": [
@@ -7394,7 +7253,7 @@
             "Negative level": [
                 ""
             ],
-            "Negative LR: {value}": [
+            "Negative likelihood ratio": [
                 ""
             ],
             "Negative outcome level:": [
@@ -7568,6 +7427,9 @@
             "No Influential Outliers:": [
                 ""
             ],
+            "No interval could be calculated for these rows; they are excluded from the observations above.": [
+                ""
+            ],
             "No interval exceeded the extreme threshold of {threshold} {unit} (0 removed)": [
                 ""
             ],
@@ -7664,6 +7526,9 @@
             "no split met the tree criteria": [
                 ""
             ],
+            "No spread can be estimated from a single observation.": [
+                ""
+            ],
             "No statistically significant association was identified for the 1 factor examined (p-value ≥ 0.05).": [
                 ""
             ],
@@ -7721,19 +7586,13 @@
             "No valid explanatory variables remain after removing constant predictors.": [
                 ""
             ],
-            "No Valid Time Intervals": [
-                ""
-            ],
             "No valid time intervals after parsing start/end dates.": [
-                ""
-            ],
-            "No valid time intervals could be calculated from the provided data.": [
                 ""
             ],
             "No valid time intervals could be calculated; please verify start/end dates and selected format.": [
                 ""
             ],
-            "No valid time intervals could be calculated. Check that the date format setting matches the data and that both date columns contain readable dates.": [
+            "No valid time intervals could be calculated. Check that the date format setting matches the data, that both date columns contain readable dates, and that the end dates come after the start dates.": [
                 ""
             ],
             "No valid time point was entered, so 12, 36 and 60 were used.": [
@@ -7749,9 +7608,6 @@
                 ""
             ],
             "Nomogram": [
-                ""
-            ],
-            "Nomogram Analysis": [
                 ""
             ],
             "Nomogram calculation error: {message}": [
@@ -7782,9 +7638,6 @@
                 ""
             ],
             "Nomogram unavailable": [
-                ""
-            ],
-            "Nomograms provide visual tools for calculating individual risk predictions from multivariable models.": [
                 ""
             ],
             "Non-Finite Continuous Variable": [
@@ -7985,9 +7838,6 @@
             "Nothing was changed; these results are identical to leaving administrative censoring switched off.": [
                 ""
             ],
-            "Notice": [
-                ""
-            ],
             "Null hypothesis: linear effect of {var}. Natural splines with {df} degrees of freedom.": [
                 ""
             ],
@@ -7998,9 +7848,6 @@
                 ""
             ],
             "Number at risk": [
-                ""
-            ],
-            "Number at risk table": [
                 ""
             ],
             "Number in dataframe = {ndata}, Number in model = {nmodel}, Missing = {nmissing}, Excluded by landmark = {nlandmark}, Number of events = {nevents}, Concordance = {concordance}, R-squared = {rsq} (max possible = {rsqmax}), Likelihood ratio test = {lrt} (df = {df}, {p})": [
@@ -8063,7 +7910,7 @@
             "Number of new events ÷ person-time. Example: 10 deaths ÷ 200 person-years = 0.05 deaths per person-year (or 5 per 100 person-years).": [
                 ""
             ],
-            "Number of observations: {n}": [
+            "Number of observations": [
                 ""
             ],
             "Number of patients who experienced the outcome (e.g., death, recurrence)": [
@@ -8252,9 +8099,6 @@
             "Only %d event(s) detected (n=%d total). Descriptive results are shown, but estimates from this many events are unstable with very wide confidence intervals. Cut-off determination is suppressed.": [
                 ""
             ],
-            "Only %d event(s) observed": [
-                ""
-            ],
             "Only %d events detected (n=%d total). Survival analysis with fewer than 20 events has very limited statistical reliability. Confidence intervals will be wide, median survival may be undefined, and Cox regression estimates are unstable. Consider: (1) collecting more data, (2) combining with external datasets, or (3) performing descriptive analysis only without hypothesis testing.": [
                 ""
             ],
@@ -8270,7 +8114,7 @@
             "Only one categorical predictor supplied (represented by multiple mutually exclusive indicator columns); between-predictor collinearity is not applicable.": [
                 ""
             ],
-            "Only one interval could be calculated. No spread can be estimated from a single observation, so the standard deviation and the confidence interval are reported as NA, and the mean, median and range are all that one value. This is not a basis for any statistical statement.": [
+            "Only one interval could be calculated. No spread can be estimated from a single observation, so the standard deviation and the confidence interval are left blank, and the mean, median and range are all that one value. This is not a basis for any statistical statement.": [
                 ""
             ],
             "Only one outcome level counts as death": [
@@ -8327,7 +8171,22 @@
             "Optionally enable quality assessment to check data integrity": [
                 ""
             ],
+            "OR": [
+                ""
+            ],
             "OR (95% CI, p-value)": [
+                ""
+            ],
+            "OR (multivariable, Firth)": [
+                ""
+            ],
+            "OR (multivariable)": [
+                ""
+            ],
+            "OR (univariable, Firth)": [
+                ""
+            ],
+            "OR (univariable)": [
                 ""
             ],
             "OR, 95% CI (Firth penalized)": [
@@ -8456,9 +8315,6 @@
             "Outcome recoding failed: all values are NA. This usually means the selected outcome levels (\"{dod}\", \"{dooc}\", \"{awd}\", \"{awod}\") do not match the actual values in your data. Available values in outcome variable: {available}. Please verify your level selections are correct.": [
                 ""
             ],
-            "Outcome Variable": [
-                ""
-            ],
             "Outcome variable '{outcomeName}' has an unsupported type ({outcome}). It must be a factor, character, logical, or numeric 0/1 variable.": [
                 ""
             ],
@@ -8492,7 +8348,7 @@
             "Outcome variable has {n} observed levels ({allLevels}). Excluded {nExcl} observation(s) with unselected outcome level(s) ({excluded}) so only '{pos}' (positive) vs '{neg}' (negative) are analyzed.": [
                 ""
             ],
-            "Outcome variable has one observed value ({levels}), so {n} level(s) instead of 2. This analysis needs both events and censored observations (at least 3 of each) for its stratified cross-validation, so a cohort in which every patient has the same outcome cannot be analysed here.": [
+            "Outcome variable has one observed value ({levels}), so {n} level(s) instead of 2. This analysis needs both events and censored observations (at least 3 of each) for its stratified cross-validation, so a cohort in which every patient has the same outcome cannot be analyzed here.": [
                 ""
             ],
             "Outcome variable has very few observations in one category ({minCount} out of {totalCount}). Results may be unreliable.": [
@@ -8604,9 +8460,6 @@
                 ""
             ],
             "p-value not available": [
-                ""
-            ],
-            "P-values": [
                 ""
             ],
             "Pairs where both groups have zero events are not estimable and are excluded from the multiple-testing adjustment.": [
@@ -8804,7 +8657,7 @@
             "Per one unit of {term} the hazard ratio is {hr} ({lower} to {upper}); the table's rounding hides it. Rescale the variable for a readable ratio.": [
                 ""
             ],
-            "per unit (%s)": [
+            "per unit": [
                 ""
             ],
             "per unit (not estimable)": [
@@ -8915,12 +8768,6 @@
             "Person-time output is a crude cause-specific occurrence/exposure rate for the event of interest (code 1), not cumulative incidence or absolute risk. Competing events (code 2) are not counted as target events and stop their subjects' subsequent person-time at the observed competing-event time.": [
                 ""
             ],
-            "Person-time rates": [
-                ""
-            ],
-            "Person-time rates (events per time unit)": [
-                ""
-            ],
             "Person-time rates cannot be calculated because the cohort accrued no positive follow-up time. Survival/CIF estimates at time zero remain valid, but a rate needs a positive person-time denominator.": [
                 ""
             ],
@@ -8981,12 +8828,6 @@
             "Plain English": [
                 ""
             ],
-            "Please check your data and variable selections.": [
-                ""
-            ],
-            "Please check:": [
-                ""
-            ],
             "Please correct these issues before proceeding with analysis.": [
                 ""
             ],
@@ -9018,9 +8859,6 @@
                 ""
             ],
             "Plot Customization": [
-                ""
-            ],
-            "Plot End Time": [
                 ""
             ],
             "Plot end time": [
@@ -9083,7 +8921,7 @@
             "Positive level": [
                 ""
             ],
-            "Positive LR: {value}": [
+            "Positive likelihood ratio": [
                 ""
             ],
             "Positive outcome level:": [
@@ -9177,9 +9015,6 @@
                 ""
             ],
             "Prediction nomogram not generated.": [
-                ""
-            ],
-            "Prediction nomogram was not generated because maximum-likelihood estimates could not be identified for separated predictor(s): {variables}.": [
                 ""
             ],
             "Predictor encoding": [
@@ -9308,9 +9143,6 @@
             "Proportional Hazards Global Test Not Estimable": [
                 ""
             ],
-            "Proportional hazards test": [
-                ""
-            ],
             "proportional hazards test": [
                 ""
             ],
@@ -9398,13 +9230,7 @@
             "R's internal datetime format storing time as seconds since Unix epoch. Allows efficient date/time calculations.": [
                 ""
             ],
-            "Random Seed": [
-                ""
-            ],
             "Random seed": [
-                ""
-            ],
-            "Random seed (minimum p-value search)": [
                 ""
             ],
             "Random seed used to select candidate combinations when the minimum-P-value search space is too large for exhaustive evaluation.": [
@@ -9425,16 +9251,10 @@
             "Range of plausible values": [
                 ""
             ],
-            "Range: {min} to {max}": [
-                ""
-            ],
             "Rank discrimination at this horizon; 0.5 = chance, 1.0 = perfect ordering": [
                 ""
             ],
             "Rank discrimination; 0.5 = chance, 1.0 = perfect ordering, no universal cut-off": [
-                ""
-            ],
-            "Rate Multiplier": [
                 ""
             ],
             "Rate multiplier": [
@@ -9457,6 +9277,9 @@
             ],
             "Ratio of hazard ratios": [
                 "Ratio of hazard ratios"
+            ],
+            "Ratio, interval and p-value in one column": [
+                ""
             ],
             "RCS analysis error: {message}": [
                 ""
@@ -9545,9 +9368,6 @@
             "Redefined outcome": [
                 ""
             ],
-            "Redefined survival outcome": [
-                ""
-            ],
             "Reduce candidate parameters using subject-matter knowledge or collect more outcome information; penalization alone cannot repair very limited information.": [
                 ""
             ],
@@ -9555,6 +9375,9 @@
                 ""
             ],
             "Reference Level": [
+                ""
+            ],
+            "Reference level": [
                 ""
             ],
             "Reference level changed": [
@@ -9878,9 +9701,6 @@
             "riskRegression package required": [
                 ""
             ],
-            "Risktable": [
-                ""
-            ],
             "RMST": [
                 ""
             ],
@@ -9906,15 +9726,6 @@
                 ""
             ],
             "RMST standard error unavailable": [
-                ""
-            ],
-            "RMST summary": [
-                ""
-            ],
-            "RMST Time Horizon": [
-                ""
-            ],
-            "RMST time horizon (τ)": [
                 ""
             ],
             "RMST time horizon must be a non-negative finite number (use 0 for the default 75th percentile horizon).": [
@@ -10193,6 +10004,9 @@
             "Selects the cut-off with the largest statistic (biggest difference)": [
                 ""
             ],
+            "Sensitivity": [
+                ""
+            ],
             "Sensitivity = TP/(TP+FN), Specificity = TN/(TN+FP), LR+ = Sensitivity/(1-Specificity)": [
                 ""
             ],
@@ -10200,9 +10014,6 @@
                 ""
             ],
             "Sensitivity and specificity above already use exact Clopper-Pearson intervals; for 2x2 association testing or sparse-cell odds ratios, use exact or penalized methods": [
-                ""
-            ],
-            "Sensitivity: {value}": [
                 ""
             ],
             "serves as the denominator for calculating incidence rates (for example, events per 100 person-{outputUnit}).": [
@@ -10224,6 +10035,9 @@
                 ""
             ],
             "Short median observed time ({time} {units}). Median follow-up could not be estimated by reverse Kaplan-Meier, so this is the median time to event-or-censoring, which understates how long the cohort was observed. Interpret the adequacy of follow-up with that in mind.": [
+                ""
+            ],
+            "Shortest Follow-up": [
                 ""
             ],
             "Show Kaplan-Meier survival curves stratified by age groups. Displays separate curves for each age group within the explanatory variable.": [
@@ -10250,10 +10064,16 @@
             "Showing the first %d of %d event times.": [
                 ""
             ],
+            "Shown as 0, not as computed. The panel below gives the computed limit.": [
+                ""
+            ],
             "Shown here: {items}.": [
                 ""
             ],
             "Shows how many patients are still being followed at each time point:": [
+                ""
+            ],
+            "sHR": [
                 ""
             ],
             "sHR (95% CI)": [
@@ -10325,9 +10145,6 @@
             "Some ages at exit exceed 120 years (maximum {max}). Check that {unit} is the unit of the time variable and that age is in years.": [
                 ""
             ],
-            "Some clinical summary data were unavailable.": [
-                ""
-            ],
             "Some hazard ratios are extreme (HR > 10 or < 0.1), which may indicate sparse data, complete separation, or data quality issues. Verify group sizes and event counts.": [
                 ""
             ],
@@ -10355,7 +10172,7 @@
             "Sparse strata in stratified Cox model": [
                 ""
             ],
-            "Specificity: {value}": [
+            "Specificity": [
                 ""
             ],
             "Specified negative outcome level '{level}' not found in outcome variable. Available levels: {levels}": [
@@ -10445,7 +10262,7 @@
             "Standard Cox on all variables: {message}": [
                 ""
             ],
-            "Standard deviation: {sd}": [
+            "Standard deviation": [
                 ""
             ],
             "Standard error could not be estimated, so no confidence interval is shown.": [
@@ -10502,9 +10319,6 @@
             "Start y-axis": [
                 ""
             ],
-            "Start Y-axis": [
-                ""
-            ],
             "State / event": [
                 ""
             ],
@@ -10521,9 +10335,6 @@
                 ""
             ],
             "Statistical analysis methods": [
-                ""
-            ],
-            "Statistical Analysis Warning": [
                 ""
             ],
             "Statistical Glossary": [
@@ -10571,7 +10382,7 @@
             "Stratification Variable": [
                 ""
             ],
-            "Stratification variable": [
+            "Stratification variable: the multivariable model estimates no hazard ratio for it.": [
                 ""
             ],
             "Stratification Variables": [
@@ -10596,12 +10407,6 @@
                 ""
             ],
             "Stratified Cox convergence warning": [
-                ""
-            ],
-            "Stratified Cox model": [
-                ""
-            ],
-            "Stratified Cox model (different baseline hazards)": [
                 ""
             ],
             "Stratified Cox model could not be fitted": [
@@ -10646,15 +10451,6 @@
             "Strong separation, even with a small p-value, is exploratory after data-driven cut-off selection and does not establish clinical utility. Before clinical use, evaluate:": [
                 ""
             ],
-            "Strong Warning": [
-                ""
-            ],
-            "Strong warning": [
-                ""
-            ],
-            "Strong Warnings": [
-                ""
-            ],
             "Study design": [
                 ""
             ],
@@ -10674,9 +10470,6 @@
                 ""
             ],
             "Subgroups were defined by the categorical variable in each term.": [
-                ""
-            ],
-            "subjects": [
                 ""
             ],
             "Subjects event-free and uncensored just before the time point": [
@@ -10754,9 +10547,6 @@
             "Survival analysis glossary": [
                 ""
             ],
-            "Survival analysis type": [
-                ""
-            ],
             "Survival Analysis: groups and age adjustment": [
                 ""
             ],
@@ -10775,16 +10565,7 @@
             "Survival Curve": [
                 ""
             ],
-            "Survival curves": [
-                ""
-            ],
             "Survival Curves - Multiple Cut-offs for {contexpl}": [
-                ""
-            ],
-            "Survival curves (Kaplan-Meier)": [
-                ""
-            ],
-            "Survival curves after grouping": [
                 ""
             ],
             "Survival curves for {group}": [
@@ -10809,9 +10590,6 @@
                 ""
             ],
             "Survival Data Export Summary": [
-                ""
-            ],
-            "Survival estimate time points": [
                 ""
             ],
             "Survival estimates are not reported (blank cells) for time points exceeding a group's longest observed follow-up: {groups}.": [
@@ -10853,9 +10631,6 @@
             "Survival probability data could not be added to the clinical summary: {message}": [
                 ""
             ],
-            "Survival table": [
-                ""
-            ],
             "Survival Table Natural Language Summary": [
                 ""
             ],
@@ -10880,9 +10655,6 @@
             "Survival time from dates": [
                 ""
             ],
-            "Survival time points in the selected unit": [
-                ""
-            ],
             "Survival time points not understood": [
                 ""
             ],
@@ -10895,12 +10667,6 @@
             "Survival time should be numeric and continuous. You may also use dates to calculate survival time in advanced elapsed time options.": [
                 ""
             ],
-            "Survival Type": [
-                ""
-            ],
-            "Survival type": [
-                ""
-            ],
             "survival version": [
                 ""
             ],
@@ -10908,9 +10674,6 @@
                 ""
             ],
             "survminer is unavailable. Survival curves use the base-R fallback without a risk table.": [
-                ""
-            ],
-            "Switch off the quality filters under Data Quality &amp; Statistics and inspect the raw intervals first": [
                 ""
             ],
             "Synthetic binary-outcome example (150 rows): event 1 = positive, 0 = negative; predictors are group, age and marker. Saved Firth logistic fit includes explanations and deliberately requests prediction/diagnostic output to demonstrate the Firth nomogram safeguard. No nomogram is produced; diagnostic metrics await explicit predictor-level coding. This illustrates binary associations, not censoring-aware survival risks or clinical accuracy.": [
@@ -10955,13 +10718,7 @@
             "System Timezone": [
                 ""
             ],
-            "Table Configuration": [
-                ""
-            ],
             "taken from that case's own group curve": [
-                ""
-            ],
-            "Tau (Restriction Time)": [
                 ""
             ],
             "Tau (restriction time)": [
@@ -11031,9 +10788,6 @@
                 ""
             ],
             "The {lmFuPhrase} was <strong>{meanTime} {unit}</strong> (median: {medianTime} {unit}), contributing a total of <strong>{totalPt} {v2}person-{unit}</strong> of observation.": [
-                ""
-            ],
-            "The {n} participant was excluded by the landmark because follow-up did not exceed <strong>{amount}</strong>.": [
                 ""
             ],
             "The {rule} rule retained no predictor columns. The valid empty model has been preserved; choose a different lambda rule only as a prespecified modeling decision, not because the empty result is inconvenient.": [
@@ -11204,7 +10958,7 @@
             "The data-derived cut-off point for {variableName} is {cutoffValue}; values at or below it form the low group and values above it the high group in this dataset.": [
                 ""
             ],
-            "The dataset has no rows to analyse. If a filter is active, check that it leaves some rows.": [
+            "The dataset has no rows to analyze. If a filter is active, check that it leaves some rows.": [
                 ""
             ],
             "The date format could not be settled from these dates, so the order of their day, month and year is unproven": [
@@ -11438,6 +11192,9 @@
             "The model could not be evaluated under this adjustment method.": [
                 ""
             ],
+            "The model could not estimate a coefficient for: {terms}.": [
+                ""
+            ],
             "The model could not estimate a coefficient for: <i>{terms}</i>.": [
                 ""
             ],
@@ -11477,7 +11234,7 @@
             "The nomogram plot could not be constructed for this model; the summary above still describes the fitted model.": [
                 ""
             ],
-            "The odds ratio could not be estimated for: {variables}. The data separate the outcome on these terms, alone or jointly, so the maximum-likelihood estimate does not exist and the fit only stops at an arbitrary value. The cell is shown as 'not estimable': this is neither a large odds ratio nor evidence of no association. Enable Firth penalized logistic regression to obtain a finite estimate, or combine sparse categories. Terms whose multivariable odds ratio is not estimable are omitted from the forest plot.": [
+            "The odds ratio could not be estimated for: {variables}. The data separate the outcome on these terms, alone or jointly, so the maximum-likelihood estimate does not exist and the fit only stops at an arbitrary value. No number is shown for them: this is neither a large odds ratio nor evidence of no association. Enable Firth penalized logistic regression to obtain a finite estimate, or combine sparse categories. Terms whose multivariable odds ratio is not estimable are omitted from the forest plot.": [
                 ""
             ],
             "The odds ratio for {variables} exists but cannot be printed: its value or a confidence limit is too extreme, or a confidence limit could not be computed. This is not separation. Rescale the variable to read it in the table.": [
@@ -11783,7 +11540,7 @@
             "The TTP status marks %d patient(s) as having progressed, while deaths without progression are coded 0 (censored). This analysis writes the STATUS only: it has no progression date variable. Pairing this status with overall survival or death time overstates time to progression for every patient who progressed before dying or last contact - their progression event is recorded at the later death/contact time. Supply time to progression (or time to last tumor assessment/death for non-progressing patients) as the time variable in downstream survival analyses.": [
                 ""
             ],
-            "The univariable Firth model could not be fitted for: {variables}. Their univariable cells show '-'.": [
+            "The univariable Firth model could not be fitted for: {variables}. Their univariable odds ratios are not shown.": [
                 ""
             ],
             "The UTC timezone setting applies only to values carrying a time of day. These dates were read as \"{format}\", so they are calendar days and the timezone has no effect on the intervals.": [
@@ -11868,6 +11625,9 @@
                 ""
             ],
             "These values give a month and a year but no day, for example \"{example}\". • Each was set to the 1st of its month, so the day in the converted column is not data. • Anything computed from these dates is accurate to about a month at best.": [
+                ""
+            ],
+            "Third quartile": [
                 ""
             ],
             "This analysis adjusts for multiple variables simultaneously, providing <b>conditional associations</b> for each term given the others in the fitted model.": [
@@ -11981,10 +11741,10 @@
             "This is a fully censored analysis cohort: every subject is treated as censored and the Kaplan-Meier point estimate is 100% throughout. This boundary estimate does not prove 100% population survival. The Kaplan-Meier median time-to-event is not reached, and the numbers at risk and the follow-up duration are still reportable.": [
                 ""
             ],
-            "This is a model-specific penalized-likelihood quantity that depends on predictor units and parameterisation. It is not suitable for comparing separately fitted Firth models or for comparison with maximum-likelihood AIC. For nested models, use a documented common-penalty likelihood-ratio comparison instead.": [
+            "This is a model-specific penalized-likelihood quantity that depends on predictor units and parameterization. It is not suitable for comparing separately fitted Firth models or for comparison with maximum-likelihood AIC. For nested models, use a documented common-penalty likelihood-ratio comparison instead.": [
                 ""
             ],
-            "This is a proportional-hazards parameterisation, so exp(coefficient) is a hazard ratio.": [
+            "This is a proportional-hazards parameterization, so exp(coefficient) is a hazard ratio.": [
                 ""
             ],
             "This is a state code, one row per patient. Multistate models additionally require transition times and from/to states in long format (id, tstart, tstop, from, to), which are not produced here.": [
@@ -12011,7 +11771,7 @@
             "This median is the time when the adjusted cumulative incidence of the event of interest reaches 50%.": [
                 ""
             ],
-            "This model fits {k} coefficient(s) on {events} event(s), that is {epv} events per variable (EPV); 10 EPV is the conventional warning threshold, not a hard minimum. Hazard-ratio estimates and confidence intervals may be unstable and small-sample bias is likely. Interpret cautiously and report exact p-values; consider fewer covariates, Firth-penalised Cox (coxphf), penalised Cox (lassocox / adaptivelasso) or bootstrap optimism correction, and validate externally.": [
+            "This model fits {k} coefficient(s) on {events} event(s), that is {epv} events per variable (EPV); 10 EPV is the conventional warning threshold, not a hard minimum. Hazard-ratio estimates and confidence intervals may be unstable and small-sample bias is likely. Interpret cautiously and report exact p-values; consider fewer covariates, Firth-penalized Cox (coxphf), penalized Cox (lassocox / adaptivelasso) or bootstrap optimism correction, and validate externally.": [
                 ""
             ],
             "This model has {events} event(s) for {k} coefficient(s) ({epv} events per variable). Statistical power may be limited for detecting small effects and confidence intervals will be wide; interpret cautiously and report exact p-values.": [
@@ -12125,12 +11885,6 @@
             "Time Elapsed": [
                 ""
             ],
-            "Time elapsed": [
-                ""
-            ],
-            "Time from dates": [
-                ""
-            ],
             "Time from diagnosis/treatment to death from any cause. Patients alive at last follow-up are censored.": [
                 ""
             ],
@@ -12158,19 +11912,16 @@
             "Time Interval Calculation": [
                 ""
             ],
-            "Time Interval Stratification": [
+            "Time interval stratification": [
                 ""
             ],
-            "Time interval stratification": [
+            "Time Interval Summary": [
                 ""
             ],
             "Time Interval Summary ({outputUnit}{lmHdrSuffix})": [
                 ""
             ],
             "Time interval where end date occurs before start date. Usually indicates data entry error (e.g., dates swapped, wrong year entered).": [
-                ""
-            ],
-            "Time intervals": [
                 ""
             ],
             "Time intervals for stratified person-time analysis, as a comma-separated list in the selected output time unit. For example, \"12, 36, 60\" creates the intervals 0-12, 12-36, 36-60 and 60+. Values are used exactly as entered; under a unit other than months a table note gives the 1-, 3- and 5-year boundaries. The word \"default\" selects 1, 3 and 5 years in the selected unit.": [
@@ -12192,6 +11943,9 @@
                 ""
             ],
             "Time point(s) {dropped} have no estimate: they exceed the longest observed follow-up ({max} {unit}). Survival cannot be estimated beyond the data.": [
+                ""
+            ],
+            "Time points": [
                 ""
             ],
             "Time points 12, 36, 60 are read in {unit}, the selected time unit. This is also the built-in default, which is written in months; for 1, 3 and 5 years enter {points}.": [
@@ -12257,13 +12011,7 @@
             "Time Type": [
                 ""
             ],
-            "Time Type in Data (e.g., YYYY-MM-DD)": [
-                ""
-            ],
             "Time type in data (e.g., YYYY-MM-DD)": [
-                ""
-            ],
-            "Time Type in Output": [
                 ""
             ],
             "Time type in output": [
@@ -12527,6 +12275,9 @@
             "Unable to perform survival analysis. Please check for: (1) sufficient events, (2) valid time values, (3) properly coded outcome variable.": [
                 ""
             ],
+            "Unadjusted": [
+                ""
+            ],
             "Unadjusted 2×2 estimates. Clopper-Pearson exact intervals for sensitivity and specificity; log method (Simel et al. 1991) for the likelihood ratios. Computed as in epiR::epi.tests() with its default settings.": [
                 ""
             ],
@@ -12606,6 +12357,9 @@
                 ""
             ],
             "Understanding Log-Log Plots for the Proportional Hazards Assumption": [
+                ""
+            ],
+            "Understanding Median Follow-Up": [
                 ""
             ],
             "Understanding Median Survival Analysis": [
@@ -12719,7 +12473,13 @@
             "Unexpected plot result type from surv_plot": [
                 ""
             ],
+            "Univariable": [
+                ""
+            ],
             "Univariable and multivariable columns use the same {n} complete cases.": [
+                ""
+            ],
+            "Univariable, Firth": [
                 ""
             ],
             "Univariate Survival Analysis, Cox, Kaplan-Meier, 1,3,5-yr": [
@@ -12845,9 +12605,6 @@
             "Using both optimal cut-off and multiple cut-offs may lead to overfitting. Consider validation in independent dataset or cross-validation.": [
                 ""
             ],
-            "Using dates to calculate survival time": [
-                ""
-            ],
             "Usual causes are that the start and end date columns are swapped, or that the date format was mis-detected - a wrong day/month order flips only the rows whose day-of-month is 12 or less, which is why a few rows can be negative while the rest look correct.": [
                 ""
             ],
@@ -12894,9 +12651,6 @@
                 ""
             ],
             "Variable Importance Analysis": [
-                ""
-            ],
-            "Variable Not Found": [
                 ""
             ],
             "Variable Requirements:": [
@@ -12995,9 +12749,6 @@
             "Wald test = {stat}, df = {df}, p = {p}": [
                 ""
             ],
-            "Warning": [
-                ""
-            ],
             "warning": [
                 ""
             ],
@@ -13008,12 +12759,6 @@
                 ""
             ],
             "Warning: Multiple cut-off searches inflate type I error; treat p-values as exploratory and validate externally.": [
-                ""
-            ],
-            "WARNING: Proportional Hazards Assumption May Be Violated": [
-                ""
-            ],
-            "Warnings": [
                 ""
             ],
             "Warnings:": [
@@ -13142,9 +12887,6 @@
             "What This Function Does": [
                 ""
             ],
-            "What to do:": [
-                ""
-            ],
             "What to Look For:": [
                 ""
             ],
@@ -13265,7 +13007,7 @@
             "With 50+ events, the model has reasonable stability.": [
                 ""
             ],
-            "With a {lmFuPhrase} of {mean} {outputUnit} (range: {min} to {max} {outputUnit}), {v1} (no skewness coefficient is computed here; compare the Median time and Range lines above). {lmPtPhrase} ({totalPersonTime} person-{outputUnit}) {denominatorClause}": [
+            "With a {lmFuPhrase} of {mean} {outputUnit} (range: {min} to {max} {outputUnit}), {v1} (no skewness coefficient is computed here; compare the median and the range in the table above). {lmPtPhrase} ({totalPersonTime} person-{outputUnit}) {denominatorClause}": [
                 ""
             ],
             "With competing events, this is a crude cause-specific rate and not the cumulative incidence or absolute risk": [
@@ -13307,16 +13049,10 @@
             "X-axis:": [
                 ""
             ],
-            "Y-axis end": [
-                ""
-            ],
             "Y-axis limits must lie within 0 and 1 (received %s to %s): the axis shows a survival probability. Please adjust plot axis settings.": [
                 ""
             ],
             "Y-axis range invalid: start value must be less than end value. Please adjust plot axis settings.": [
-                ""
-            ],
-            "Y-axis start": [
                 ""
             ],
             "Y-axis:": [

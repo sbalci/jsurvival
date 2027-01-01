@@ -125,7 +125,7 @@ test_that("a 4-event cohort still produces descriptive survival output", {
     # Used to jmvcore::reject() and return nothing at all.
     expect_gt(nrow(as.data.frame(r$medianTable)), 0)
     # Model-based output stays suppressed at this event count.
-    expect_true(all(r$coxTable$asDF$HR_univariable %in% c("", NA)))
+    expect_identical(as.numeric(r$coxTable$asDF$hr), c(NA_real_, NA_real_))
 })
 
 # --- Phase 5: administrative censoring is applied when time is supplied -----

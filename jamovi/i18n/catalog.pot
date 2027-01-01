@@ -461,7 +461,11 @@ msgid "{label} or recurrence/progression"
 msgstr ""
 
 #: R/timeinterval.b.R
-msgid "{label}: {value} person-{unit}"
+msgid "{label}, person-{unit}"
+msgstr ""
+
+#: R/timeinterval.b.R
+msgid "{level}% Confidence Interval"
 msgstr ""
 
 #: R/utils-eventindicator.R
@@ -506,12 +510,6 @@ msgstr ""
 
 #: R/singlearm.b.R
 msgid "{median}: Natural Language Summary"
-msgstr ""
-
-#: R/timeinterval.b.R
-msgid ""
-"{missing} (no interval could be calculated; these rows are excluded from the "
-"observations above)"
 msgstr ""
 
 #: R/datetimeconverter.b.R
@@ -738,6 +736,10 @@ msgid ""
 "A 95% confidence interval is unavailable because at least one group has no "
 "usable standard error. Cut-off groups are data-derived, so this comparison "
 "is exploratory and requires external validation."
+msgstr ""
+
+#: R/utils-native-notices.R
+msgid "{title}: {detail}"
 msgstr ""
 
 #: R/survivalcont.b.R
@@ -1065,8 +1067,8 @@ msgstr ""
 #: R/singlearm.b.R
 msgid ""
 "%s is not available for competing-risks analysis: it assumes a single event "
-"type, and \"%s\" is coded 0/1/2, where 2 marks a competing event. \"Survival "
-"Type\" is not what put the analysis in this mode, so changing it will not "
+"type, and \"%s\" is coded 0/1/2, where 2 marks a competing event. \"Analysis "
+"type\" is not what put the analysis in this mode, so changing it will not "
 "bring this plot back. Read the cumulative incidence in the median and "
 "survival tables, which already account for the competing event, or supply an "
 "outcome with censored and event values only."
@@ -1076,8 +1078,8 @@ msgstr ""
 msgid ""
 "%s is not available for competing-risks analysis: it assumes a single event "
 "type, and the competing-risk outcome is coded 0/1/2. Read the cumulative "
-"incidence in the median and survival tables instead, or set \"Survival "
-"Type\" to Overall, Cause Specific or Disease-Free to analyse these data as "
+"incidence in the median and survival tables instead, or set \"Analysis "
+"type\" to Overall, Cause Specific or Disease-Free to analyze these data as "
 "ordinary survival."
 msgstr ""
 
@@ -1139,15 +1141,15 @@ msgid "`Cox Regression Summary and Table - ${explanatory}`"
 msgstr ""
 
 #: survivalcont/results/coxTable.title
-msgid "`Cox Table- ${contexpl}`"
+msgid "`Cox Table - ${contexpl}`"
 msgstr ""
 
 #: survival/results/coxTable.title
-msgid "`Cox Table- ${explanatory}`"
+msgid "`Cox Table - ${explanatory}`"
 msgstr ""
 
 #: survivalcont/results/plot2.title
-msgid "`Cumulative Events  - ${contexpl} Grouped with New Cut-Off`"
+msgid "`Cumulative Events - ${contexpl} Grouped with New Cut-Off`"
 msgstr ""
 
 #: survival/results/plot2.title
@@ -1155,7 +1157,7 @@ msgid "`Cumulative Events - ${explanatory}`"
 msgstr ""
 
 #: survivalcont/results/plot3.title
-msgid "`Cumulative Hazard  - ${contexpl} Grouped with New Cut-Off`"
+msgid "`Cumulative Hazard - ${contexpl} Grouped with New Cut-Off`"
 msgstr ""
 
 #: survival/results/plot3.title
@@ -1163,7 +1165,7 @@ msgid "`Cumulative Hazard - ${explanatory}`"
 msgstr ""
 
 #: survivalcont/results/plot6.title
-msgid "`KMunicate-Style Plot  - ${contexpl} Grouped with New Cut-Off`"
+msgid "`KMunicate-Style Plot - ${contexpl} Grouped with New Cut-Off`"
 msgstr ""
 
 #: survival/results/plot6.title
@@ -3145,13 +3147,6 @@ msgstr ""
 msgid "85% still event-free"
 msgstr ""
 
-#: multisurvival/options/ci95.title
-#: singlearm/options/ci95.title
-#: survival/options/ci95.title
-#: survivalcont/options/ci95.title
-msgid "95 percent CI"
-msgstr ""
-
 #: R/singlearm.b.R
 #: R/survival.b.R
 #: R/survivalcont.b.R
@@ -3176,7 +3171,10 @@ msgstr ""
 msgid "95% CI based on exact Poisson method. Age groups used: {ageGroups}"
 msgstr ""
 
+#: multisurvival/results/fittedTable.columns.title
 #: multisurvival/results/adjustedSurvTable.columns.title
+#: oddsratio/results/fittedTable.columns.title
+#: survival/results/ageAdjustedCoxTable.columns.title
 #: survival/results/ageTimeScaleTable.columns.title
 #: survival/results/ageStandardizationTable.columns.title
 #: survival/results/calibrationTable.columns.title
@@ -3188,19 +3186,27 @@ msgstr ""
 msgid "95% CI not estimable"
 msgstr ""
 
+#: multisurvival/results/fittedTable.columns.title
 #: multisurvival/results/adjustedSurvTable.columns.title
+#: oddsratio/results/fittedTable.columns.title
+#: survival/results/ageAdjustedCoxTable.columns.title
 #: survival/results/ageTimeScaleTable.columns.title
 #: survival/results/ageStandardizationTable.columns.title
 #: survival/results/calibrationTable.columns.title
 msgid "95% CI Upper"
 msgstr ""
 
+#: multisurvival/results/adjustedCoxTable.columns.superTitle
+#: oddsratio/results/diagnosticTable.columns.superTitle
 #: singlearm/results/medianTable.columns.superTitle
 #: singlearm/results/survTable.columns.superTitle
 #: survival/results/medianTable.columns.superTitle
+#: survival/results/coxTable.columns.superTitle
 #: survival/results/survTable.columns.superTitle
+#: survivalcont/results/coxTable.columns.superTitle
 #: survivalcont/results/medianTable.columns.superTitle
 #: survivalcont/results/survTable.columns.superTitle
+#: timeinterval/results/summaryTable.columns.superTitle
 msgid "95% Confidence Interval"
 msgstr ""
 
@@ -3208,7 +3214,11 @@ msgstr ""
 msgid "95% confidence interval (uncertainty in the estimate)"
 msgstr ""
 
+#: multisurvival/options/ci95.title
+#: singlearm/options/ci95.title
+#: survival/options/ci95.title
 #: survival/ui[5][1][0]/ci95.label
+#: survivalcont/options/ci95.title
 #: survivalcont/ui[4][1][0]/ci95.label
 msgid "95% confidence intervals"
 msgstr ""
@@ -3300,6 +3310,7 @@ msgid ""
 msgstr ""
 
 #: R/multisurvival.b.R
+#: R/survivalcont.b.R
 msgid ""
 "A hazard ratio or confidence limit is outside the numeric range. Choose a "
 "meaningful predictor unit and refit. The p-value tests the coefficient on "
@@ -3510,6 +3521,8 @@ msgstr ""
 #: survival/options/calculatedtime.title
 #: survival/ui[8][0][0]/calculatedtime.label
 #: survival/results/calculatedtime.title
+#: survivalcont/options/calculatedtime.title
+#: survivalcont/ui[2][0][0]/calculatedtime.label
 #: survivalcont/results/calculatedtime.title
 msgid "Add Calculated Time to Data"
 msgstr ""
@@ -3535,6 +3548,8 @@ msgstr ""
 #: survival/options/outcomeredefined.title
 #: survival/ui[8][0][0]/outcomeredefined.label
 #: survival/results/outcomeredefined.title
+#: survivalcont/options/outcomeredefined.title
+#: survivalcont/ui[3][0][0]/outcomeredefined.label
 #: survivalcont/results/outcomeredefined.title
 msgid "Add Redefined Outcome to Data"
 msgstr ""
@@ -3546,6 +3561,20 @@ msgstr ""
 #: lassocox/results/riskScore.title
 #: multisurvival/options/addRiskScore.title
 msgid "Add Risk Score to Data"
+msgstr ""
+
+#: survivalcont/options/combinedText.description
+msgid ""
+"Add text columns to the Cox table that give the hazard ratio, its 95 percent "
+"confidence interval and the p-value together, ready to paste into a "
+"manuscript. The number columns are always shown."
+msgstr ""
+
+#: survival/options/combinedText.description
+msgid ""
+"Add text columns to the Cox tables that give each hazard ratio with its 95 "
+"percent confidence interval in one cell, ready to paste into a manuscript. "
+"The number columns are always shown."
 msgstr ""
 
 #: survival/options/export_survival_data.description
@@ -3997,6 +4026,10 @@ msgid "Age interaction test unavailable"
 msgstr ""
 
 #: R/survival.b.R
+msgid "Age is not in the unadjusted model."
+msgstr ""
+
+#: R/survival.b.R
 msgid "Age range:"
 msgstr ""
 
@@ -4042,6 +4075,10 @@ msgstr ""
 
 #: survival/results/ageInteractionTable.title
 msgid "Age x Group Interaction Test"
+msgstr ""
+
+#: survival/results/ageAdjustedCoxTable.columns.superTitle
+msgid "Age-Adjusted"
 msgstr ""
 
 #: survival/options/age_adjustment.title
@@ -4174,12 +4211,9 @@ msgstr ""
 #: singlearm/options/awd.title
 #: survival/options/awd.title
 #: survival/ui[3][0][0][1][0]/awd.label
+#: survivalcont/options/awd.title
 #: survivalcont/ui[3][0][0][1][0]/awd.label
 msgid "Alive with Disease"
-msgstr ""
-
-#: survivalcont/options/awd.title
-msgid "Alive with disease"
 msgstr ""
 
 #: R/outcomeorganizer.b.R
@@ -4189,15 +4223,13 @@ msgstr ""
 #: singlearm/options/awod.title
 #: survival/options/awod.title
 #: survival/ui[3][0][0][1][0]/awod.label
+#: survivalcont/options/awod.title
 #: survivalcont/ui[3][0][0][1][0]/awod.label
 msgid "Alive without Disease"
 msgstr ""
 
-#: survivalcont/options/awod.title
-msgid "Alive without disease"
-msgstr ""
-
 #: R/oddsratio.b.R
+#: multisurvival/results/fittedTable.columns.title
 #: survivalcont/results/coxTable.columns.title
 msgid "all"
 msgstr ""
@@ -4207,12 +4239,6 @@ msgid ""
 "All {n} intervals are identical, so the confidence interval has zero width. "
 "It reflects the absence of any spread in these data, not precision of "
 "estimation."
-msgstr ""
-
-#: R/timeinterval.b.R
-msgid ""
-"All {n} participants were excluded by the landmark. None had recorded "
-"follow-up beyond <strong>{amount}</strong>."
 msgstr ""
 
 #: R/outcomeorganizer.b.R
@@ -4290,10 +4316,6 @@ msgid ""
 "All values in the selected variable are missing (NA) or are negative "
 "numbers, which cannot be dates. • Select a different variable or check your "
 "data source."
-msgstr ""
-
-#: R/datetimeconverter.b.R
-msgid "All Values Missing"
 msgstr ""
 
 #: R/multisurvival.b.R
@@ -4415,30 +4437,26 @@ msgstr ""
 msgid "Analysis completed. Review detailed results below."
 msgstr ""
 
-#: R/survivalcont.b.R
-msgid "Analysis Error"
-msgstr ""
-
 #: survival/ui[9].label
 msgid "Analysis Explanations"
 msgstr ""
 
+#: datetimeconverter/options/show_explanations.title
+#: lassocox/options/showExplanations.title
 #: multisurvival/options/showExplanations.title
+#: oddsratio/options/showExplanations.title
 #: singlearm/options/showExplanations.title
 #: singlearm/ui[8][0][0]/showExplanations.label
 #: survival/options/showExplanations.title
 #: survival/ui[9][0][0]/showExplanations.label
 #: survivalcont/options/showExplanations.title
 #: survivalcont/ui[8][0][0]/showExplanations.label
+#: timeinterval/options/show_explanations.title
 msgid "Analysis explanations"
 msgstr ""
 
 #: R/survivalcont.b.R
 msgid "Analysis Features:"
-msgstr ""
-
-#: R/lassocox.b.R
-msgid "Analysis Notes"
 msgstr ""
 
 #: R/survivalcont.b.R
@@ -4453,18 +4471,14 @@ msgstr ""
 msgid "Analysis Summary"
 msgstr ""
 
-#: multisurvival/ui[2][1].label
-#: singlearm/ui[2][1].label
-msgid "Analysis Type"
-msgstr ""
-
+#: multisurvival/options/analysistype.title
+#: outcomeorganizer/options/analysistype.title
+#: singlearm/options/analysistype.title
+#: survival/options/analysistype.title
 #: survival/ui[3][0][0]/analysistype.label
+#: survivalcont/options/analysistype.title
 #: survivalcont/ui[3][0][0]/analysistype.label
 msgid "Analysis type"
-msgstr ""
-
-#: R/survivalcont.b.R
-msgid "Analysis warning"
 msgstr ""
 
 #: multisurvival/ui[2].label
@@ -4787,10 +4801,6 @@ msgstr ""
 msgid "Binary check"
 msgstr ""
 
-#: oddsratio/options/outcome.title
-msgid "Binary Outcome"
-msgstr ""
-
 #: R/outcomeorganizer.b.R
 msgid "Binary Outcome Coding"
 msgstr ""
@@ -4852,10 +4862,6 @@ msgstr ""
 
 #: multisurvival/options/ci_optimism_boot.title
 msgid "Bootstrap resamples (optimism)"
-msgstr ""
-
-#: multisurvival/options/seed.title
-msgid "Bootstrap seed"
 msgstr ""
 
 #: R/survival.b.R
@@ -4980,12 +4986,6 @@ msgstr ""
 msgid "Calculate from diagnosis/follow-up dates using advanced time options"
 msgstr ""
 
-#: multisurvival/options/person_time.title
-#: singlearm/options/person_time.title
-#: survival/options/person_time.title
-msgid "Calculate person-time metrics"
-msgstr ""
-
 #: survival/options/rmst_analysis.description
 msgid ""
 "Calculate Restricted Mean Survival Time, which represents the average "
@@ -5013,11 +5013,6 @@ msgstr ""
 
 #: R/timeinterval.b.R
 msgid "Calculated intervals must be finite. Check the date ranges and time units."
-msgstr ""
-
-#: survivalcont/options/calculatedtime.title
-#: survivalcont/ui[2][0][0]/calculatedtime.label
-msgid "Calculated survival time"
 msgstr ""
 
 #: R/multisurvival.b.R
@@ -5178,9 +5173,6 @@ msgid "Candidate cut-off values"
 msgstr ""
 
 #: lassocox/options/explanatory.title
-msgid "Candidate predictors"
-msgstr ""
-
 #: lassocox/ui[0][2].label
 msgid "Candidate Predictors"
 msgstr ""
@@ -5297,14 +5289,7 @@ msgstr ""
 msgid "Caveats & Assumptions"
 msgstr ""
 
-#: survival/options/censored.title
-msgid "Censor marks"
-msgstr ""
-
 #: R/utils-eventindicator.R
-#: multisurvival/options/censored.title
-#: singlearm/options/censored.title
-#: survivalcont/options/censored.title
 msgid "Censored"
 msgstr ""
 
@@ -5331,13 +5316,14 @@ msgstr ""
 msgid "Censored Level Used"
 msgstr ""
 
+#: multisurvival/options/censored.title
+#: singlearm/options/censored.title
 #: singlearm/ui[4][1][0]/censored.label
+#: survival/options/censored.title
+#: survival/ui[5][1][0]/censored.label
+#: survivalcont/options/censored.title
 #: survivalcont/ui[4][1][0]/censored.label
 msgid "Censored observations"
-msgstr ""
-
-#: survival/ui[5][1][0]/censored.label
-msgid "Censored points"
 msgstr ""
 
 #: R/outcomeorganizer.b.R
@@ -5369,7 +5355,7 @@ msgstr ""
 msgid "Censoring Rate"
 msgstr ""
 
-#: R/lassocox.b.R
+#: lassocox/results/suitabilityChecks.columns.title
 #: outcomeorganizer/results/diagnosticsTable.columns.title
 msgid "Check"
 msgstr ""
@@ -5404,10 +5390,6 @@ msgstr ""
 
 #: R/multisurvival.b.R
 msgid "Check that the data was imported correctly"
-msgstr ""
-
-#: R/timeinterval.b.R
-msgid "Check that the landmark is expressed in the same unit as the results ({unit})"
 msgstr ""
 
 #: R/oddsratio.b.R
@@ -5535,14 +5517,6 @@ msgstr ""
 
 #: R/survivalcont.b.R
 msgid "Clinical Application Tips"
-msgstr ""
-
-#: survivalcont/results/clinicalWarnings.title
-msgid "Clinical Assumptions and Warnings"
-msgstr ""
-
-#: R/survivalcont.b.R
-msgid "Clinical Assumptions Warning"
 msgstr ""
 
 #: R/survivalcont.b.R
@@ -5874,7 +5848,7 @@ msgid "competing risks"
 msgstr ""
 
 #: survivalcont/options/analysistype/compete.title
-msgid "Competing Risks (use dedicated analysis)"
+msgid "Competing Risks (not available here)"
 msgstr ""
 
 #: R/outcomeorganizer.b.R
@@ -6193,12 +6167,9 @@ msgstr ""
 
 #: multisurvival/options/contexpl.title
 #: multisurvival/ui[0][3].label
+#: survivalcont/options/contexpl.title
 #: survivalcont/ui[0][2].label
 msgid "Continuous Explanatory Variable"
-msgstr ""
-
-#: survivalcont/options/contexpl.title
-msgid "Continuous explanatory variable"
 msgstr ""
 
 #: package/datasets/ContinuousMarkerSurvival:exploratorycut-off.name
@@ -6288,7 +6259,7 @@ msgstr ""
 msgid "Converted {nBlankIdx} blank entries to missing."
 msgstr ""
 
-#: R/datetimeconverter.b.R
+#: datetimeconverter/results/conversionRows.columns.title
 msgid "Converted DateTime"
 msgstr ""
 
@@ -6426,11 +6397,13 @@ msgid ""
 "example DD-MM-YYYY or MM-DD-YYYY), or check the column for mixed formats."
 msgstr ""
 
-#: R/datetimeconverter.b.R
 #: R/outcomeorganizer.b.R
 #: R/survivalcont.b.R
-#: R/timeinterval.b.R
+#: datetimeconverter/results/qualityCounts.columns.title
 #: outcomeorganizer/results/outputTable.columns.title
+#: singlearm/results/dataQualityTable.columns.title
+#: timeinterval/results/qualityCounts.columns.title
+#: timeinterval/results/summaryTable.columns.title
 msgid "Count"
 msgstr ""
 
@@ -6678,13 +6651,6 @@ msgid ""
 "stratification variable)"
 msgstr ""
 
-#: multisurvival/results/errors.title
-#: oddsratio/results/errors.title
-#: outcomeorganizer/results/errors.title
-#: survivalcont/results/errors.title
-msgid "Critical Errors"
-msgstr ""
-
 #: R/oddsratio.b.R
 msgid ""
 "Critical validation errors detected: {errors}. Ensure distinct positive and "
@@ -6759,6 +6725,10 @@ msgstr ""
 
 #: R/singlearm.b.R
 #: singlearm/options/ce.title
+#: survival/options/ce.title
+#: survival/ui[5][0][0]/ce.label
+#: survivalcont/options/ce.title
+#: survivalcont/ui[4][0][0]/ce.label
 msgid "Cumulative event probability"
 msgstr ""
 
@@ -6771,10 +6741,7 @@ msgid "Cumulative Event Probability of the Whole Group"
 msgstr ""
 
 #: singlearm/results/cifTable.columns.title
-#: survival/options/ce.title
-#: survival/ui[5][0][0]/ce.label
 #: survival/results/cifTable.columns.title
-#: survivalcont/options/ce.title
 msgid "Cumulative events"
 msgstr ""
 
@@ -6791,10 +6758,6 @@ msgstr ""
 msgid "Cumulative events for {group}"
 msgstr ""
 
-#: survivalcont/ui[4][0][0]/ce.label
-msgid "Cumulative events plot"
-msgstr ""
-
 #: R/singlearm.b.R
 #: R/survival.b.R
 #: R/survivalcont.b.R
@@ -6807,6 +6770,7 @@ msgstr ""
 #: survival/options/ch.title
 #: survival/ui[5][0][0]/ch.label
 #: survivalcont/options/ch.title
+#: survivalcont/ui[4][0][0]/ch.label
 msgid "Cumulative hazard"
 msgstr ""
 
@@ -6820,10 +6784,6 @@ msgstr ""
 
 #: R/singlearm.b.R
 msgid "Cumulative Hazard of the Whole Group"
-msgstr ""
-
-#: survivalcont/ui[4][0][0]/ch.label
-msgid "Cumulative hazard plot"
 msgstr ""
 
 #: R/multisurvival.b.R
@@ -6975,12 +6935,6 @@ msgid ""
 "{unit}) and were not used."
 msgstr ""
 
-#: multisurvival/options/cutp.title
-#: singlearm/options/cutp.title
-#: survival/options/cutp.title
-msgid "Cutpoints"
-msgstr ""
-
 #: R/lassocox.b.R
 msgid "Dashed blue: lambda.min; dotted orange: lambda.1se"
 msgstr ""
@@ -6992,10 +6946,6 @@ msgstr ""
 #: R/multisurvival.b.R
 #: R/outcomeorganizer.b.R
 msgid "Data contains no (complete) rows"
-msgstr ""
-
-#: R/timeinterval.b.R
-msgid "Data contains non-missing values"
 msgstr ""
 
 #: R/multisurvival.b.R
@@ -7067,6 +7017,7 @@ msgstr ""
 msgid "Data Suitability"
 msgstr ""
 
+#: R/lassocox.b.R
 #: lassocox/results/suitabilityReport.title
 msgid "Data Suitability Assessment"
 msgstr ""
@@ -7105,19 +7056,11 @@ msgid ""
 "observation. • Check for data loading or filtering issues."
 msgstr ""
 
-#: R/singlearm.b.R
-msgid "Dataset Memory Usage"
-msgstr ""
-
 #: R/datetimeconverter.b.R
 #: R/timeinterval.b.R
 msgid ""
 "Date and time values must be finite. Check {count} value(s) in {column}, "
 "starting at row {row}. Correct invalid values or leave them missing."
-msgstr ""
-
-#: R/timeinterval.b.R
-msgid "Date columns contain valid dates"
 msgstr ""
 
 #: datetimeconverter/ui[5].label
@@ -7130,14 +7073,6 @@ msgstr ""
 
 #: timeinterval/ui[1].label
 msgid "Date Format Configuration"
-msgstr ""
-
-#: survivalcont/ui[2][0][0][1].label
-msgid "Date Format in Data"
-msgstr ""
-
-#: R/timeinterval.b.R
-msgid "Date format settings match your data"
 msgstr ""
 
 #: R/timeinterval.b.R
@@ -7217,6 +7152,7 @@ msgstr ""
 
 #: R/datetimeconverter.b.R
 #: datetimeconverter/options/extract_day.title
+#: datetimeconverter/results/componentRows.columns.title
 #: datetimeconverter/results/day_out.title
 msgid "Day"
 msgstr ""
@@ -7226,6 +7162,7 @@ msgid "Day - from {datetimeVar}"
 msgstr ""
 
 #: R/datetimeconverter.b.R
+#: datetimeconverter/results/componentRows.columns.title
 #: datetimeconverter/results/dayname_out.title
 msgid "Day Name"
 msgstr ""
@@ -7251,6 +7188,7 @@ msgid "Day of month"
 msgstr ""
 
 #: R/datetimeconverter.b.R
+#: datetimeconverter/results/componentRows.columns.title
 #: datetimeconverter/results/dayofyear_out.title
 msgid "Day of Year"
 msgstr ""
@@ -7331,12 +7269,9 @@ msgstr ""
 #: singlearm/options/dod.title
 #: survival/options/dod.title
 #: survival/ui[3][0][0][1][0]/dod.label
-msgid "Dead of Disease"
-msgstr ""
-
 #: survivalcont/options/dod.title
 #: survivalcont/ui[3][0][0][1][0]/dod.label
-msgid "Dead of disease"
+msgid "Dead of Disease"
 msgstr ""
 
 #: R/outcomeorganizer.b.R
@@ -7346,12 +7281,9 @@ msgstr ""
 #: singlearm/options/dooc.title
 #: survival/options/dooc.title
 #: survival/ui[3][0][0][1][0]/dooc.label
-msgid "Dead of Other Causes"
-msgstr ""
-
 #: survivalcont/options/dooc.title
 #: survivalcont/ui[3][0][0][1][0]/dooc.label
-msgid "Dead of other causes"
+msgid "Dead of Other Causes"
 msgstr ""
 
 #: R/outcomeorganizer.b.R
@@ -7389,6 +7321,10 @@ msgid ""
 "recurrence/progression, not last follow-up. Competing Risks estimates "
 "cumulative incidence of Dead of Disease while retaining Dead of Other Causes "
 "as a competing terminal event."
+msgstr ""
+
+#: R/oddsratio.b.R
+msgid "Dependent: {outcome}"
 msgstr ""
 
 #: survivalcont/options/findcut.description
@@ -7481,7 +7417,7 @@ msgstr ""
 msgid "Design matrix contains infinite values. Check for extreme outliers."
 msgstr ""
 
-#: R/lassocox.b.R
+#: lassocox/results/suitabilityChecks.columns.title
 msgid "Detail"
 msgstr ""
 
@@ -7592,12 +7528,9 @@ msgstr ""
 #: singlearm/ui[0][2].label
 #: survival/options/dxdate.title
 #: survival/ui[0][3].label
+#: survivalcont/options/dxdate.title
 #: survivalcont/ui[0][3].label
 msgid "Diagnosis Date"
-msgstr ""
-
-#: survivalcont/options/dxdate.title
-msgid "Diagnosis date"
 msgstr ""
 
 #: R/multisurvival.b.R
@@ -7670,10 +7603,6 @@ msgid ""
 msgstr ""
 
 #: R/oddsratio.b.R
-msgid "Diagnostic Metrics:"
-msgstr ""
-
-#: R/oddsratio.b.R
 msgid ""
 "Diagnostic predictor '{variable}' has {n} observed levels ({allLevels}). "
 "Excluded {nExcl} observation(s) with unselected predictor level(s) "
@@ -7691,6 +7620,10 @@ msgid "Diagnostic predictor label matches multiple variables; using '{variable}'
 msgstr ""
 
 #: oddsratio/results/diagnosticMetrics.title
+msgid "Diagnostic Test Interpretation"
+msgstr ""
+
+#: oddsratio/results/diagnosticTable.title
 msgid "Diagnostic Test Performance"
 msgstr ""
 
@@ -8030,12 +7963,8 @@ msgid ""
 "reaches 50%"
 msgstr ""
 
-#: multisurvival/ui[11][0].label
+#: multisurvival/ui[11][1].label
 msgid "Educational Content"
-msgstr ""
-
-#: oddsratio/options/showExplanations.title
-msgid "Educational explanations"
 msgstr ""
 
 #: R/lassocox.b.R
@@ -8072,10 +8001,6 @@ msgstr ""
 #: R/multisurvival.b.R
 #: R/singlearm.b.R
 msgid "Elapsed time and outcome must be different variables."
-msgstr ""
-
-#: R/datetimeconverter.b.R
-msgid "Empty Dataset"
 msgstr ""
 
 #: R/multisurvival.b.R
@@ -8255,17 +8180,12 @@ msgstr ""
 msgid "End dates missing or unreadable"
 msgstr ""
 
-#: R/timeinterval.b.R
-msgid "End dates occur after start dates"
-msgstr ""
-
 #: singlearm/options/yend_plot.title
-#: survivalcont/options/yend_plot.title
-msgid "End y-axis"
-msgstr ""
-
 #: survival/options/yend_plot.title
-msgid "End Y-axis"
+#: survival/ui[5][2][0]/yend_plot.label
+#: survivalcont/options/yend_plot.title
+#: survivalcont/ui[4][1][0]/yend_plot.label
+msgid "End y-axis"
 msgstr ""
 
 #: survival/results/clinicalInterpretationExplanation.title
@@ -8341,13 +8261,6 @@ msgstr ""
 msgid "Equal-width intervals; events divided by exact person-time"
 msgstr ""
 
-#: R/oddsratio.b.R
-#: R/outcomeorganizer.b.R
-#: R/singlearm.b.R
-#: R/timeinterval.b.R
-msgid "Error"
-msgstr ""
-
 #: R/lassocox.b.R
 msgid ""
 "Error bars show cross-validation standard errors. The blue line marks "
@@ -8380,6 +8293,12 @@ msgstr ""
 
 #: R/multisurvival.b.R
 msgid "Error generating Cox regression table:"
+msgstr ""
+
+#: R/multisurvival.b.R
+msgid ""
+"Error generating Cox regression table: {message} Please check your data and "
+"variable selections."
 msgstr ""
 
 #: R/survival.b.R
@@ -8417,10 +8336,6 @@ msgstr ""
 msgid "Error: Non-binary variables detected"
 msgstr ""
 
-#: singlearm/results/errors.title
-msgid "Errors"
-msgstr ""
-
 #: R/utils-eventindicator.R
 msgid "Estimand:"
 msgstr ""
@@ -8451,6 +8366,7 @@ msgid ""
 "covariate. Confidence intervals are those of that single prediction."
 msgstr ""
 
+#: oddsratio/results/diagnosticTable.columns.title
 #: survival/results/parametricModelSummary.columns.title
 msgid "Estimate"
 msgstr ""
@@ -8580,17 +8496,17 @@ msgid ""
 "type."
 msgstr ""
 
+#: lassocox/options/outcomeLevel.title
 #: multisurvival/options/outcomeLevel.title
 #: outcomeorganizer/options/outcomeLevel.title
 #: outcomeorganizer/options/recurrenceLevel.title
 #: singlearm/options/outcomeLevel.title
 #: survival/options/outcomeLevel.title
+#: survivalcont/options/outcomeLevel.title
 msgid "Event Level"
 msgstr ""
 
 #: R/utils-eventindicator.R
-#: lassocox/options/outcomeLevel.title
-#: survivalcont/options/outcomeLevel.title
 msgid "Event level"
 msgstr ""
 
@@ -8602,6 +8518,8 @@ msgstr ""
 msgid "Event level and censored level must be different."
 msgstr ""
 
+#: multisurvival/ui[2][0].label
+#: singlearm/ui[2][0].label
 #: survival/ui[3][0][0][1].label
 #: survivalcont/ui[3][0][0][1].label
 msgid "Event Level Assignment"
@@ -8702,7 +8620,6 @@ msgid "Events"
 msgstr ""
 
 #: R/outcomeorganizer.b.R
-#: R/singlearm.b.R
 msgid "events"
 msgstr ""
 
@@ -8757,10 +8674,6 @@ msgstr ""
 msgid ""
 "Every interaction must use selected explanatory variables. Remove or rebuild "
 "invalid terms."
-msgstr ""
-
-#: R/timeinterval.b.R
-msgid "Every observation was removed by the data quality filters ({n} in total)."
 msgstr ""
 
 #: R/outcomeorganizer.b.R
@@ -8945,17 +8858,9 @@ msgstr ""
 msgid "Expected Events"
 msgstr ""
 
-#: timeinterval/options/show_explanations.title
-msgid "Explanations"
-msgstr ""
-
 #: survival/results/coxTable.columns.title
 #: survivalcont/results/coxTable.columns.title
 msgid "Explanatory"
-msgstr ""
-
-#: datetimeconverter/options/show_explanations.title
-msgid "Explanatory notes"
 msgstr ""
 
 #: lassocox/ui[6].label
@@ -9273,6 +9178,10 @@ msgstr ""
 msgid "Fewer patients = wider confidence intervals"
 msgstr ""
 
+#: R/multisurvival.b.R
+msgid "Fewer risk groups than requested"
+msgstr ""
+
 #: R/survival.b.R
 msgid "Fewer than 5 patients fall in this risk group, so it is not assessed."
 msgstr ""
@@ -9345,6 +9254,10 @@ msgstr ""
 
 #: R/multisurvival.b.R
 msgid "Fine-Gray subdistribution model"
+msgstr ""
+
+#: R/timeinterval.b.R
+msgid "First quartile"
 msgstr ""
 
 #: R/singlearm.b.R
@@ -9454,20 +9367,14 @@ msgid ""
 msgstr ""
 
 #: multisurvival/options/fudate.title
+#: multisurvival/ui[0][5].label
 #: singlearm/options/fudate.title
+#: singlearm/ui[0][3].label
 #: survival/options/fudate.title
+#: survival/ui[0][4].label
+#: survivalcont/options/fudate.title
 #: survivalcont/ui[0][4].label
 msgid "Follow-up Date"
-msgstr ""
-
-#: survivalcont/options/fudate.title
-msgid "Follow-up date"
-msgstr ""
-
-#: multisurvival/ui[0][5].label
-#: singlearm/ui[0][3].label
-#: survival/ui[0][4].label
-msgid "Follow-Up Date"
 msgstr ""
 
 #: R/multisurvival.b.R
@@ -9481,23 +9388,14 @@ msgid ""
 "still count."
 msgstr ""
 
-#: R/singlearm.b.R
-msgid "Follow-up Range (min-max)"
-msgstr ""
-
 #: singlearm/options/show_followup_support.title
 #: survival/options/show_followup_support.title
 msgid "Follow-up support counts"
 msgstr ""
 
-#: lassocox/ui[0][0].label
 #: outcomeorganizer/options/followupTime.title
 #: outcomeorganizer/ui[0][3].label
 msgid "Follow-up Time"
-msgstr ""
-
-#: lassocox/options/elapsedtime.title
-msgid "Follow-up time"
 msgstr ""
 
 #: R/outcomeorganizer.b.R
@@ -10242,6 +10140,7 @@ msgstr ""
 #: datetimeconverter/options/extract_hour.title
 #: datetimeconverter/options/hour_out.title
 #: datetimeconverter/ui[6][0][1][0]/hour_out.label
+#: datetimeconverter/results/componentRows.columns.title
 #: datetimeconverter/results/hour_out.title
 msgid "Hour"
 msgstr ""
@@ -10300,16 +10199,26 @@ msgstr ""
 msgid "How to Use:"
 msgstr ""
 
+#: R/survival.b.R
+#: multisurvival/results/fittedTable.columns.title
 #: multisurvival/results/interactionTest.columns.title
 #: multisurvival/results/subgroupHR.columns.title
+#: multisurvival/results/adjustedCoxTable.columns.title
+#: survival/results/coxTable.columns.title
+#: survival/results/ageAdjustedCoxTable.columns.title
 #: survival/results/ageInteractionTable.columns.title
 #: survival/results/ageTimeScaleTable.columns.title
+#: survivalcont/results/coxTable.columns.title
 #: survivalcont/results/stratifiedCoxTable.columns.title
 msgid "HR"
 msgstr ""
 
 #: survival/results/ageAdjustedCoxTable.columns.title
 msgid "HR (Age-Adjusted)"
+msgstr ""
+
+#: multisurvival/results/fittedTable.columns.title
+msgid "HR (multivariable)"
 msgstr ""
 
 #: survivalcont/results/coxTable.columns.title
@@ -10328,6 +10237,10 @@ msgstr ""
 #: R/survival.b.R
 #: survival/results/coxTable.columns.title
 msgid "HR (Univariable)"
+msgstr ""
+
+#: multisurvival/results/fittedTable.columns.title
+msgid "HR (univariable)"
 msgstr ""
 
 #: R/survivalcont.b.R
@@ -10446,12 +10359,6 @@ msgid ""
 "factor that the survival analyses read back as competing risks. It covers "
 "every row of the dataset; a row whose original outcome was missing or was "
 "mapped to no category stays empty."
-msgstr ""
-
-#: R/timeinterval.b.R
-msgid ""
-"If every interval was negative, the start and end date columns are probably "
-"swapped"
 msgstr ""
 
 #: R/lassocox.b.R
@@ -10574,10 +10481,6 @@ msgstr ""
 
 #: R/survival.b.R
 msgid "Important for interpreting late time points"
-msgstr ""
-
-#: datetimeconverter/results/notices.title
-msgid "Important Information"
 msgstr ""
 
 #: R/survivalcont.b.R
@@ -10817,33 +10720,8 @@ msgstr ""
 msgid "infinite (no true negatives)"
 msgstr ""
 
-#: R/timeinterval.b.R
-msgid "Info"
-msgstr ""
-
-#: R/oddsratio.b.R
-#: R/outcomeorganizer.b.R
-#: R/singlearm.b.R
-#: multisurvival/results/infoMessages.title
-#: oddsratio/results/infoMessages.title
-#: outcomeorganizer/results/infoMessages.title
-#: singlearm/results/info.title
-#: survival/results/infoMessages.title
-#: survivalcont/results/infoMessages.title
-msgid "Information"
-msgstr ""
-
 #: R/singlearm.b.R
 msgid "Input Requirements:"
-msgstr ""
-
-#: survival/ui[2][0][0][1][0]/timetypedata.label
-#: survivalcont/ui[2][0][0][1][0]/timetypedata.label
-msgid "Input time type"
-msgstr ""
-
-#: survivalcont/options/timetypedata.title
-msgid "Input time type (e.g., YYYY-MM-DD)"
 msgstr ""
 
 #: multisurvival/results/nomogramPoints.title
@@ -10856,8 +10734,8 @@ msgstr ""
 
 #: R/multisurvival.b.R
 msgid ""
-"Install it with <code>install.packages('riskRegression')</code> to compute "
-"the Brier score, IBS and time-dependent AUC."
+"Install it with install.packages('riskRegression') to compute the Brier "
+"score, IBS and time-dependent AUC."
 msgstr ""
 
 #: R/survivalcont.b.R
@@ -10918,6 +10796,10 @@ msgstr ""
 
 #: multisurvival/results/interactionExplanation.title
 msgid "Interaction Terms — how to read this"
+msgstr ""
+
+#: R/multisurvival.b.R
+msgid "Interaction terms are fitted in the multivariable model only."
 msgstr ""
 
 #: multisurvival/ui[12]/interactionSupplier[0].label
@@ -11262,8 +11144,8 @@ msgid ""
 "depends on the selected endpoint."
 msgstr ""
 
-#: R/survival.b.R
 #: lassocox/results/reproducibility.columns.title
+#: survival/results/remarkItems.columns.title
 msgid "Item"
 msgstr ""
 
@@ -11397,10 +11279,6 @@ msgstr ""
 msgid "KM Upper CI"
 msgstr ""
 
-#: survival/ui[5][0][0]/kmunicate.label
-msgid "KMunicate plot"
-msgstr ""
-
 #: singlearm/results/plot6.title
 msgid "KMunicate-Style Plot"
 msgstr ""
@@ -11408,12 +11286,10 @@ msgstr ""
 #: R/singlearm.b.R
 #: singlearm/options/kmunicate.title
 #: survival/options/kmunicate.title
+#: survival/ui[5][0][0]/kmunicate.label
 #: survivalcont/options/kmunicate.title
-msgid "KMunicate-style plot"
-msgstr ""
-
 #: survivalcont/ui[4][0][0]/kmunicate.label
-msgid "KMunicate-style plot (publication ready)"
+msgid "KMunicate-style plot"
 msgstr ""
 
 #: R/lassocox.b.R
@@ -11464,8 +11340,9 @@ msgstr ""
 #: R/timeinterval.b.R
 msgid ""
 "Landmark analysis excluded every participant. None of the {n} observations "
-"had recorded follow-up beyond {amount}. Review the threshold and the dates, "
-"or switch off landmark analysis."
+"had recorded follow-up beyond {amount}. Lower the landmark time or switch "
+"landmark analysis off, and check that the landmark is in the same unit as "
+"the results ({unit})."
 msgstr ""
 
 #: R/multisurvival.b.R
@@ -11497,7 +11374,6 @@ msgid "Landmark exclusions"
 msgstr ""
 
 #: multisurvival/ui[1][1].label
-#: survival/options/landmark.title
 msgid "Landmark Time"
 msgstr ""
 
@@ -11506,10 +11382,12 @@ msgstr ""
 #: singlearm/options/landmark.title
 #: singlearm/ui[1][1].label
 #: singlearm/ui[1][1][0]/uselandmark.label
+#: survival/options/landmark.title
 #: survival/ui[2][1][0]/uselandmark.label
 #: survival/ui[2][1][0]/uselandmark/landmark.label
 #: survivalcont/options/landmark.title
 #: survivalcont/ui[2][2][0]/uselandmark.label
+#: survivalcont/ui[2][2][0]/uselandmark/landmark.label
 msgid "Landmark time"
 msgstr ""
 
@@ -11607,8 +11485,10 @@ msgid ""
 "interval"
 msgstr ""
 
+#: multisurvival/results/fittedTable.columns.title
 #: multisurvival/results/adjustedSurvTable.columns.title
 #: multisurvival/results/adjustedMedianTable.columns.title
+#: oddsratio/results/fittedTable.columns.title
 msgid "Level"
 msgstr ""
 
@@ -11726,15 +11606,12 @@ msgstr ""
 #: survival/options/loglog.title
 #: survival/ui[4][0][0]/loglog.label
 #: survivalcont/options/loglog.title
+#: survivalcont/ui[4][0][0]/loglog.label
 msgid "Log-log plot"
 msgstr ""
 
 #: R/survival.b.R
 msgid "Log-Log Plot"
-msgstr ""
-
-#: survivalcont/ui[4][0][0]/loglog.label
-msgid "Log-log plot (proportional hazards check)"
 msgstr ""
 
 #: R/survivalcont.b.R
@@ -11795,6 +11672,10 @@ msgstr ""
 msgid ""
 "Longer follow-up may make the median estimable, but it can remain undefined "
 "if the curve plateaus above 50%"
+msgstr ""
+
+#: R/singlearm.b.R
+msgid "Longest Follow-up"
 msgstr ""
 
 #: R/timeinterval.b.R
@@ -11866,15 +11747,19 @@ msgstr ""
 #: multisurvival/results/survMetricsTable.columns.title
 #: multisurvival/results/personTimeTable.columns.title
 #: multisurvival/results/adjustedMedianTable.columns.title
+#: multisurvival/results/adjustedCoxTable.columns.title
+#: oddsratio/results/diagnosticTable.columns.title
 #: singlearm/results/medianTable.columns.title
 #: singlearm/results/survTable.columns.title
 #: singlearm/results/personTimeTable.columns.title
 #: singlearm/results/baselineHazardTable.columns.title
 #: survival/results/medianTable.columns.title
+#: survival/results/coxTable.columns.title
 #: survival/results/survTable.columns.title
 #: survival/results/personTimeTable.columns.title
 #: survival/results/rmstTable.columns.title
 #: survival/results/parametricModelSummary.columns.title
+#: survivalcont/results/coxTable.columns.title
 #: survivalcont/results/stratifiedCoxTable.columns.title
 #: survivalcont/results/personTimeTable.columns.title
 #: survivalcont/results/rmstTable.columns.title
@@ -11882,6 +11767,7 @@ msgstr ""
 #: survivalcont/results/survTable.columns.title
 #: survivalcont/results/multipleMedianTable.columns.title
 #: survivalcont/results/multipleSurvTable.columns.title
+#: timeinterval/results/summaryTable.columns.title
 msgid "Lower"
 msgstr ""
 
@@ -11906,12 +11792,6 @@ msgstr ""
 msgid ""
 "Lower is better. Solid = model; dashed = Kaplan-Meier (no covariates). "
 "Apparent, in-sample estimates."
-msgstr ""
-
-#: R/timeinterval.b.R
-msgid ""
-"Lower the landmark time, or switch it off, and re-read the interval range in "
-"the summary"
 msgstr ""
 
 #: R/multisurvival.b.R
@@ -12026,6 +11906,10 @@ msgstr ""
 
 #: R/survivalcont.b.R
 msgid "Martingale Residuals vs Fitted"
+msgstr ""
+
+#: R/timeinterval.b.R
+msgid "Maximum"
 msgstr ""
 
 #: R/datetimeconverter.b.R
@@ -12171,12 +12055,6 @@ msgid ""
 "extreme values"
 msgstr ""
 
-#: multisurvival/options/medianline.title
-#: singlearm/options/medianline.title
-#: survival/options/medianline.title
-msgid "Median line"
-msgstr ""
-
 #: R/singlearm.b.R
 msgid "Median observed time (reverse Kaplan-Meier follow-up not estimable)"
 msgstr ""
@@ -12231,6 +12109,9 @@ msgstr ""
 msgid "Median survival for the {group} group was {median} {unit}."
 msgstr ""
 
+#: multisurvival/options/medianline.title
+#: singlearm/options/medianline.title
+#: survival/options/medianline.title
 #: survival/ui[5][1][0]/medianline.label
 #: survivalcont/options/medianline.title
 #: survivalcont/ui[4][1][0]/medianline.label
@@ -12246,6 +12127,10 @@ msgid ""
 "Median survival was not reached for the {group} group: estimated "
 "Kaplan-Meier survival probability remained above 50% during the observed "
 "follow-up."
+msgstr ""
+
+#: R/timeinterval.b.R
+msgid "Median time"
 msgstr ""
 
 #: R/singlearm.b.R
@@ -12297,10 +12182,6 @@ msgstr ""
 msgid "Median Time-to-Event Table"
 msgstr ""
 
-#: R/timeinterval.b.R
-msgid "Median time: {median} (IQR: {q1} to {q3})"
-msgstr ""
-
 #: R/survival.b.R
 msgid ""
 "Medians from 18 to 30 months are compatible with these data; over repeated "
@@ -12311,8 +12192,8 @@ msgstr ""
 msgid "Medians from 28 to 45 months are compatible with these data"
 msgstr ""
 
-#: lassocox/options/showExplanations.title
-msgid "Method explanations"
+#: R/singlearm.b.R
+msgid "Memory used by the analyzed data: {size}."
 msgstr ""
 
 #: survivalcont/options/cutoff_method.description
@@ -12347,15 +12228,16 @@ msgstr ""
 msgid "Methods Available:"
 msgstr ""
 
-#: R/datetimeconverter.b.R
 #: R/survival.b.R
-#: R/timeinterval.b.R
+#: datetimeconverter/results/qualityCounts.columns.title
 #: lassocox/results/performance.columns.title
 #: multisurvival/results/survMetricsTable.columns.title
 #: multisurvival/results/cindexValidation.columns.title
+#: oddsratio/results/diagnosticTable.columns.title
 #: singlearm/results/dataQualityTable.columns.title
 #: survival/results/calibrationTable.columns.title
 #: survival/results/bootstrapValidationTable.columns.title
+#: timeinterval/results/qualityCounts.columns.title
 msgid "Metric"
 msgstr ""
 
@@ -12367,6 +12249,10 @@ msgstr ""
 msgid ""
 "Minimal optimism; the apparent performance is close to the internally "
 "validated estimate."
+msgstr ""
+
+#: R/timeinterval.b.R
+msgid "Minimum"
 msgstr ""
 
 #: lassocox/options/lambda/lambda.min.title
@@ -12417,6 +12303,7 @@ msgstr ""
 #: datetimeconverter/options/extract_minute.title
 #: datetimeconverter/options/minute_out.title
 #: datetimeconverter/ui[6][0][1][0]/minute_out.label
+#: datetimeconverter/results/componentRows.columns.title
 #: datetimeconverter/results/minute_out.title
 msgid "Minute"
 msgstr ""
@@ -12433,10 +12320,6 @@ msgstr ""
 msgid ""
 "Missing data: {percent}% of rows will be removed ({removed} out of {total} "
 "rows)."
-msgstr ""
-
-#: R/lassocox.b.R
-msgid "Missing Dependencies"
 msgstr ""
 
 #: R/oddsratio.b.R
@@ -12474,12 +12357,12 @@ msgstr ""
 msgid "Missing Values"
 msgstr ""
 
-#: R/survivalcont.b.R
-msgid "Missing Values in Explanatory Variable"
+#: R/timeinterval.b.R
+msgid "Missing values"
 msgstr ""
 
-#: R/timeinterval.b.R
-msgid "Missing values: {text}"
+#: R/survivalcont.b.R
+msgid "Missing Values in Explanatory Variable"
 msgstr ""
 
 #: R/oddsratio.b.R
@@ -12609,14 +12492,6 @@ msgstr ""
 msgid "Model Performance Summary"
 msgstr ""
 
-#: survival/options/residual_diagnostics.title
-msgid "Model residual diagnostics"
-msgstr ""
-
-#: survivalcont/ui[6][0][0]/residual_diagnostics.label
-msgid "Model residual diagnostics (outlier detection)"
-msgstr ""
-
 #: R/multisurvival.b.R
 msgid ""
 "Model selection requires a binary outcome; no selection performed. Consider "
@@ -12625,10 +12500,6 @@ msgstr ""
 
 #: R/multisurvival.b.R
 msgid "Model selection requires binary outcome"
-msgstr ""
-
-#: R/lassocox.b.R
-msgid "Model stability warnings"
 msgstr ""
 
 #: lassocox/results/modelSummary.title
@@ -12696,6 +12567,7 @@ msgstr ""
 
 #: R/datetimeconverter.b.R
 #: datetimeconverter/options/extract_month.title
+#: datetimeconverter/results/componentRows.columns.title
 #: datetimeconverter/results/month_out.title
 msgid "Month"
 msgstr ""
@@ -12715,6 +12587,7 @@ msgid "Month (number)"
 msgstr ""
 
 #: R/datetimeconverter.b.R
+#: datetimeconverter/results/componentRows.columns.title
 #: datetimeconverter/results/monthname_out.title
 msgid "Month Name"
 msgstr ""
@@ -12776,10 +12649,6 @@ msgid ""
 "Multi-category variables (e.g., Grade 1/2/3): Only observations with the "
 "selected positive and negative levels are included in the 2×2 diagnostic "
 "table; unselected levels are excluded with a warning"
-msgstr ""
-
-#: R/outcomeorganizer.b.R
-msgid "Multi-State Outcome Coding:"
 msgstr ""
 
 #: R/lassocox.b.R
@@ -12847,26 +12716,18 @@ msgid ""
 "Error in plot generation"
 msgstr ""
 
-#: survival/ui[3][0][0]/multievent.label
-#: survivalcont/ui[3][0][0]/multievent.label
-msgid "Multiple event analysis"
-msgstr ""
-
 #: survival/ui[3][0].label
 #: survivalcont/ui[3][0].label
 msgid "Multiple Event Configuration"
-msgstr ""
-
-#: multisurvival/ui[2][0].label
-#: singlearm/ui[2][0].label
-msgid "Multiple Event Levels"
 msgstr ""
 
 #: multisurvival/options/multievent.title
 #: outcomeorganizer/options/multievent.title
 #: singlearm/options/multievent.title
 #: survival/options/multievent.title
+#: survival/ui[3][0][0]/multievent.label
 #: survivalcont/options/multievent.title
+#: survivalcont/ui[3][0][0]/multievent.label
 msgid "Multiple event levels"
 msgstr ""
 
@@ -12923,6 +12784,11 @@ msgstr ""
 msgid "Multistate: Healthy (0), Disease (1), Death-disease (2), Death-other (3)"
 msgstr ""
 
+#: multisurvival/results/fittedTable.columns.superTitle
+#: oddsratio/results/fittedTable.columns.superTitle
+msgid "Multivariable"
+msgstr ""
+
 #: package/analyses/multisurvival.menuSubtitle
 #: multisurvival/options.menuSubtitle
 msgid "Multivariable Cox-regression, Adjusted Survival"
@@ -12952,6 +12818,10 @@ msgstr ""
 msgid "Multivariable Survival: categorical and continuous predictors"
 msgstr ""
 
+#: R/oddsratio.b.R
+msgid "Multivariable, Firth"
+msgstr ""
+
 #: R/survival.b.R
 msgid "N = {n} observations."
 msgstr ""
@@ -12976,10 +12846,6 @@ msgstr ""
 msgid "n.risk"
 msgstr ""
 
-#: R/singlearm.b.R
-msgid "n/a"
-msgstr ""
-
 #: R/datetimeconverter.b.R
 msgid "N/A (no non-missing values)"
 msgstr ""
@@ -13002,6 +12868,7 @@ msgstr ""
 msgid "Natural language summaries"
 msgstr ""
 
+#: R/multisurvival.b.R
 #: multisurvival/results/multivariableCoxSummary.title
 msgid "Natural Language Summary"
 msgstr ""
@@ -13040,15 +12907,17 @@ msgid "Negative Intervals"
 msgstr ""
 
 #: oddsratio/options/outcomeNegativeLevel.title
+#: oddsratio/ui[0][1]/outcomeNegativeLevel.label
 msgid "Negative Level"
 msgstr ""
 
-#: oddsratio/ui[0][1]/outcomeNegativeLevel.label
+#: oddsratio/results/fittedTable.columns.title
+#: oddsratio/results/diagnosticContingency.columns.title
 msgid "Negative level"
 msgstr ""
 
 #: R/oddsratio.b.R
-msgid "Negative LR: {value}"
+msgid "Negative likelihood ratio"
 msgstr ""
 
 #: R/oddsratio.b.R
@@ -13367,6 +13236,12 @@ msgid "No Influential Outliers:"
 msgstr ""
 
 #: R/timeinterval.b.R
+msgid ""
+"No interval could be calculated for these rows; they are excluded from the "
+"observations above."
+msgstr ""
+
+#: R/timeinterval.b.R
 msgid "No interval exceeded the extreme threshold of {threshold} {unit} (0 removed)"
 msgstr ""
 
@@ -13527,6 +13402,10 @@ msgstr ""
 msgid "no split met the tree criteria"
 msgstr ""
 
+#: R/timeinterval.b.R
+msgid "No spread can be estimated from a single observation."
+msgstr ""
+
 #: R/multisurvival.b.R
 msgid ""
 "No statistically significant association was identified for the 1 factor "
@@ -13628,15 +13507,7 @@ msgid "No valid explanatory variables remain after removing constant predictors.
 msgstr ""
 
 #: R/timeinterval.b.R
-msgid "No Valid Time Intervals"
-msgstr ""
-
-#: R/timeinterval.b.R
 msgid "No valid time intervals after parsing start/end dates."
-msgstr ""
-
-#: R/timeinterval.b.R
-msgid "No valid time intervals could be calculated from the provided data."
 msgstr ""
 
 #: R/timeinterval.b.R
@@ -13648,7 +13519,8 @@ msgstr ""
 #: R/timeinterval.b.R
 msgid ""
 "No valid time intervals could be calculated. Check that the date format "
-"setting matches the data and that both date columns contain readable dates."
+"setting matches the data, that both date columns contain readable dates, and "
+"that the end dates come after the start dates."
 msgstr ""
 
 #: R/survival.b.R
@@ -13676,10 +13548,6 @@ msgstr ""
 #: multisurvival/ui[8].label
 #: multisurvival/results/plot_nomogram.title
 msgid "Nomogram"
-msgstr ""
-
-#: R/multisurvival.b.R
-msgid "Nomogram Analysis"
 msgstr ""
 
 #: R/multisurvival.b.R
@@ -13723,12 +13591,6 @@ msgstr ""
 
 #: R/multisurvival.b.R
 msgid "Nomogram unavailable"
-msgstr ""
-
-#: R/multisurvival.b.R
-msgid ""
-"Nomograms provide visual tools for calculating individual risk predictions "
-"from multivariable models."
 msgstr ""
 
 #: R/survivalcont.b.R
@@ -13988,7 +13850,7 @@ msgid ""
 "alone would break model hierarchy: <i>{terms}</i>."
 msgstr ""
 
-#: R/survival.b.R
+#: survival/results/remarkItems.columns.title
 msgid "Note"
 msgstr ""
 
@@ -14067,19 +13929,13 @@ msgid ""
 "censoring switched off."
 msgstr ""
 
-#: R/oddsratio.b.R
-#: R/outcomeorganizer.b.R
-#: R/timeinterval.b.R
-msgid "Notice"
-msgstr ""
-
 #: R/survival.b.R
 msgid ""
 "Null hypothesis: linear effect of {var}. Natural splines with {df} degrees "
 "of freedom."
 msgstr ""
 
-#: R/survival.b.R
+#: survival/results/remarkItems.columns.title
 msgid "Number"
 msgstr ""
 
@@ -14092,10 +13948,6 @@ msgstr ""
 
 #: R/lassocox.b.R
 msgid "Number at risk"
-msgstr ""
-
-#: survivalcont/ui[4][1][0]/risktable.label
-msgid "Number at risk table"
 msgstr ""
 
 #: R/utils-survival-tables.R
@@ -14213,7 +14065,7 @@ msgid ""
 msgstr ""
 
 #: R/timeinterval.b.R
-msgid "Number of observations: {n}"
+msgid "Number of observations"
 msgstr ""
 
 #: R/survival.b.R
@@ -14541,10 +14393,6 @@ msgid ""
 msgstr ""
 
 #: R/survivalcont.b.R
-msgid "Only %d event(s) observed"
-msgstr ""
-
-#: R/survivalcont.b.R
 msgid ""
 "Only %d events detected (n=%d total). Survival analysis with fewer than 20 "
 "events has very limited statistical reliability. Confidence intervals will "
@@ -14583,8 +14431,8 @@ msgstr ""
 msgid ""
 "Only one interval could be calculated. No spread can be estimated from a "
 "single observation, so the standard deviation and the confidence interval "
-"are reported as NA, and the mean, median and range are all that one value. "
-"This is not a basis for any statistical statement."
+"are left blank, and the mean, median and range are all that one value. This "
+"is not a basis for any statistical statement."
 msgstr ""
 
 #: R/outcomeorganizer.b.R
@@ -14673,8 +14521,28 @@ msgstr ""
 msgid "Optionally enable quality assessment to check data integrity"
 msgstr ""
 
+#: oddsratio/results/fittedTable.columns.title
+msgid "OR"
+msgstr ""
+
 #: R/oddsratio.b.R
 msgid "OR (95% CI, p-value)"
+msgstr ""
+
+#: R/oddsratio.b.R
+msgid "OR (multivariable, Firth)"
+msgstr ""
+
+#: oddsratio/results/fittedTable.columns.title
+msgid "OR (multivariable)"
+msgstr ""
+
+#: R/oddsratio.b.R
+msgid "OR (univariable, Firth)"
+msgstr ""
+
+#: oddsratio/results/fittedTable.columns.title
+msgid "OR (univariable)"
 msgstr ""
 
 #: R/oddsratio.b.R
@@ -14715,7 +14583,7 @@ msgstr ""
 msgid "Original row positions are unavailable."
 msgstr ""
 
-#: R/datetimeconverter.b.R
+#: datetimeconverter/results/conversionRows.columns.title
 msgid "Original Value"
 msgstr ""
 
@@ -14747,6 +14615,10 @@ msgstr ""
 #: lassocox/ui[0][1].label
 #: multisurvival/options/outcome.title
 #: multisurvival/ui[0][1].label
+#: oddsratio/options/outcome.title
+#: oddsratio/ui[0][1].label
+#: outcomeorganizer/options/outcome.title
+#: outcomeorganizer/ui[0][0].label
 #: singlearm/options/outcome.title
 #: singlearm/ui[0][1].label
 #: survival/options/outcome.title
@@ -14901,12 +14773,6 @@ msgid ""
 "{available}. Please verify your level selections are correct."
 msgstr ""
 
-#: oddsratio/ui[0][1].label
-#: outcomeorganizer/options/outcome.title
-#: outcomeorganizer/ui[0][0].label
-msgid "Outcome Variable"
-msgstr ""
-
 #: R/utils-eventindicator.R
 msgid ""
 "Outcome variable '{outcomeName}' has an unsupported type ({outcome}). It "
@@ -14975,7 +14841,7 @@ msgid ""
 "Outcome variable has one observed value ({levels}), so {n} level(s) instead "
 "of 2. This analysis needs both events and censored observations (at least 3 "
 "of each) for its stratified cross-validation, so a cohort in which every "
-"patient has the same outcome cannot be analysed here."
+"patient has the same outcome cannot be analyzed here."
 msgstr ""
 
 #: R/oddsratio.b.R
@@ -15148,9 +15014,9 @@ msgstr ""
 msgid "p = {p}"
 msgstr ""
 
-#: R/multisurvival.b.R
 #: multisurvival/options/pplot.title
 #: survival/options/pplot.title
+#: survival/ui[5][1][0]/pplot.label
 #: survival/results/ageInteractionTable.columns.title
 #: survival/results/ageTimeScaleTable.columns.title
 #: survival/results/ageStandardizationTable.columns.title
@@ -15170,10 +15036,6 @@ msgstr ""
 
 #: R/survival.b.R
 msgid "p-value not available"
-msgstr ""
-
-#: survival/ui[5][1][0]/pplot.label
-msgid "P-values"
 msgstr ""
 
 #: R/survival.b.R
@@ -15474,7 +15336,7 @@ msgid ""
 msgstr ""
 
 #: R/survival.b.R
-msgid "per unit (%s)"
+msgid "per unit"
 msgstr ""
 
 #: R/survival.b.R
@@ -15485,12 +15347,13 @@ msgstr ""
 msgid "Percent"
 msgstr ""
 
-#: R/timeinterval.b.R
 #: outcomeorganizer/results/outputTable.columns.title
+#: singlearm/results/dataQualityTable.columns.title
+#: timeinterval/results/qualityCounts.columns.title
 msgid "Percentage"
 msgstr ""
 
-#: R/datetimeconverter.b.R
+#: datetimeconverter/results/qualityCounts.columns.title
 msgid "Percentage of all observations"
 msgstr ""
 
@@ -15676,9 +15539,14 @@ msgid ""
 "study, accounting for different follow-up durations."
 msgstr ""
 
+#: multisurvival/options/person_time.title
 #: multisurvival/ui[10][0]/person_time.label
+#: singlearm/options/person_time.title
 #: singlearm/ui[6][0]/person_time.label
+#: survival/options/person_time.title
+#: survival/ui[7][0][0]/person_time.label
 #: survivalcont/options/person_time.title
+#: survivalcont/ui[7][0][0]/person_time.label
 msgid "Person-time metrics"
 msgstr ""
 
@@ -15692,14 +15560,6 @@ msgid ""
 "the event of interest (code 1), not cumulative incidence or absolute risk. "
 "Competing events (code 2) are not counted as target events and stop their "
 "subjects' subsequent person-time at the observed competing-event time."
-msgstr ""
-
-#: survival/ui[7][0][0]/person_time.label
-msgid "Person-time rates"
-msgstr ""
-
-#: survivalcont/ui[7][0][0]/person_time.label
-msgid "Person-time rates (events per time unit)"
 msgstr ""
 
 #: R/singlearm.b.R
@@ -15809,14 +15669,6 @@ msgid "Plain English"
 msgstr ""
 
 #: R/multisurvival.b.R
-msgid "Please check your data and variable selections."
-msgstr ""
-
-#: R/timeinterval.b.R
-msgid "Please check:"
-msgstr ""
-
-#: R/multisurvival.b.R
 msgid "Please correct these issues before proceeding with analysis."
 msgstr ""
 
@@ -15871,12 +15723,9 @@ msgstr ""
 msgid "Plot Customization"
 msgstr ""
 
-#: survival/options/endplot.title
-msgid "Plot End Time"
-msgstr ""
-
 #: multisurvival/options/endplot.title
 #: singlearm/options/endplot.title
+#: survival/options/endplot.title
 #: survival/ui[5][2][0]/endplot.label
 #: survivalcont/options/endplot.title
 #: survivalcont/ui[4][1][0]/endplot.label
@@ -15974,15 +15823,17 @@ msgid "Positive and Negative Outcome Levels Required"
 msgstr ""
 
 #: oddsratio/options/outcomeLevel.title
+#: oddsratio/ui[0][1]/outcomeLevel.label
 msgid "Positive Level"
 msgstr ""
 
-#: oddsratio/ui[0][1]/outcomeLevel.label
+#: oddsratio/results/fittedTable.columns.title
+#: oddsratio/results/diagnosticContingency.columns.title
 msgid "Positive level"
 msgstr ""
 
 #: R/oddsratio.b.R
-msgid "Positive LR: {value}"
+msgid "Positive likelihood ratio"
 msgstr ""
 
 #: R/oddsratio.b.R
@@ -16143,12 +15994,6 @@ msgstr ""
 msgid "Prediction nomogram not generated."
 msgstr ""
 
-#: R/oddsratio.b.R
-msgid ""
-"Prediction nomogram was not generated because maximum-likelihood estimates "
-"could not be identified for separated predictor(s): {variables}."
-msgstr ""
-
 #: lassocox/options/showEncoding.title
 msgid "Predictor encoding"
 msgstr ""
@@ -16157,7 +16002,7 @@ msgstr ""
 msgid "Predictor Encoding"
 msgstr ""
 
-#: R/oddsratio.b.R
+#: oddsratio/results/diagnosticContingency.columns.title
 msgid "Predictor level"
 msgstr ""
 
@@ -16316,6 +16161,7 @@ msgstr ""
 
 #: multisurvival/options/ph_cox.title
 #: survival/options/ph_cox.title
+#: survival/ui[4][0][0]/ph_cox.label
 msgid "Proportional hazards assumption"
 msgstr ""
 
@@ -16353,10 +16199,6 @@ msgstr ""
 
 #: R/survival.b.R
 msgid "Proportional Hazards Global Test Not Estimable"
-msgstr ""
-
-#: survival/ui[4][0][0]/ph_cox.label
-msgid "Proportional hazards test"
 msgstr ""
 
 #: R/survival.b.R
@@ -16443,6 +16285,7 @@ msgstr ""
 #: datetimeconverter/options/extract_quarter.title
 #: datetimeconverter/options/quarter_out.title
 #: datetimeconverter/ui[7][0][1][0]/quarter_out.label
+#: datetimeconverter/results/componentRows.columns.title
 #: datetimeconverter/results/quarter_out.title
 msgid "Quarter"
 msgstr ""
@@ -16485,19 +16328,14 @@ msgid ""
 "Allows efficient date/time calculations."
 msgstr ""
 
-#: survival/options/seed.title
-msgid "Random Seed"
-msgstr ""
-
 #: R/lassocox.b.R
 #: lassocox/options/random_seed.title
+#: multisurvival/options/seed.title
+#: survival/options/seed.title
 #: survival/ui[4][2][0]/seed.label
 #: survivalcont/options/seed.title
-msgid "Random seed"
-msgstr ""
-
 #: survivalcont/ui[1][2][0]/seed.label
-msgid "Random seed (minimum p-value search)"
+msgid "Random seed"
 msgstr ""
 
 #: survivalcont/options/seed.description
@@ -16534,10 +16372,6 @@ msgstr ""
 msgid "Range of plausible values"
 msgstr ""
 
-#: R/timeinterval.b.R
-msgid "Range: {min} to {max}"
-msgstr ""
-
 #: R/multisurvival.b.R
 msgid "Rank discrimination at this horizon; 0.5 = chance, 1.0 = perfect ordering"
 msgstr ""
@@ -16548,12 +16382,9 @@ msgid ""
 "cut-off"
 msgstr ""
 
-#: survival/options/rate_multiplier.title
-msgid "Rate Multiplier"
-msgstr ""
-
 #: multisurvival/options/rate_multiplier.title
 #: singlearm/options/rate_multiplier.title
+#: survival/options/rate_multiplier.title
 #: survival/ui[7][0][0]/rate_multiplier.label
 #: survivalcont/options/rate_multiplier.title
 #: survivalcont/ui[7][0][0]/rate_multiplier.label
@@ -16590,6 +16421,15 @@ msgstr ""
 
 #: R/multisurvival.b.R
 msgid "Ratio of hazard ratios"
+msgstr ""
+
+#: multisurvival/options/combinedText.title
+#: oddsratio/options/combinedText.title
+#: survival/options/combinedText.title
+#: survival/ui[4][0][0]/combinedText.label
+#: survivalcont/options/combinedText.title
+#: survivalcont/ui[8][0][0]/combinedText.label
+msgid "Ratio, interval and p-value in one column"
 msgstr ""
 
 #: R/survival.b.R
@@ -16725,11 +16565,6 @@ msgstr ""
 msgid "Redefined outcome"
 msgstr ""
 
-#: survivalcont/options/outcomeredefined.title
-#: survivalcont/ui[3][0][0]/outcomeredefined.label
-msgid "Redefined survival outcome"
-msgstr ""
-
 #: R/lassocox.b.R
 msgid ""
 "Reduce candidate parameters using subject-matter knowledge or collect more "
@@ -16745,6 +16580,12 @@ msgstr ""
 
 #: lassocox/results/encoding.columns.title
 msgid "Reference Level"
+msgstr ""
+
+#: R/multisurvival.b.R
+#: R/oddsratio.b.R
+#: R/survival.b.R
+msgid "Reference level"
 msgstr ""
 
 #: R/multisurvival.b.R
@@ -16974,8 +16815,10 @@ msgstr ""
 msgid "Requirements:"
 msgstr ""
 
+#: survival/options/residual_diagnostics.title
 #: survival/ui[4][0][0]/residual_diagnostics.label
 #: survivalcont/options/residual_diagnostics.title
+#: survivalcont/ui[6][0][0]/residual_diagnostics.label
 msgid "Residual diagnostics"
 msgstr ""
 
@@ -17055,6 +16898,9 @@ msgid ""
 msgstr ""
 
 #: survival/options/rmst_analysis.title
+#: survival/ui[4][6][0]/rmst_analysis.label
+#: survivalcont/options/rmst_analysis.title
+#: survivalcont/ui[6][1][0]/rmst_analysis.label
 msgid "Restricted mean survival time (RMST)"
 msgstr ""
 
@@ -17244,6 +17090,7 @@ msgstr ""
 msgid "Risk Score Output"
 msgstr ""
 
+#: R/multisurvival.b.R
 #: multisurvival/results/riskScoreTable.title
 msgid "Risk Score Summary"
 msgstr ""
@@ -17280,10 +17127,12 @@ msgid "Risk Stratification:"
 msgstr ""
 
 #: multisurvival/options/risktable.title
+#: singlearm/options/risktable.title
 #: singlearm/ui[4][1][0]/risktable.label
 #: survival/options/risktable.title
 #: survival/ui[5][1][0]/risktable.label
 #: survivalcont/options/risktable.title
+#: survivalcont/ui[4][1][0]/risktable.label
 msgid "Risk table"
 msgstr ""
 
@@ -17299,18 +17148,12 @@ msgstr ""
 msgid "riskRegression package required"
 msgstr ""
 
-#: singlearm/options/risktable.title
-msgid "Risktable"
-msgstr ""
-
 #: survival/results/rmstTable.columns.title
 #: survivalcont/results/rmstTable.columns.title
 msgid "RMST"
 msgstr ""
 
 #: R/survivalcont.b.R
-#: survival/ui[4][6][0]/rmst_analysis.label
-#: survivalcont/ui[6][1][0]/rmst_analysis.label
 msgid "RMST analysis"
 msgstr ""
 
@@ -17350,18 +17193,6 @@ msgstr ""
 msgid "RMST standard error unavailable"
 msgstr ""
 
-#: survivalcont/options/rmst_analysis.title
-msgid "RMST summary"
-msgstr ""
-
-#: survival/options/rmst_tau.title
-msgid "RMST Time Horizon"
-msgstr ""
-
-#: survivalcont/options/rmst_tau.title
-msgid "RMST time horizon (τ)"
-msgstr ""
-
 #: R/survivalcont.b.R
 msgid ""
 "RMST time horizon must be a non-negative finite number (use 0 for the "
@@ -17394,7 +17225,8 @@ msgid ""
 "Williams & Wilkins; 2008."
 msgstr ""
 
-#: R/datetimeconverter.b.R
+#: datetimeconverter/results/conversionRows.columns.title
+#: datetimeconverter/results/componentRows.columns.title
 msgid "Row"
 msgstr ""
 
@@ -17571,6 +17403,7 @@ msgstr ""
 #: datetimeconverter/options/extract_second.title
 #: datetimeconverter/options/second_out.title
 #: datetimeconverter/ui[6][0][1][0]/second_out.label
+#: datetimeconverter/results/componentRows.columns.title
 #: datetimeconverter/results/second_out.title
 msgid "Second"
 msgstr ""
@@ -17595,7 +17428,7 @@ msgid ""
 "systems, and recommended for datetime calculations."
 msgstr ""
 
-#: R/survival.b.R
+#: survival/results/remarkItems.columns.title
 msgid "Section"
 msgstr ""
 
@@ -17864,6 +17697,10 @@ msgid "Selects the cut-off with the largest statistic (biggest difference)"
 msgstr ""
 
 #: R/oddsratio.b.R
+msgid "Sensitivity"
+msgstr ""
+
+#: R/oddsratio.b.R
 msgid ""
 "Sensitivity = TP/(TP+FN), Specificity = TN/(TN+FP), LR+ = "
 "Sensitivity/(1-Specificity)"
@@ -17878,10 +17715,6 @@ msgid ""
 "Sensitivity and specificity above already use exact Clopper-Pearson "
 "intervals; for 2x2 association testing or sparse-cell odds ratios, use exact "
 "or penalized methods"
-msgstr ""
-
-#: R/oddsratio.b.R
-msgid "Sensitivity: {value}"
 msgstr ""
 
 #: R/timeinterval.b.R
@@ -17924,6 +17757,10 @@ msgid ""
 "estimated by reverse Kaplan-Meier, so this is the median time to "
 "event-or-censoring, which understates how long the cohort was observed. "
 "Interpret the adequacy of follow-up with that in mind."
+msgstr ""
+
+#: R/singlearm.b.R
+msgid "Shortest Follow-up"
 msgstr ""
 
 #: survival/options/age_stratified_km.description
@@ -17972,12 +17809,20 @@ msgstr ""
 msgid "Showing the first %d of %d event times."
 msgstr ""
 
+#: R/timeinterval.b.R
+msgid "Shown as 0, not as computed. The panel below gives the computed limit."
+msgstr ""
+
 #: R/survival.b.R
 msgid "Shown here: {items}."
 msgstr ""
 
 #: R/survival.b.R
 msgid "Shows how many patients are still being followed at each time point:"
+msgstr ""
+
+#: R/multisurvival.b.R
+msgid "sHR"
 msgstr ""
 
 #: R/multisurvival.b.R
@@ -18103,10 +17948,6 @@ msgid ""
 msgstr ""
 
 #: R/survival.b.R
-msgid "Some clinical summary data were unavailable."
-msgstr ""
-
-#: R/survival.b.R
 msgid ""
 "Some hazard ratios are extreme (HR > 10 or < 0.1), which may indicate sparse "
 "data, complete separation, or data quality issues. Verify group sizes and "
@@ -18165,7 +18006,7 @@ msgid "Sparse strata in stratified Cox model"
 msgstr ""
 
 #: R/oddsratio.b.R
-msgid "Specificity: {value}"
+msgid "Specificity"
 msgstr ""
 
 #: R/oddsratio.b.R
@@ -18349,7 +18190,7 @@ msgid "Standard Cox on all variables: {message}"
 msgstr ""
 
 #: R/timeinterval.b.R
-msgid "Standard deviation: {sd}"
+msgid "Standard deviation"
 msgstr ""
 
 #: R/survivalcont.b.R
@@ -18441,12 +18282,11 @@ msgid "Start dates missing or unreadable"
 msgstr ""
 
 #: singlearm/options/ybegin_plot.title
-#: survivalcont/options/ybegin_plot.title
-msgid "Start y-axis"
-msgstr ""
-
 #: survival/options/ybegin_plot.title
-msgid "Start Y-axis"
+#: survival/ui[5][2][0]/ybegin_plot.label
+#: survivalcont/options/ybegin_plot.title
+#: survivalcont/ui[4][1][0]/ybegin_plot.label
+msgid "Start y-axis"
 msgstr ""
 
 #: singlearm/results/cifTable.columns.title
@@ -18470,6 +18310,7 @@ msgstr ""
 
 #: lassocox/results/modelSummary.columns.title
 #: survivalcont/results/rescutTable.columns.title
+#: timeinterval/results/summaryTable.columns.title
 msgid "Statistic"
 msgstr ""
 
@@ -18479,10 +18320,6 @@ msgstr ""
 
 #: R/survival.b.R
 msgid "Statistical analysis methods"
-msgstr ""
-
-#: R/survivalcont.b.R
-msgid "Statistical Analysis Warning"
 msgstr ""
 
 #: multisurvival/results/glossaryPanel.title
@@ -18513,9 +18350,9 @@ msgstr ""
 msgid "statistically significant"
 msgstr ""
 
-#: R/datetimeconverter.b.R
-#: R/lassocox.b.R
-#: R/survival.b.R
+#: datetimeconverter/results/conversionRows.columns.title
+#: lassocox/results/suitabilityChecks.columns.title
+#: survival/results/remarkItems.columns.title
 msgid "Status"
 msgstr ""
 
@@ -18549,12 +18386,15 @@ msgstr ""
 
 #: survival/options/strata_variable.title
 #: survival/ui[0][5].label
+#: survivalcont/options/strata_variable.title
 #: survivalcont/ui[0][5].label
 msgid "Stratification Variable"
 msgstr ""
 
-#: survivalcont/options/strata_variable.title
-msgid "Stratification variable"
+#: R/multisurvival.b.R
+msgid ""
+"Stratification variable: the multivariable model estimates no hazard ratio "
+"for it."
 msgstr ""
 
 #: multisurvival/options/stratvar.title
@@ -18595,14 +18435,6 @@ msgstr ""
 msgid "Stratified Cox convergence warning"
 msgstr ""
 
-#: survival/ui[4][0][0]/stratified_cox.label
-msgid "Stratified Cox model"
-msgstr ""
-
-#: survivalcont/ui[6][0][0]/stratified_cox.label
-msgid "Stratified Cox model (different baseline hazards)"
-msgstr ""
-
 #: R/survivalcont.b.R
 msgid "Stratified Cox model could not be fitted"
 msgstr ""
@@ -18619,7 +18451,9 @@ msgid ""
 msgstr ""
 
 #: survival/options/stratified_cox.title
+#: survival/ui[4][0][0]/stratified_cox.label
 #: survivalcont/options/stratified_cox.title
+#: survivalcont/ui[6][0][0]/stratified_cox.label
 msgid "Stratified Cox regression"
 msgstr ""
 
@@ -18677,24 +18511,6 @@ msgid ""
 "Before clinical use, evaluate:"
 msgstr ""
 
-#: R/timeinterval.b.R
-msgid "Strong Warning"
-msgstr ""
-
-#: R/oddsratio.b.R
-#: R/outcomeorganizer.b.R
-#: R/singlearm.b.R
-msgid "Strong warning"
-msgstr ""
-
-#: multisurvival/results/strongWarnings.title
-#: oddsratio/results/strongWarnings.title
-#: outcomeorganizer/results/strongWarnings.title
-#: survival/results/strongWarnings.title
-#: survivalcont/results/strongWarnings.title
-msgid "Strong Warnings"
-msgstr ""
-
 #: R/survival.b.R
 msgid "Study design"
 msgstr ""
@@ -18726,10 +18542,6 @@ msgstr ""
 
 #: R/multisurvival.b.R
 msgid "Subgroups were defined by the categorical variable in each term."
-msgstr ""
-
-#: R/singlearm.b.R
-msgid "subjects"
 msgstr ""
 
 #: R/singlearm.b.R
@@ -18880,10 +18692,6 @@ msgstr ""
 msgid "Survival analysis glossary"
 msgstr ""
 
-#: outcomeorganizer/options/analysistype.title
-msgid "Survival analysis type"
-msgstr ""
-
 #: package/datasets/SurvivalAnalysis:groupsandageadjustment.name
 msgid "Survival Analysis: groups and age adjustment"
 msgstr ""
@@ -18912,20 +18720,8 @@ msgstr ""
 msgid "Survival Curve"
 msgstr ""
 
-#: survival/ui[5][0][0]/sc.label
-msgid "Survival curves"
-msgstr ""
-
 #: R/survivalcont.b.R
 msgid "Survival Curves - Multiple Cut-offs for {contexpl}"
-msgstr ""
-
-#: survivalcont/ui[4][0][0]/sc.label
-msgid "Survival curves (Kaplan-Meier)"
-msgstr ""
-
-#: survivalcont/options/sc.title
-msgid "Survival curves after grouping"
 msgstr ""
 
 #: R/survival.b.R
@@ -18964,10 +18760,6 @@ msgstr ""
 msgid "Survival Data Export Summary"
 msgstr ""
 
-#: survivalcont/options/cutp.title
-msgid "Survival estimate time points"
-msgstr ""
-
 #: R/survivalcont.b.R
 msgid ""
 "Survival estimates are not reported (blank cells) for time points exceeding "
@@ -18988,6 +18780,9 @@ msgid "Survival Plot"
 msgstr ""
 
 #: survival/options/sc.title
+#: survival/ui[5][0][0]/sc.label
+#: survivalcont/options/sc.title
+#: survivalcont/ui[4][0][0]/sc.label
 msgid "Survival plot"
 msgstr ""
 
@@ -19029,10 +18824,6 @@ msgstr ""
 msgid ""
 "Survival probability data could not be added to the clinical summary: "
 "{message}"
-msgstr ""
-
-#: singlearm/ui[5][0].label
-msgid "Survival table"
 msgstr ""
 
 #: singlearm/results/survTableSummary.title
@@ -19077,12 +18868,13 @@ msgid ""
 msgstr ""
 
 #: multisurvival/options/tint.title
+#: singlearm/options/tint.title
 #: singlearm/ui[1][0][0]/tint.label
+#: survival/options/tint.title
+#: survival/ui[2][0][0]/tint.label
+#: survivalcont/options/tint.title
+#: survivalcont/ui[2][0][0]/tint.label
 msgid "Survival time from dates"
-msgstr ""
-
-#: survivalcont/ui[5][0][0]/cutp.label
-msgid "Survival time points in the selected unit"
 msgstr ""
 
 #: R/survivalcont.b.R
@@ -19106,16 +18898,6 @@ msgid ""
 "calculate survival time in advanced elapsed time options."
 msgstr ""
 
-#: survival/options/analysistype.title
-msgid "Survival Type"
-msgstr ""
-
-#: multisurvival/options/analysistype.title
-#: singlearm/options/analysistype.title
-#: survivalcont/options/analysistype.title
-msgid "Survival type"
-msgstr ""
-
 #: R/lassocox.b.R
 msgid "survival version"
 msgstr ""
@@ -19132,12 +18914,6 @@ msgstr ""
 msgid ""
 "survminer is unavailable. Survival curves use the base-R fallback without a "
 "risk table."
-msgstr ""
-
-#: R/timeinterval.b.R
-msgid ""
-"Switch off the quality filters under Data Quality &amp; Statistics and "
-"inspect the raw intervals first"
 msgstr ""
 
 #: package/datasets/OddsRatios:Firthfitandnomogramsafeguard.description
@@ -19255,18 +19031,13 @@ msgstr ""
 msgid "System Timezone"
 msgstr ""
 
-#: survivalcont/ui[5][0].label
-msgid "Table Configuration"
-msgstr ""
-
 #: R/survival.b.R
 msgid "taken from that case's own group curve"
 msgstr ""
 
+#: survival/options/rmst_tau.title
 #: survival/ui[4][6][0]/rmst_tau.label
-msgid "Tau (Restriction Time)"
-msgstr ""
-
+#: survivalcont/options/rmst_tau.title
 #: survivalcont/ui[6][1][0]/rmst_tau.label
 msgid "Tau (restriction time)"
 msgstr ""
@@ -19383,12 +19154,6 @@ msgid ""
 "The {lmFuPhrase} was <strong>{meanTime} {unit}</strong> (median: "
 "{medianTime} {unit}), contributing a total of <strong>{totalPt} "
 "{v2}person-{unit}</strong> of observation."
-msgstr ""
-
-#: R/timeinterval.b.R
-msgid ""
-"The {n} participant was excluded by the landmark because follow-up did not "
-"exceed <strong>{amount}</strong>."
 msgstr ""
 
 #: R/lassocox.b.R
@@ -19732,7 +19497,7 @@ msgstr ""
 
 #: R/lassocox.b.R
 msgid ""
-"The dataset has no rows to analyse. If a filter is active, check that it "
+"The dataset has no rows to analyze. If a filter is active, check that it "
 "leaves some rows."
 msgstr ""
 
@@ -20243,6 +20008,10 @@ msgid "The model could not be evaluated under this adjustment method."
 msgstr ""
 
 #: R/multisurvival.b.R
+msgid "The model could not estimate a coefficient for: {terms}."
+msgstr ""
+
+#: R/multisurvival.b.R
 msgid "The model could not estimate a coefficient for: <i>{terms}</i>."
 msgstr ""
 
@@ -20334,11 +20103,11 @@ msgstr ""
 msgid ""
 "The odds ratio could not be estimated for: {variables}. The data separate "
 "the outcome on these terms, alone or jointly, so the maximum-likelihood "
-"estimate does not exist and the fit only stops at an arbitrary value. The "
-"cell is shown as 'not estimable': this is neither a large odds ratio nor "
-"evidence of no association. Enable Firth penalized logistic regression to "
-"obtain a finite estimate, or combine sparse categories. Terms whose "
-"multivariable odds ratio is not estimable are omitted from the forest plot."
+"estimate does not exist and the fit only stops at an arbitrary value. No "
+"number is shown for them: this is neither a large odds ratio nor evidence of "
+"no association. Enable Firth penalized logistic regression to obtain a "
+"finite estimate, or combine sparse categories. Terms whose multivariable "
+"odds ratio is not estimable are omitted from the forest plot."
 msgstr ""
 
 #: R/oddsratio.b.R
@@ -20954,7 +20723,7 @@ msgstr ""
 #: R/oddsratio.b.R
 msgid ""
 "The univariable Firth model could not be fitted for: {variables}. Their "
-"univariable cells show '-'."
+"univariable odds ratios are not shown."
 msgstr ""
 
 #: R/timeinterval.b.R
@@ -21132,6 +20901,10 @@ msgid ""
 "• Each was set to the 1st of its month, so the day in the converted column "
 "is not data. • Anything computed from these dates is accurate to about a "
 "month at best."
+msgstr ""
+
+#: R/timeinterval.b.R
+msgid "Third quartile"
 msgstr ""
 
 #: R/multisurvival.b.R
@@ -21387,7 +21160,7 @@ msgstr ""
 #: R/oddsratio.b.R
 msgid ""
 "This is a model-specific penalized-likelihood quantity that depends on "
-"predictor units and parameterisation. It is not suitable for comparing "
+"predictor units and parameterization. It is not suitable for comparing "
 "separately fitted Firth models or for comparison with maximum-likelihood "
 "AIC. For nested models, use a documented common-penalty likelihood-ratio "
 "comparison instead."
@@ -21395,7 +21168,7 @@ msgstr ""
 
 #: R/survival.b.R
 msgid ""
-"This is a proportional-hazards parameterisation, so exp(coefficient) is a "
+"This is a proportional-hazards parameterization, so exp(coefficient) is a "
 "hazard ratio."
 msgstr ""
 
@@ -21451,8 +21224,8 @@ msgid ""
 "events per variable (EPV); 10 EPV is the conventional warning threshold, not "
 "a hard minimum. Hazard-ratio estimates and confidence intervals may be "
 "unstable and small-sample bias is likely. Interpret cautiously and report "
-"exact p-values; consider fewer covariates, Firth-penalised Cox (coxphf), "
-"penalised Cox (lassocox / adaptivelasso) or bootstrap optimism correction, "
+"exact p-values; consider fewer covariates, Firth-penalized Cox (coxphf), "
+"penalized Cox (lassocox / adaptivelasso) or bootstrap optimism correction, "
 "and validate externally."
 msgstr ""
 
@@ -21621,9 +21394,9 @@ msgstr ""
 #: singlearm/results/cifTable.columns.title
 #: singlearm/results/survTable.columns.title
 #: singlearm/results/baselineHazardTable.columns.title
+#: singlearm/results/dataQualityTable.columns.title
 #: survival/results/cifTable.columns.title
 #: survival/results/survTable.columns.title
-#: survivalcont/ui[2][2][0]/uselandmark/landmark.label
 #: survivalcont/results/survTable.columns.title
 #: survivalcont/results/multipleSurvTable.columns.title
 msgid "Time"
@@ -21680,23 +21453,17 @@ msgid ""
 "are correct. Currently it is: {format}"
 msgstr ""
 
+#: lassocox/options/elapsedtime.title
+#: lassocox/ui[0][0].label
 #: multisurvival/options/elapsedtime.title
 #: multisurvival/ui[0][0].label
 #: singlearm/options/elapsedtime.title
 #: singlearm/ui[0][0].label
 #: survival/options/elapsedtime.title
 #: survival/ui[0][0].label
+#: survivalcont/options/elapsedtime.title
 #: survivalcont/ui[0][0].label
 msgid "Time Elapsed"
-msgstr ""
-
-#: survivalcont/options/elapsedtime.title
-msgid "Time elapsed"
-msgstr ""
-
-#: survival/ui[2][0][0]/tint.label
-#: survivalcont/ui[2][0][0]/tint.label
-msgid "Time from dates"
 msgstr ""
 
 #: R/outcomeorganizer.b.R
@@ -21731,7 +21498,6 @@ msgstr ""
 #: multisurvival/results/personTimeTable.columns.title
 #: singlearm/ui[1][0].label
 #: singlearm/results/personTimeTable.columns.title
-#: survival/options/byplot.title
 #: survival/results/personTimeTable.columns.title
 #: survivalcont/results/personTimeTable.columns.title
 msgid "Time Interval"
@@ -21739,6 +21505,7 @@ msgstr ""
 
 #: multisurvival/options/byplot.title
 #: singlearm/options/byplot.title
+#: survival/options/byplot.title
 #: survival/ui[5][2][0]/byplot.label
 #: survivalcont/options/byplot.title
 #: survivalcont/ui[4][1][0]/byplot.label
@@ -21756,14 +21523,17 @@ msgstr ""
 msgid "Time Interval Calculation"
 msgstr ""
 
-#: survival/options/time_intervals.title
-msgid "Time Interval Stratification"
-msgstr ""
-
 #: multisurvival/options/time_intervals.title
 #: singlearm/options/time_intervals.title
+#: survival/options/time_intervals.title
+#: survival/ui[7][0][0]/time_intervals.label
 #: survivalcont/options/time_intervals.title
+#: survivalcont/ui[7][0][0]/time_intervals.label
 msgid "Time interval stratification"
+msgstr ""
+
+#: timeinterval/results/summaryTable.title
+msgid "Time Interval Summary"
 msgstr ""
 
 #: R/timeinterval.b.R
@@ -21774,11 +21544,6 @@ msgstr ""
 msgid ""
 "Time interval where end date occurs before start date. Usually indicates "
 "data entry error (e.g., dates swapped, wrong year entered)."
-msgstr ""
-
-#: survival/ui[7][0][0]/time_intervals.label
-#: survivalcont/ui[7][0][0]/time_intervals.label
-msgid "Time intervals"
 msgstr ""
 
 #: survivalcont/options/time_intervals.description
@@ -21829,6 +21594,10 @@ msgid ""
 "follow-up ({max} {unit}). Survival cannot be estimated beyond the data."
 msgstr ""
 
+#: R/singlearm.b.R
+msgid "Time points"
+msgstr ""
+
 #: R/survival.b.R
 #: R/survivalcont.b.R
 msgid ""
@@ -21865,7 +21634,12 @@ msgid ""
 "and 1825 for days)."
 msgstr ""
 
+#: multisurvival/options/cutp.title
+#: singlearm/options/cutp.title
+#: survival/options/cutp.title
 #: survival/ui[6][0]/cutp.label
+#: survivalcont/options/cutp.title
+#: survivalcont/ui[5][0]/cutp.label
 msgid "Time points for table"
 msgstr ""
 
@@ -21952,23 +21726,20 @@ msgstr ""
 msgid "Time Type"
 msgstr ""
 
-#: survival/options/timetypedata.title
-msgid "Time Type in Data (e.g., YYYY-MM-DD)"
-msgstr ""
-
 #: multisurvival/options/timetypedata.title
 #: singlearm/options/timetypedata.title
+#: survival/options/timetypedata.title
+#: survival/ui[2][0][0][1][0]/timetypedata.label
+#: survivalcont/options/timetypedata.title
+#: survivalcont/ui[2][0][0][1]/timetypedata.label
 msgid "Time type in data (e.g., YYYY-MM-DD)"
-msgstr ""
-
-#: survival/options/timetypeoutput.title
-#: survivalcont/options/timetypeoutput.title
-msgid "Time Type in Output"
 msgstr ""
 
 #: multisurvival/options/timetypeoutput.title
 #: singlearm/options/timetypeoutput.title
+#: survival/options/timetypeoutput.title
 #: survival/ui[2][0][0][1][0]/timetypeoutput.label
+#: survivalcont/options/timetypeoutput.title
 #: survivalcont/ui[2][1]/timetypeoutput.label
 msgid "Time type in output"
 msgstr ""
@@ -22412,6 +22183,10 @@ msgid ""
 "events, (2) valid time values, (3) properly coded outcome variable."
 msgstr ""
 
+#: survival/results/ageAdjustedCoxTable.columns.superTitle
+msgid "Unadjusted"
+msgstr ""
+
 #: R/oddsratio.b.R
 msgid ""
 "Unadjusted 2×2 estimates. Clopper-Pearson exact intervals for sensitivity "
@@ -22527,6 +22302,10 @@ msgstr ""
 
 #: R/survivalcont.b.R
 msgid "Understanding Log-Log Plots for the Proportional Hazards Assumption"
+msgstr ""
+
+#: multisurvival/results/medianFollowUpExplanation.title
+msgid "Understanding Median Follow-Up"
 msgstr ""
 
 #: survival/results/medianSurvivalExplanation.title
@@ -22699,8 +22478,17 @@ msgstr ""
 msgid "Unexpected plot result type from surv_plot"
 msgstr ""
 
+#: multisurvival/results/fittedTable.columns.superTitle
+#: oddsratio/results/fittedTable.columns.superTitle
+msgid "Univariable"
+msgstr ""
+
 #: R/oddsratio.b.R
 msgid "Univariable and multivariable columns use the same {n} complete cases."
+msgstr ""
+
+#: R/oddsratio.b.R
+msgid "Univariable, Firth"
 msgstr ""
 
 #: package/analyses/survival.menuSubtitle
@@ -22800,15 +22588,19 @@ msgstr ""
 #: multisurvival/results/survMetricsTable.columns.title
 #: multisurvival/results/personTimeTable.columns.title
 #: multisurvival/results/adjustedMedianTable.columns.title
+#: multisurvival/results/adjustedCoxTable.columns.title
+#: oddsratio/results/diagnosticTable.columns.title
 #: singlearm/results/medianTable.columns.title
 #: singlearm/results/survTable.columns.title
 #: singlearm/results/personTimeTable.columns.title
 #: singlearm/results/baselineHazardTable.columns.title
 #: survival/results/medianTable.columns.title
+#: survival/results/coxTable.columns.title
 #: survival/results/survTable.columns.title
 #: survival/results/personTimeTable.columns.title
 #: survival/results/rmstTable.columns.title
 #: survival/results/parametricModelSummary.columns.title
+#: survivalcont/results/coxTable.columns.title
 #: survivalcont/results/stratifiedCoxTable.columns.title
 #: survivalcont/results/personTimeTable.columns.title
 #: survivalcont/results/rmstTable.columns.title
@@ -22816,6 +22608,7 @@ msgstr ""
 #: survivalcont/results/survTable.columns.title
 #: survivalcont/results/multipleMedianTable.columns.title
 #: survivalcont/results/multipleSurvTable.columns.title
+#: timeinterval/results/summaryTable.columns.title
 msgid "Upper"
 msgstr ""
 
@@ -22930,12 +22723,6 @@ msgid ""
 "Consider validation in independent dataset or cross-validation."
 msgstr ""
 
-#: singlearm/options/tint.title
-#: survival/options/tint.title
-#: survivalcont/options/tint.title
-msgid "Using dates to calculate survival time"
-msgstr ""
-
 #: R/timeinterval.b.R
 msgid ""
 "Usual causes are that the start and end date columns are swapped, or that "
@@ -22966,15 +22753,15 @@ msgid ""
 "Separate models with age adjustment or splines are excluded."
 msgstr ""
 
-#: R/lassocox.b.R
+#: lassocox/results/suitabilityChecks.columns.title
 #: lassocox/results/modelSummary.columns.title
 #: lassocox/results/performance.columns.title
 #: lassocox/results/reproducibility.columns.title
 #: multisurvival/results/survMetricsTable.columns.title
 #: multisurvival/results/nomogramPoints.columns.title
 #: outcomeorganizer/results/outputTable.columns.title
-#: singlearm/results/dataQualityTable.columns.title
 #: survival/results/calibrationTable.columns.title
+#: timeinterval/results/summaryTable.columns.title
 msgid "Value"
 msgstr ""
 
@@ -22990,8 +22777,10 @@ msgstr ""
 #: R/oddsratio.b.R
 #: lassocox/results/coefficients.columns.title
 #: lassocox/results/variableImportance.columns.title
+#: multisurvival/results/fittedTable.columns.title
 #: multisurvival/results/nomogramPoints.columns.title
 #: multisurvival/results/adjustedCoxTable.columns.title
+#: oddsratio/results/fittedTable.columns.title
 #: survival/results/ageAdjustedCoxTable.columns.title
 #: survival/results/ageTimeScaleTable.columns.title
 msgid "Variable"
@@ -23025,10 +22814,6 @@ msgstr ""
 
 #: lassocox/results/variableImportance.title
 msgid "Variable Importance Analysis"
-msgstr ""
-
-#: R/datetimeconverter.b.R
-msgid "Variable Not Found"
 msgstr ""
 
 #: R/survivalcont.b.R
@@ -23184,13 +22969,6 @@ msgstr ""
 msgid "Wald test = {stat}, df = {df}, p = {p}"
 msgstr ""
 
-#: R/oddsratio.b.R
-#: R/outcomeorganizer.b.R
-#: R/singlearm.b.R
-#: R/timeinterval.b.R
-msgid "Warning"
-msgstr ""
-
 #: R/survivalcont.b.R
 msgid "warning"
 msgstr ""
@@ -23216,20 +22994,6 @@ msgid ""
 "exploratory and validate externally."
 msgstr ""
 
-#: R/survival.b.R
-msgid "WARNING: Proportional Hazards Assumption May Be Violated"
-msgstr ""
-
-#: multisurvival/results/warnings.title
-#: oddsratio/results/warnings.title
-#: outcomeorganizer/results/warnings.title
-#: singlearm/results/warnings.title
-#: survival/results/warnings.title
-#: survivalcont/results/warnings.title
-msgid "Warnings"
-msgstr ""
-
-#: R/datetimeconverter.b.R
 #: R/timeinterval.b.R
 msgid "Warnings:"
 msgstr ""
@@ -23246,7 +23010,7 @@ msgstr ""
 msgid "We standardized timestamps"
 msgstr ""
 
-#: R/datetimeconverter.b.R
+#: datetimeconverter/results/componentRows.columns.title
 msgid "Week #"
 msgstr ""
 
@@ -23412,10 +23176,6 @@ msgstr ""
 
 #: R/datetimeconverter.b.R
 msgid "What This Function Does"
-msgstr ""
-
-#: R/timeinterval.b.R
-msgid "What to do:"
 msgstr ""
 
 #: R/survival.b.R
@@ -23635,7 +23395,7 @@ msgstr ""
 msgid ""
 "With a {lmFuPhrase} of {mean} {outputUnit} (range: {min} to {max} "
 "{outputUnit}), {v1} (no skewness coefficient is computed here; compare the "
-"Median time and Range lines above). {lmPtPhrase} ({totalPersonTime} "
+"median and the range in the table above). {lmPtPhrase} ({totalPersonTime} "
 "person-{outputUnit}) {denominatorClause}"
 msgstr ""
 
@@ -23711,11 +23471,6 @@ msgstr ""
 msgid "X-axis:"
 msgstr ""
 
-#: survival/ui[5][2][0]/yend_plot.label
-#: survivalcont/ui[4][1][0]/yend_plot.label
-msgid "Y-axis end"
-msgstr ""
-
 #: R/singlearm.b.R
 msgid ""
 "Y-axis limits must lie within 0 and 1 (received %s to %s): the axis shows a "
@@ -23728,11 +23483,6 @@ msgid ""
 "plot axis settings."
 msgstr ""
 
-#: survival/ui[5][2][0]/ybegin_plot.label
-#: survivalcont/ui[4][1][0]/ybegin_plot.label
-msgid "Y-axis start"
-msgstr ""
-
 #: R/multisurvival.b.R
 msgid "Y-axis:"
 msgstr ""
@@ -23741,6 +23491,7 @@ msgstr ""
 #: datetimeconverter/options/extract_year.title
 #: datetimeconverter/options/year_out.title
 #: datetimeconverter/ui[5][0][1][0]/year_out.label
+#: datetimeconverter/results/componentRows.columns.title
 #: datetimeconverter/results/year_out.title
 msgid "Year"
 msgstr ""

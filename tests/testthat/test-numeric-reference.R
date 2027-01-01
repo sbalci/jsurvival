@@ -41,10 +41,7 @@ test_that("Cox hazard ratio matches coxph", {
     got <- as.data.frame(r$coxTable)
     expect_true(nrow(got) > 0)
     ref_hr <- unname(exp(coef(coxph(Surv(t, ev) ~ grp, data = d))[1]))
-    # The table formats "HR (lo-hi)"; compare the leading point estimate.
-    shown <- as.character(got$HR_univariable[nrow(got)])
-    got_hr <- as.numeric(sub("^\\s*([0-9.]+).*$", "\\1", shown))
-    expect_equal(round(got_hr, 2), round(ref_hr, 2))
+    expect_equal(got$hr[nrow(got)], ref_hr)
 })
 
 test_that("calibration slope is exactly 1 on development data, and is labelled as such", {

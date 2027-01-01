@@ -262,8 +262,8 @@ fit <- jsurvival::survival(
   dod = NULL, dooc = NULL, awd = NULL, awod = NULL, explanatory = "group", cutp = "5, 10"
 )
 cox <- fit$coxTable$asDF
-hr_c <- as.character(cox$HR_univariable[cox$Levels == "C"])
-stopifnot(is.na(hr_c) || !nzchar(hr_c))   # No HR is shown for the group without events
+hr_c <- cox$hr[cox$Levels == "C"]
+stopifnot(is.na(hr_c))   # No HR is shown for the group without events
 cox
 ```
 

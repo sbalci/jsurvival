@@ -32,14 +32,12 @@ test_that("survival withholds divergent complete-separation Cox HR and PH test",
     showSummaries = TRUE
   )
   cox_df <- r$coxTable$asDF
-  hr_vals <- as.character(cox_df$HR_univariable)
-  expect_false(any(grepl("0\\.00 \\(0\\.00-Inf", hr_vals)))
-  expect_true(any(is.na(hr_vals) | !nzchar(hr_vals)))
-  blank_row <- which(is.na(hr_vals) | !nzchar(hr_vals))[1]
-  expect_identical(r$coxTable$getCell(rowNo = blank_row, col = "HR_univariable")$value, "")
+  expect_identical(as.numeric(cox_df$hr), c(NA_real_, NA_real_))   # reference and separated level; was 0.00 (0.00-Inf)
+  expect_identical(r$coxTable$getCell(rowNo = 2, col = "hr")$value, "")
+  expect_identical(r$coxTable$getCell(rowNo = 2, col = "HR_univariable")$value, "")
   expect_match(r$cox_phTable$notes$unavailable$note, "withheld", ignore.case = TRUE)
   age_df <- r$ageAdjustedCoxTable$asDF
-  expect_false(any(grepl("0\\.00 \\(0\\.00-Inf", as.character(age_df$hr_unadjusted))))
+  expect_identical(as.numeric(age_df$uni_hr[1]), NA_real_)
   expect_equal(age_df$n[1], "20")
 })
 
@@ -242,7 +240,7 @@ test_that("multisurvival guards aliased interaction g-computation and expands 3-
   )
   expect_true(all(is.na(r_alias$adjustedSurvTable$asDF$atrisk)))   # one blank row and a note
   expect_match(r_alias$adjustedSurvTable$notes[["unavailable"]]$note, "unavailable")
-  expect_match(r_alias$warnings$content, "aliased", ignore.case = TRUE)
+  expect_match(.native_notice_text(r_alias), "aliased", ignore.case = TRUE)
 
   # 3-way interaction auto-expands lower-order 2-way terms
   df3 <- data.frame(
@@ -259,7 +257,7 @@ test_that("multisurvival guards aliased interaction g-computation and expands 3-
     interactions = list(c("grade", "stage", "age")),
     ac = TRUE, adjexplanatory = "grade", ac_summary = TRUE
   )
-  expect_match(r3$infoMessages$content, "Lower-order interaction terms added", fixed = TRUE)
+  expect_match(.native_notice_text(r3), "Lower-order interaction terms added", fixed = TRUE)
   expect_true(r3$adjustedCoxTable$rowCount >= 7L)
 })
 
@@ -291,7 +289,7 @@ test_that("survivalcont handles non-integer rownames, nominal cutoff, time==0 tr
     outcomeLevel = NULL, dod = NULL, dooc = NULL, awd = NULL, awod = NULL,
     multiple_cutoffs = TRUE, cutoff_method = "tree", num_cutoffs = "two"
   )
-  expect_match(r_tree$infoMessages$content, "Zero-time adjustment", fixed = TRUE)
+  expect_match(.native_notice_text(r_tree), "Zero-time adjustment", fixed = TRUE)
 
   # 0-event cohort refused cleanly before Cox fit
   df_zero <- data.frame(time = 1:30, ev = rep(0, 30), x = rnorm(30))
@@ -299,7 +297,7 @@ test_that("survivalcont handles non-integer rownames, nominal cutoff, time==0 tr
     data = df_zero, elapsedtime = "time", outcome = "ev", contexpl = "x",
     outcomeLevel = NULL, dod = NULL, dooc = NULL, awd = NULL, awod = NULL
   )
-  expect_match(r_z$tCoxtext2$content, "No events occurred", ignore.case = TRUE)
+  expect_match(.native_notice_text(r_z), "No events occurred", ignore.case = TRUE)
 })
 
 test_that("oddsratio Firth handles colliding names, backtick levels, and character EPV", {
@@ -346,7 +344,7 @@ test_that("oddsratio Firth handles colliding names, backtick levels, and charact
     outcomeLevel = "Yes", outcomeNegativeLevel = "No",
     predictorLevel = NULL, predictorNegativeLevel = NULL
   )
-  expect_match(r_ch$warnings$content, "EPV", ignore.case = TRUE)
+  expect_match(.native_notice_text(r_ch), "EPV", ignore.case = TRUE)
 })
 
 test_that("lassocox handles non-integer rownames, logical predictors, and path_plot collisions", {
@@ -398,12 +396,12 @@ test_that("dateshape, datetimeconverter, timeinterval, and outcomeorganizer fixe
     c("1950-05-10", "1960-08-20", "1975-03-12", "1985-11-30"), tz = "UTC"))
   r_dob <- dtc_fn(data.frame(dob = dob_unix), datetime_var = "dob", datetime_format = "auto",
                   extract_year = TRUE)
-  expect_equal(as.integer(r_dob$componentRows$asDF$column2), c(1950L, 1960L, 1975L, 1985L))
+  expect_equal(as.integer(r_dob$componentRows$asDF$year), c(1950L, 1960L, 1975L, 1985L))
 
   # Manual text format on 6-digit packed numbers with typo does not become Excel serials
   r_man <- dtc_fn(data.frame(d = c(150120, 200320, 250420, 350120)),
                   datetime_var = "d", datetime_format = "dmy", extract_year = TRUE)
-  yrs <- as.integer(r_man$componentRows$asDF$column2)
+  yrs <- as.integer(r_man$componentRows$asDF$year)
   expect_equal(sum(!is.na(yrs)), 3L)
   expect_true(all(yrs[!is.na(yrs)] == 2020L))
 
@@ -416,7 +414,7 @@ test_that("dateshape, datetimeconverter, timeinterval, and outcomeorganizer fixe
   r_lm <- ti_fn(df_lm, dx_date = "dx", fu_date = "fu", time_format = "ymd",
                 output_unit = "months", time_basis = "calendar",
                 use_landmark = TRUE, landmark_time = 6, show_summary = TRUE)
-  expect_match(r_lm$summary$content, "Number of observations: 2", fixed = TRUE)
+  expect_equal(r_lm$summaryTable$getCell(rowKey = "n", col = "count")$value, 2)
   expect_match(r_lm$summary$content, "3 participant\\(s\\) excluded by landmark")
 
   df_ux <- data.frame(
@@ -424,9 +422,9 @@ test_that("dateshape, datetimeconverter, timeinterval, and outcomeorganizer fixe
     fu = as.numeric(as.POSIXct(c("2021-01-15", "2021-03-20", "2021-06-10", "2021-09-05"), tz = "UTC"))
   )
   r_ux <- ti_fn(df_ux, dx_date = "dx", fu_date = "fu", time_format = "auto", show_summary = TRUE)
-  expect_match(r_ux$summary$content, "Number of observations: 4", fixed = TRUE)
+  expect_equal(r_ux$summaryTable$getCell(rowKey = "n", col = "count")$value, 4)
   expect_match(r_ux$summary$content, "unix_epoch", fixed = TRUE)
-  expect_match(r_ux$summary$content, "Mean time: 12", fixed = TRUE)
+  expect_equal(r_ux$summaryTable$getCell(rowKey = "mean", col = "value")$value, 12)
 
   # outcomeorganizer competing-risk hierarchy keeps at most one terminal death per patient
   oo_fn <- .af20_get("outcomeorganizer")
