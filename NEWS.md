@@ -1,3 +1,11 @@
+# jsurvival 1.2.4 (2027-01-01)
+
+- Outcome Organizer preserves the endpoint names of recoded columns when display
+  settings change.
+- LASSO Cox suitability checks and the REMARK checklist use compact table entries.
+  The table notes retain the full guidance and details for each analysis.
+- Refreshed the Data Library examples and their teaching notes.
+
 # jsurvival 1.2.3 (2026-12-27)
 
 - No statistic or default has changed since 1.2.0. Versions 1.2.1 and 1.2.2
