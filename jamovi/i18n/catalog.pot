@@ -4763,8 +4763,16 @@ msgid ""
 "note) rather than the standard log-rank test."
 msgstr ""
 
+#: R/multisurvival.b.R
+#: R/survival.b.R
 #: R/survivalcont.b.R
+#: R/utils-observed-cif.R
 msgid "Beyond the observed follow-up of this group."
+msgstr ""
+
+#: R/multisurvival.b.R
+#: R/singlearm.b.R
+msgid "Beyond the observed follow-up."
 msgstr ""
 
 #: R/multisurvival.b.R
@@ -6935,6 +6943,10 @@ msgstr ""
 msgid "Cut-off Constraints"
 msgstr ""
 
+#: R/survivalcont.b.R
+msgid "Cut-off determination is suppressed with fewer than 10 events."
+msgstr ""
+
 #: survivalcont/results/multipleCutTable.columns.title
 msgid "Cut-off Value"
 msgstr ""
@@ -6950,11 +6962,11 @@ msgstr ""
 #: R/survival.b.R
 msgid ""
 "Cutpoint(s) {cutpoints} exceed the observed follow-up in at least one group "
-"(longest follow-up per group: {followup} {unit}) and were omitted for each "
+"(longest follow-up per group: {followup} {unit}) and are blank for each "
 "group whose follow-up ended earlier, unless its curve had already reached "
-"0%; groups still under follow-up keep them. Kaplan-Meier estimates beyond "
-"the last observation are extrapolation, not estimates, and would be shown "
-"with no patients still at risk."
+"0%; groups still under follow-up keep their estimates. Kaplan-Meier "
+"estimates beyond the last observation are extrapolation, not estimates, and "
+"would be shown with no patients still at risk."
 msgstr ""
 
 #: R/multisurvival.b.R
@@ -8933,6 +8945,10 @@ msgstr ""
 msgid "Expected Events"
 msgstr ""
 
+#: timeinterval/options/show_explanations.title
+msgid "Explanations"
+msgstr ""
+
 #: survival/results/coxTable.columns.title
 #: survivalcont/results/coxTable.columns.title
 msgid "Explanatory"
@@ -9422,6 +9438,12 @@ msgstr ""
 
 #: R/lassocox.b.R
 msgid "Fold {fold}: events / censored"
+msgstr ""
+
+#: R/lassocox.b.R
+msgid ""
+"Fold not used: there are fewer events or censored observations than folds "
+"requested."
 msgstr ""
 
 #: R/lassocox.b.R
@@ -13379,6 +13401,10 @@ msgid ""
 "requested rows report 0% survival with no confidence interval"
 msgstr ""
 
+#: R/survivalcont.b.R
+msgid "No optimal cut-off could be estimated, so there are no low and high groups."
+msgstr ""
+
 #: R/outcomeorganizer.b.R
 msgid "no other level"
 msgstr ""
@@ -13426,8 +13452,13 @@ msgid ""
 "were dropped."
 msgstr ""
 
+#: R/survival.b.R
+msgid "No patients remain in one of these groups after exclusions."
+msgstr ""
+
 #: R/multisurvival.b.R
 #: R/survival.b.R
+#: R/utils-observed-cif.R
 msgid "No patients remain in this group after exclusions."
 msgstr ""
 
@@ -13453,6 +13484,10 @@ msgstr ""
 msgid ""
 "No rate ratio or between-group test is computed here; use the log-rank test "
 "and the hazard ratio for group comparisons"
+msgstr ""
+
+#: R/outcomeorganizer.b.R
+msgid "No record has this outcome code."
 msgstr ""
 
 #: R/multisurvival.b.R
@@ -13783,6 +13818,16 @@ msgstr ""
 msgid "not available"
 msgstr ""
 
+#: R/multisurvival.b.R
+#: R/singlearm.b.R
+msgid "Not calculated: the observed follow-up does not cover this interval."
+msgstr ""
+
+#: R/multisurvival.b.R
+#: R/singlearm.b.R
+msgid "Not calculated. The messages above the tables give the reason."
+msgstr ""
+
 #: R/lassocox.b.R
 msgid "Not computed"
 msgstr ""
@@ -13876,6 +13921,10 @@ msgstr ""
 
 #: R/multisurvival.b.R
 msgid "not identified by the fitter"
+msgstr ""
+
+#: R/lassocox.b.R
+msgid "Not in the model: no variation or no patients in the rows analyzed."
 msgstr ""
 
 #: R/singlearm.b.R
@@ -21381,6 +21430,12 @@ msgid ""
 msgstr ""
 
 #: R/survival.b.R
+msgid ""
+"This level is the reference after exclusions, so it has no estimate of its "
+"own."
+msgstr ""
+
+#: R/survival.b.R
 msgid "This means:"
 msgstr ""
 
@@ -21770,8 +21825,8 @@ msgstr ""
 
 #: R/survivalcont.b.R
 msgid ""
-"Time point(s) {dropped} omitted: they exceed the longest observed follow-up "
-"({max} {unit}). Survival cannot be estimated beyond the data."
+"Time point(s) {dropped} have no estimate: they exceed the longest observed "
+"follow-up ({max} {unit}). Survival cannot be estimated beyond the data."
 msgstr ""
 
 #: R/survival.b.R
@@ -21796,7 +21851,7 @@ msgid ""
 msgstr ""
 
 #: R/utils-observed-cif.R
-msgid "Time points beyond observed follow-up were omitted for: {omitted}."
+msgid "Time points beyond observed follow-up have no estimate for: {omitted}."
 msgstr ""
 
 #: survivalcont/options/cutp.description

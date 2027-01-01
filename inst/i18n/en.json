@@ -2507,6 +2507,9 @@
             "Beyond the observed follow-up of this group.": [
                 ""
             ],
+            "Beyond the observed follow-up.": [
+                ""
+            ],
             "Bias-corrected estimate": [
                 ""
             ],
@@ -3815,6 +3818,9 @@
             "Cut-off Constraints": [
                 ""
             ],
+            "Cut-off determination is suppressed with fewer than 10 events.": [
+                ""
+            ],
             "Cut-off Value": [
                 ""
             ],
@@ -3824,7 +3830,7 @@
             "Cutpoint Plot": [
                 ""
             ],
-            "Cutpoint(s) {cutpoints} exceed the observed follow-up in at least one group (longest follow-up per group: {followup} {unit}) and were omitted for each group whose follow-up ended earlier, unless its curve had already reached 0%; groups still under follow-up keep them. Kaplan-Meier estimates beyond the last observation are extrapolation, not estimates, and would be shown with no patients still at risk.": [
+            "Cutpoint(s) {cutpoints} exceed the observed follow-up in at least one group (longest follow-up per group: {followup} {unit}) and are blank for each group whose follow-up ended earlier, unless its curve had already reached 0%; groups still under follow-up keep their estimates. Kaplan-Meier estimates beyond the last observation are extrapolation, not estimates, and would be shown with no patients still at risk.": [
                 ""
             ],
             "Cutpoint(s) {dropped} lie at or beyond the observed maximum follow-up ({max} {unit}) and were not used.": [
@@ -4958,6 +4964,9 @@
             "Expected Events": [
                 ""
             ],
+            "Explanations": [
+                ""
+            ],
             "Explanatory": [
                 ""
             ],
@@ -5268,6 +5277,9 @@
                 ""
             ],
             "Fold {fold}: events / censored": [
+                ""
+            ],
+            "Fold not used: there are fewer events or censored observations than folds requested.": [
                 ""
             ],
             "Folds depend on complete-case row order and event coding. Reproducing a fit requires the same data, coding, row order, options, and compatible software versions. Lambda tuning is not full-process model validation.": [
@@ -7577,6 +7589,9 @@
             "no one remains event-free, so survival has reached 0% and remains there. The requested rows report 0% survival with no confidence interval": [
                 ""
             ],
+            "No optimal cut-off could be estimated, so there are no low and high groups.": [
+                ""
+            ],
             "no other level": [
                 ""
             ],
@@ -7604,6 +7619,9 @@
             "No patients remain in level(s) {levels} of {var} after exclusions, so they were dropped.": [
                 ""
             ],
+            "No patients remain in one of these groups after exclusions.": [
+                ""
+            ],
             "No patients remain in this group after exclusions.": [
                 ""
             ],
@@ -7620,6 +7638,9 @@
                 ""
             ],
             "No rate ratio or between-group test is computed here; use the log-rank test and the hazard ratio for group comparisons": [
+                ""
+            ],
+            "No record has this outcome code.": [
                 ""
             ],
             "no reference available": [
@@ -7823,6 +7844,12 @@
             "not available": [
                 ""
             ],
+            "Not calculated: the observed follow-up does not cover this interval.": [
+                ""
+            ],
+            "Not calculated. The messages above the tables give the reason.": [
+                ""
+            ],
             "Not computed": [
                 ""
             ],
@@ -7878,6 +7905,9 @@
                 ""
             ],
             "not identified by the fitter": [
+                ""
+            ],
+            "Not in the model: no variation or no patients in the rows analyzed.": [
                 ""
             ],
             "not reached": [
@@ -11972,6 +12002,9 @@
             "This is the first time at which the estimated cumulative incidence of the event of interest reaches at least 50%, accounting for censoring and competing events. The curve can jump over 50%, and the estimate can differ from the observed proportion with the event.": [
                 ""
             ],
+            "This level is the reference after exclusions, so it has no estimate of its own.": [
+                ""
+            ],
             "This means:": [
                 ""
             ],
@@ -12158,7 +12191,7 @@
             "Time point of measurement": [
                 ""
             ],
-            "Time point(s) {dropped} omitted: they exceed the longest observed follow-up ({max} {unit}). Survival cannot be estimated beyond the data.": [
+            "Time point(s) {dropped} have no estimate: they exceed the longest observed follow-up ({max} {unit}). Survival cannot be estimated beyond the data.": [
                 ""
             ],
             "Time points 12, 36, 60 are read in {unit}, the selected time unit. This is also the built-in default, which is written in months; for 1, 3 and 5 years enter {points}.": [
@@ -12167,7 +12200,7 @@
             "Time points at which to report survival probabilities, as a comma-separated list in the selected Time Unit. Values are always used exactly as entered. The built-in text \"12, 36, 60\" is written in months, so under a different unit it means 12, 36 and 60 of that unit; an information notice explains how to enter 1, 3 and 5 years instead. Points beyond follow-up are omitted unless every remaining subject has had a terminal event, in which case the final KM/CIF state is carried forward. Negative, non-finite, and non-numeric entries are ignored with a warning. Time zero is accepted because events can occur at the origin.": [
                 ""
             ],
-            "Time points beyond observed follow-up were omitted for: {omitted}.": [
+            "Time points beyond observed follow-up have no estimate for: {omitted}.": [
                 ""
             ],
             "Time points for survival-probability estimates, as comma- or space-separated positive values in the selected output time unit. Values are used exactly as entered. The built-in text \"12, 36, 60\" is written in months, so under another unit it means 12, 36 and 60 of that unit, and a table note gives the 1-, 3- and 5-year values to enter instead. The word \"default\" (or an empty box) selects 1, 3 and 5 years in the selected unit (for example 365, 1095 and 1825 for days).": [

@@ -9,6 +9,9 @@
   its settings. R scripts that read `riskScoreTable$percent` or
   `outputTable$percentage` need this change. Re-run saved analyses that show
   these tables.
+- **Time Interval Calculator:** "About This Analysis" and "Understanding
+  Person-Time Analysis" appear only with the new checkbox **Explanations**, off
+  by default. The results are unchanged.
 - Multivariable Survival names its two hazard ratio plots after the plot style:
   *Classic Hazard Ratio Plot* and *Detailed Forest Plot*. Both were called
   *Hazards Regression Plot*.
@@ -21,8 +24,16 @@
 - **Groups without cases keep their row**, left blank with a footnote that gives
   the reason, in Survival Analysis, Multivariable Survival, Single Arm Survival
   and Odds Ratio Analysis. A risk group with fewer than 5 patients is listed as
-  not assessed. In R, the row names of these tables changed, and a script that
-  counts rows may find more of them.
+  not assessed.
+- **Tables show their rows from the start**, in all of these analyses and in
+  Survival Analysis for Continuous Explanatory Variable, Outcome Organizer and
+  Lasso-Cox Regression. The run fills the rows in. A comparison, time point or
+  interval without an estimate keeps a blank row, with a footnote that gives the
+  reason.
+- **R scripts:** the row names of these tables changed (for example `high` and
+  `low` instead of `1` and `2`), and there can be more rows than before, with
+  `NA` in the number columns of `$asDF`. Select rows by their label, not by
+  position.
 - **Lists show choices in words** in the survival analyses, for example
   "Benjamini-Hochberg (BH)" instead of `BH` and "Months" instead of `months`.
   The values used in R are unchanged.
@@ -39,6 +50,15 @@
 - The continuous marker example was listed twice in the Data Library. The
   duplicate entry and its file are removed. The remaining example is
   *Continuous Marker Survival: exploratory cut-off*.
+- **Errors fixed.** The regression table of Survival Analysis and Multivariable
+  Survival accepts category names that contain a colon, such as `T:1`.
+  Multivariable Survival no longer stops when missing is a declared level of
+  the grouping variable of the person-time table.
+- After an input error, Survival Analysis for Continuous Explanatory Variable
+  keeps the previous results on screen, greyed. If dates could not be read, the
+  error message says so.
+- Notes from an earlier run no longer stay below a table after the data are
+  edited.
 
 # jsurvival 1.2.0 (2026-12-25)
 

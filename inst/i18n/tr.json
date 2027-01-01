@@ -2507,6 +2507,9 @@
             "Beyond the observed follow-up of this group.": [
                 "Bu grubun gözlemlenen takip süresinin ötesinde."
             ],
+            "Beyond the observed follow-up.": [
+                "Gözlenen izlem süresinin ötesinde."
+            ],
             "Bias-corrected estimate": [
                 "Yanlılık düzeltmeli tahmin"
             ],
@@ -3815,6 +3818,9 @@
             "Cut-off Constraints": [
                 "Kesim Noktası Kısıtları"
             ],
+            "Cut-off determination is suppressed with fewer than 10 events.": [
+                "10'dan az olay olduğunda kesme noktası belirlenmesi baskılanır."
+            ],
             "Cut-off Value": [
                 "Kesim Noktası Değeri"
             ],
@@ -3824,8 +3830,8 @@
             "Cutpoint Plot": [
                 "Kesim Noktası Grafiği"
             ],
-            "Cutpoint(s) {cutpoints} exceed the observed follow-up in at least one group (longest follow-up per group: {followup} {unit}) and were omitted for each group whose follow-up ended earlier, unless its curve had already reached 0%; groups still under follow-up keep them. Kaplan-Meier estimates beyond the last observation are extrapolation, not estimates, and would be shown with no patients still at risk.": [
-                "{cutpoints} kesim noktası en az bir grupta gözlenen izlemi aşıyor (grup başına en uzun izlem: {followup} {unit}) ve izlemi daha önce biten her grup için, eğrisi zaten %0'a ulaşmadıysa, çıkarıldı; izlemi devam eden gruplarda korunur. Son gözlemin ötesindeki Kaplan-Meier tahminleri tahmin değil, dışdeğerlemedir ve risk altında hasta kalmadan gösterilirdi."
+            "Cutpoint(s) {cutpoints} exceed the observed follow-up in at least one group (longest follow-up per group: {followup} {unit}) and are blank for each group whose follow-up ended earlier, unless its curve had already reached 0%; groups still under follow-up keep their estimates. Kaplan-Meier estimates beyond the last observation are extrapolation, not estimates, and would be shown with no patients still at risk.": [
+                "{cutpoints} kesim noktası en az bir grupta gözlenen izlemi aşıyor (grup başına en uzun izlem: {followup} {unit}) ve izlemi daha önce biten her grup için, eğrisi zaten %0'a ulaşmadıysa, boş bırakıldı; izlemi devam eden gruplar tahminlerini korur. Son gözlemin ötesindeki Kaplan-Meier tahminleri tahmin değil, dışdeğerlemedir ve risk altında hasta kalmadan gösterilirdi."
             ],
             "Cutpoint(s) {dropped} lie at or beyond the observed maximum follow-up ({max} {unit}) and were not used.": [
                 "{dropped} kesim noktası/noktaları gözlenen en uzun izlem süresinde ({max} {unit}) veya ötesinde olduğundan kullanılmadı."
@@ -4958,6 +4964,9 @@
             "Expected Events": [
                 "Beklenen Olaylar"
             ],
+            "Explanations": [
+                "Açıklamalar"
+            ],
             "Explanatory": [
                 "Açıklayıcı"
             ],
@@ -5269,6 +5278,9 @@
             ],
             "Fold {fold}: events / censored": [
                 "Kat {fold}: olay / sansürlü"
+            ],
+            "Fold not used: there are fewer events or censored observations than folds requested.": [
+                "Kat kullanılmadı: olay veya sansürlü gözlem sayısı istenen kat sayısından azdır."
             ],
             "Folds depend on complete-case row order and event coding. Reproducing a fit requires the same data, coding, row order, options, and compatible software versions. Lambda tuning is not full-process model validation.": [
                 "Katlar tam olgu satır sırasına ve olay kodlamasına bağlıdır. Modeli yeniden üretmek için aynı veri, kodlama, satır sırası, seçenekler ve uyumlu yazılım sürümleri gerekir. Lambda ayarı, tüm modelleme sürecinin doğrulanması değildir."
@@ -7577,6 +7589,9 @@
             "no one remains event-free, so survival has reached 0% and remains there. The requested rows report 0% survival with no confidence interval": [
                 "olaysız kalan kimse yok; bu nedenle sağkalım %0'a ulaştı ve orada kalıyor. İstenen satırlar güven aralığı olmadan %0 sağkalım bildirir"
             ],
+            "No optimal cut-off could be estimated, so there are no low and high groups.": [
+                "Optimal bir kesme noktası tahmin edilemedi; bu nedenle düşük ve yüksek gruplar yoktur."
+            ],
             "no other level": [
                 "başka düzey yok"
             ],
@@ -7604,6 +7619,9 @@
             "No patients remain in level(s) {levels} of {var} after exclusions, so they were dropped.": [
                 "Hariç tutmalardan sonra {var} değişkeninin {levels} düzey(ler)inde hasta kalmadı; bu nedenle bu düzeyler çıkarıldı."
             ],
+            "No patients remain in one of these groups after exclusions.": [
+                "Dışlamalardan sonra bu gruplardan birinde hasta kalmadı."
+            ],
             "No patients remain in this group after exclusions.": [
                 "Dışlamalardan sonra bu grupta hasta kalmadı."
             ],
@@ -7621,6 +7639,9 @@
             ],
             "No rate ratio or between-group test is computed here; use the log-rank test and the hazard ratio for group comparisons": [
                 "Burada hız oranı veya gruplar arası test hesaplanmaz; grup karşılaştırmaları için log-rank testini ve tehlike oranını kullanın"
+            ],
+            "No record has this outcome code.": [
+                "Bu sonuç kodunu taşıyan kayıt yok."
             ],
             "no reference available": [
                 "referans yok"
@@ -7823,6 +7844,12 @@
             "not available": [
                 "mevcut değil"
             ],
+            "Not calculated: the observed follow-up does not cover this interval.": [
+                "Hesaplanmadı: gözlenen izlem bu aralığı kapsamıyor."
+            ],
+            "Not calculated. The messages above the tables give the reason.": [
+                "Hesaplanmadı. Nedeni tabloların üzerindeki iletilerde belirtilmiştir."
+            ],
             "Not computed": [
                 "Hesaplanmadı"
             ],
@@ -7879,6 +7906,9 @@
             ],
             "not identified by the fitter": [
                 "model uydurucu tarafından tanımlanamadı"
+            ],
+            "Not in the model: no variation or no patients in the rows analyzed.": [
+                "Modelde yok: analiz edilen satırlarda değişkenlik veya hasta yok."
             ],
             "not reached": [
                 "ulaşılmadı"
@@ -11972,6 +12002,9 @@
             "This is the first time at which the estimated cumulative incidence of the event of interest reaches at least 50%, accounting for censoring and competing events. The curve can jump over 50%, and the estimate can differ from the observed proportion with the event.": [
                 "Sansürleme ve yarışan olaylar hesaba katıldığında, ilgilenilen olayın tahmini kümülatif insidansının en az %50'ye ulaştığı ilk zamandır. Eğri bir basamakta %50'yi aşabilir ve tahmin, olayın gözlendiği hasta oranından farklı olabilir."
             ],
+            "This level is the reference after exclusions, so it has no estimate of its own.": [
+                "Dışlamalardan sonra bu düzey referans düzeydir; bu nedenle kendine ait bir tahmini yoktur."
+            ],
             "This means:": [
                 "Bunun anlamı:"
             ],
@@ -12158,8 +12191,8 @@
             "Time point of measurement": [
                 "Ölçümün yapıldığı zaman noktası"
             ],
-            "Time point(s) {dropped} omitted: they exceed the longest observed follow-up ({max} {unit}). Survival cannot be estimated beyond the data.": [
-                "{dropped} zaman nokta(lar)ı çıkarıldı: gözlemlenen en uzun takip süresini ({max} {unit}) aşmaktadırlar. Verilerin ötesinde sağkalım tahmin edilemez."
+            "Time point(s) {dropped} have no estimate: they exceed the longest observed follow-up ({max} {unit}). Survival cannot be estimated beyond the data.": [
+                "{dropped} zaman nokta(lar)ı için tahmin yoktur: gözlemlenen en uzun takip süresini ({max} {unit}) aşmaktadırlar. Verilerin ötesinde sağkalım tahmin edilemez."
             ],
             "Time points 12, 36, 60 are read in {unit}, the selected time unit. This is also the built-in default, which is written in months; for 1, 3 and 5 years enter {points}.": [
                 "12, 36, 60 zaman noktaları seçilen zaman birimi olan {unit} cinsinden okunur. Bu aynı zamanda ay cinsinden yazılmış yerleşik varsayılandır; 1, 3 ve 5 yıl için {points} girin."
@@ -12167,8 +12200,8 @@
             "Time points at which to report survival probabilities, as a comma-separated list in the selected Time Unit. Values are always used exactly as entered. The built-in text \"12, 36, 60\" is written in months, so under a different unit it means 12, 36 and 60 of that unit; an information notice explains how to enter 1, 3 and 5 years instead. Points beyond follow-up are omitted unless every remaining subject has had a terminal event, in which case the final KM/CIF state is carried forward. Negative, non-finite, and non-numeric entries are ignored with a warning. Time zero is accepted because events can occur at the origin.": [
                 "Seçilen Zaman Biriminde virgülle ayrılmış bir liste olarak sağkalım olasılıklarının bildirileceği zaman noktaları. Değerler her zaman tam olarak girildiği gibi kullanılır. Yerleşik \"12, 36, 60\" metni ay cinsinden yazılmıştır, bu nedenle farklı bir birim altında o birimin 12, 36 ve 60'ı anlamına gelir; bir bilgi bildirimi bunun yerine 1, 3 ve 5 yılın nasıl girileceğini açıklar. Takibin ötesindeki noktalar, kalan her deneğin nihai bir olay yaşamış olması durumu haricinde atlanır (bu durumda son KM/CIF durumu ileri taşınır). Negatif, sonlu olmayan ve sayısal olmayan girişler bir uyarıyla yok sayılır. Sıfır zamanı kabul edilir çünkü başlangıç noktasında olaylar meydana gelebilir."
             ],
-            "Time points beyond observed follow-up were omitted for: {omitted}.": [
-                "Gözlenen izlemin ötesindeki zaman noktaları şunlar için çıkarıldı: {omitted}."
+            "Time points beyond observed follow-up have no estimate for: {omitted}.": [
+                "Gözlenen izlemin ötesindeki zaman noktaları için şu gruplarda tahmin yok: {omitted}."
             ],
             "Time points for survival-probability estimates, as comma- or space-separated positive values in the selected output time unit. Values are used exactly as entered. The built-in text \"12, 36, 60\" is written in months, so under another unit it means 12, 36 and 60 of that unit, and a table note gives the 1-, 3- and 5-year values to enter instead. The word \"default\" (or an empty box) selects 1, 3 and 5 years in the selected unit (for example 365, 1095 and 1825 for days).": [
                 "Sağkalım olasılığı tahminleri için zaman noktaları; seçilen çıktı zaman biriminde, virgül veya boşlukla ayrılmış pozitif değerler olarak. Değerler tam olarak girildiği gibi kullanılır. Yerleşik \"12, 36, 60\" metni ay cinsinden yazılmıştır; bu nedenle başka bir birimde o birimin 12, 36 ve 60'ı anlamına gelir ve bir tablo notu bunun yerine girilecek 1, 3 ve 5 yıllık değerleri verir. \"default\" sözcüğü (veya boş kutu) seçilen birimde 1, 3 ve 5 yılı seçer (örneğin gün için 365, 1095 ve 1825)."

@@ -6103,9 +6103,17 @@ msgstr ""
 "Gruplar arası farklar standart log-rank testi yerine Gray testi ile (tablo "
 "notunda gösterilir) test edilir."
 
+#: R/multisurvival.b.R
+#: R/survival.b.R
 #: R/survivalcont.b.R
+#: R/utils-observed-cif.R
 msgid "Beyond the observed follow-up of this group."
 msgstr "Bu grubun gözlemlenen takip süresinin ötesinde."
+
+#: R/multisurvival.b.R
+#: R/singlearm.b.R
+msgid "Beyond the observed follow-up."
+msgstr "Gözlenen izlem süresinin ötesinde."
 
 #: R/multisurvival.b.R
 msgid "Bias-corrected estimate"
@@ -8636,6 +8644,10 @@ msgstr ""
 msgid "Cut-off Constraints"
 msgstr "Kesim Noktası Kısıtları"
 
+#: R/survivalcont.b.R
+msgid "Cut-off determination is suppressed with fewer than 10 events."
+msgstr "10'dan az olay olduğunda kesme noktası belirlenmesi baskılanır."
+
 #: survivalcont/results/multipleCutTable.columns.title
 msgid "Cut-off Value"
 msgstr "Kesim Noktası Değeri"
@@ -8651,17 +8663,17 @@ msgstr "Kesim Noktası Grafiği"
 #: R/survival.b.R
 msgid ""
 "Cutpoint(s) {cutpoints} exceed the observed follow-up in at least one group "
-"(longest follow-up per group: {followup} {unit}) and were omitted for each "
+"(longest follow-up per group: {followup} {unit}) and are blank for each "
 "group whose follow-up ended earlier, unless its curve had already reached "
-"0%; groups still under follow-up keep them. Kaplan-Meier estimates beyond "
-"the last observation are extrapolation, not estimates, and would be shown "
-"with no patients still at risk."
+"0%; groups still under follow-up keep their estimates. Kaplan-Meier "
+"estimates beyond the last observation are extrapolation, not estimates, and "
+"would be shown with no patients still at risk."
 msgstr ""
 "{cutpoints} kesim noktası en az bir grupta gözlenen izlemi aşıyor (grup "
 "başına en uzun izlem: {followup} {unit}) ve izlemi daha önce biten her grup "
-"için, eğrisi zaten %0'a ulaşmadıysa, çıkarıldı; izlemi devam eden gruplarda "
-"korunur. Son gözlemin ötesindeki Kaplan-Meier tahminleri tahmin değil, "
-"dışdeğerlemedir ve risk altında hasta kalmadan gösterilirdi."
+"için, eğrisi zaten %0'a ulaşmadıysa, boş bırakıldı; izlemi devam eden "
+"gruplar tahminlerini korur. Son gözlemin ötesindeki Kaplan-Meier tahminleri "
+"tahmin değil, dışdeğerlemedir ve risk altında hasta kalmadan gösterilirdi."
 
 #: R/multisurvival.b.R
 msgid ""
@@ -11036,6 +11048,10 @@ msgstr ""
 msgid "Expected Events"
 msgstr "Beklenen Olaylar"
 
+#: timeinterval/options/show_explanations.title
+msgid "Explanations"
+msgstr "Açıklamalar"
+
 #: survival/results/coxTable.columns.title
 #: survivalcont/results/coxTable.columns.title
 msgid "Explanatory"
@@ -11598,6 +11614,14 @@ msgstr "Olayın gerçekleşmesine odaklanır"
 #: R/lassocox.b.R
 msgid "Fold {fold}: events / censored"
 msgstr "Kat {fold}: olay / sansürlü"
+
+#: R/lassocox.b.R
+msgid ""
+"Fold not used: there are fewer events or censored observations than folds "
+"requested."
+msgstr ""
+"Kat kullanılmadı: olay veya sansürlü gözlem sayısı istenen kat sayısından "
+"azdır."
 
 #: R/lassocox.b.R
 msgid ""
@@ -16254,6 +16278,12 @@ msgstr ""
 "olaysız kalan kimse yok; bu nedenle sağkalım %0'a ulaştı ve orada kalıyor. "
 "İstenen satırlar güven aralığı olmadan %0 sağkalım bildirir"
 
+#: R/survivalcont.b.R
+msgid "No optimal cut-off could be estimated, so there are no low and high groups."
+msgstr ""
+"Optimal bir kesme noktası tahmin edilemedi; bu nedenle düşük ve yüksek "
+"gruplar yoktur."
+
 #: R/outcomeorganizer.b.R
 msgid "no other level"
 msgstr "başka düzey yok"
@@ -16312,8 +16342,13 @@ msgstr ""
 "Hariç tutmalardan sonra {var} değişkeninin {levels} düzey(ler)inde hasta "
 "kalmadı; bu nedenle bu düzeyler çıkarıldı."
 
+#: R/survival.b.R
+msgid "No patients remain in one of these groups after exclusions."
+msgstr "Dışlamalardan sonra bu gruplardan birinde hasta kalmadı."
+
 #: R/multisurvival.b.R
 #: R/survival.b.R
+#: R/utils-observed-cif.R
 msgid "No patients remain in this group after exclusions."
 msgstr "Dışlamalardan sonra bu grupta hasta kalmadı."
 
@@ -16344,6 +16379,10 @@ msgid ""
 msgstr ""
 "Burada hız oranı veya gruplar arası test hesaplanmaz; grup karşılaştırmaları "
 "için log-rank testini ve tehlike oranını kullanın"
+
+#: R/outcomeorganizer.b.R
+msgid "No record has this outcome code."
+msgstr "Bu sonuç kodunu taşıyan kayıt yok."
 
 #: R/multisurvival.b.R
 msgid "no reference available"
@@ -16729,6 +16768,16 @@ msgstr "Mevcut değil"
 msgid "not available"
 msgstr "mevcut değil"
 
+#: R/multisurvival.b.R
+#: R/singlearm.b.R
+msgid "Not calculated: the observed follow-up does not cover this interval."
+msgstr "Hesaplanmadı: gözlenen izlem bu aralığı kapsamıyor."
+
+#: R/multisurvival.b.R
+#: R/singlearm.b.R
+msgid "Not calculated. The messages above the tables give the reason."
+msgstr "Hesaplanmadı. Nedeni tabloların üzerindeki iletilerde belirtilmiştir."
+
 #: R/lassocox.b.R
 msgid "Not computed"
 msgstr "Hesaplanmadı"
@@ -16839,6 +16888,10 @@ msgstr "derecelendirilmemiş"
 #: R/multisurvival.b.R
 msgid "not identified by the fitter"
 msgstr "model uydurucu tarafından tanımlanamadı"
+
+#: R/lassocox.b.R
+msgid "Not in the model: no variation or no patients in the rows analyzed."
+msgstr "Modelde yok: analiz edilen satırlarda değişkenlik veya hasta yok."
 
 #: R/singlearm.b.R
 #: R/survivalcont.b.R
@@ -26174,6 +26227,14 @@ msgstr ""
 "farklı olabilir."
 
 #: R/survival.b.R
+msgid ""
+"This level is the reference after exclusions, so it has no estimate of its "
+"own."
+msgstr ""
+"Dışlamalardan sonra bu düzey referans düzeydir; bu nedenle kendine ait bir "
+"tahmini yoktur."
+
+#: R/survival.b.R
 msgid "This means:"
 msgstr "Bunun anlamı:"
 
@@ -26666,11 +26727,12 @@ msgstr "Ölçümün yapıldığı zaman noktası"
 
 #: R/survivalcont.b.R
 msgid ""
-"Time point(s) {dropped} omitted: they exceed the longest observed follow-up "
-"({max} {unit}). Survival cannot be estimated beyond the data."
+"Time point(s) {dropped} have no estimate: they exceed the longest observed "
+"follow-up ({max} {unit}). Survival cannot be estimated beyond the data."
 msgstr ""
-"{dropped} zaman nokta(lar)ı çıkarıldı: gözlemlenen en uzun takip süresini "
-"({max} {unit}) aşmaktadırlar. Verilerin ötesinde sağkalım tahmin edilemez."
+"{dropped} zaman nokta(lar)ı için tahmin yoktur: gözlemlenen en uzun takip "
+"süresini ({max} {unit}) aşmaktadırlar. Verilerin ötesinde sağkalım tahmin "
+"edilemez."
 
 #: R/survival.b.R
 #: R/survivalcont.b.R
@@ -26707,8 +26769,10 @@ msgstr ""
 "noktasında olaylar meydana gelebilir."
 
 #: R/utils-observed-cif.R
-msgid "Time points beyond observed follow-up were omitted for: {omitted}."
-msgstr "Gözlenen izlemin ötesindeki zaman noktaları şunlar için çıkarıldı: {omitted}."
+msgid "Time points beyond observed follow-up have no estimate for: {omitted}."
+msgstr ""
+"Gözlenen izlemin ötesindeki zaman noktaları için şu gruplarda tahmin yok: "
+"{omitted}."
 
 #: survivalcont/options/cutp.description
 msgid ""
