@@ -19,7 +19,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">jsurvival</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.2</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.3</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -616,16 +616,16 @@ jamovi examples</a></p>
 <span><span class="co">#&gt;   method        from </span></span>
 <span><span class="co">#&gt;   nobs.multinom broom</span></span>
 <span><span class="va">or_result</span><span class="op">$</span><span class="va">fittedTable</span><span class="op">$</span><span class="va">asDF</span></span>
-<span><span class="co">#&gt;        column1   column2     column3     column4                   column5</span></span>
-<span><span class="co">#&gt; "1"        age Mean (SD) 60.6 (11.6) 61.6 (11.8) 1.01 (0.98-1.03, p=0.536)</span></span>
-<span><span class="co">#&gt; "2" tumor_size Mean (SD) 29.1 (15.9) 37.8 (16.3) 1.03 (1.02-1.05, p&lt;0.001)</span></span>
-<span><span class="co">#&gt; "3"      grade      High   73 (64.0)   41 (36.0)                         -</span></span>
-<span><span class="co">#&gt; "4"       &lt;NA&gt;       Low  105 (83.3)   21 (16.7) 0.36 (0.19-0.65, p=0.001)</span></span>
-<span><span class="co">#&gt;                       column6</span></span>
-<span><span class="co">#&gt; "1" 1.01 (0.98-1.04, p=0.433)</span></span>
-<span><span class="co">#&gt; "2" 1.04 (1.02-1.06, p&lt;0.001)</span></span>
-<span><span class="co">#&gt; "3"                         -</span></span>
-<span><span class="co">#&gt; "4" 0.30 (0.16-0.56, p&lt;0.001)</span></span></code></pre></div>
+<span><span class="co">#&gt;       variable     level outcome_negative outcome_positive    uni_or uni_lower</span></span>
+<span><span class="co">#&gt; "1"        age Mean (SD)      60.6 (11.6)      61.6 (11.8) 1.0079039 0.9831663</span></span>
+<span><span class="co">#&gt; "2" tumor_size Mean (SD)      29.1 (15.9)      37.8 (16.3) 1.0341102 1.0153120</span></span>
+<span><span class="co">#&gt; "3"      grade      High        73 (64.0)        41 (36.0)        NA        NA</span></span>
+<span><span class="co">#&gt; "4"       &lt;NA&gt;       Low       105 (83.3)        21 (16.7) 0.3560976 0.1917326</span></span>
+<span><span class="co">#&gt;     uni_upper        uni_p  multi_or multi_lower multi_upper      multi_p</span></span>
+<span><span class="co">#&gt; "1" 1.0336623 0.5363835714 1.0105755   0.9844456    1.037852 0.4333440610</span></span>
+<span><span class="co">#&gt; "2" 1.0541639 0.0004420534 1.0393968   1.0195423    1.060826 0.0001276264</span></span>
+<span><span class="co">#&gt; "3"        NA           NA        NA          NA          NA           NA</span></span>
+<span><span class="co">#&gt; "4" 0.6456495 0.0008199881 0.3021091   0.1569072    0.564112 0.0002328157</span></span></code></pre></div>
 <p><strong>Key Points</strong>: - Always specify both
 <code>outcomeLevel</code> (positive event) and
 <code>outcomeNegativeLevel</code> (reference); any additional outcome

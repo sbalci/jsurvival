@@ -26,7 +26,8 @@ timeinterval(
   confidence_level = 95,
   show_summary = FALSE,
   show_glossary = FALSE,
-  timezone = "system"
+  timezone = "system",
+  show_explanations = FALSE
 )
 ```
 
@@ -155,19 +156,24 @@ timeinterval(
   under 'System Default' and exact under 'UTC'. Choose UTC if you need
   durations unaffected by daylight saving.
 
+- show_explanations:
+
+  If TRUE, explain what the analysis does, when to use it, and what
+  person-time means.
+
 ## Value
 
 A results object containing:
 
 |                             |     |     |     |     |           |
 |-----------------------------|-----|-----|-----|-----|-----------|
-| `results$messages`          |     |     |     |     | a html    |
 | `results$todo`              |     |     |     |     | a html    |
 | `results$aboutPanel`        |     |     |     |     | a html    |
 | `results$personTimeInfo`    |     |     |     |     | a html    |
 | `results$qualityCounts`     |     |     |     |     | a table   |
 | `results$qualityAssessment` |     |     |     |     | a html    |
 | `results$caveatsPanel`      |     |     |     |     | a html    |
+| `results$summaryTable`      |     |     |     |     | a table   |
 | `results$summary`           |     |     |     |     | a html    |
 | `results$nlSummary`         |     |     |     |     | a html    |
 | `results$glossaryPanel`     |     |     |     |     | a html    |

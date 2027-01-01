@@ -80,6 +80,10 @@ stopifnot(
 rate
 #>          interval events person_time     rate rate_ci_lower rate_ci_upper
 #> 1 Overall (0-max)      3          17 17.64706      3.639248      51.57219
+#> 2            0-12     NA          NA       NA            NA            NA
+#> 3           12-36     NA          NA       NA            NA            NA
+#> 4           36-60     NA          NA       NA            NA            NA
+#> 5             60+     NA          NA       NA            NA            NA
 ```
 
 The Kaplan–Meier median is the time where the estimate crosses 50%. When
@@ -216,14 +220,14 @@ cr <- jsurvival::singlearm(
 cif <- cr$cifTable$asDF
 stopifnot(isTRUE(all.equal(sort(cif$estimate), c(1/6, 1/3, 1/2))))
 cif
-#>     group time              cause  estimate       lower     upper n_risk
-#> 1 Overall    4         Event-free 0.3333333 0.013684878 0.7548440      2
-#> 2 Overall    4  Event of interest 0.5000000 0.046122308 0.8554131      2
-#> 3 Overall    4 Competing event(s) 0.1666667 0.007723104 0.5168018      2
-#>   n_events n_censored
-#> 1        3          2
-#> 2        2          2
-#> 3        1          2
+#>                                  group time              cause  estimate
+#> "Overall|4|Event-free"         Overall    4         Event-free 0.3333333
+#> "Overall|4|Event of interest"  Overall    4  Event of interest 0.5000000
+#> "Overall|4|Competing event(s)" Overall    4 Competing event(s) 0.1666667
+#>                                      lower     upper n_risk n_events n_censored
+#> "Overall|4|Event-free"         0.013684878 0.7548440      2        3          2
+#> "Overall|4|Event of interest"  0.046122308 0.8554131      2        2          2
+#> "Overall|4|Competing event(s)" 0.007723104 0.5168018      2        1          2
 ```
 
 ### When a competing-risk median is withheld
@@ -296,13 +300,13 @@ fit <- jsurvival::survival(
   dod = NULL, dooc = NULL, awd = NULL, awod = NULL, explanatory = "group", cutp = "5, 10"
 )
 cox <- fit$coxTable$asDF
-hr_c <- as.character(cox$HR_univariable[cox$Levels == "C"])
-stopifnot(is.na(hr_c) || !nzchar(hr_c))   # No HR is shown for the group without events
+hr_c <- cox$hr[cox$Levels == "C"]
+stopifnot(is.na(hr_c))   # No HR is shown for the group without events
 cox
-#>   Explanatory Levels       all            HR_univariable
-#> 1       group      A 20 (46.5)                         -
-#> 2        <NA>      B 15 (34.9) 1.21 (0.57-2.60, p=0.617)
-#> 3        <NA>      C  8 (18.6)                      <NA>
+#>     Explanatory Levels       all       hr     lower    upper         p
+#> "A"       group      A 20 (46.5)       NA        NA       NA        NA
+#> "B"        <NA>      B 15 (34.9) 1.214601 0.5665152 2.604088 0.6173391
+#> "C"        <NA>      C  8 (18.6)       NA        NA       NA        NA
 ```
 
 ### Which pairs contribute to an adjusted p-value?
@@ -336,10 +340,10 @@ reference <- survival::survdiff(survival::Surv(t, s == "1") ~ g,
 p <- na.omit(as.numeric(pairs_table$value))
 stopifnot(length(p) == 1L, abs(p[1] - reference$pvalue) < 1e-7)
 pairs_table
-#>   rowname name      value
-#> 1       B    A 0.03034133
-#> 2       C    A         NA
-#> 3       C    B         NA
+#>       rowname name      value
+#> "B|A"       B    A 0.03034133
+#> "C|A"       C    A         NA
+#> "C|B"       C    B         NA
 ```
 
 ### Identify the model behind the diagnostics

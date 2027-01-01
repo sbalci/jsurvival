@@ -70,6 +70,7 @@ multisurvival(
   show_survmetrics = FALSE,
   survmetrics_timepoints = "12, 24, 36, 60",
   survmetrics_show_plots = FALSE,
+  combinedText = FALSE,
   showExplanations = FALSE,
   showSummaries = TRUE
 )
@@ -395,6 +396,12 @@ multisurvival(
 
   Display a plot of the IPCW Brier score across follow-up time.
 
+- combinedText:
+
+  Also show each hazard ratio with its confidence interval and p-value
+  as one text cell, ready to paste into a manuscript. The number columns
+  are always shown.
+
 - showExplanations:
 
   Display detailed explanations for each analysis component to help
@@ -416,10 +423,6 @@ A results object containing:
 | `results$eventRecodeTable`              |     |     |     |     | a table        |
 | `results$eventRecodeInfo`               |     |     |     |     | a html         |
 | `results$todo`                          |     |     |     |     | a html         |
-| `results$errors`                        |     |     |     |     | a html         |
-| `results$strongWarnings`                |     |     |     |     | a html         |
-| `results$warnings`                      |     |     |     |     | a html         |
-| `results$infoMessages`                  |     |     |     |     | a html         |
 | `results$fittedTable`                   |     |     |     |     | a table        |
 | `results$text`                          |     |     |     |     | a html         |
 | `results$text2`                         |     |     |     |     | a html         |
@@ -475,6 +478,7 @@ A results object containing:
 | `results$nomogramExplanation`           |     |     |     |     | a html         |
 | `results$personTimeExplanation`         |     |     |     |     | a html         |
 | `results$stratifiedAnalysisExplanation` |     |     |     |     | a html         |
+| `results$medianFollowUpExplanation`     |     |     |     |     | a html         |
 | `results$survivalPlotsExplanation`      |     |     |     |     | a html         |
 
 Tables can be converted to data frames with `asDF` or

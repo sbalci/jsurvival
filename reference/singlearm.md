@@ -375,9 +375,6 @@ A results object containing:
 | `results$eventRecodeTable`               |     |     |     |     | a table        |
 | `results$eventRecodeInfo`                |     |     |     |     | a html         |
 | `results$todo`                           |     |     |     |     | a html         |
-| `results$errors`                         |     |     |     |     | a html         |
-| `results$warnings`                       |     |     |     |     | a html         |
-| `results$info`                           |     |     |     |     | a html         |
 | `results$medianTable`                    |     |     |     |     | a table        |
 | `results$clinicalSummary`                |     |     |     |     | a html         |
 | `results$medianSummary`                  |     |     |     |     | a preformatted |

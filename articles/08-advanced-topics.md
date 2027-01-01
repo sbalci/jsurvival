@@ -341,7 +341,7 @@ other_death <- survival(
 
 Fine–Gray regression uses a weighted risk set that includes patients
 after a competing event. In Multivariable Survival, use **Multiple event
-levels** with **Survival type** set to **Competing Risks**. Report the
+levels** with **Analysis type** set to **Competing Risks**. Report the
 ratio as a subdistribution hazard ratio. Use a cumulative incidence
 estimate to report event probabilities at a particular time. [Fine and
 Gray](https://doi.org/10.1080/01621459.1999.10474144)

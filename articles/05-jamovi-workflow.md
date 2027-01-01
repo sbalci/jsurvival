@@ -57,14 +57,15 @@ population
 **Single Arm Survival** 2. Assign variables: - **Time Elapsed**: Your
 time variable - **Outcome**: Your event indicator - **Event Level**:
 Select the level that indicates an event (for example “1”) 3. Configure
-options: - **Cutpoints** (under Survival Tables): Time points for
-survival estimates in the selected unit. Enter `12, 36, 60` for 1, 3 and
-5 years only when the data are in months. Changing the output label will
-not rescale an existing numeric time column. - **Time type in output**
-(under Advanced Elapsed Time Options): The unit of your time variable,
-or the unit for time calculated from dates - **Survival /
-cumulative-incidence plot** (under Plots) - **95 percent CI**: Enable
-the confidence band - **Risk table**: Show numbers at risk
+options: - **Time points for table** (under Survival Tables): Time
+points for survival estimates in the selected unit. Enter `12, 36, 60`
+for 1, 3 and 5 years only when the data are in months. Changing the
+output label will not rescale an existing numeric time column. - **Time
+type in output** (under Advanced Elapsed Time Options): The unit of your
+time variable, or the unit for time calculated from dates - **Survival /
+cumulative-incidence plot** (under Plots) - **95% confidence
+intervals**: Enable the confidence band - **Risk table**: Show numbers
+at risk
 
 **Output includes**: - Median survival time with available 95%
 confidence limits - Estimated survival probabilities at specified time

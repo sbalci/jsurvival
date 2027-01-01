@@ -56,9 +56,10 @@ analysis on your copy to fit the curves.
     levels**. Assign DOD to **Dead of Disease**, DOOC to **Dead of Other
     Causes**, AWD to **Alive with Disease** and AWOD to **Alive without
     Disease**.
-4.  Set **Survival type** to **Competing Risks**. Enter `12, 24, 36` as
-    **Cutpoints**. In **Observed-Time Competing Risks**, enable **All
-    event types at selected times** and **Follow-up support counts**.
+4.  Set **Analysis type** to **Competing Risks**. Enter `12, 24, 36` as
+    **Time points for table**. In **Observed-Time Competing Risks**,
+    enable **All event types at selected times** and **Follow-up support
+    counts**.
 5.  Under **Plots**, select **Survival / cumulative-incidence plot**.
     Check the recode counts against the table above before reading the
     curves.

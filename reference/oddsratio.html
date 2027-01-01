@@ -9,7 +9,7 @@ optional binary diagnostic metrics."></head><body>
 
     <a class="navbar-brand me-2" href="../index.html">jsurvival</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.2</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.3</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -73,6 +73,7 @@ optional binary diagnostic metrics.</p>
 <span>  <span class="va">predictorLevel</span>,</span>
 <span>  <span class="va">predictorNegativeLevel</span>,</span>
 <span>  usePenalized <span class="op">=</span> <span class="cn">FALSE</span>,</span>
+<span>  combinedText <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  showNomogram <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  showExplanations <span class="op">=</span> <span class="cn">FALSE</span></span>
 <span><span class="op">)</span></span></code></pre></div>
@@ -147,6 +148,11 @@ This is recommended when there is separation (zero cells), small sample
 sizes, or low events-per-variable.</p></dd>
 
 
+<dt id="arg-combinedtext">combinedText<a class="anchor" aria-label="anchor" href="#arg-combinedtext"></a></dt>
+<dd><p>Also show each odds ratio with its confidence interval
+and p-value as one text column per model, beside the number columns.</p></dd>
+
+
 <dt id="arg-shownomogram">showNomogram<a class="anchor" aria-label="anchor" href="#arg-shownomogram"></a></dt>
 <dd><p>Display a prediction nomogram from the
 maximum-likelihood logistic model and, when a binary diagnostic predictor
@@ -163,7 +169,7 @@ likelihood ratios, and prediction nomograms.</p></dd>
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
-    <p>A results object containing:</p><table class="table table"><tr><td><code>results$todo</code></td><td></td><td></td><td></td><td></td><td>a html</td></tr><tr><td><code>results$errors</code></td><td></td><td></td><td></td><td></td><td>a html</td></tr><tr><td><code>results$strongWarnings</code></td><td></td><td></td><td></td><td></td><td>a html</td></tr><tr><td><code>results$warnings</code></td><td></td><td></td><td></td><td></td><td>a html</td></tr><tr><td><code>results$infoMessages</code></td><td></td><td></td><td></td><td></td><td>a html</td></tr><tr><td><code>results$fittedTable</code></td><td></td><td></td><td></td><td></td><td>a table</td></tr><tr><td><code>results$text</code></td><td></td><td></td><td></td><td></td><td>a html</td></tr><tr><td><code>results$text2</code></td><td></td><td></td><td></td><td></td><td>a html</td></tr><tr><td><code>results$plot</code></td><td></td><td></td><td></td><td></td><td>an image</td></tr><tr><td><code>results$oddsRatioExplanation</code></td><td></td><td></td><td></td><td></td><td>a html</td></tr><tr><td><code>results$riskMeasuresExplanation</code></td><td></td><td></td><td></td><td></td><td>a html</td></tr><tr><td><code>results$diagnosticTestExplanation</code></td><td></td><td></td><td></td><td></td><td>a html</td></tr><tr><td><code>results$plot_nomogram</code></td><td></td><td></td><td></td><td></td><td>an image</td></tr><tr><td><code>results$diagnosticContingency</code></td><td></td><td></td><td></td><td></td><td>a table</td></tr><tr><td><code>results$diagnosticMetrics</code></td><td></td><td></td><td></td><td></td><td>a html</td></tr><tr><td><code>results$nomogram</code></td><td></td><td></td><td></td><td></td><td>a html</td></tr><tr><td><code>results$nomogramAnalysisExplanation</code></td><td></td><td></td><td></td><td></td><td>a html</td></tr></table><p>Tables can be converted to data frames with <code>asDF</code> or <code><a href="https://rdrr.io/r/base/as.data.frame.html" class="external-link">as.data.frame</a></code>. For example:</p>
+    <p>A results object containing:</p><table class="table table"><tr><td><code>results$todo</code></td><td></td><td></td><td></td><td></td><td>a html</td></tr><tr><td><code>results$fittedTable</code></td><td></td><td></td><td></td><td></td><td>a table</td></tr><tr><td><code>results$text</code></td><td></td><td></td><td></td><td></td><td>a html</td></tr><tr><td><code>results$text2</code></td><td></td><td></td><td></td><td></td><td>a html</td></tr><tr><td><code>results$plot</code></td><td></td><td></td><td></td><td></td><td>an image</td></tr><tr><td><code>results$oddsRatioExplanation</code></td><td></td><td></td><td></td><td></td><td>a html</td></tr><tr><td><code>results$riskMeasuresExplanation</code></td><td></td><td></td><td></td><td></td><td>a html</td></tr><tr><td><code>results$diagnosticTestExplanation</code></td><td></td><td></td><td></td><td></td><td>a html</td></tr><tr><td><code>results$plot_nomogram</code></td><td></td><td></td><td></td><td></td><td>an image</td></tr><tr><td><code>results$diagnosticContingency</code></td><td></td><td></td><td></td><td></td><td>a table</td></tr><tr><td><code>results$diagnosticTable</code></td><td></td><td></td><td></td><td></td><td>a table</td></tr><tr><td><code>results$diagnosticMetrics</code></td><td></td><td></td><td></td><td></td><td>a html</td></tr><tr><td><code>results$nomogram</code></td><td></td><td></td><td></td><td></td><td>a html</td></tr><tr><td><code>results$nomogramAnalysisExplanation</code></td><td></td><td></td><td></td><td></td><td>a html</td></tr></table><p>Tables can be converted to data frames with <code>asDF</code> or <code><a href="https://rdrr.io/r/base/as.data.frame.html" class="external-link">as.data.frame</a></code>. For example:</p>
 <p><code>results$fittedTable$asDF</code></p>
 <p><code>as.data.frame(results$fittedTable)</code></p>
     </div>

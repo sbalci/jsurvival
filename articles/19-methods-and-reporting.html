@@ -19,7 +19,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">jsurvival</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.2</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.3</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -195,7 +195,11 @@ positive upper confidence limit.</p>
 <span><span class="op">)</span></span>
 <span><span class="va">rate</span></span>
 <span><span class="co">#&gt;          interval events person_time     rate rate_ci_lower rate_ci_upper</span></span>
-<span><span class="co">#&gt; 1 Overall (0-max)      3          17 17.64706      3.639248      51.57219</span></span></code></pre></div>
+<span><span class="co">#&gt; 1 Overall (0-max)      3          17 17.64706      3.639248      51.57219</span></span>
+<span><span class="co">#&gt; 2            0-12     NA          NA       NA            NA            NA</span></span>
+<span><span class="co">#&gt; 3           12-36     NA          NA       NA            NA            NA</span></span>
+<span><span class="co">#&gt; 4           36-60     NA          NA       NA            NA            NA</span></span>
+<span><span class="co">#&gt; 5             60+     NA          NA       NA            NA            NA</span></span></code></pre></div>
 <p>The Kaplan–Meier median is the time where the estimate crosses 50%.
 When it stays at exactly 50% before dropping below, the midpoint of that
 plateau is reported. If the curve reaches 50% and stays there through
@@ -319,14 +323,14 @@ probability is <code>1/3</code>.</p>
 <span><span class="va">cif</span> <span class="op">&lt;-</span> <span class="va">cr</span><span class="op">$</span><span class="va">cifTable</span><span class="op">$</span><span class="va">asDF</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/stopifnot.html" class="external-link">stopifnot</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/Logic.html" class="external-link">isTRUE</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/all.equal.html" class="external-link">all.equal</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/sort.html" class="external-link">sort</a></span><span class="op">(</span><span class="va">cif</span><span class="op">$</span><span class="va">estimate</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span><span class="op">/</span><span class="fl">6</span>, <span class="fl">1</span><span class="op">/</span><span class="fl">3</span>, <span class="fl">1</span><span class="op">/</span><span class="fl">2</span><span class="op">)</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="va">cif</span></span>
-<span><span class="co">#&gt;     group time              cause  estimate       lower     upper n_risk</span></span>
-<span><span class="co">#&gt; 1 Overall    4         Event-free 0.3333333 0.013684878 0.7548440      2</span></span>
-<span><span class="co">#&gt; 2 Overall    4  Event of interest 0.5000000 0.046122308 0.8554131      2</span></span>
-<span><span class="co">#&gt; 3 Overall    4 Competing event(s) 0.1666667 0.007723104 0.5168018      2</span></span>
-<span><span class="co">#&gt;   n_events n_censored</span></span>
-<span><span class="co">#&gt; 1        3          2</span></span>
-<span><span class="co">#&gt; 2        2          2</span></span>
-<span><span class="co">#&gt; 3        1          2</span></span></code></pre></div>
+<span><span class="co">#&gt;                                  group time              cause  estimate</span></span>
+<span><span class="co">#&gt; "Overall|4|Event-free"         Overall    4         Event-free 0.3333333</span></span>
+<span><span class="co">#&gt; "Overall|4|Event of interest"  Overall    4  Event of interest 0.5000000</span></span>
+<span><span class="co">#&gt; "Overall|4|Competing event(s)" Overall    4 Competing event(s) 0.1666667</span></span>
+<span><span class="co">#&gt;                                      lower     upper n_risk n_events n_censored</span></span>
+<span><span class="co">#&gt; "Overall|4|Event-free"         0.013684878 0.7548440      2        3          2</span></span>
+<span><span class="co">#&gt; "Overall|4|Event of interest"  0.046122308 0.8554131      2        2          2</span></span>
+<span><span class="co">#&gt; "Overall|4|Competing event(s)" 0.007723104 0.5168018      2        1          2</span></span></code></pre></div>
 <div class="section level3">
 <h3 id="when-a-competing-risk-median-is-withheld">When a competing-risk median is withheld<a class="anchor" aria-label="anchor" href="#when-a-competing-risk-median-is-withheld"></a>
 </h3>
@@ -395,13 +399,13 @@ separation, sparse levels and redundant terms.</p>
 <span>  dod <span class="op">=</span> <span class="cn">NULL</span>, dooc <span class="op">=</span> <span class="cn">NULL</span>, awd <span class="op">=</span> <span class="cn">NULL</span>, awod <span class="op">=</span> <span class="cn">NULL</span>, explanatory <span class="op">=</span> <span class="st">"group"</span>, cutp <span class="op">=</span> <span class="st">"5, 10"</span></span>
 <span><span class="op">)</span></span>
 <span><span class="va">cox</span> <span class="op">&lt;-</span> <span class="va">fit</span><span class="op">$</span><span class="va">coxTable</span><span class="op">$</span><span class="va">asDF</span></span>
-<span><span class="va">hr_c</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/character.html" class="external-link">as.character</a></span><span class="op">(</span><span class="va">cox</span><span class="op">$</span><span class="va">HR_univariable</span><span class="op">[</span><span class="va">cox</span><span class="op">$</span><span class="va">Levels</span> <span class="op">==</span> <span class="st">"C"</span><span class="op">]</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/stopifnot.html" class="external-link">stopifnot</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html" class="external-link">is.na</a></span><span class="op">(</span><span class="va">hr_c</span><span class="op">)</span> <span class="op">||</span> <span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/nchar.html" class="external-link">nzchar</a></span><span class="op">(</span><span class="va">hr_c</span><span class="op">)</span><span class="op">)</span>   <span class="co"># No HR is shown for the group without events</span></span>
+<span><span class="va">hr_c</span> <span class="op">&lt;-</span> <span class="va">cox</span><span class="op">$</span><span class="va">hr</span><span class="op">[</span><span class="va">cox</span><span class="op">$</span><span class="va">Levels</span> <span class="op">==</span> <span class="st">"C"</span><span class="op">]</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/stopifnot.html" class="external-link">stopifnot</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html" class="external-link">is.na</a></span><span class="op">(</span><span class="va">hr_c</span><span class="op">)</span><span class="op">)</span>   <span class="co"># No HR is shown for the group without events</span></span>
 <span><span class="va">cox</span></span>
-<span><span class="co">#&gt;   Explanatory Levels       all            HR_univariable</span></span>
-<span><span class="co">#&gt; 1       group      A 20 (46.5)                         -</span></span>
-<span><span class="co">#&gt; 2        &lt;NA&gt;      B 15 (34.9) 1.21 (0.57-2.60, p=0.617)</span></span>
-<span><span class="co">#&gt; 3        &lt;NA&gt;      C  8 (18.6)                      &lt;NA&gt;</span></span></code></pre></div>
+<span><span class="co">#&gt;     Explanatory Levels       all       hr     lower    upper         p</span></span>
+<span><span class="co">#&gt; "A"       group      A 20 (46.5)       NA        NA       NA        NA</span></span>
+<span><span class="co">#&gt; "B"        &lt;NA&gt;      B 15 (34.9) 1.214601 0.5665152 2.604088 0.6173391</span></span>
+<span><span class="co">#&gt; "C"        &lt;NA&gt;      C  8 (18.6)       NA        NA       NA        NA</span></span></code></pre></div>
 <div class="section level3">
 <h3 id="which-pairs-contribute-to-an-adjusted-p-value">Which pairs contribute to an adjusted p-value?<a class="anchor" aria-label="anchor" href="#which-pairs-contribute-to-an-adjusted-p-value"></a>
 </h3>
@@ -431,10 +435,10 @@ adjustments</a>.</p>
 <span><span class="va">p</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/na.fail.html" class="external-link">na.omit</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/numeric.html" class="external-link">as.numeric</a></span><span class="op">(</span><span class="va">pairs_table</span><span class="op">$</span><span class="va">value</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/stopifnot.html" class="external-link">stopifnot</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/length.html" class="external-link">length</a></span><span class="op">(</span><span class="va">p</span><span class="op">)</span> <span class="op">==</span> <span class="fl">1L</span>, <span class="fu"><a href="https://rdrr.io/r/base/MathFun.html" class="external-link">abs</a></span><span class="op">(</span><span class="va">p</span><span class="op">[</span><span class="fl">1</span><span class="op">]</span> <span class="op">-</span> <span class="va">reference</span><span class="op">$</span><span class="va">pvalue</span><span class="op">)</span> <span class="op">&lt;</span> <span class="fl">1e-7</span><span class="op">)</span></span>
 <span><span class="va">pairs_table</span></span>
-<span><span class="co">#&gt;   rowname name      value</span></span>
-<span><span class="co">#&gt; 1       B    A 0.03034133</span></span>
-<span><span class="co">#&gt; 2       C    A         NA</span></span>
-<span><span class="co">#&gt; 3       C    B         NA</span></span></code></pre></div>
+<span><span class="co">#&gt;       rowname name      value</span></span>
+<span><span class="co">#&gt; "B|A"       B    A 0.03034133</span></span>
+<span><span class="co">#&gt; "C|A"       C    A         NA</span></span>
+<span><span class="co">#&gt; "C|B"       C    B         NA</span></span></code></pre></div>
 </div>
 <div class="section level3">
 <h3 id="identify-the-model-behind-the-diagnostics">Identify the model behind the diagnostics<a class="anchor" aria-label="anchor" href="#identify-the-model-behind-the-diagnostics"></a>

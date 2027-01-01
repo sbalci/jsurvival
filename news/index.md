@@ -1,5 +1,103 @@
 # Changelog
 
+## jsurvival 1.2.3 (2026-12-27)
+
+- No statistic or default has changed since 1.2.0. Versions 1.2.1 and
+  1.2.2 updated only version numbers and release dates.
+- **Hazard ratios and odds ratios are numbers.** The ratio, its
+  confidence limits and the p-value each have their own column in
+  Survival Analysis (also age-adjusted), Multivariable Survival,
+  Survival Analysis for Continuous Explanatory Variable and Odds Ratio
+  Analysis. They follow the number format chosen in jamovi’s settings.
+  The ready-made text, such as “1.45 (1.10-1.92, p=0.009)”, is still
+  available: tick *Ratio, interval and p-value in one column*
+  (`combinedText = TRUE` in R).
+- **New tables for the main numbers.** The Time Interval Calculator
+  shows its summary, and Odds Ratio Analysis its four diagnostic
+  measures, in a jamovi table instead of text.
+- **Errors, warnings and notes are jamovi’s own notices** in all nine
+  analyses, instead of coloured text boxes.
+- **The same option has the same name in every analysis**, for example
+  *Time points for table*, *95% confidence intervals*, *Censored
+  observations* and *Analysis type*.
+- In Multivariable Survival, the *Time Elapsed* box is greyed when the
+  time comes from dates. In Survival Analysis for Continuous Explanatory
+  Variable, the choice *Competing Risks* says that it is not available
+  there.
+- **R scripts that read results** need these changes:
+  - `column1`, `column2`, … are replaced by real names. In
+    `fittedTable`: `uni_hr`, `uni_lower`, `uni_upper`, `uni_p` and the
+    same with `multi_` (`uni_or`, `multi_or` for odds ratios). In
+    `coxTable`: `hr`, `lower`, `upper`, `p`.
+  - `HR_univariable`, `HR_multivariable`, `OR_univariable` and the other
+    combined columns are in `$asDF` only with `combinedText = TRUE`.
+  - The adjusted survival probabilities of Multivariable Survival
+    (`adjustedSurvTable`), and the percentages in the count tables of
+    the two date analyses, are proportions: 0.539 instead of “53.9%”.
+  - The numbers of the Time Interval Calculator are in `summaryTable`:
+    numbers of cases in `count`, times in `value`, `lower` and `upper`.
+  - In Single Arm Survival, `dataQualityTable` has the columns `count`,
+    `percentage` and `time` instead of `value`.
+  - The results `errors`, `strongWarnings`, `warnings`, `infoMessages`,
+    `info`, `messages` and `notices` no longer exist.
+- **Percentages are proportions.** The Percent column of the Risk Score
+  Summary (Multivariable Survival) and the Percentage column of the
+  Recoded Outcome Summary (Outcome Organizer) now hold 0.375 instead of
+  37.5 and are no longer rounded. jamovi shows them as percentages, with
+  the number format chosen in its settings. R scripts that read
+  `riskScoreTable$percent` or `outputTable$percentage` need this change.
+  Re-run saved analyses that show these tables.
+- **Time Interval Calculator:** “About This Analysis” and “Understanding
+  Person-Time Analysis” appear only with the new checkbox
+  **Explanations**, off by default. The results are unchanged.
+- Multivariable Survival names its two hazard ratio plots after the plot
+  style: *Classic Hazard Ratio Plot* and *Detailed Forest Plot*. Both
+  were called *Hazards Regression Plot*.
+- After an input error, Multivariable Survival, Outcome Organizer and
+  LASSO Cox Regression keep the previous results on screen, greyed,
+  below the error message. Before, the results disappeared. jamovi still
+  removes tables and plots that depend on the setting you changed.
+- When LASSO Cox Regression has too few predictors left to run, the
+  error message names the constant variables it removed.
+- **Groups without cases keep their row**, left blank with a footnote
+  that gives the reason, in Survival Analysis, Multivariable Survival,
+  Single Arm Survival and Odds Ratio Analysis. A risk group with fewer
+  than 5 patients is listed as not assessed.
+- **Tables show their rows from the start**, in all of these analyses
+  and in Survival Analysis for Continuous Explanatory Variable, Outcome
+  Organizer and Lasso-Cox Regression. The run fills the rows in. A
+  comparison, time point or interval without an estimate keeps a blank
+  row, with a footnote that gives the reason.
+- **R scripts:** the row names of these tables changed (for example
+  `high` and `low` instead of `1` and `2`), and there can be more rows
+  than before, with `NA` in the number columns of `$asDF`. Select rows
+  by their label, not by position.
+- **Lists show choices in words** in the survival analyses, for example
+  “Benjamini-Hochberg (BH)” instead of `BH` and “Months” instead of
+  `months`. The values used in R are unchanged.
+- Times, hazard ratios and test statistics follow the number format
+  chosen in jamovi’s settings.
+- After an input error, Survival Analysis, Single Arm Survival and Odds
+  Ratio Analysis also keep the previous tables and plots. In R, the
+  reason for the refusal is the error message.
+- Odds Ratio Analysis gives its cautions about likelihood ratios as a
+  notice instead of a coloured box between the results.
+- **For developers:** the longest functions of Survival Analysis and
+  Odds Ratio Analysis are split into short ones. Their results were
+  compared before and after the split.
+- The continuous marker example was listed twice in the Data Library.
+  The duplicate entry and its file are removed. The remaining example is
+  *Continuous Marker Survival: exploratory cut-off*.
+- **Errors fixed.** The regression table of Survival Analysis and
+  Multivariable Survival accepts category names that contain a colon,
+  such as `T:1`. Multivariable Survival no longer stops when missing is
+  a declared level of the grouping variable of the person-time table.
+- After an input error, Survival Analysis for Continuous Explanatory
+  Variable keeps the previous results on screen, greyed. If dates could
+  not be read, the error message says so.
+- Notes from an earlier run no longer stay below a table after the data
+  are edited.
+
 ## jsurvival 1.2.0 (2026-12-25)
 
 ### Changes affecting saved results

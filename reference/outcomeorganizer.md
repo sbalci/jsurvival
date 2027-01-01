@@ -186,10 +186,6 @@ A results object containing:
 | `results$eventRecodeTable` |     |     |     |     | a table   |
 | `results$eventRecodeInfo`  |     |     |     |     | a html    |
 | `results$todo`             |     |     |     |     | a html    |
-| `results$errors`           |     |     |     |     | a html    |
-| `results$strongWarnings`   |     |     |     |     | a html    |
-| `results$warnings`         |     |     |     |     | a html    |
-| `results$infoMessages`     |     |     |     |     | a html    |
 | `results$summary`          |     |     |     |     | a html    |
 | `results$outputTable`      |     |     |     |     | a table   |
 | `results$diagnosticsTable` |     |     |     |     | a table   |

@@ -16,6 +16,7 @@ oddsratio(
   predictorLevel,
   predictorNegativeLevel,
   usePenalized = FALSE,
+  combinedText = FALSE,
   showNomogram = FALSE,
   showExplanations = FALSE
 )
@@ -89,6 +90,11 @@ oddsratio(
   recommended when there is separation (zero cells), small sample sizes,
   or low events-per-variable.
 
+- combinedText:
+
+  Also show each odds ratio with its confidence interval and p-value as
+  one text column per model, beside the number columns.
+
 - showNomogram:
 
   Display a prediction nomogram from the maximum-likelihood logistic
@@ -110,10 +116,6 @@ A results object containing:
 |                                       |     |     |     |     |          |
 |---------------------------------------|-----|-----|-----|-----|----------|
 | `results$todo`                        |     |     |     |     | a html   |
-| `results$errors`                      |     |     |     |     | a html   |
-| `results$strongWarnings`              |     |     |     |     | a html   |
-| `results$warnings`                    |     |     |     |     | a html   |
-| `results$infoMessages`                |     |     |     |     | a html   |
 | `results$fittedTable`                 |     |     |     |     | a table  |
 | `results$text`                        |     |     |     |     | a html   |
 | `results$text2`                       |     |     |     |     | a html   |
@@ -123,6 +125,7 @@ A results object containing:
 | `results$diagnosticTestExplanation`   |     |     |     |     | a html   |
 | `results$plot_nomogram`               |     |     |     |     | an image |
 | `results$diagnosticContingency`       |     |     |     |     | a table  |
+| `results$diagnosticTable`             |     |     |     |     | a table  |
 | `results$diagnosticMetrics`           |     |     |     |     | a html   |
 | `results$nomogram`                    |     |     |     |     | a html   |
 | `results$nomogramAnalysisExplanation` |     |     |     |     | a html   |

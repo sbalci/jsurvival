@@ -75,10 +75,10 @@ table.
 ``` r
 
 overall_survival$itemNames
-#>  [1] "cifTable"                          "eventRecodeTable"                 
-#>  [3] "eventRecodeInfo"                   "subtitle"                         
-#>  [5] "todo"                              "strongWarnings"                   
-#>  [7] "warnings"                          "infoMessages"                     
+#>  [1] ".notice1"                          ".notice2"                         
+#>  [3] ".notice3"                          "cifTable"                         
+#>  [5] "eventRecodeTable"                  "eventRecodeInfo"                  
+#>  [7] "subtitle"                          "todo"                             
 #>  [9] "medianSummary"                     "medianTable"                      
 #> [11] "medianSurvivalExplanation"         "coxSummary"                       
 #> [13] "coxTable"                          "tCoxtext2"                        
@@ -163,20 +163,25 @@ Note: Confidence intervals are calculated on the complementary log-log scale (co
 overall_survival$coxTable
 ```
 
-| Cox Table- LVI |         |            |                            |
-|:---------------|:--------|:-----------|:---------------------------|
-| Explanatory    | Levels  | N          | HR (Univariable)           |
-| LVI            | Absent  | 141 (57.3) | \-                         |
-|                | Present | 105 (42.7) | 2.55 (1.85-3.52, p\<0.001) |
+| Cox Table - LVI |  |  |  |  |  |  |
+|:---|:---|:---|----|----|----|----|
+|  |  |  |  | 95% Confidence Interval |  |  |
+| Explanatory | Levels | N | HR | Lower | Upper | p |
+| LVI | Absent | 141 (57.3) |  |  |  |  |
+|  | Present | 105 (42.7) | 2.553 | 1.852 | 3.519 | \< .001 |
+| ^(a) Reference level |  |  |  |  |  |  |
 
 A table can be read as a data frame:
 
 ``` r
 
 overall_survival$coxTable$asDF
-#>   Explanatory  Levels        all            HR_univariable
-#> 1         LVI  Absent 141 (57.3)                         -
-#> 2        <NA> Present 105 (42.7) 2.55 (1.85-3.52, p<0.001)
+#>           Explanatory  Levels        all       hr    lower    upper
+#> "Absent"          LVI  Absent 141 (57.3)       NA       NA       NA
+#> "Present"        <NA> Present 105 (42.7) 2.552502 1.851636 3.518655
+#>                      p
+#> "Absent"            NA
+#> "Present" 1.055815e-08
 ```
 
 ``` r
@@ -204,13 +209,15 @@ overall_survival$survTable
 | Levels | Time (months) | Number at Risk | Events since previous time | Survival | Lower | Upper |
 | Absent | 12 | 82 | 37 | 70.86 % | 62.06 % | 77.98 % |
 | Absent | 36 | 21 | 41 | 27.36 % | 18.68 % | 36.74 % |
+| Absent | 60 |  |  |  |  |  |
 | Present | 12 | 17 | 64 | 28.21 % | 18.79 % | 38.38 % |
 | Present | 36 | 4 | 10 | 9.80 % | 3.77 % | 19.30 % |
 | Present | 60 | 0 | 3 | 0.00 % |  |  |
-| *Note.* Cutpoint(s) 60 exceed the observed follow-up in at least one group (longest follow-up per group: Absent = 58.2; Present = 53.5 months) and were omitted for each group whose follow-up ended earlier, unless its curve had already reached 0%; groups still under follow-up keep them. Kaplan-Meier estimates beyond the last observation are extrapolation, not estimates, and would be shown with no patients still at risk. |  |  |  |  |  |  |
+| *Note.* Cutpoint(s) 60 exceed the observed follow-up in at least one group (longest follow-up per group: Absent = 58.2; Present = 53.5 months) and are blank for each group whose follow-up ended earlier, unless its curve had already reached 0%; groups still under follow-up keep their estimates. Kaplan-Meier estimates beyond the last observation are extrapolation, not estimates, and would be shown with no patients still at risk. |  |  |  |  |  |  |
 | *Note.* Confidence limits are left blank where the Kaplan-Meier event-free estimate is exactly 0% or 100%. The Greenwood-based complementary log-log interval degenerates at a probability boundary; the absence of observed events does not establish zero population risk. |  |  |  |  |  |  |
 | *Note.* Confidence intervals use the complementary log-log transformation with Greenwood's variance, as in Single Arm Survival. |  |  |  |  |  |  |
-| ^(a) Not estimable at this time point; see the table note. |  |  |  |  |  |  |
+| ^(a) Beyond the observed follow-up of this group. |  |  |  |  |  |  |
+| ^(b) Not estimable at this time point; see the table note. |  |  |  |  |  |  |
 
 ``` r
 

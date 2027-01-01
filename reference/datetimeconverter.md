@@ -161,7 +161,6 @@ A results object containing:
 
 |                                      |     |     |     |     |           |
 |--------------------------------------|-----|-----|-----|-----|-----------|
-| `results$notices`                    |     |     |     |     | a html    |
 | `results$welcome`                    |     |     |     |     | a html    |
 | `results$formatInfo`                 |     |     |     |     | a html    |
 | `results$qualityCounts`              |     |     |     |     | a table   |

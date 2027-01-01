@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">jsurvival</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.2</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.3</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -53,6 +53,55 @@
       <small>Source: <a href="https://github.com/sbalci/ClinicoPathJamoviModule/blob/master/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="1.2.3" id="jsurvival-123-2026-12-27">jsurvival 1.2.3 (2026-12-27)<a class="anchor" aria-label="anchor" href="#jsurvival-123-2026-12-27"></a></h2>
+<ul><li>No statistic or default has changed since 1.2.0. Versions 1.2.1 and 1.2.2 updated only version numbers and release dates.</li>
+<li>
+<strong>Hazard ratios and odds ratios are numbers.</strong> The ratio, its confidence limits and the p-value each have their own column in Survival Analysis (also age-adjusted), Multivariable Survival, Survival Analysis for Continuous Explanatory Variable and Odds Ratio Analysis. They follow the number format chosen in jamovi’s settings. The ready-made text, such as “1.45 (1.10-1.92, p=0.009)”, is still available: tick <em>Ratio, interval and p-value in one column</em> (<code>combinedText = TRUE</code> in R).</li>
+<li>
+<strong>New tables for the main numbers.</strong> The Time Interval Calculator shows its summary, and Odds Ratio Analysis its four diagnostic measures, in a jamovi table instead of text.</li>
+<li>
+<strong>Errors, warnings and notes are jamovi’s own notices</strong> in all nine analyses, instead of coloured text boxes.</li>
+<li>
+<strong>The same option has the same name in every analysis</strong>, for example <em>Time points for table</em>, <em>95% confidence intervals</em>, <em>Censored observations</em> and <em>Analysis type</em>.</li>
+<li>In Multivariable Survival, the <em>Time Elapsed</em> box is greyed when the time comes from dates. In Survival Analysis for Continuous Explanatory Variable, the choice <em>Competing Risks</em> says that it is not available there.</li>
+<li>
+<strong>R scripts that read results</strong> need these changes:
+<ul><li>
+<code>column1</code>, <code>column2</code>, … are replaced by real names. In <code>fittedTable</code>: <code>uni_hr</code>, <code>uni_lower</code>, <code>uni_upper</code>, <code>uni_p</code> and the same with <code>multi_</code> (<code>uni_or</code>, <code>multi_or</code> for odds ratios). In <code>coxTable</code>: <code>hr</code>, <code>lower</code>, <code>upper</code>, <code>p</code>.</li>
+<li>
+<code>HR_univariable</code>, <code>HR_multivariable</code>, <code>OR_univariable</code> and the other combined columns are in <code>$asDF</code> only with <code>combinedText = TRUE</code>.</li>
+<li>The adjusted survival probabilities of Multivariable Survival (<code>adjustedSurvTable</code>), and the percentages in the count tables of the two date analyses, are proportions: 0.539 instead of “53.9%”.</li>
+<li>The numbers of the Time Interval Calculator are in <code>summaryTable</code>: numbers of cases in <code>count</code>, times in <code>value</code>, <code>lower</code> and <code>upper</code>.</li>
+<li>In Single Arm Survival, <code>dataQualityTable</code> has the columns <code>count</code>, <code>percentage</code> and <code>time</code> instead of <code>value</code>.</li>
+<li>The results <code>errors</code>, <code>strongWarnings</code>, <code>warnings</code>, <code>infoMessages</code>, <code>info</code>, <code>messages</code> and <code>notices</code> no longer exist.</li>
+</ul></li>
+<li>
+<strong>Percentages are proportions.</strong> The Percent column of the Risk Score Summary (Multivariable Survival) and the Percentage column of the Recoded Outcome Summary (Outcome Organizer) now hold 0.375 instead of 37.5 and are no longer rounded. jamovi shows them as percentages, with the number format chosen in its settings. R scripts that read <code>riskScoreTable$percent</code> or <code>outputTable$percentage</code> need this change. Re-run saved analyses that show these tables.</li>
+<li>
+<strong>Time Interval Calculator:</strong> “About This Analysis” and “Understanding Person-Time Analysis” appear only with the new checkbox <strong>Explanations</strong>, off by default. The results are unchanged.</li>
+<li>Multivariable Survival names its two hazard ratio plots after the plot style: <em>Classic Hazard Ratio Plot</em> and <em>Detailed Forest Plot</em>. Both were called <em>Hazards Regression Plot</em>.</li>
+<li>After an input error, Multivariable Survival, Outcome Organizer and LASSO Cox Regression keep the previous results on screen, greyed, below the error message. Before, the results disappeared. jamovi still removes tables and plots that depend on the setting you changed.</li>
+<li>When LASSO Cox Regression has too few predictors left to run, the error message names the constant variables it removed.</li>
+<li>
+<strong>Groups without cases keep their row</strong>, left blank with a footnote that gives the reason, in Survival Analysis, Multivariable Survival, Single Arm Survival and Odds Ratio Analysis. A risk group with fewer than 5 patients is listed as not assessed.</li>
+<li>
+<strong>Tables show their rows from the start</strong>, in all of these analyses and in Survival Analysis for Continuous Explanatory Variable, Outcome Organizer and Lasso-Cox Regression. The run fills the rows in. A comparison, time point or interval without an estimate keeps a blank row, with a footnote that gives the reason.</li>
+<li>
+<strong>R scripts:</strong> the row names of these tables changed (for example <code>high</code> and <code>low</code> instead of <code>1</code> and <code>2</code>), and there can be more rows than before, with <code>NA</code> in the number columns of <code>$asDF</code>. Select rows by their label, not by position.</li>
+<li>
+<strong>Lists show choices in words</strong> in the survival analyses, for example “Benjamini-Hochberg (BH)” instead of <code>BH</code> and “Months” instead of <code>months</code>. The values used in R are unchanged.</li>
+<li>Times, hazard ratios and test statistics follow the number format chosen in jamovi’s settings.</li>
+<li>After an input error, Survival Analysis, Single Arm Survival and Odds Ratio Analysis also keep the previous tables and plots. In R, the reason for the refusal is the error message.</li>
+<li>Odds Ratio Analysis gives its cautions about likelihood ratios as a notice instead of a coloured box between the results.</li>
+<li>
+<strong>For developers:</strong> the longest functions of Survival Analysis and Odds Ratio Analysis are split into short ones. Their results were compared before and after the split.</li>
+<li>The continuous marker example was listed twice in the Data Library. The duplicate entry and its file are removed. The remaining example is <em>Continuous Marker Survival: exploratory cut-off</em>.</li>
+<li>
+<strong>Errors fixed.</strong> The regression table of Survival Analysis and Multivariable Survival accepts category names that contain a colon, such as <code>T:1</code>. Multivariable Survival no longer stops when missing is a declared level of the grouping variable of the person-time table.</li>
+<li>After an input error, Survival Analysis for Continuous Explanatory Variable keeps the previous results on screen, greyed. If dates could not be read, the error message says so.</li>
+<li>Notes from an earlier run no longer stay below a table after the data are edited.</li>
+</ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="1.2.0" id="jsurvival-120-2026-12-25">jsurvival 1.2.0 (2026-12-25)<a class="anchor" aria-label="anchor" href="#jsurvival-120-2026-12-25"></a></h2>
 <div class="section level3">

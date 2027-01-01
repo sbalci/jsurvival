@@ -57,7 +57,8 @@ survivalcont(
   loglog = FALSE,
   showExplanations = FALSE,
   showSummaries = FALSE,
-  seed = 12345
+  seed = 12345,
+  combinedText = FALSE
 )
 ```
 
@@ -366,6 +367,12 @@ survivalcont(
   Random seed used to select candidate combinations when the
   minimum-P-value search space is too large for exhaustive evaluation.
 
+- combinedText:
+
+  Add text columns to the Cox table that give the hazard ratio, its 95
+  percent confidence interval and the p-value together, ready to paste
+  into a manuscript. The number columns are always shown.
+
 ## Value
 
 A results object containing:
@@ -375,11 +382,6 @@ A results object containing:
 | `results$eventRecodeTable`               |     |     |     |     | a table        |
 | `results$eventRecodeInfo`                |     |     |     |     | a html         |
 | `results$todo`                           |     |     |     |     | a html         |
-| `results$clinicalWarnings`               |     |     |     |     | a html         |
-| `results$errors`                         |     |     |     |     | a html         |
-| `results$strongWarnings`                 |     |     |     |     | a html         |
-| `results$warnings`                       |     |     |     |     | a html         |
-| `results$infoMessages`                   |     |     |     |     | a html         |
 | `results$coxSummary`                     |     |     |     |     | a html         |
 | `results$coxTable`                       |     |     |     |     | a table        |
 | `results$stratifiedCoxTable`             |     |     |     |     | a table        |

@@ -491,16 +491,16 @@ or_result <- jsurvival::oddsratio(
 #>   method        from 
 #>   nobs.multinom broom
 or_result$fittedTable$asDF
-#>        column1   column2     column3     column4                   column5
-#> "1"        age Mean (SD) 60.6 (11.6) 61.6 (11.8) 1.01 (0.98-1.03, p=0.536)
-#> "2" tumor_size Mean (SD) 29.1 (15.9) 37.8 (16.3) 1.03 (1.02-1.05, p<0.001)
-#> "3"      grade      High   73 (64.0)   41 (36.0)                         -
-#> "4"       <NA>       Low  105 (83.3)   21 (16.7) 0.36 (0.19-0.65, p=0.001)
-#>                       column6
-#> "1" 1.01 (0.98-1.04, p=0.433)
-#> "2" 1.04 (1.02-1.06, p<0.001)
-#> "3"                         -
-#> "4" 0.30 (0.16-0.56, p<0.001)
+#>       variable     level outcome_negative outcome_positive    uni_or uni_lower
+#> "1"        age Mean (SD)      60.6 (11.6)      61.6 (11.8) 1.0079039 0.9831663
+#> "2" tumor_size Mean (SD)      29.1 (15.9)      37.8 (16.3) 1.0341102 1.0153120
+#> "3"      grade      High        73 (64.0)        41 (36.0)        NA        NA
+#> "4"       <NA>       Low       105 (83.3)        21 (16.7) 0.3560976 0.1917326
+#>     uni_upper        uni_p  multi_or multi_lower multi_upper      multi_p
+#> "1" 1.0336623 0.5363835714 1.0105755   0.9844456    1.037852 0.4333440610
+#> "2" 1.0541639 0.0004420534 1.0393968   1.0195423    1.060826 0.0001276264
+#> "3"        NA           NA        NA          NA          NA           NA
+#> "4" 0.6456495 0.0008199881 0.3021091   0.1569072    0.564112 0.0002328157
 ```
 
 **Key Points**: - Always specify both `outcomeLevel` (positive event)

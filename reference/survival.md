@@ -86,7 +86,8 @@ survival(
   rcs_knots = 4,
   bootstrapValidation = FALSE,
   bootstrapValN = 200,
-  seed = 42
+  seed = 42,
+  combinedText = FALSE
 )
 ```
 
@@ -518,6 +519,12 @@ survival(
   this value to obtain a different bootstrap draw; the default (42)
   reproduces the previous fixed behavior.
 
+- combinedText:
+
+  Add text columns to the Cox tables that give each hazard ratio with
+  its 95 percent confidence interval in one cell, ready to paste into a
+  manuscript. The number columns are always shown.
+
 ## Value
 
 A results object containing:
@@ -529,9 +536,6 @@ A results object containing:
 | `results$eventRecodeInfo`                   |     |     |     |     | a html         |
 | `results$subtitle`                          |     |     |     |     | a preformatted |
 | `results$todo`                              |     |     |     |     | a html         |
-| `results$strongWarnings`                    |     |     |     |     | a html         |
-| `results$warnings`                          |     |     |     |     | a html         |
-| `results$infoMessages`                      |     |     |     |     | a html         |
 | `results$medianSummary`                     |     |     |     |     | a preformatted |
 | `results$medianTable`                       |     |     |     |     | a table        |
 | `results$medianSurvivalExplanation`         |     |     |     |     | a html         |
