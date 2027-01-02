@@ -750,7 +750,7 @@ lassocoxBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             super$initialize(
                 package = "jsurvival",
                 name = "lassocox",
-                version = c(1,2,4),
+                version = c(1,2,5),
                 options = options,
                 results = lassocoxResults$new(options=options),
                 data = data,
@@ -771,7 +771,7 @@ lassocoxBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #' 
 #'
 #' @examples
-#' \donttest{
+#' \dontrun{
 #' lassocox(
 #'     data = lassocox_breast_cancer,
 #'     elapsedtime = "survival_months",

@@ -434,7 +434,7 @@ oddsratioBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             super$initialize(
                 package = "jsurvival",
                 name = "oddsratio",
-                version = c(1,2,4),
+                version = c(1,2,5),
                 options = options,
                 results = oddsratioResults$new(options=options),
                 data = data,
