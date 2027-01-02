@@ -13,7 +13,7 @@ continuous explanatory variables and includes diagnostic metrics for binary pred
 
     <a class="navbar-brand me-2" href="../index.html">jsurvival</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.4</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.5</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -80,7 +80,7 @@ continuous explanatory variables and includes diagnostic metrics for binary pred
 <li><p>Optional nomogram creation for clinical prediction</p></li>
 <li><p>Likelihood ratio calculations for diagnostic metrics</p></li>
 <li><p>Sensitivity and specificity analysis for binary predictors</p></li>
-</ul><p>The function automatically cleans variable names using janitor::clean_names()
+</ul><p>The function encodes variable names with jmvcore::toB64() for the models
 and preserves original variable labels for display. The regression uses
 complete cases for the selected outcome and explanatory variables only.</p>
     </div>

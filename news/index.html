@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">jsurvival</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.4</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.5</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -53,6 +53,15 @@
       <small>Source: <a href="https://github.com/sbalci/ClinicoPathJamoviModule/blob/master/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="1.2.5" id="jsurvival-125-2027-01-02">jsurvival 1.2.5 (2027-01-02)<a class="anchor" aria-label="anchor" href="#jsurvival-125-2027-01-02"></a></h2>
+<ul><li>
+<strong>A variable may have any name.</strong> In Multivariable Survival, Survival Analysis, Survival Analysis for Continuous Explanatory Variable and Odds Ratio Analysis, a variable called <code>N</code>, <code>Value</code>, <code>Label</code>, <code>All</code> or <code>Terms</code>, among others, left the hazard ratio table empty or stopped the analysis.</li>
+<li>
+<strong>Standard deviation of 0.0 corrected.</strong> A continuous variable called <code>value_mean_total</code> or <code>value_sd_total</code>, among others, was shown with a wrong standard deviation. Its hazard or odds ratio was correct.</li>
+<li>
+<strong>Survival Analysis: groups without events.</strong> The hazard ratio of such a group cannot be estimated and is left out. It was still shown, close to 0 with a p-value near 1, when the variable name had a capital letter, a space or a symbol. If a saved analysis shows such a row, run it again.</li>
+</ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="1.2.4" id="jsurvival-124-2027-01-01">jsurvival 1.2.4 (2027-01-01)<a class="anchor" aria-label="anchor" href="#jsurvival-124-2027-01-01"></a></h2>
 <ul><li>Outcome Organizer preserves the endpoint names of recoded columns when display settings change.</li>

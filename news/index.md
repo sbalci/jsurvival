@@ -1,5 +1,21 @@
 # Changelog
 
+## jsurvival 1.2.5 (2027-01-02)
+
+- **A variable may have any name.** In Multivariable Survival, Survival
+  Analysis, Survival Analysis for Continuous Explanatory Variable and
+  Odds Ratio Analysis, a variable called `N`, `Value`, `Label`, `All` or
+  `Terms`, among others, left the hazard ratio table empty or stopped
+  the analysis.
+- **Standard deviation of 0.0 corrected.** A continuous variable called
+  `value_mean_total` or `value_sd_total`, among others, was shown with a
+  wrong standard deviation. Its hazard or odds ratio was correct.
+- **Survival Analysis: groups without events.** The hazard ratio of such
+  a group cannot be estimated and is left out. It was still shown, close
+  to 0 with a p-value near 1, when the variable name had a capital
+  letter, a space or a symbol. If a saved analysis shows such a row, run
+  it again.
+
 ## jsurvival 1.2.4 (2027-01-01)
 
 - Outcome Organizer preserves the endpoint names of recoded columns when
